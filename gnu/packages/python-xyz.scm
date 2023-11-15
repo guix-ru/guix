@@ -153,6 +153,7 @@
 ;;; Copyright © 2023 Attila Lendvai <attila@lendvai.name>
 ;;; Copyright © 2023, 2024 Troy Figiel <troy@troyfigiel.com>
 ;;; Copyright © 2023 Adam Faiz <adam.faiz@disroot.org>
+;;; Copyright © 2023 Wicki Gabriel (wicg) <wicg@zhaw.ch>
 ;;; Copyright © 2023 Wiktor Żelazny <wz@freeshell.de>
 ;;; Copyright © 2023-2026 Spencer King <spencer.king@wustl.edu>
 ;;; Copyright © 2024 Timothee Mathieu <timothee.mathieu@inria.fr>
@@ -4113,6 +4114,30 @@ module.  SipHash-1-3 and SipHash-2-4 variants are currently implemented.")
     ;; They are in LICENSES directory:
     (license (list license:asl2.0
                    license:lgpl2.1+))))
+
+(define-public python-smbus2
+  (package
+    (name "python-smbus2")
+    (version "0.6.1")
+    (source
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+              (url "https://github.com/kplindegaard/smbus2")
+              (commit version)))
+       (file-name (git-file-name name version))
+       (sha256
+        (base32 "0zpc8fy9jhzjmg0069l46rqkqndyw6vfm59nwiw20bjknsai2rq9"))))
+    (build-system pyproject-build-system)
+    (native-inputs (list python-pytest python-setuptools))
+    (home-page "https://github.com/kplindegaard/smbus2")
+    (synopsis "Drop-in replacement for smbus-cffi/smbus-python in pure Python")
+    (description
+     "This package provides a Python library to access
+@acronym{I2C, Inter-Integrated Circuit} and @acronym{SMBus, System +
+Management Bus} devices on Linux.  It is functionally equivalent to
+python-smbus and provides the same interface and syntax.")
+    (license license:expat)))
 
 (define-public python-snakesay
   (package
