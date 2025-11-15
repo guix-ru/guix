@@ -485,18 +485,28 @@ used to apply commands with arbitrarily long arguments.")
         (list perl)))
    (outputs '("out" "debug"))
    (arguments
-    `(#:configure-flags (list "--enable-install-program=arch,kill,uptime")
+    `(#:configure-flags (list "--enable-install-program=arch,kill,uptime"
+                              ,@(if (target-hurd32?)
+                                    '("--disable-year2038")
+                                    '()))
       #:parallel-build? #f            ; help2man may be called too early
       ,@(if (system-hurd?)
-            '(#:make-flags            ; these tests fail deterministically
-              (list (string-append "XFAIL_TESTS="
-                                   ;; Gnulib tests.
-                                   " test-fdutimensat"
-                                   " test-futimens"
-                                   " test-linkat"
-                                   " test-renameat"
-                                   " test-renameatu"
-                                   " test-utimensat")))
+            `(#:make-flags            ; these tests fail deterministically
+              (list ,(string-append "XFAIL_TESTS="
+                                    ;; Gnulib tests.
+                                    " test-futimens"
+                                    " test-fdutimensat"
+                                    " test-fcntl-safer"
+                                    " test-linkat"
+                                    " test-open"
+                                    " test-openat"
+                                    " test-readutmp"
+                                    " test-renameat"
+                                    " test-renameatu"
+                                    " test-strerrorname_np"
+                                    (if (target-hurd32?)
+                                        " test-year2038"
+                                        ""))))
             '())
       #:phases (modify-phases %standard-phases
                  (add-before 'build 'patch-shell-references
@@ -525,8 +535,54 @@ used to apply commands with arbitrarily long arguments.")
                      ,@(if (system-hurd?)
                            '((substitute*
                                  ;; These tests hang
-                                 '("tests/cp/sparse-to-pipe.sh"
+                                 '("tests/basenc/bounded-memory.sh"
+                                   "tests/chgrp/no-x.sh"
+                                   "tests/chmod/no-x.sh"
+                                   "tests/cp/fail-perm.sh"
+                                   "tests/cp/sparse-to-pipe.sh"
+                                   "tests/csplit/csplit-heap.sh"
+                                   "tests/csplit/csplit-io-err.sh"
+                                   "tests/cut/bounded-memory.sh"
+                                   "tests/cut/cut-huge-range.sh"
+                                   "tests/dd/fail-ftruncate-fstat.sh"
+                                   "tests/dd/no-allocate.sh"
+                                   "tests/du/inacc-dest.sh"
+                                   "tests/du/no-x.sh"
+                                   "tests/expand/bounded-memory.sh"
+                                   "tests/factor/factor-parallel.sh"
+                                   "tests/head/head-c.sh"
+                                   "tests/head/head-write-error.sh"
+                                   "tests/misc/io-errors.sh"
+                                   "tests/misc/sync.sh"
+                                   "tests/misc/write-errors.sh"
+                                   "tests/misc/yes.sh"
+                                   "tests/mv/dir2dir.sh"
+                                   "tests/mv/part-fail.sh"
+                                   "tests/mv/perm-1.sh"
+                                   "tests/nice/nice.sh"
+                                   "tests/nl/multiple-files.sh"
+                                   "tests/od/od-endian.sh"
+                                   "tests/pr/bounded-memory.sh"
+                                   "tests/printf/printf-surprise.sh"
+                                   "tests/pwd/pwd-long.sh"
+                                   "tests/rm/d-2.sh"
+                                   "tests/rm/fail-eacces.sh"
+                                   "tests/rm/inaccessible.sh"
+                                   "tests/rm/rm1.sh"
+                                   "tests/rm/rm2.sh"
+                                   "tests/rm/unread2.sh"
+                                   "tests/shuf/shuf.sh"
+                                   "tests/sort/sort-merge-fdlimit.sh"
                                    "tests/split/fail.sh"
+                                   "tests/split/filter.sh"
+                                   "tests/split/line-bytes.sh"
+                                   "tests/split/split-io-err.sh"
+                                   "tests/tail/tail-c.sh"
+                                   "tests/tee/tee.sh"
+                                   "tests/touch/not-owner.sh"
+                                   "tests/unexpand/bounded-memory.sh"
+                                   "tests/wc/wc-proc.sh"
+                                   "tests/wc/wc-total.sh"
                                    ;; These tests error
                                    "tests/dd/nocache.sh"
                                    ;; These tests fail
@@ -535,21 +591,15 @@ used to apply commands with arbitrarily long arguments.")
                                    "tests/cp/special-f.sh"
                                    "tests/dd/bytes.sh"
                                    "tests/dd/stats.sh"
+                                   "tests/du/files0-from.pl"
                                    "tests/ls/dangle.sh"
                                    "tests/ls/follow-slink.sh"
                                    "tests/ls/hyperlink.sh"
                                    "tests/ls/infloop.sh"
                                    "tests/ls/inode.sh"
                                    "tests/ls/selinux-segfault.sh"
-                                   "tests/misc/env-S.pl"
-                                   "tests/misc/factor-parallel.sh"
-                                   "tests/misc/ls-misc.pl"
-                                   "tests/misc/nice.sh"
-                                   "tests/misc/pwd-long.sh"
-                                   "tests/misc/shred-passes.sh"
-                                   "tests/misc/stat-slash.sh"
-                                   "tests/rm/fail-eperm.xpl"
-                                   "tests/split/filter.sh")
+                                   "tests/rm/unreadable.pl"
+                                   "tests/wc/wc-files0-from.pl")
                                (("^#!.*" all)
                                 (string-append all "exit 77;\n")))
                              (substitute* "gnulib-tests/Makefile.in"
@@ -560,11 +610,10 @@ used to apply commands with arbitrarily long arguments.")
                                ((" test-tls\\$\\(EXEEXT\\) ") " ")))
                            '())
                      ,@(if (system-hurd64?)
-                           '((substitute*
-                                 ;; These tests fail
-                                 '("tests/misc/sort-NaN-infloop.sh")
-                               (("^#!.*" all)
-                                (string-append all "exit 77;\n"))))
+                           '((substitute* '("gnulib-tests/test-linkat.c")
+                               ;; XXX: These tests hang
+                               (("(^| )main *\\(.*" all)
+                                (string-append all "{\n  exit (77);//"))))
                            '())
                      ;; These tests can fail on btrfs.
                      (substitute* "tests/cp/reflink-auto.sh"
