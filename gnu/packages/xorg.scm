@@ -4892,7 +4892,7 @@ application-facing EGL functions.")
 (define-public egl-wayland
   (package
     (name "egl-wayland")
-    (version "1.1.19")
+    (version "1.1.21")
     (source
      (origin
        (method git-fetch)
@@ -4901,8 +4901,20 @@ application-facing EGL functions.")
              (commit version)))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "18bx7xj2ywn6r1kv2lk9yw49h03grbiq6zkwbkl8w59ajjcm61n5"))))
+        (base32 "0c2f4y03ls2sggfb8ddjpi1vagbqrdghliwx5kjs06y2dk707pvb"))))
     (build-system meson-build-system)
+    (arguments
+     (list
+      #:phases
+      #~(modify-phases %standard-phases
+          (add-after 'install 'patch-library-reference
+            (lambda* (#:key outputs #:allow-other-keys)
+              (let ((dir "share/egl/egl_external_platform.d"))
+                (with-directory-excursion (in-vicinity #$output dir)
+                  (substitute* "10_nvidia_wayland.json"
+                    (("libnvidia-egl-.*\\.so\\.." lib)
+                     (search-input-file
+                      outputs (in-vicinity "lib" lib)))))))))))
     (native-inputs
      (cons* libglvnd ;needed for headers
             mesa-headers pkg-config
