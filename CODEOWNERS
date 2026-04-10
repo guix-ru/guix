@@ -101,6 +101,7 @@ guix/monad-repl\.scm                               @guix/core
 guix/monads\.scm                                   @guix/core
 guix/narinfo\.scm                                  @guix/core
 guix/nar\.scm                                      @guix/core
+guix/oci-download\.scm                             @guix/core
 guix/openpgp\.scm                                  @guix/core
 guix/packages\.scm                                 @guix/core
 guix/pki\.scm                                      @guix/core

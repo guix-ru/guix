@@ -25,6 +25,7 @@
   #:use-module (gcrypt hash)
   #:use-module (guix base16)
   #:use-module (guix build pack)
+  #:use-module (guix build oci)
   #:use-module ((guix build utils)
                 #:select (mkdir-p
                           delete-file-recursively
@@ -313,22 +314,7 @@ added to image as a layer."
   (let* ((directory "/tmp/docker-image") ;temporary working directory
          (id (docker-id prefix))
          (time (date->string (time-utc->date creation-time) "~4"))
-         (arch (let-syntax ((cond* (syntax-rules ()
-                                     ((_ (pattern clause) ...)
-                                      (cond ((string-prefix? pattern system)
-                                             clause)
-                                            ...
-                                            (else
-                                             (error "unsupported system"
-                                                    system)))))))
-                 (cond* ("x86_64"  "amd64")
-                        ("i686"    "386")
-                        ("arm"     "arm")
-                        ("aarch64" "arm64")
-                        ("mips64"  "mips64le")
-                        ("powerpc64le" "ppc64le")
-                        ("riscv64" "riscv64")
-                        ("s390x"   "s390x")))))
+         (arch (system->oci-architecture system)))
     ;; Make sure we start with a fresh, empty working directory.
     (mkdir directory)
     (with-directory-excursion directory

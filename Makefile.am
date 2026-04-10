@@ -106,6 +106,7 @@ MODULES =					\
   guix/fossil-download.scm			\
   guix/git-download.scm				\
   guix/hg-download.scm				\
+  guix/oci-download.scm				\
   guix/hash.scm					\
   guix/swh.scm					\
   guix/monads.scm				\
@@ -272,6 +273,7 @@ MODULES =					\
   guix/build/julia-build-system.scm		\
   guix/build/kconfig.scm			\
   guix/build/linux-module-build-system.scm	\
+  guix/build/oci.scm				\
   guix/build/store-copy.scm			\
   guix/build/pack.scm				\
   guix/build/utils.scm				\

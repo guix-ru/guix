@@ -9392,6 +9392,56 @@ of the SQLite repository:
 
 @end deftp
 
+The module @code{(guix oci-download)} defines the
+@code{skopeo-fetch} origin method and @code{oci-reference} data type for
+support of fetching @acronym{Open Container Initiative, OCI} images.
+
+@deffn {Procedure} skopeo-fetch ref hash-algo hash [name]
+Return a fixed-output derivation that fetches @var{ref}, an
+@code{<oci-reference>} object.  The output is expected to have recursive
+hash @var{hash} of type @var{hash-algo} (a symbol).  Use @var{name} as
+the file name, or a generic name if @code{#f}.
+@end deffn
+
+@deftp {Data Type} oci-reference
+This data type represents an OCI reference for @code{skopeo-fetch} to
+retrieve.
+
+@table @asis
+@item @code{name} (type: string)
+A string like @code{myregistry.local:5000/testing/test-image} that names
+the OCI image.
+
+@item @code{tag} (type: string)
+A string representing the OCI image tag.  Note that this field is ignored when
+fetching the image, only the digest and the name matter.  It is used to tag the
+downloaded image before writing it to the store.
+
+@item @code{digest} (type: string)
+The OCI image digest. This can usually be obtained from registries interfaces or
+with:
+
+@example
+skopeo inspect --format "@{@{.Digest@}@}" docker://docker.io/hello-world:latest
+sha256:452a468a4bf985040037cb6d5392410206e47db9bf5b7278d281f94d1c2d0931
+@end example
+
+@end table
+
+The example below denotes the image with digest
+@code{sha256:83749231c3835e390a3144e5e940203e42b9589761f20ef3169c716e734ad505}
+of @code{grafana/grafana} to be fetched:
+
+@lisp
+(oci-reference
+  (name "grafana/grafana")
+  (tag "12.4")
+  (digest
+    "sha256:452a468a4bf985040037cb6d5392410206e47db9bf5b7278d281f94d1c2d0931"))
+@end lisp
+
+@end deftp
+
 @node Defining Package Variants
 @section Defining Package Variants
 
