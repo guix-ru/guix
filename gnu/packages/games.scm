@@ -12580,38 +12580,40 @@ across many levels and collect all the coaches to win.")
        (file-name (git-file-name name version))
        (modules '((guix build utils)))
        (snippet
-        '(begin
-           ;; There are some bundled fonts.
-           (for-each delete-file-recursively '("default/data/fonts"))))))
+        #~(begin
+            ;; There are some bundled fonts.
+            (delete-file-recursively "default/data/fonts")))))
     (build-system cmake-build-system)
     (arguments
-     '(#:tests? #f                      ;no test
-       #:phases
-       (modify-phases %standard-phases
-         (add-after 'unpack 'unbundle-fonts
-           (lambda* (#:key inputs #:allow-other-keys)
-             (let ((roboto-dir (string-append (assoc-ref inputs "font-roboto")
-                                              "/share/fonts/truetype/")))
-               (substitute* "UI/ClientUI.cpp"
-                 (("\\(GetRootDataDir.*?Roboto-(Bold|Regular)\\.ttf\"\\)\\.string\\(\\)\\);"
-                   all type)
-                  (string-append "\"" roboto-dir "Roboto-" type ".ttf\");")))
-               #t))))))
+     (list
+      #:tests? #f                       ;no test
+      #:phases
+      #~(modify-phases %standard-phases
+          (add-after 'unpack 'unbundle-fonts
+            (lambda* (#:key inputs #:allow-other-keys)
+              (let ((roboto-dir
+                     (dirname (search-input-file
+                               inputs
+                               "share/fonts/truetype/Roboto-Bold.ttf"))))
+                (substitute* "UI/ClientUI.cpp"
+                  (("\\(GetRootDataDir.*?Roboto-(Bold|Regular)\\.ttf\"\\)\\.string\\(\\)\\);"
+                    all type)
+                   (format #f "\"~a/Roboto-~a.ttf\");" roboto-dir type)))))))))
     (inputs
-     `(("boost" ,boost)
-       ("boost_signals" ,boost-signals2)
-       ("font-dejavu" ,font-dejavu)
-       ("font-roboto" ,font-google-roboto)
-       ("freetype2" ,freetype)
-       ("glew" ,glew)
-       ("glu" ,glu)
-       ("libogg" ,libogg)
-       ("libpng" ,libpng)
-       ("libvorbis" ,libvorbis)
-       ("openal" ,openal)
-       ("python" ,python)
-       ("sdl2" ,sdl2)
-       ("zlib" ,zlib)))
+     (list boost
+           boost-signals2
+           font-dejavu
+           font-google-roboto
+           freetype
+           glew
+           glu
+           libogg
+           libpng
+           libvorbis
+           openal
+           python
+           sdl2
+           zlib))
     (home-page "https://www.freeorion.org/index.php/Main_Page")
     (synopsis "Turn-based space empire and galactic conquest computer game")
     (description
