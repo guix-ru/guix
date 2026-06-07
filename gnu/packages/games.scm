@@ -12568,7 +12568,7 @@ across many levels and collect all the coaches to win.")
 (define-public freeorion
   (package
     (name "freeorion")
-    (version "0.4.10.2")
+    (version "0.5.1.2")
     (source
      (origin
        (method git-fetch)
@@ -12576,7 +12576,7 @@ across many levels and collect all the coaches to win.")
              (url "https://github.com/freeorion/freeorion")
              (commit (string-append "v" version))))
        (sha256
-        (base32 "12fhwa3cs6lvdbdhina310qk2g7zcphldsh7ibsbxn8d1m731xlk"))
+        (base32 "0smp96crzw95p74r036chf0k48rwfg846684fppizfk39hxcv4py"))
        (file-name (git-file-name name version))
        (modules '((guix build utils)))
        (snippet
