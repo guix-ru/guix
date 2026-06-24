@@ -785,17 +785,12 @@ binary.")
                "11jzg23ks39k58bnb5y55wxqqz6h534ys5900hz6axcp8bn0yixf"))))
     (build-system gnu-build-system)
     (native-inputs
-     (list automake autoconf ed flex readline texinfo))
+     (list flex texinfo))
     (inputs
      (list readline ncurses))
     (arguments
      '(#:configure-flags
-       (list "--with-readline")
-       #:phases
-       (modify-phases %standard-phases
-         (replace 'bootstrap
-           (lambda _
-             (invoke "autoreconf" "-vif"))))))
+       (list "--with-readline")))
     (home-page "https://www.gnu.org/software/bc/")
     (synopsis "Arbitrary precision numeric processing language")
     (description
