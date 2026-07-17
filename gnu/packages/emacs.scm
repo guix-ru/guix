@@ -73,6 +73,7 @@
   #:use-module (gnu packages ghostscript)
   #:use-module (gnu packages glib)
   #:use-module (gnu packages gnome)     ; for librsvg
+  #:use-module (gnu packages gnustep)
   #:use-module (gnu packages gtk)
   #:use-module (gnu packages guile)
   #:use-module (gnu packages image)
@@ -769,6 +770,58 @@ toolkit)")
        ((#:configure-flags flags #~'())
         #~(cons "--with-x-toolkit=motif"
                 #$flags))))))
+
+(define-public emacs-gnustep
+  (package/inherit emacs-no-x
+    (name "emacs-gnustep")
+    (synopsis
+     "The extensible, customizable, self-documenting text editor
+(with Cocoa/GNUstep backend)")
+    (native-inputs
+     (modify-inputs native-inputs
+       (prepend gnustep-make)))
+    (inputs
+     (modify-inputs inputs
+       (prepend gnustep-base
+                gnustep-gui
+                gnustep-back)))
+    (arguments
+     (substitute-keyword-arguments arguments
+       ((#:configure-flags flags #~'())
+        #~(cons* "--with-ns"
+                 "--disable-ns-self-contained"
+                 #$flags))
+       ((#:phases phases)
+        #~(modify-phases #$phases
+            (add-before 'configure 'set-gnustep-user-libdir
+              (lambda* (#:key outputs #:allow-other-keys)
+                (let ((file (in-vicinity (getenv "TMPDIR")  "GNUstep.conf")))
+                  ;; A writeable user NSLibraryDirectory for
+                  ;; [NSColorList writeToFile]
+                  (call-with-output-file file
+                    (lambda (port)
+                      (format port "GNUSTEP_USER_DIR_LIBRARY=~a/lib/GNUstep~%"
+                              (getenv "TMPDIR"))))
+                  (setenv "GNUSTEP_CONFIG_FILE" file))))
+            (add-after 'wrap-emacs-paths 'wrap-gnustep
+              (lambda* (#:key inputs outputs #:allow-other-keys)
+                (let ((out (assoc-ref outputs "out")))
+                  (for-each
+                   (lambda (prog)
+                     (wrap-program prog
+                       `("GUIX_GNUSTEP_SYSTEM_TOOLS" suffix
+                         ,(map dirname
+                               (list (search-input-file inputs "/bin/gdnc")
+                                     (search-input-file inputs "/bin/gpbs"))))
+                       `("GUIX_GNUSTEP_SYSTEM_LIBRARY" suffix
+                         (,(getenv "GUIX_GNUSTEP_SYSTEM_LIBRARY")))))
+                   (find-files (in-vicinity out "bin")
+                               ;; Matches versioned and unversioned emacs binaries.
+                               ;; We don't patch emacsclient, because it takes its
+                               ;; environment variables from emacs.
+                               ;; Likewise, we don't need to patch helper binaries
+                               ;; like etags, ctags or ebrowse.
+                               "^emacs(-[0-9]+(\\.[0-9]+)*)?$")))))))))))
 
 (define-public emacs-no-x-toolkit
   (package/inherit emacs-no-x
