@@ -7730,7 +7730,7 @@ factorization.")
                  #~())
           (delete 'configure))))         ;no configure script
     (inputs
-     (list tbb openblas gmp mpfr metis))
+     (list onetbb openblas gmp mpfr metis))
     (native-inputs
      (list cmake-minimal m4))
     (home-page "https://faculty.cse.tamu.edu/davis/suitesparse.html")
