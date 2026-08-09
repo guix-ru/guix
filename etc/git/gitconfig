@@ -30,7 +30,7 @@
         rebase = true
 
 [sendemail]
-        to = guix-patches@gnu.org
+        to = guix-devel@gnu.org
         headerCmd = etc/teams.scm cc-members-header-cmd
         thread = no
 
