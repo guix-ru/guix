@@ -496,7 +496,7 @@ spell-checking library.")
                                              (string-downcase language))))
   (package
     (name (string-append "hunspell-dict-" nick))
-    (version "2018.04.16")
+    (version "2020.12.07")
     (source (origin
               (method url-fetch)
               (uri (string-append
@@ -504,7 +504,7 @@ spell-checking library.")
                     version "/scowl-" version ".tar.gz"))
               (sha256
                (base32
-                "11lkrnhwrf5mvrrq45k4mads3n9aswgac8dc25ba61c75alxb5rs"))))
+                "1k2rp0zs4fyfgr2z2yp7pr0kyk2w9nxjvm62j09qki10m9y6d1sm"))))
     (native-inputs
      (list tar gzip perl aspell))
     (build-system gnu-build-system)
