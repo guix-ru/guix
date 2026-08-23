@@ -408,6 +408,15 @@ interactive means to merge two files.")
                                '())
                          ;; Tell 'updatedb' to write to /var.
                          "--localstatedir=/var")
+      ,@(if (system-hurd?)
+           '(#:make-flags
+             (list (string-append "XFAIL_TESTS="
+                                  ;; Gnulib tests.
+                                  " test-fcntl-safer"
+                                  " test-fstatat"
+                                  " test-open"
+                                  " test-openat")))
+           '())
       #:phases (modify-phases %standard-phases
                  (add-before 'check 'adjust-test-shebangs
                    (lambda _
