@@ -122,7 +122,7 @@ that the user has their latex installation set up correctly when invoking
 (define-public asciidoc
   (package
     (name "asciidoc")
-    (version "9.1.0")
+    (version "10.2.1")
     (source (origin
               (method git-fetch)
               (uri (git-reference
@@ -131,13 +131,30 @@ that the user has their latex installation set up correctly when invoking
               (file-name (git-file-name name version))
               (sha256
                (base32
-                "1clf1axkns23wfmh48xfspzsnw04pjh4mq1pshpzvj0cwxhz0yaq"))))
+                "0z8w77w1a53b3wyl368q4il0ysjv8x3wynyhlgfjqzfn2kpw5pdm"))))
     (build-system gnu-build-system)
     (arguments
      (list
-      #:tests? #f                       ;no 'check' target
+      #:test-target "test"
+      #:imported-modules (append %pyproject-build-system-modules
+                                 %default-gnu-imported-modules)
+      #:modules (cons '((guix build pyproject-build-system) #:prefix py:)
+                      %default-gnu-modules)
       #:phases
       #~(modify-phases %standard-phases
+          (add-after 'unpack 'patch-makefile
+            (lambda _
+              (substitute* "Makefile.in"
+                ;; This integration test fails due to the fixed
+                ;; datetimes/dates in data files.  Note that we cannot
+                ;; use the substitute* approach since there are BOM
+                ;; tests and such modification trims BOMs.  Also
+                ;; setting SOURCE_DATE_EPOCH doen't work despite the fix:
+                ;; https://github.com/asciidoc-py/asciidoc-py/pull/132
+                (("python3 tests/testasciidoc\\.py run")
+                 "")
+                (("pip install" ins)
+                 (string-append ins " --prefix=" #$output)))))
           (replace 'bootstrap
             (lambda _
               (invoke "autoconf")))
@@ -153,28 +170,36 @@ that the user has their latex installation set up correctly when invoking
                      (xmllint (string-append libxml2 "/bin/xmllint"))
                      (libxslt (assoc-ref inputs "libxslt"))
                      (xsltproc (string-append libxslt "/bin/xsltproc")))
-                (substitute* "a2x.py"
+                (substitute* "asciidoc/a2x.py"
                   (("XMLLINT = 'xmllint'")
                    (string-append "XMLLINT = '" xmllint "'"))
                   (("XSLTPROC = 'xsltproc'")
                    (string-append "XSLTPROC = '" xsltproc "'"))))))
+          (add-before 'install 'set-home
+            (lambda _ (setenv "HOME" "/tmp")))
           ;; Make asciidoc use the local docbook-xsl package
           ;; instead of fetching it from the internet at run-time.
           (add-before 'install 'make-local-docbook-xsl
             (lambda* (#:key inputs #:allow-other-keys)
               (let ((docbook-xsl (search-input-directory inputs "xml/xsl")))
-                (substitute* (find-files "docbook-xsl" ".*\\.xsl$")
+                (substitute* (find-files "asciidoc/resources/docbook-xsl"
+                                         ".*\\.xsl$")
                   (("http://docbook\\.sourceforge\\.net/release/xsl/current")
                    (dirname
                     (car (find-files docbook-xsl "^catalog\\.xml$"))))))))
           ;; Do the same for docbook-xml.
           (add-before 'install 'make-local-docbook-xml
             (lambda* (#:key inputs #:allow-other-keys)
-              (substitute* "docbook45.conf"
+              (substitute* "asciidoc/resources/docbook45.conf"
                 (("http://www.oasis-open.org/docbook/xml/4.5/docbookx.dtd")
                  (search-input-file
-                  inputs "xml/dtd/docbook/docbookx.dtd"))))))))
-    (native-inputs (list autoconf))
+                  inputs "xml/dtd/docbook/docbookx.dtd")))))
+          (add-after 'install 'add-install-to-pythonpath
+            (assoc-ref py:%standard-phases 'add-install-to-pythonpath))
+          (add-after 'add-install-to-pythonpath 'wrap
+            (assoc-ref py:%standard-phases 'wrap)))))
+    (native-inputs
+     (list autoconf python-pytest python-pytest-mock python-setuptools))
     (inputs (list python docbook-xml-4.5 docbook-xsl libxml2 libxslt))
     (home-page "https://asciidoc.org/")
     (synopsis "Text-based document generation system")
