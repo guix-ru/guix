@@ -134,47 +134,46 @@ that the user has their latex installation set up correctly when invoking
                 "1clf1axkns23wfmh48xfspzsnw04pjh4mq1pshpzvj0cwxhz0yaq"))))
     (build-system gnu-build-system)
     (arguments
-     `(#:tests? #f                     ; no 'check' target
-       #:phases
-       (modify-phases %standard-phases
-         (replace 'bootstrap
-           (lambda _
-             (invoke "autoconf")))
-         ;; Some XML-related binaries are required for asciidoc's proper usage.
-         ;; Without these, asciidoc fails when parsing XML documents, either
-         ;; reporting a missing "xmllint" binary or, when passed the
-         ;; "--no-xmllint" option, a missing "xsltproc" binary.
-         ;; The following phase enables asciidoc to find some of them.
-         (add-before 'configure 'set-xml-binary-paths
-                     (lambda* (#:key inputs #:allow-other-keys)
-                       (let* ((libxml2 (assoc-ref inputs "libxml2"))
-                              (xmllint (string-append libxml2 "/bin/xmllint"))
-                              (libxslt (assoc-ref inputs "libxslt"))
-                              (xsltproc (string-append libxslt "/bin/xsltproc")))
-                         (substitute* "a2x.py"
-                           (("XMLLINT = 'xmllint'")
-                            (string-append "XMLLINT = '" xmllint "'"))
-                           (("XSLTPROC = 'xsltproc'")
-                            (string-append "XSLTPROC = '" xsltproc "'"))))))
-         ;; Make asciidoc use the local docbook-xsl package instead of fetching
-         ;; it from the internet at run-time.
-         (add-before 'install 'make-local-docbook-xsl
-                     (lambda* (#:key inputs #:allow-other-keys)
-                       (substitute* (find-files "docbook-xsl" ".*\\.xsl$")
-                         (("xsl:import href=\"http://docbook.sourceforge.net/\
-release/xsl/current")
-                          (string-append
-                           "xsl:import href=\""
-                           (string-append (assoc-ref inputs "docbook-xsl")
-                                          "/xml/xsl/docbook-xsl-"
-                                          ,(package-version docbook-xsl)))))))
-         ;; Do the same for docbook-xml.
-         (add-before 'install 'make-local-docbook-xml
-                     (lambda* (#:key inputs #:allow-other-keys)
-                       (substitute* "docbook45.conf"
-                         (("http://www.oasis-open.org/docbook/xml/4.5/docbookx.dtd")
-                          (string-append (assoc-ref inputs "docbook-xml")
-                                         "/xml/dtd/docbook/docbookx.dtd"))))))))
+     (list
+      #:tests? #f                       ;no 'check' target
+      #:phases
+      #~(modify-phases %standard-phases
+          (replace 'bootstrap
+            (lambda _
+              (invoke "autoconf")))
+          ;; Some XML-related binaries are required for asciidoc's
+          ;; proper usage.  Without these, asciidoc fails when parsing
+          ;; XML documents, either reporting a missing "xmllint" binary
+          ;; or, when passed the "--no-xmllint" option, a missing
+          ;; "xsltproc" binary.  The following phase enables asciidoc
+          ;; to find some of them.
+          (add-before 'configure 'set-xml-binary-paths
+            (lambda* (#:key inputs #:allow-other-keys)
+              (let* ((libxml2 (assoc-ref inputs "libxml2"))
+                     (xmllint (string-append libxml2 "/bin/xmllint"))
+                     (libxslt (assoc-ref inputs "libxslt"))
+                     (xsltproc (string-append libxslt "/bin/xsltproc")))
+                (substitute* "a2x.py"
+                  (("XMLLINT = 'xmllint'")
+                   (string-append "XMLLINT = '" xmllint "'"))
+                  (("XSLTPROC = 'xsltproc'")
+                   (string-append "XSLTPROC = '" xsltproc "'"))))))
+          ;; Make asciidoc use the local docbook-xsl package
+          ;; instead of fetching it from the internet at run-time.
+          (add-before 'install 'make-local-docbook-xsl
+            (lambda* (#:key inputs #:allow-other-keys)
+              (let ((docbook-xsl (search-input-directory inputs "xml/xsl")))
+                (substitute* (find-files "docbook-xsl" ".*\\.xsl$")
+                  (("http://docbook\\.sourceforge\\.net/release/xsl/current")
+                   (dirname
+                    (car (find-files docbook-xsl "^catalog\\.xml$"))))))))
+          ;; Do the same for docbook-xml.
+          (add-before 'install 'make-local-docbook-xml
+            (lambda* (#:key inputs #:allow-other-keys)
+              (substitute* "docbook45.conf"
+                (("http://www.oasis-open.org/docbook/xml/4.5/docbookx.dtd")
+                 (search-input-file
+                  inputs "xml/dtd/docbook/docbookx.dtd"))))))))
     (native-inputs (list autoconf))
     (inputs (list python docbook-xml-4.5 docbook-xsl libxml2 libxslt))
     (home-page "https://asciidoc.org/")
