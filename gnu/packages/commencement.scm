@@ -3056,8 +3056,7 @@ memoized as a function of '%current-system'."
   ;; store path has no dependencies.  Actually, the really-final libc is
   ;; built just below; the only difference is that this one uses the
   ;; bootstrap Bash.
-  (let ((libc (libc-for-target (%current-system)))
-        (kernel-headers (kernel-headers-boot0)))
+  (let ((libc (libc-for-target (%current-system))))
     (package
       (inherit libc)
       (name "glibc-intermediate")
@@ -3094,7 +3093,7 @@ memoized as a function of '%current-system'."
                                                                   "/lib/libihash.a")
                                                "\n"))))
                           #~()))))))))
-      (propagated-inputs (list kernel-headers))
+      (propagated-inputs (list (kernel-headers-boot0)))
       (native-inputs
        (list bison-boot0
              perl-boot0
@@ -3104,7 +3103,7 @@ memoized as a function of '%current-system'."
        (append
         ;; Order matters here, as glibc-mesboot also contains the same
         ;; header files.
-        (list kernel-headers)
+        (list (kernel-headers-boot0))
         ;; The boot inputs, including the bootstrap libc.  We don't
         ;; want it in $CPATH, hence the 'pre-configure' phase above.
         (%boot1-inputs)
