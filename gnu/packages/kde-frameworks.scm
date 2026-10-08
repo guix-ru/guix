@@ -860,7 +860,7 @@ kconfiggui-kstandardshortcutwatchertest)"
 (define-public kcoreaddons
   (package
     (name "kcoreaddons")
-    (version "6.24.0")
+    (version "6.26.0")
     (source (origin
               (method url-fetch)
               (uri (string-append
@@ -869,11 +869,16 @@ kconfiggui-kstandardshortcutwatchertest)"
                     name "-" version ".tar.xz"))
               (sha256
                (base32
-                "0z7z1rmpr39rndjjqc3y93hsqwphhh2n44vlpkkgcng89pcv0bxw"))))
+                "1xl168xs4j6x8zyy4ha4qaan6k9nrc0jz6aayjn9wbg5d2mvzzcj"))))
     (build-system qt-build-system)
     ;; As required by kcoreaddonsplugin.qmltypes.
     (propagated-inputs (list qtdeclarative))
-    (native-inputs (list extra-cmake-modules qttools shared-mime-info))
+    (inputs
+     (if (target-linux?)
+         (list `(,util-linux "lib"))
+         '()))
+    (native-inputs
+     (list extra-cmake-modules pkg-config qttools shared-mime-info))
     (arguments
      (list
       #:qtbase qtbase
