@@ -1,0 +1,61 @@
+From 359774e1889c2a0b4d8971380a8f7524039488ab Mon Sep 17 00:00:00 2001
+From: "Richard W. Lawrence" <rwl@recursewithless.net>
+Date: Tue, 29 Sep 2026 21:06:08 +0200
+Subject: [PATCH] Fix UID generation in `icalendar-make-component'
+
+* lisp/calendar/icalendar-ast.el (icalendar-make-component):
+Call `icalendar-make-uid' at eval time, not macro-expansion
+time (bug#81956).
+* test/lisp/calendar/icalendar-ast-tests.el
+(icalendar-ast-test-bug81956-repeated-uids): New test.
+(icalendar-ast-test-bug81956-get-component): New function.
+---
+ lisp/calendar/icalendar-ast.el            |  2 +-
+ test/lisp/calendar/icalendar-ast-tests.el | 18 ++++++++++++++++++
+ 2 files changed, 19 insertions(+), 1 deletion(-)
+
+diff --git a/lisp/calendar/icalendar-ast.el b/lisp/calendar/icalendar-ast.el
+index 71d9158efc9..e38755baebe 100644
+--- a/lisp/calendar/icalendar-ast.el
++++ b/lisp/calendar/icalendar-ast.el
+@@ -577,7 +577,7 @@ ical:make-component
+               stamp))
+        templates))
+     (unless (assq 'ical:uid templates)
+-      (push `(ical:uid ,(ical:make-uid templates))
++      (push '(ical:uid (ical:make-uid))
+             templates)))
+   (when (eq type 'ical:vcalendar)
+     (unless (assq 'ical:prodid templates)
+diff --git a/test/lisp/calendar/icalendar-ast-tests.el b/test/lisp/calendar/icalendar-ast-tests.el
+index b4107b139a5..ef0483da3f9 100644
+--- a/test/lisp/calendar/icalendar-ast-tests.el
++++ b/test/lisp/calendar/icalendar-ast-tests.el
+@@ -106,6 +106,24 @@ iat:make-component
+ 
+ ;; TODO: properties, components too
+ 
++
++;; Regression tests
++
++(defun iat:bug81956-get-component ()
++  (ical:make-vjournal
++   (ical:summary "I should always have a unique UID")))
++
++(ert-deftest iat:bug81956-repeated-uids ()
++  "Ensure that `icalendar-make-component' assigns unique UIDs"
++  ;; See Bug#81956.  Two different calls to the `get-component'
++  ;; function should return components with different UIDs:
++  (let* ((vj1 (iat:bug81956-get-component))
++         (vj2 (iat:bug81956-get-component)))
++    (ical:with-component vj1 ((ical:uid :value uid1))
++      (ical:with-component vj2 ((ical:uid :value uid2))
++        (should-not (equal uid1 uid2))))))
++
++
+ ;; Local Variables:
+ ;; read-symbol-shorthands: (("iat:" . "icalendar-ast-test-") ("ical:" . "icalendar-"))
+ ;; End:
+-- 
+2.55.0
+
