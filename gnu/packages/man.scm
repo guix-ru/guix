@@ -333,7 +333,7 @@ PostScript, and PDF.  Additional tools include the @command{man} viewer, and
 (define-public man-pages
   (package
     (name "man-pages")
-    (version "6.18")
+    (version "6.19")
     (source
      (origin
        (method url-fetch)
@@ -343,20 +343,13 @@ PostScript, and PDF.  Additional tools include the @command{man} viewer, and
               (string-append "mirror://kernel.org/linux/docs/man-pages/Archive/"
                              "man-pages-" version ".tar.xz")))
        (sha256
-        (base32 "1l949fvqikf88qjxbp1wny185prd3mcgcd3s49l8qx2rigfgld69"))))
+        (base32 "01fbplrj2968ibmsh0riykq5z1rd3x2mxnbjvjb8ngg0s8mc99w8"))
+       (patches (search-patches "man-pages-fix-make-check.patch"))))
     (build-system gnu-build-system)
     (arguments
      (list
       #:phases
       #~(modify-phases %standard-phases
-          (add-after 'unpack 'skip-html
-            ;; As of 6.00, this package tries to convert man pages to HTML with
-            ;; man2html.  The only Guix package currently providing that script
-            ;; is man-for-txr, but that version seems unable to handle relative
-            ;; ‘.so’ statements properly.  Disable HTML generation.
-            (lambda _
-              (substitute* "share/mk/build/html/_.mk"
-                (("(html:) .*" _ target) (string-append target "\n")))))
           (delete 'configure))
 
       ;; The 'all' target depends on three targets that directly populate
@@ -364,9 +357,10 @@ PostScript, and PDF.  Additional tools include the @command{man} viewer, and
       ;; leads to undefined behavior (see <http://bugs.gnu.org/18701>.)
       #:parallel-build? #f
 
-      #:tests? #f
       #:make-flags
       #~(list "-R" (string-append "mandir=" #$output "/share/man"))))
+    (native-inputs (list groff-minimal  ;for 'preconv' for tests
+                         util-linux))   ;for `col` for tests
     (home-page "https://www.kernel.org/doc/man-pages/")
     (synopsis "Development manual pages from the Linux project")
     (description

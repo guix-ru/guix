@@ -1,0 +1,61 @@
+From 1345875d14b950e6e64b8fd9a8f335efe7ce5ae0 Mon Sep 17 00:00:00 2001
+From: Hugo Buddelmeijer <hugo@buddelmeijer.nl>
+Date: Sat, 17 Oct 2026 10:47:03 +0200
+Subject: [PATCH] man/man2/futex_waitv.2: Fix `make check`.
+ man/man4/console_codes.4: Fix `make check`.
+
+---
+ man/man2/futex_waitv.2   |  3 ++-
+ man/man4/console_codes.4 | 20 +++++++++++++++-----
+ 2 files changed, 17 insertions(+), 6 deletions(-)
+
+diff --git a/man/man2/futex_waitv.2 b/man/man2/futex_waitv.2
+index 4158f297d..acafd2829 100644
+--- a/man/man2/futex_waitv.2
++++ b/man/man2/futex_waitv.2
+@@ -385,7 +385,8 @@ main(void)
+ 		clock_gettime(CLOCK_MONOTONIC, &timeout);
+ 		timeout.tv_sec += 1;
+ \&
+-		woke = my_futex_waitv(waiters, countof(futexes), 0, &timeout, CLOCK_MONOTONIC);
++		woke = my_futex_waitv(waiters, countof(futexes), 0,
++		                      &timeout, CLOCK_MONOTONIC);
+ 		if (woke == \-1 && (errno != EAGAIN && errno != EWOULDBLOCK))
+ 			err(EXIT_FAILURE, "my_futex_waitv");
+ \&
+diff --git a/man/man4/console_codes.4 b/man/man4/console_codes.4
+index faf12a66c..8ce182fad 100644
+--- a/man/man4/console_codes.4
++++ b/man/man4/console_codes.4
+@@ -755,13 +755,23 @@ ESC ] 1 ; \f[I]txt\f[] ST	Set icon name to \f[I]txt\f[].
+ ESC ] 2 ; \f[I]txt\f[] ST	Set window title to \f[I]txt\f[].
+ ESC ] 4 ; \f[I]num\f[] ; \f[I]txt\f[] ST	Set color \f[I]num\f[] (0-255) to \f[I]txt\f[].
+ ESC ] 5 ; 0 ; \f[I]txt\f[] ST	Set the color for bold substitution to \f[I]txt\f[].
+-ESC ] 5 ; 1 ; \f[I]txt\f[] ST	Set the color for underline substitution to \f[I]txt\f[].
+-ESC ] 5 ; 2 ; \f[I]txt\f[] ST	Set the color for blinking substitution to \f[I]txt\f[].
++ESC ] 5 ; 1 ; \f[I]txt\f[] ST	T{
++Set the color for underline substitution to \f[I]txt\f[].
++T}
++ESC ] 5 ; 2 ; \f[I]txt\f[] ST	T{
++Set the color for blinking substitution to \f[I]txt\f[].
++T}
+ ESC ] 5 ; 3 ; \f[I]txt\f[] ST	Set the color for reverse substitution to \f[I]txt\f[].
+ ESC ] 5 ; 4 ; \f[I]txt\f[] ST	Set the color for italic substitution to \f[I]txt\f[].
+-ESC ] 6 ; 0 ; \f[I]val\f[] ST	Toggle bold rendition: 0=bold, 1=substitute by color.
+-ESC ] 6 ; 1 ; \f[I]val\f[] ST	Toggle underscore rendition: 0=underscore, 1=color.
+-ESC ] 6 ; 2 ; \f[I]val\f[] ST	Toggle blinking rendition: 0=blinking, 1=color.
++ESC ] 6 ; 0 ; \f[I]val\f[] ST	T{
++Toggle bold rendition: 0=bold, 1=substitute by color.
++T}
++ESC ] 6 ; 1 ; \f[I]val\f[] ST	T{
++Toggle underscore rendition: 0=underscore, 1=color.
++T}
++ESC ] 6 ; 2 ; \f[I]val\f[] ST	T{
++Toggle blinking rendition: 0=blinking, 1=color.
++T}
+ ESC ] 6 ; 3 ; \f[I]val\f[] ST	Toggle reverse rendition: 0=reverse, 1=color.
+ ESC ] 6 ; 4 ; \f[I]val\f[] ST	Toggle italic rendition: 0=italic, 1=color.
+ ESC ] 10 ; \f[I]txt\f[] ST	Set the foreground text color to \f[I]txt\f[].
+-- 
+2.54.0
+
