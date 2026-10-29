@@ -11,6 +11,7 @@
 ;;; Copyright © 2022, 2023 John Kehayias <john.kehayias@protonmail.com>
 ;;; Copyright © 2022-2023, 2026 Maxim Cournoyer <maxim@guixotic.coop>
 ;;; Copyright © 2023 Simon South <simon@simonsouth.net>
+;;; Copyright © 2026 Jake Forster <jakecameron.forster@gmail.com>
 ;;;
 ;;; This file is part of GNU Guix.
 ;;;
@@ -150,12 +151,7 @@ called FLUID that can be used to create applications in minutes.")
               (substitute* (string-append #$output "/bin/fltk-config")
                 ;; Take care to patch "-lGLU" before "-lGL".
                 (("-lGLU") (search-input-file inputs "lib/libGLU.so"))
-                (("-lGL") (search-input-file inputs "lib/libGL.so")))))
-          (add-after 'install 'delete-static-libraries
-            (lambda _
-              (for-each delete-file
-                        (find-files (string-append #$output "/lib")
-                                    "\\.a$")))))))
+                (("-lGL") (search-input-file inputs "lib/libGL.so"))))))))
     (native-inputs (list))
     (inputs
      (list glu
