@@ -1323,14 +1323,14 @@ binary, but none of the actual plugins.")))
 (define-public gst-rtsp-server
   (package
     (name "gst-rtsp-server")
-    (version "1.28.1")
+    (version "1.28.9")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "https://gstreamer.freedesktop.org/src/" name "/"
                            name "-" version ".tar.xz"))
        (sha256
-        (base32 "0cpqvdxr7falww14xblqs7la6q2f1z1zbli4vjdp9yqcy9mfil3c"))))
+        (base32 "17cbrj9ay8j72b7cpf8w0djfnh3vmqpc9ljv2fijd8jpv1jdazmq"))))
     (build-system meson-build-system)
     (arguments
      (list #:phases
