@@ -381,7 +381,7 @@ arrays of data.")
 (define-public gstreamer-docs
   (package
     (name "gstreamer-docs")
-    (version "1.28.1")
+    (version "1.28.9")
     (source (origin
               (method url-fetch)
               (uri (string-append
@@ -389,7 +389,7 @@ arrays of data.")
                     "/gstreamer-docs-" version ".tar.xz"))
               (sha256
                (base32
-                "0bp2rffj82a8c5l119dv4kxjkl1l35d9b0lynfc0vk2krcrb5xyv"))))
+                "0mdz5g810r1ls4adhhq4skfahx3idjvaihx7hw4mis7k6jhkg3s7"))))
     (build-system trivial-build-system)
     (arguments
      `(#:modules ((guix build utils))
