@@ -344,14 +344,14 @@ another.")
 (define-public orc
   (package
     (name "orc")
-    (version "0.4.42")
+    (version "0.4.44")
     (source (origin
               (method url-fetch)
               (uri (string-append "https://gstreamer.freedesktop.org/data/src/"
                                   "orc/orc-" version ".tar.xz"))
               (sha256
                (base32
-                "03694b8jnaqhi9z49v45qchcbvp1i9maamn4fiwcjg5gb6mi5jby"))))
+                "0baxpjarrgmw82j4v37vnh69kyjc0rykvcn2kl1290mmlap9gssa"))))
     (build-system meson-build-system)
     (arguments
      `(#:phases
