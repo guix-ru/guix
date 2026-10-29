@@ -75,6 +75,7 @@
   #:use-module (gnu packages libunwind)
   #:use-module (gnu packages libusb)
   #:use-module (gnu packages linux)
+  #:use-module (gnu packages llvm)
   #:use-module (gnu packages maths)
   #:use-module (gnu packages mp3)
   #:use-module (gnu packages multiprecision)
@@ -141,58 +142,89 @@ module for the DMA capture of the video flow.")
     (license license:lgpl2.0+)))
 
 (define-public ccextractor
-  (let ((commit "81fdecd5af683ff25b953339fdb0d84e141d60c1")
-        (revision "0"))
-    (package
-      (name "ccextractor")
-      (version (git-version "0.94" revision commit))
-      (source
-       (origin
-         (method git-fetch)
-         (uri (git-reference
-                (url "https://github.com/CCExtractor/ccextractor")
-                (commit commit)))
-         (file-name (git-file-name name version))
-         ;; FIXME: Delete the 'src/thirdparty directory and unbundle the
-         ;; libraries it contains, such as freetype, libpng, zlib, and others.
-         (sha256
-          (base32 "0rcig2zma4nrvlx90pkcy1spc1ha2ig0jixm2dnc0f04bzf2n00q"))))
-      (build-system gnu-build-system)
-      (arguments
-       (list #:configure-flags
-             #~(list "--enable-ffmpeg"
-                     "--enable-ocr"
-                     "--enable-hardsubx"
-                     ;; Disable Rust support, as there's no rust source included
-                     ;; and cargo wants to fetch the crates from the network
-                     ;; (see:
-                     ;; https://github.com/CCExtractor/ccextractor/issues/1502).
-                     "--without-rust"
-                     ;; Workaround the lack of a link directive to tesseract
-                     ;; for the hardsubx module.
-                     "LDFLAGS=-ltesseract")
-             #:phases #~(modify-phases %standard-phases
-                          (add-after 'unpack 'chdir
-                            (lambda _
-                              (chdir "linux")))
-                          (add-after 'chdir 'patch-pre-build.sh
-                            (lambda _
-                              (substitute* "pre-build.sh"
-                                (("/usr/bin/env") (which "env")))))
-                          (replace 'check
-                            (lambda* (#:key tests? #:allow-other-keys)
-                              (when tests?
-                                ;; There is no test suite; simply run the binary
-                                ;; to validate there are no obvious problems.
-                                (invoke "./ccextractor" "--help")))))))
-      (native-inputs (list autoconf-2.72 automake pkg-config))
-      (inputs (list ffmpeg-6 gpac leptonica tesseract-ocr))
-      (synopsis "Closed Caption Extractor")
-      (description "CCExtractor is a tool that analyzes video files and produces
+  (package
+    (name "ccextractor")
+    (version "0.96.6")
+    (source
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+              (url "https://github.com/CCExtractor/ccextractor")
+              (commit (string-append "v" version))))
+       (file-name (git-file-name name version))
+       ;; FIXME: Delete the 'src/thirdparty directory and unbundle the
+       ;; libraries it contains, such as freetype, libpng, zlib, and others.
+       (sha256
+        (base32 "1ckiqhwvzxqh58rrb6ig6kdsgxfrfv05vvmsjyjmwcv9xmgx1xwy"))))
+    (build-system gnu-build-system)
+    (arguments
+     (list #:configure-flags
+           #~(list "--enable-ffmpeg"
+                   "--enable-ocr"
+                   "--enable-hardsubx"
+                   ;; Workaround the lack of a link directive to tesseract
+                   ;; for the hardsubx module.
+                   "LDFLAGS=-ltesseract"
+                   (string-append "CARGO="
+                                  (search-input-file %build-inputs "bin/cargo")
+                                  " --offline"))
+           #:imported-modules `(,@%default-gnu-imported-modules
+                                ,@%cargo-build-system-modules)
+           #:modules `(((guix build cargo-build-system) #:prefix cargo:)
+                       (guix build gnu-build-system)
+                       (guix build utils))
+           #:phases
+           (with-extensions (list (cargo-guile-json))
+             #~(modify-phases %standard-phases
+                 (add-after 'unpack 'chdir
+                   (lambda _
+                     (chdir "linux")))
+                 (add-after 'unpack 'setup-cargo
+                   (lambda args
+                     (with-directory-excursion "src/rust"
+                       (delete-file "Cargo.lock")
+                       (substitute* "Cargo.toml"
+                         (("rsmpeg = \\{(.*)git = \"[^\"]*\"(.*)\\}" all b a)
+                          (string-append
+                           "rsmpeg = {" b "version=\">= 0.15\"" a "}"))
+                         (("features = \\[.*(link_[a-z]*_ffmpeg).*\\]" all f)
+                          (string-append
+                           "features = [\"ffmpeg6\", \"" f "\"]")))
+                       (for-each
+                        (lambda (phase)
+                          (format #t "Running cargo phase: ~a~%" phase)
+                          (apply (assoc-ref cargo:%standard-phases phase)
+                                 #:vendor-dir "vendor"
+                                 #:cargo-target #$(cargo-triplet)
+                                 args))
+                        '(prepare-rust-crates
+                          unpack-rust-crates
+                          configure
+                          check-for-pregenerated-files
+                          patch-cargo-checksums)))))
+                 (add-after 'chdir 'patch-pre-build.sh
+                   (lambda _
+                     (substitute* "pre-build.sh"
+                       (("/usr/bin/env") (which "env")))))
+                 (replace 'check
+                   (lambda* (#:key tests? #:allow-other-keys)
+                     (when tests?
+                       ;; There is no test suite; simply run the binary
+                       ;; to validate there are no obvious problems.
+                       (invoke "./ccextractor" "--help"))))))))
+    (native-inputs (list autoconf-2.72
+                         automake
+                         pkg-config
+                         rust
+                         `(,rust "cargo")))
+    (inputs (cons* clang ffmpeg-6 gpac leptonica tesseract-ocr
+                   (cargo-inputs 'ccextractor)))
+    (synopsis "Closed Caption Extractor")
+    (description "CCExtractor is a tool that analyzes video files and produces
 independent subtitle files from the closed captions data.  It is portable, small,
 and very fast.")
-      (home-page "https://ccextractor.org/")
-      (license license:gpl2+))))
+    (home-page "https://ccextractor.org/")
+    (license license:gpl2+)))
 
 (define-public libvisual
   (package
