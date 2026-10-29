@@ -1369,7 +1369,7 @@ RTSP connections and messages.")
 (define-public python-gst
   (package
     (name "python-gst")
-    (version "1.28.1")
+    (version "1.28.9")
     (source (origin
               (method url-fetch)
               (uri (string-append
@@ -1377,7 +1377,7 @@ RTSP connections and messages.")
                     "gst-python-" version ".tar.xz"))
               (sha256
                (base32
-                "11bhdylgkfcgdlfcv61vyjp0f27sqp3i4y7d8c2a2nxrmnaylz6l"))))
+                "12ki8zh9q63d90s8shyszf9gfpwr91zfrkkjmycnvffmz9c2dbg6"))))
     (build-system meson-build-system)
     (arguments
      (list
