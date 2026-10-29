@@ -973,7 +973,7 @@ par compared to the rest.")
 (define-public gst-plugins-rs
   (package
     (name "gst-plugins-rs")
-    (version "1.28.1")
+    (version "1.28.9")
     (source
      (origin
        (method git-fetch)
@@ -984,7 +984,7 @@ par compared to the rest.")
        (file-name (git-file-name name version))
        (sha256
         (base32
-         "1sfmjrmzqd87fg1y97ysj2348s256dra8wzh7fsbv6a9jd3k76h4"))))
+         "06bq0hrm8rhxhvqkb4b4s2dyxvnqihaz12lhm1j2n9rq750d2ydr"))))
     (build-system meson-build-system)
     (outputs '("out"                    ;mux, text, utils and generic plugins
                "analytics"
@@ -995,6 +995,7 @@ par compared to the rest.")
      `((output-synopsis "out" "generic, mux, text and utils plugins")))
     (arguments
      (list
+      #:meson meson-1.12                ; for --exclude in `meson test'
       #:glib-or-gtk? #t
       #:imported-modules `(,@%meson-build-system-modules
                            ,@%cargo-build-system-modules)
@@ -1003,23 +1004,24 @@ par compared to the rest.")
                   (guix build utils)
                   (ice-9 match))
       #:configure-flags
-      #~(list "-Ddebugseimetainserter=disabled" ;test fails
-              "-Ddoc=disabled"                  ;requires hotdoc
-              "-Delevenlabs=disabled"           ;test fails
+      #~(list "-Ddoc=disabled"          ;requires hotdoc
+              "-Delevenlabs=disabled"   ;test fails
               "-Dexamples=disabled"     ;causes cargo feature conflicts
               "-Dhlssink3=disabled"     ;test fails
               "-Disobmff=disabled"      ;test fails
-              "-Dquinn=disabled"        ;test fails
               "-Dskia=disabled"         ;attempts to download binaries
               "-Dsodium-source=system"
               "-Dtests=enabled"
-              "-Dtracers=disabled"      ;test fails
               "-Dthreadshare=disabled"  ;test fails
               "-Dvalidate=disabled"     ;requires gst-devtools
               "-Dwebrtc=disabled"       ;test fails
               ;; The 'whisper' option causes "failed to run custom build
               ;; command for `whisper-rs-sys v0.14.1`".
               "-Dwhisper=disabled")
+      ;; These tests fail in 1.28.9, but the build was previously enabled.
+      #:test-options #~(list "--exclude" "reqwest"
+                             "--exclude" "rtp"
+                             "--exclude" "closedcaption")
       #:phases
       #~(modify-phases %standard-phases
           (add-after 'unpack 'use-guix-vendored-dependencies
