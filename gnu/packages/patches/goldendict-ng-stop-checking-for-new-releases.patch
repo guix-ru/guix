@@ -1,0 +1,17 @@
+Stop checking upstream for new releases.
+
+diff --git a/src/ui/mainwindow.cc b/src/ui/mainwindow.cc
+index 3679e190..ef589819 100644
+--- a/src/ui/mainwindow.cc
++++ b/src/ui/mainwindow.cc
+@@ -981,10 +981,6 @@ MainWindow::MainWindow( Config::Class & cfg_ ):
+ 
+   iconSizeActionTriggered( nullptr );
+ 
+-  if ( cfg.preferences.checkForNewReleases ) {
+-    QTimer::singleShot( 10000, this, &MainWindow::checkNewRelease );
+-  }
+-
+ #if QT_VERSION >= QT_VERSION_CHECK( 6, 5, 0 )
+   // Always connect for Auto mode with UniqueConnection to avoid duplicates
+   if ( cfg.preferences.darkMode == Config::Dark::Auto ) {

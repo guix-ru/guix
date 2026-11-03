@@ -925,6 +925,8 @@ format compatible with dicod and similar programs.")
          (file-name (git-file-name name version))
          (sha256
           (base32 "0x9r4y746cpkz4hry1w3n88xhfyg5rpnfp8zz0lxy24il866fpc1"))
+         (patches
+          (search-patches "goldendict-ng-stop-checking-for-new-releases.patch"))
          (modules '((guix build utils)))
          (snippet #~(delete-file-recursively "thirdparty/eb"))))
       (build-system qt-build-system)
