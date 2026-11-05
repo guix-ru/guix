@@ -2886,7 +2886,8 @@ in-program custom styling.")
 (define-public mpv
   (package
     (name "mpv")
-    (version "0.41.0")
+    ;; Note: When upgrading, also update home-mpv-configuration.
+    (version "0.42.0")
     (source (origin
               (method git-fetch)
               (uri (git-reference
@@ -2894,7 +2895,7 @@ in-program custom styling.")
                     (commit (string-append "v" version))))
               (file-name (git-file-name name version))
               (sha256
-               (base32 "1myphqbzr4xynhzmc9ic34mqwb2yc0v37xh8js517sy4ydzam5c0"))))
+               (base32 "093rqhls45v53pj21g99c6vbdylcxxy1cf1xcxz9a6mh1ca4grch"))))
     (build-system meson-build-system)
     (arguments
      (list
