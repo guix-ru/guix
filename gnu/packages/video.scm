@@ -1638,7 +1638,7 @@ and Wiener), saturation, vignette, white balance and YADIF deinterlacing.")
 (define-public libplacebo
   (package
     (name "libplacebo")
-    (version "7.351.0")
+    (version "7.387.0")
     (source
      (origin
        (method git-fetch)
@@ -1647,7 +1647,7 @@ and Wiener), saturation, vignette, white balance and YADIF deinterlacing.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "094mzr4cvvryxr7rpxqhvrs018r89m116cpkmmfy3d3sk8b09jki"))))
+        (base32 "133q2rnv8km743kip99x4kv03i1z35zalrvzdqn9a0gf5vbvd21x"))))
     (build-system meson-build-system)
     (arguments
      (list #:configure-flags
