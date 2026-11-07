@@ -204,16 +204,17 @@ the @code{zlib} source.")
 (define-public kubazip
   (package
     (name "kubazip")
-    (version "0.3.3")
-    (source (origin
-              (method git-fetch)
-              (uri (git-reference
-                    (url "https://github.com/kuba--/zip")
-                    (commit (string-append "v" version))))
-              (file-name (git-file-name name version))
-              (sha256
-               (base32
-                "182p059nvs5vpdzmmkn2g6mphsvkjdcxq6gpbh58dcsjj507j9ab"))))
+    (version "0.3.15")
+    (source
+     ;; TODO: Unbundle miniz.
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+              (url "https://github.com/kuba--/zip")
+              (commit (string-append "v" version))))
+       (file-name (git-file-name name version))
+       (sha256
+        (base32 "0inwb943xjirb4ll6j15j257l6n9wlyv97i06k505x1rsy2a24x6"))))
     (build-system cmake-build-system)
     (synopsis "Simple zip library")
     (home-page "https://github.com/kuba--/zip")
