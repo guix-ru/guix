@@ -40,7 +40,7 @@
 (define-public libtirpc
   (package
     (name "libtirpc")
-    (version "1.3.7")
+    (version "1.3.8")
     (source (origin
               (method url-fetch)
               (uri (string-append "mirror://sourceforge/libtirpc/libtirpc/"
@@ -49,7 +49,7 @@
               (patches (search-patches "libtirpc-hurd.patch"))
               (sha256
                (base32
-                "00n7cq5dggfknvyqr193c5qxlx0681n9l0fh0m5faj9mkp0klzdl"))))
+                "080ry6nibzrrxddw6pkp4gg37bk73hzzbr6q173g9867zjdrafc8"))))
     (build-system gnu-build-system)
     (arguments
      (list
