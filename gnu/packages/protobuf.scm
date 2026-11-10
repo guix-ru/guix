@@ -203,7 +203,10 @@ internal RPC protocols and file formats.")
      (list
       ;; TODO: Add the BUILD_SHARED_LIBS flag to cmake-build-system.
       #:configure-flags #~(list "-DBUILD_SHARED_LIBS=ON"
-                                "-Dprotobuf_USE_EXTERNAL_GTEST=ON")
+                                "-Dprotobuf_USE_EXTERNAL_GTEST=ON"
+                                #$@(if (%current-target-system)
+                                       '("-Dprotobuf_BUILD_TESTS=OFF")
+                                       '()))
       #:phases
       #~(modify-phases %standard-phases
           (add-after 'unpack 'disable-broken-tests
@@ -249,11 +252,8 @@ internal RPC protocols and file formats.")
                             (install-file file slib)
                             (delete-file file))
                           (find-files lib "\\.a$"))))))))
-    (native-inputs (append (if (%current-target-system)
-                               (list this-package)
-                               '())
-                           (list googletest)))
-    (inputs (list zlib googletest))
+    (native-inputs (list googletest))
+    (inputs (list zlib))
     (home-page "https://github.com/protocolbuffers/protobuf")
     (synopsis "Data encoding for remote procedure calls (RPCs)")
     (description
