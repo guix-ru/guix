@@ -1027,7 +1027,9 @@ to result in system-wide compromise.")
               "--with-libevent=" (assoc-ref %build-inputs "libevent"))
              (string-append
               "--with-libexpat=" (assoc-ref %build-inputs "expat"))
-             "--with-pythonmodule" "--with-pyunbound")
+             ,@(if (%current-target-system)
+                   '()
+                   '("--with-pythonmodule" "--with-pyunbound")))
        #:phases
        (modify-phases %standard-phases
          (add-after 'configure 'fix-python-site-package-path
