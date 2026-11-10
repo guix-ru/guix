@@ -118,7 +118,10 @@ data in motion, or as a file format for data at rest.")
     (arguments
      (list
       #:configure-flags
-      #~(list "-DBUILD_SHARED_LIBS=ON")
+      #~(list "-DBUILD_SHARED_LIBS=ON"
+              #$@(if (%current-target-system)
+                     '("-Dprotobuf_BUILD_TESTS=OFF")
+                     '()))
       #:phases
       #~(modify-phases %standard-phases
           (add-after 'unpack 'disable-broken-tests
