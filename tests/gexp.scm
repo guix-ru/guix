@@ -545,9 +545,6 @@
                    (not first-evaluated)
                    evaluated)))))
 
-;; FIXME: The test below fails due to incorrect caching in
-;; 'lower+expand-object'.
-#;
 (test-assert "delayed-object expander"
   ;; Make sure the expander of the object wrapped by 'delayed-object' is the
   ;; one that gets called.  Use a fresh store session to have a fresh object
@@ -2091,6 +2088,17 @@ importing.* \\(guix config\\) from the host"
                        (refs (references* (derivation-file-name drv))))
     (return (and (member (derivation-file-name good) refs)
                  (not (member (derivation-file-name bad) refs))))))
+
+(test-assertm "cache of lower+expand-object different from cache of lower-object"
+  ;; 'lower-object' and 'lower+expand-object' used to share the same cache but
+  ;; they would populate it differently, which could lead to
+  ;; discrepancies---in this case, 'lower-object' would end up returning
+  ;; something that is not a derivation.  See
+  ;; <https://codeberg.org/guix/guix/issues/12355>.
+  (let ((thing (let-system system %bootstrap-guile)))
+    (mlet* %store-monad ((_   ((@@ (guix gexp) lower+expand-object) thing))
+                         (drv (lower-object thing))) ;should always be a derivation!
+      (return (derivation? drv)))))
 
 (test-assertm "references-file"
   (let* ((exp      #~(symlink #$%bootstrap-guile #$output))
