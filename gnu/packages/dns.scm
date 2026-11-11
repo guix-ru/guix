@@ -1013,7 +1013,6 @@ to result in system-wide compromise.")
      (list expat
            libevent
            `(,nghttp2 "lib")
-           protobuf
            python-wrapper
            openssl))
     (arguments
