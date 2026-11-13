@@ -1981,12 +1981,14 @@ files.")))
      "https://github.com/tree-sitter-grammars/tree-sitter-thrift")))
 
 (define-public tree-sitter-tlaplus
-  (tree-sitter-grammar
-   "tlaplus" "TLA+"
-   "11073rjg9n9hnr88193mmb8ff5xlcv6isgqc0g2fbfbl0y820zlk"
-   "1.5.0"
-   #:repository-url "https://github.com/tlaplus-community/tree-sitter-tlaplus"
-   #:commit "1.5.0"))
+  (let ((commit "add40814fda369f6efd989977b2c498aaddde984")
+        (revision "0"))
+    (tree-sitter-grammar
+     "tlaplus" "TLA+"
+     "1hjng59v4m71g2l3yxzhjnzz5dq6slfd4259mf66znnbn6jci9ly"
+     (git-version "1.5.0" revision commit)
+     #:repository-url "https://github.com/tlaplus-community/tree-sitter-tlaplus"
+     #:commit commit)))
 
 (define-public tree-sitter-toml
   (tree-sitter-grammar
