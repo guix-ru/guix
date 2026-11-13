@@ -1,0 +1,43 @@
+This patch fixes a bug that caused 'tree-sitter-haskell' to fail the checks
+because of tree-sitter.
+
+This patch comes from a commit, 3ee7c639dee4a0fd02cd0fa0a0146d05d29063a6,
+in version 0.26.12 of tree-sitter.
+
+Upstream status: merged after 0.26.11
+
+From 3ee7c639dee4a0fd02cd0fa0a0146d05d29063a6 Mon Sep 17 00:00:00 2001
+From: Will Lillis <will.lillis24@gmail.com>
+Date: Fri, 17 Jul 2026 21:17:58 -0400
+Subject: [PATCH] fix(parser): restart recovery for invalid tokens in the error
+ state
+
+The early `ts_parser__recover` dispatch for `ERROR_STATE` in
+`ts_parser__advance` was dropped in `201b41cf1`. Without it, tokens
+with no valid action re-enter `ts_parser__handle_error` per token
+and fragment the tree instead of extending one ERROR node. Restore
+it to recover the old (pre-0.25) error recovery behavior.
+
+(cherry picked from commit 15ea3328e108216bd96d2a5142c86a4cfbf03d59)
+---
+ lib/src/parser.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/lib/src/parser.c b/lib/src/parser.c
+index 50cb2921..03bcddf9 100644
+--- a/lib/src/parser.c
++++ b/lib/src/parser.c
+@@ -1747,6 +1747,13 @@ static bool ts_parser__advance(
+       }
+     }
+ 
++    // If the current lookahead token is not valid and the parser is
++    // already in the error state, restart the error recovery process.
++    if (state == ERROR_STATE) {
++      ts_parser__recover(self, version, lookahead);
++      return true;
++    }
++
+     // If the current lookahead token is not valid and the previous subtree on
+     // the stack was reused from an old tree, then it wasn't actually valid to
+     // reuse that previous subtree. Remove it from the stack, and in its place,
