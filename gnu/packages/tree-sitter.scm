@@ -2274,7 +2274,7 @@ files.")))
 (define-public python-tree-sitter
   (package
     (name "python-tree-sitter")
-    (version "0.25.2")
+    (version "0.26.1")
     (source
      (origin
        (method git-fetch)
@@ -2283,7 +2283,7 @@ files.")))
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "15j6gxc6ps6zdrmqfmmz22p7p5gz37cyihzzwbjggy7mc4vwm5fj"))))
+        (base32 "07g2rhgrj6cqjr4j9n4814fizfbsy9rpzfmis0bwxr7y1ln0460j"))))
     (build-system pyproject-build-system)
     (arguments
      (list
