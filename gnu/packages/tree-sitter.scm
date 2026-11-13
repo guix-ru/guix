@@ -2244,11 +2244,11 @@ files.")))
    #:repository-url "https://github.com/tree-sitter-grammars/tree-sitter-yaml"))
 
 (define-public tree-sitter-yuck
-  (let ((commit "e877f6ade4b77d5ef8787075141053631ba12318")
-        (revision "0"))
+  (let ((commit "6c60112b3b3e739fb1ca4a8ea4bea2b6ffe11318")
+        (revision "1"))
     (tree-sitter-grammar
      "yuck" "Yuck"
-     "00l009xmjpr2fgrbibhgkymk1kw2al2m8zi93civyjxwpbzkbiwp"
+     "1dszj35hrmr124xzxzxg4q4rs841ziyzim2a8clni77nbgv0vdb5"
      (git-version "0.0.2" revision commit)
      #:commit commit
      #:repository-url
