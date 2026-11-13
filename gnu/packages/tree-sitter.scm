@@ -52,7 +52,7 @@
 (define-public tree-sitter
   (package
     (name "tree-sitter")
-    (version "0.25.3")
+    (version "0.26.11")
     (source (origin
               (method git-fetch)
               (uri (git-reference
@@ -61,8 +61,10 @@
               (file-name (git-file-name name version))
               (sha256
                (base32
-                "0cck2wa17figxww7lb508sgwy9sbyqj89vxci07hiscr5sgdx9y5"))
+                "04rimy9lid3ql7zcn8hc12z3483q54l0nam8jby43c3lrxafcyb1"))
               (modules '((guix build utils)))
+              (patches
+               (search-patches "tree-sitter-restart-error-recovery.patch"))
               (snippet #~(begin
                            ;; Remove bundled ICU parts
                            (delete-file-recursively "lib/src/unicode")))))
@@ -160,31 +162,37 @@ fn main() {
          "--skip=tests::test_highlight_test"
          "--skip=tests::test_tags_test"
          "--skip=tests::tree_test"
-         "--skip=tests::async_context_test"
+         "--skip=tests::async_boundary_test"
          "--skip=tests::text_provider_test"
          "--skip=tests::detect_language"
          "--skip=tests::language_test"
-         "--skip=tests::parser_hang_test")
+         "--skip=tests::run_tests_simple")
       ;; We're only packaging the CLI program so we do not need to install
       ;; sources.
       #:install-source? #f
-      #:cargo-install-paths ''("cli")
+      #:cargo-install-paths ''("crates/cli")
       #:phases
       #~(modify-phases %standard-phases
           (add-after 'unpack 'patch-references
             (lambda* (#:key inputs #:allow-other-keys)
-              (substitute* "cli/generate/src/lib.rs"
+              (substitute* "crates/generate/src/generate.rs"
                 (("(js_runtime\\.unwrap_or\\(\")node(\"\\))" _ prefix suffix)
                  (string-append
                   prefix
                   (search-input-file inputs "bin/node")
                   suffix)))
-              (substitute* "cli/src/util.rs"
+              (substitute* "crates/cli/src/util.rs"
                 (("Command::new\\(\"dot\"\\)")
                  (string-append
                   "Command::new(\""
                   (search-input-file inputs "bin/dot")
-                  "\")"))))))))
+                  "\")")))))
+          (add-after 'unpack 'disable-qjs-rt
+            (lambda _
+              ;; The "qjs-rt" feature needs the QuickJS sources removed from
+              ;; rquickjs-sys.  'tree-sitter generate' uses Node.js by default.
+              (substitute* "crates/cli/Cargo.toml"
+                (("^default = \\[ *\"qjs-rt\" *\\]") "default = []")))))))
     (description "Tree-sitter is a parser generator tool and an incremental
 parsing library.  It can build a concrete syntax tree for a source file and
 efficiently update the syntax tree as the source file is edited.
