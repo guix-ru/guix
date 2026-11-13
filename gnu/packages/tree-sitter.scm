@@ -1946,11 +1946,11 @@ which will be used as a snippet in origin."
 
 (define-public tree-sitter-tcl
   (let ((version "1.1.0")
-        (commit "8f11ac7206a54ed11210491cee1e0657e2962c47")
-        (revision "0"))
+        (commit "90e87ed495a04fd0bf18db4be12b7033cd7402f6")
+        (revision "1"))
     (tree-sitter-grammar
      "tcl" "TCL"
-     "0dkxh6bn0kqn1gbyd5qwkg21fm634mxvas3w4ahv6zr5d8f95c96"
+     "0fw3f9c1q2na5h9bf20k7j6jgxqsmssx04miiwpwkmm9w2csi8b4"
      (git-version version revision commit)
      #:commit commit
      #:repository-url
