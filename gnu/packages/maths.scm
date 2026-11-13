@@ -11907,6 +11907,48 @@ common interface.
 ")
     (license license:bsd-3)))
 
+(define-public libmatheval
+  ;; release 1.1.12 has unit test failures due to roundoff in C library
+  ;; so we use a later commit that has the fix for the test failure
+  (let ((commit "88b5031e04e9718d69220dd4b7f8fdc3fab46bb8")
+        (revision "1"))
+    (package
+      (name "libmatheval")
+      (version (git-version "1.1.12" revision commit))
+      (source
+       (origin
+         (method git-fetch)
+         (uri (git-reference
+               (url "https://git.savannah.gnu.org/git/libmatheval.git")
+               (commit commit)))
+         (file-name (git-file-name name version))
+         (sha256
+          (base32 "0bqhkw308r90v0lamcdsn2g0hyxzv4gyyxrbpx4al8h2bsvfqyzw"))))
+      (build-system gnu-build-system)
+      (arguments
+          ;; concurrency issue: attempts to build scanner.lo before ylwrap
+          ;; has finished writing parser.h will error
+       (list #:parallel-build? #f))
+      (native-inputs (list autoconf
+                           automake
+                           bison
+                           flex
+                           libtool
+                           pkg-config
+                           texinfo))
+      (home-page "https://www.gnu.org/software/libmatheval/")
+      (synopsis
+       "Library to parse and evaluate symbolic math expressions")
+      (description
+       "GNU libmatheval is a library (callable from C and Fortran) to
+parse and evaluate symbolic expressions input as text.  It supports expressions
+in any number of variables of arbitrary names, decimal and symbolic constants,
+basic unary and binary operators, and elementary mathematical functions.  In
+addition to parsing and evaluation, libmatheval can also compute symbolic
+derivatives and output expressions to strings.")
+      (license license:gpl3+))))
+
+
 (define-public xdmf
   (package
     (name "xdmf")
