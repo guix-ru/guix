@@ -3848,25 +3848,17 @@ algorithm.  It is a fork of github.com/jameskeane/bcrypt.")
 
 (define-public go-github-com-protonmail-go-crypto
   (package
-    ;; XXX: 1.3.0 was released in 2025 which is no longer compatible with
-    ;; current golang.org/x/crypto; master branch provides comparability but
-    ;; it's not tagged yet, switch back to tag when released.
-    ;; See: <https://github.com/ProtonMail/go-crypto/issues/180>.
     (name "go-github-com-protonmail-go-crypto")
-    (properties '((commit . "a8cc4f09f6cb247ab2180b45029ddaa736674f87")
-                  (revision . "0")))
-    (version (git-version "1.3.0"
-                          (assoc-ref properties 'revision)
-                          (assoc-ref properties 'commit)))
+    (version "1.5.2")
     (source
      (origin
        (method git-fetch)
        (uri (git-reference
              (url "https://github.com/ProtonMail/go-crypto")
-              (commit (assoc-ref properties 'commit))))
+             (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "19g0vhg83yaa81l0qhlq4pbkid7nv57p7s5kbmysbaf60jmv7887"))))
+        (base32 "1z0x3hmxqc5s97pbgsjfdwpl9cmhr1hw86ks5vlgv3cw75qxkk80"))))
     (build-system go-build-system)
     (arguments
      (list
