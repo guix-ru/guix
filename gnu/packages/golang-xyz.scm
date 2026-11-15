@@ -8975,23 +8975,6 @@ provide a @code{PoC} implementation to make the @code{SecureJoin} proposal
 more tangible.")
     (license license:bsd-3)))
 
-;; Breaking changes, remove when nothing depends on it.
-(define-public go-github-com-cyphar-filepath-securejoin-0.4.1
-  (hidden-package
-   (package
-     (inherit go-github-com-cyphar-filepath-securejoin)
-     (name "go-github-com-cyphar-filepath-securejoin")
-     (version "0.4.1")
-     (source
-      (origin
-        (method git-fetch)
-        (uri (git-reference
-               (url "https://github.com/cyphar/filepath-securejoin")
-               (commit (string-append "v" version))))
-        (file-name (git-file-name name version))
-        (sha256
-         (base32 "0cyqbxmrn3qgq8q0v7xmm9knc8nr60s017yrhkghcwg4yqqpmr9l")))))))
-
 (define-public go-github-com-d4l3k-messagediff
   (package
     (name "go-github-com-d4l3k-messagediff")
