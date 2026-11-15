@@ -1517,7 +1517,8 @@ blacklisted.certs.pem"
    (source (origin
              (inherit (package-source base))
              (patches (search-patches "openjdk-15-xcursor-no-dynamic.patch"
-                                      "openjdk-10-setsignalhandler.patch"))))))
+                                      "openjdk-10-setsignalhandler.patch"
+                                      "openjdk-16-fix-uabs-name-collision.patch"))))))
 
 (define-public openjdk17
   (make-openjdk
