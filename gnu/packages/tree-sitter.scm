@@ -459,12 +459,15 @@ which will be used as a snippet in origin."
      "https://github.com/tree-sitter-grammars/tree-sitter-capnp")))
 
 (define-public tree-sitter-chatito
-  (tree-sitter-grammar
-   "chatito" "Chatito"
-   "16pfm7s9zxdskmn1vg5ba6ni91zm5xncbri9pm0cd8pmld5w37wz"
-   "0.5.0"
-   #:repository-url
-   "https://github.com/tree-sitter-grammars/tree-sitter-chatito"))
+  (let ((commit "c0ed82c665b732395073f635c74c300f09530a7f")
+        (revision "0"))
+    (tree-sitter-grammar
+     "chatito" "Chatito"
+     "0gq1q8ymsn9sxzkz2z0yby4jyfs3dxyz6qnyhzwxa355gq03i0vb"
+     (git-version "0.5.0" revision commit)
+     #:repository-url
+     "https://github.com/tree-sitter-grammars/tree-sitter-chatito"
+     #:commit commit)))
 
 (define-public tree-sitter-clarity
   (tree-sitter-grammar
