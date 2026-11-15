@@ -334,11 +334,14 @@ which will be used as a snippet in origin."
      #:article "an")))
 
 (define-public tree-sitter-asm
-  (tree-sitter-grammar
-   "asm" "ASM"
-   "0i5wxrwavhxqj04g6ix76q8vsggl9sq8jazasl9k53mag3rnchi5"
-   "0.24.0"
-   #:repository-url "https://github.com/RubixDev/tree-sitter-asm"))
+  (let ((commit "839741fef4dab5128952334624905c82b40c7133")
+        (revision "0"))
+    (tree-sitter-grammar
+     "asm" "ASM"
+     "0gads9m53b1qmfkaq856h9vazjn6f4q3cb5rgf7kqkpdvm515cq1"
+     (git-version "0.24.0" revision commit)
+     #:repository-url "https://github.com/RubixDev/tree-sitter-asm"
+     #:commit commit)))
 
 (define-public tree-sitter-astro
   (let ((commit "213f6e6973d9b456c6e50e86f19f66877e7ef0ee")
