@@ -321,14 +321,17 @@ which will be used as a snippet in origin."
      #:commit commit)))
 
 (define-public tree-sitter-arduino
-  (tree-sitter-grammar
-   "arduino" "Arduino"
-   "1h0h61xhs511l6ahv0isj9v59ndz8q3948dw9mi9lc7cp24jshdp"
-   "0.24.0"
-   #:repository-url
-   "https://github.com/tree-sitter-grammars/tree-sitter-arduino"
-   #:inputs (delay (list tree-sitter-c tree-sitter-cpp))
-   #:article "an"))
+  (let ((commit "11dd46c9ae25135c473c0003a133bb06a484af0c")
+        (revision "0"))
+    (tree-sitter-grammar
+     "arduino" "Arduino"
+     "1r0ijvfaq6m3i6iwx7pmn63qh108d9d7yw949c7yd2isyz0jlc2r"
+     (git-version "0.24.0" revision commit)
+     #:repository-url
+     "https://github.com/tree-sitter-grammars/tree-sitter-arduino"
+     #:commit commit
+     #:inputs (delay (list tree-sitter-c tree-sitter-cpp))
+     #:article "an")))
 
 (define-public tree-sitter-asm
   (tree-sitter-grammar
