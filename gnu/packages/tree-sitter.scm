@@ -300,12 +300,12 @@ which will be used as a snippet in origin."
            #$(tree-sitter-delete-generated-files grammar-directories))))))
 
 (define-public tree-sitter-ada
-  (let ((version "0.1.0") ; In package.json, but untagged.
-        (commit "b23672d313b4c994ab96fd54f1b7ff15eac68a55")
+  (let ((version "0.9.2") ; In package.json, but untagged.
+        (commit "b1d2035a83c43c0c66bf249ef8188ddfd12b9ca0")
         (revision "0"))
     (tree-sitter-grammar
      "ada" "Ada"
-     "0ly6zd2hbng5gbs14yq6riqw2mbzvh0shc7lp2smzbv9ran6chjy"
+     "1m1f6mcdphch9xnx7na04pvy9s4xylmqk1wrfy9vppdwk20jkc7w"
      (git-version version revision commit)
      #:repository-url "https://github.com/briot/tree-sitter-ada"
      #:commit commit)))
