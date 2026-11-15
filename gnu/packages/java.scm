@@ -1121,7 +1121,8 @@ new Date();"))))
                                "openjdk-10-jar-reproducibility.patch"
                                "openjdk-10-jtask-reproducibility.patch"
                                "openjdk-11-classlist-reproducibility.patch"
-                               "openjdk-currency-time-bomb2.patch"))))
+                               "openjdk-currency-time-bomb2.patch"
+                               "openjdk-11-fix-uabs-name-collision.patch"))))
     (build-system gnu-build-system)
     (outputs '("out" "jdk" "doc"))
     (arguments
