@@ -424,8 +424,8 @@ which will be used as a snippet in origin."
 (define-public tree-sitter-c
   (tree-sitter-grammar
    "c" "C"
-   "19yc4g5fdibfqbn49ggywk9k2by78s8lrsjp1cx2lagb1dvxnv42"
-   "0.24.1"))
+   "0rg2836lrb4zc3rah67dhl18j8ngaamxrd537y0b68whn7krzsr6"
+   "0.24.2"))
 
 (define-public tree-sitter-cairo
   (tree-sitter-grammar
