@@ -401,20 +401,23 @@ which will be used as a snippet in origin."
    "https://github.com/tree-sitter-grammars/tree-sitter-bicep"))
 
 (define-public tree-sitter-bitbake
-  (tree-sitter-grammar
-   "bitbake" "BitBake"
-   "1pfma482nyc88x56v6l6rmhdy44qbwibrqri38wkkh66a1fka8ix"
-   "1.1.0"
-   #:repository-url
-   "https://github.com/tree-sitter-grammars/tree-sitter-bitbake"
-   #:get-cleanup-snippet
-   (lambda (grammar-directories)
+  (let ((commit "a5d04fdb5a69a02b8fa8eb5525a60dfb5309b73b")
+        (revision "0"))
+    (tree-sitter-grammar
+     "bitbake" "BitBake"
+     "060mv880rj33bhjhld1hnclfxp43xdj7f2x9bhbfkslihwscacab"
+     (git-version "1.1.0" revision commit)
+     #:repository-url
+     "https://github.com/tree-sitter-grammars/tree-sitter-bitbake"
+     #:commit commit
+     #:get-cleanup-snippet
+     (lambda (grammar-directories)
        #~(begin
            (use-modules (guix build utils))
            ;; FIXME: Invalid node type INHERIT.
            (substitute* "queries/highlights.scm"
              (("^.*\"INHERIT\".*") ""))
-           #$(tree-sitter-delete-generated-files grammar-directories)))))
+           #$(tree-sitter-delete-generated-files grammar-directories))))))
 
 (define-public tree-sitter-blueprint
   (let ((commit "329699d55f3e3955091e13756563c3f320a561fc")
