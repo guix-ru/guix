@@ -1499,7 +1499,8 @@ blacklisted.certs.pem"
              (snippet #f)
              (patches
               (search-patches "openjdk-15-jtask-reproducibility.patch"
-                              "openjdk-15-xcursor-no-dynamic.patch"))))
+                              "openjdk-15-xcursor-no-dynamic.patch"
+                              "openjdk-14-fix-uabs-name-collision.patch"))))
    (inputs
     (modify-inputs inputs
       (append libxcursor)))             ;for the xcursor patch
