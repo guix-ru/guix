@@ -382,11 +382,11 @@ which will be used as a snippet in origin."
    #:repository-url "https://github.com/polarmutex/tree-sitter-beancount"))
 
 (define-public tree-sitter-bibtex
-  (let ((commit "ccfd77db0ed799b6c22c214fe9d2937f47bc8b34")
-        (revision "0"))
+  (let ((commit "8d04ed27b3bc7929f14b7df9236797dab9f3fa66")
+        (revision "1"))
     (tree-sitter-grammar
      "bibtex" "Bibtex"
-     "0m7f3dkqbmy8x1bhl11m8f4p6n76wfvh99rp46zrqv39355nw1y2"
+     "0pjjk23a3gyz0rpgy99qkal9gs65i15k8bsc37s87x94dxdcdrah"
      (git-version "0.1.0" revision commit)
      #:repository-url "https://github.com/latex-lsp/tree-sitter-bibtex"
      #:commit commit
