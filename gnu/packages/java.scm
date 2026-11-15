@@ -1459,7 +1459,8 @@ new Date();"))))
                  (for-each delete-file (find-files "." "\\.(bin|exe|jar)$"))))
              (patches (search-patches "openjdk-10-setsignalhandler.patch"
                                       "openjdk-10-jtask-reproducibility.patch"
-                                      "openjdk-13-classlist-reproducibility.patch"))))
+                                      "openjdk-13-classlist-reproducibility.patch"
+                                      "openjdk-14-fix-uabs-name-collision.patch"))))
    (arguments
     (substitute-keyword-arguments arguments
       ((#:phases phases)
