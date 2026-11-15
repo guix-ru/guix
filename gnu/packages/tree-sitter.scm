@@ -511,11 +511,14 @@ which will be used as a snippet in origin."
            #$(tree-sitter-delete-generated-files grammar-directories))))))
 
 (define-public tree-sitter-cpp
-  (tree-sitter-grammar
-   "cpp" "C++"
-   "0sbvvfa718qrjmfr53p8x3q2c19i4vhw0n20106c8mrvpsxm7zml"
-   "0.23.4"
-   #:inputs (list tree-sitter-c)))
+  (let ((commit "c009222808634c1014f82438d4883753516a2c24")
+        (revision "0"))
+    (tree-sitter-grammar
+     "cpp" "C++"
+     "0n908i6ixnzc2gq9gqrkjnaim5ddz9d5pcnrll0yh1qp53wjr029"
+     (git-version "0.23.4" revision commit)
+     #:commit commit
+     #:inputs (list tree-sitter-c))))
 
 (define-public tree-sitter-c-sharp
   (tree-sitter-grammar
