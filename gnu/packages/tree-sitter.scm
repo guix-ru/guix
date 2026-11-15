@@ -437,12 +437,15 @@ which will be used as a snippet in origin."
    "0.24.2"))
 
 (define-public tree-sitter-cairo
-  (tree-sitter-grammar
-   "cairo" "Cairo"
-   "08ig80mqs0p00p09rfygrdfarqnn29xsgnlbqvnfdll4jlj5ilid"
-   "1.0.0"
-   #:repository-url
-   "https://github.com/tree-sitter-grammars/tree-sitter-cairo"))
+  (let ((commit "6238f609bea233040fe927858156dee5515a0745")
+        (revision "0"))
+    (tree-sitter-grammar
+     "cairo" "Cairo"
+     "12777xjc2fha400ivfi62vgw63ps6wzc4k8vdddv6dj8qkgasc22"
+     (git-version "1.0.0" revision commit)
+     #:repository-url
+     "https://github.com/tree-sitter-grammars/tree-sitter-cairo"
+     #:commit commit)))
 
 (define-public tree-sitter-capnp
   (let ((commit "7b0883c03e5edd34ef7bcf703194204299d7099f")
