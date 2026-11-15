@@ -1056,7 +1056,12 @@ interactive environment for the functional language Haskell.")
                       (string-append (getcwd) "/configure")
                       (string-append "--prefix=" ghc-bootstrap-prefix)
                       (string-append "--with-gmp-libraries=" gmp-lib)
-                      (string-append "--with-gmp-includes=" gmp-include))))))))))
+                      (string-append "--with-gmp-includes=" gmp-include))))))
+             (add-after 'install 'remove-unnecessary-program-references
+               (lambda* (#:key outputs #:allow-other-keys)
+                 (substitute* (find-files (string-append #$output "/lib/")
+                                          "settings")
+                   (("/gnu/store/.*/bin/(.*)" m program) program))))))))
     (native-search-paths (list (search-path-specification
                                 (variable "GHC_PACKAGE_PATH")
                                 (files (list
