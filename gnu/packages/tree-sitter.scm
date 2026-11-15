@@ -371,8 +371,8 @@ which will be used as a snippet in origin."
 (define-public tree-sitter-bash
   (tree-sitter-grammar
    "bash" "Bash"
-   "1smlcfkxxknhya1b1h72zj3ccg35szbg9mii2xwh7iq9acnlzpgc"
-   "0.23.3"))
+   "0qglzigcy2sizpvpd3qik9lnnmh85dkhz5jl2aiias9p74p3bm1q"
+   "0.25.1"))
 
 (define-public tree-sitter-beancount
   (tree-sitter-grammar
