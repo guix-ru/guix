@@ -377,8 +377,8 @@ which will be used as a snippet in origin."
 (define-public tree-sitter-beancount
   (tree-sitter-grammar
    "beancount" "Beancount"
-   "0r2ql0n4wkwbcdjpklxhsk91xm8q8dl9n9rdlqk585xagmxf1w4b"
-   "2.4.1"
+   "0g75h0kfdmdvxvfpfm2ag7hr3hswhik2sjlkn8cba1q90jrip7sh"
+   "2.5.1"
    #:repository-url "https://github.com/polarmutex/tree-sitter-beancount"))
 
 (define-public tree-sitter-bibtex
