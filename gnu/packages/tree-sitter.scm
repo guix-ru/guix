@@ -1007,8 +1007,8 @@ which will be used as a snippet in origin."
 (define-public tree-sitter-heex
   (tree-sitter-grammar
    "heex" "Heex"
-   "0d0ljmxrvmr8k1wc0hd3qrjzwb31f1jaw6f1glamw1r948dxh9xf"
-   "0.8.0"
+   "0rjb29306iwjbzmdchv1ag97fp1xngzp5y91b4z9myq0k6p9v7fn"
+   "0.9.0"
    #:repository-url "https://github.com/phoenixframework/tree-sitter-heex"))
 
 (define-public tree-sitter-hlsl
