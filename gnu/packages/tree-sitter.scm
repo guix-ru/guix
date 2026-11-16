@@ -946,11 +946,11 @@ which will be used as a snippet in origin."
 
 (define-public tree-sitter-hack
   (let ((version "0.0.4")
-        (commit "bc5b3a10d6d27e8220a113a9a7fe9bec0a1574b0")
-        (revision "0"))
+        (commit "1a7ded90288189746c54861ac144ede97df95081")
+        (revision "1"))
     (tree-sitter-grammar
      "hack" "Hack"
-     "08rmlbxhb79d4zb0rb5wwkm4cqgy4a2l8zh37p2kx9gr352wjl3m"
+     "0zxkqsgqw90ind2im9m94c17ga6x252491zfrnjlhzc70l1gi8q9"
      (git-version version revision commit)
      #:commit commit
      #:repository-url "https://github.com/slackhq/tree-sitter-hack")))
