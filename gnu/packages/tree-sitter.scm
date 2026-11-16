@@ -1465,6 +1465,17 @@ which will be used as a snippet in origin."
 (define-public tree-sitter-php
   (tree-sitter-grammar
    "php" "PHP"
+   "1jhkbkrd87ka3xpzgzrbkkrlkilzk7plp64sq9wj9brh94x3dirg"
+   "0.25.1"
+   #:grammar-directories '("php" "php_only")))
+
+;; The PHPDoc grammar extends the PHP grammar but does not support
+;; version 0.25 yet: tree-sitter-phpdoc fails to generate its parser.
+;; Remove this variant once it does. See
+;; <https://github.com/claytonrcarter/tree-sitter-phpdoc/pull/46>.
+(define-public tree-sitter-php-0.23
+  (tree-sitter-grammar
+   "php" "PHP"
    "05qhz14vvqgwpxgdfr1skwgrv041zwc3wxjyx6y679965nn0lrji"
    "0.23.12"
    #:grammar-directories '("php" "php_only")))
@@ -1475,7 +1486,7 @@ which will be used as a snippet in origin."
    "1m5fsbl4zv44rjxv21jzcv64mz9gs702m9s6qjkb0c0rill2bqaz"
    "0.1.8"
    #:repository-url "https://github.com/claytonrcarter/tree-sitter-phpdoc"
-   #:inputs (list tree-sitter-php)))
+   #:inputs (list tree-sitter-php-0.23)))
 
 (define-public tree-sitter-plantuml
   ;; No tags
