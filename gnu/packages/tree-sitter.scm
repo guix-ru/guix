@@ -1446,8 +1446,8 @@ which will be used as a snippet in origin."
 (define-public tree-sitter-pgn
   (tree-sitter-grammar
    "pgn" "Chess Portable Game Notation (PGN)"
-   "0mazy9y80pd20a3a76b0nfxswh7xxdsnya0y0lzl86sh4w95f52p"
-   "1.2.12"
+   "0w3xx51zivlbhnzc232pnfx3bwdp2l1684h5rf5dizkdsan25pgc"
+   "1.4.3"
    #:repository-url "https://github.com/rolandwalker/tree-sitter-pgn"
    #:license license:bsd-2))
 
