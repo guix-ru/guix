@@ -1393,8 +1393,8 @@ which will be used as a snippet in origin."
 (define-public tree-sitter-ocaml
   (tree-sitter-grammar
    "ocaml" "OCaml (.ml and .mli)"
-   "17g2ynqhjf1nyhdidz9j9s0s12iys3b2vbywxkygwyccj7rb8zdi"
-   "0.24.0"
+   "02d77wkxbzh25qv75ban9yi4bcjszfy0mp6pxzhw1cc583416qwp"
+   "0.26.0"
    #:grammar-directories '("grammars/interface" "grammars/ocaml" "grammars/type")))
 
 (define-public tree-sitter-odin
