@@ -1511,8 +1511,8 @@ which will be used as a snippet in origin."
 (define-public tree-sitter-powershell
   (tree-sitter-grammar
    "powershell" "Powershell"
-   "1wz34js891sx6j2s128sdcbxj1k2zi300fg5a4vf5acaz82jcs8q"
-   "0.25.8"
+   "01rgy1z9qqqp5713c1mamxfq6g5b9p4mnl6g390y8g5zw8sablri"
+   "0.26.6"
    #:repository-url
    "https://github.com/airbus-cert/tree-sitter-powershell"))
 
