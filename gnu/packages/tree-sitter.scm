@@ -688,8 +688,8 @@ which will be used as a snippet in origin."
 (define-public tree-sitter-embedded-template
   (tree-sitter-grammar
    "embedded-template" "embedded template (like ERB and EJS)"
-   "1vq9dywd9vcy59f6i5mk5n7vwk67g8j5x77czg7avpznskgfhqhb"
-   "0.23.2"
+   "0w1vkk1m2a52nqqx7agwcik7kbdb6bwpw18479inswqbgn51l54w"
+   "0.25.0"
    #:article "an"))
 
 (define-public tree-sitter-erlang
