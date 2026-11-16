@@ -796,12 +796,12 @@ which will be used as a snippet in origin."
      "https://github.com/tree-sitter-grammars/tree-sitter-gitattributes")))
 
 (define-public tree-sitter-gitcommit
-  (let ((commit "a716678c0f00645fed1e6f1d0eb221481dbd6f6d")
-        (revision "0"))
+  (let ((commit "55a265cf763ec15d6e2d96bb206e3f5e30d82bae")
+        (revision "1"))
     (tree-sitter-grammar
      "gitcommit" "Git commit"
-     "0syrmx6icp5n2iyawzwmz7nvpzi5iabrvn138vs7dlv9vyrxr1r9"
-     (git-version "0.3.3" revision commit)
+     "10gkzayhyll7jbxf19jfgpyb6sasinq39p0d6iq1hky30xh67b0r"
+     (git-version "0.5.0" revision commit)
      #:commit commit
      #:repository-url
      "https://github.com/gbprod/tree-sitter-gitcommit"
