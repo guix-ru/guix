@@ -1578,8 +1578,8 @@ which will be used as a snippet in origin."
 (define-public tree-sitter-python-requirements
   (tree-sitter-grammar
    "python-requirements" "Python requirements.txt"
-   "1gwp1cwsyr67qclfm9f8ilakaq747qzqmj3bgy0jacjjjs0xgk32"
-   "0.5.0"
+   "1ppdgfcvrwhw7xlxrhjnn8wdwsh5jdsjz664iy8jsz2mqw6vxccc"
+   "0.6.1"
    #:repository-url
    "https://github.com/tree-sitter-grammars/tree-sitter-requirements"))
 
