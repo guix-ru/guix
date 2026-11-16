@@ -1347,8 +1347,8 @@ which will be used as a snippet in origin."
 (define-public tree-sitter-nix
   (tree-sitter-grammar
    "nix" "Nix"
-   "0rkvr64fvawblpg39rr0mrigf1rhsk30vng2vxviwb7fk50iww0i"
-   "0.0.2"
+   "1aaq5yv1s8qq3abm0jm884hi4k6n2w0nzd1j3wizv1x1xk6qzlsl"
+   "0.3.0"
    #:repository-url "https://github.com/nix-community/tree-sitter-nix"
    #:get-cleanup-snippet
    (lambda (grammar-directories)
