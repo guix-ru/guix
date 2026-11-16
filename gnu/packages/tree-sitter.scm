@@ -1419,8 +1419,8 @@ which will be used as a snippet in origin."
 (define-public tree-sitter-pascal
   (tree-sitter-grammar
    "pascal" "Pascal"
-   "0wxg6k1vvp32c5grvrw1xihb1zr0idfmc4p07rmv99f7f472djhj"
-   "0.10.0"
+   "0s0bikp1h81r1qwnjxnlgbhpvkh2ai0y1hva9zwkaqvx1pg5ialf"
+   "0.10.2"
    #:repository-url "https://github.com/Isopod/tree-sitter-pascal"))
 
 (define-public tree-sitter-pem
