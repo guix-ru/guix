@@ -547,8 +547,8 @@ which will be used as a snippet in origin."
 (define-public tree-sitter-css
   (tree-sitter-grammar
    "css" "CSS"
-   "0c5j9zyjcykmraix1agbc0gdk85zs2v379q0aykr10fi9w2r9z9c"
-   "0.23.2"))
+   "1qcl9j8hpmdz9hhwzg4byhs5z7ja3lq1fg5yxij3h5dy4h9jfnwc"
+   "0.25.0"))
 
 (define-public tree-sitter-csv
   (let ((commit "f6bf6e35eb0b95fbadea4bb39cb9709507fcb181")
@@ -1758,6 +1758,11 @@ which will be used as a snippet in origin."
      (lambda (grammar-directories)
        #~(begin
            (use-modules (guix build utils))
+           ;; tree-sitter-css 0.25 is an ES module.  'require()' just
+           ;; returns its namespace.
+           (substitute* "grammar.js"
+             (("require\\('tree-sitter-css/grammar'\\)")
+              "require('tree-sitter-css/grammar').default"))
            ;; FIXME: 10/56 fail
            (with-directory-excursion "test/corpus"
              (for-each
