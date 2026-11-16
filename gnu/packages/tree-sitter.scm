@@ -1894,22 +1894,20 @@ which will be used as a snippet in origin."
      #:commit commit)))
 
 (define-public tree-sitter-swift
-  (let ((commit "7c2f26b5dce12e82ef2bd932a883ef514ae566b8")
-        (revision "0"))
-    (tree-sitter-grammar
-     "swift" "Swift"
-     "15rcld2k5h7m4c66msxx7zcmn9bmpqsz907pdr3ikhvcvx3w085g"
-     (git-version "0.7.1" revision commit)
-     #:commit commit
-     #:repository-url
-     "https://github.com/alex-pinkus/tree-sitter-swift"
-     #:get-cleanup-snippet
-     (lambda (grammar-directories)
-       #~(begin
-           (use-modules (guix build utils))
-           (delete-file-recursively "test-npm-package")
-           (delete-file-recursively "test/outline")
-           #$(tree-sitter-delete-generated-files grammar-directories))))))
+  (tree-sitter-grammar
+   "swift" "Swift"
+   "1zlf3pwnd87yahcy25a4005c4nyl708hq7fi3hg9rpl7axbgcfsn"
+   "0.7.3"
+   #:repository-url
+   "https://github.com/alex-pinkus/tree-sitter-swift"
+   #:commit "0.7.3"
+   #:get-cleanup-snippet
+   (lambda (grammar-directories)
+     #~(begin
+         (use-modules (guix build utils))
+         (delete-file-recursively "test-npm-package")
+         (delete-file-recursively "test/outline")
+         #$(tree-sitter-delete-generated-files grammar-directories)))))
 
 (define-public tree-sitter-systemverilog
   (tree-sitter-grammar
