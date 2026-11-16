@@ -1637,8 +1637,8 @@ which will be used as a snippet in origin."
 (define-public tree-sitter-r
   (tree-sitter-grammar
    "r" "R"
-   "1jf14nvrfcznsnmxmlkbnn59bdykpsawxm5grph65p8vghi4fik7"
-   "1.1.0"
+   "1gs5yk2vhkrpmv5j4cm4aykvn2byd82zfwzmq4l01vjnxl8sna99"
+   "1.3.0"
    #:repository-url "https://github.com/r-lib/tree-sitter-r"
    #:get-cleanup-snippet
    (lambda (grammar-directories)
