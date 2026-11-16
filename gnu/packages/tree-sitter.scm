@@ -599,11 +599,11 @@ which will be used as a snippet in origin."
 
 (define-public tree-sitter-dart
   (let ((version "1.0.0")
-        (commit "d4d8f3e337d8be23be27ffc35a0aef972343cd54")
-        (revision "0"))
+        (commit "0038280b774b65c1b89ba7fec50624d8baed9fe1")
+        (revision "1"))
     (tree-sitter-grammar
      "dart" "Dart"
-     "09k4nclfvclwcz6lza4p2rkm25dpdasj800dn47hvm1b5al5iyym"
+     "11gch9j3030jvj1mk47a8w8ky6rklkmaj2svxcs4phwzfl964gi5"
      (git-version version revision commit)
      #:commit commit
      #:repository-url "https://github.com/UserNobody14/tree-sitter-dart")))
