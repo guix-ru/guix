@@ -693,21 +693,19 @@ which will be used as a snippet in origin."
    #:article "an"))
 
 (define-public tree-sitter-erlang
-  (let ((commit "364e323b32d098ad0e7b29e7adb4005c2bb5cf34")
-        (revision "0"))
   (tree-sitter-grammar
    "erlang" "Erlang"
-   "17dkvygqrx4v3y568jg72q6rdli5bp55l3zfqxvq6b5ibw48kilq"
-   (git-version "0.14.0" revision commit)
+   "0acrg32ms97x6k6qxl589sjspcpmdxsvsn7dhay8brc4faaav31b"
+   "0.21.0"
    #:repository-url "https://github.com/WhatsApp/tree-sitter-erlang"
-   #:commit commit
+   #:commit "0.21.0"
    #:get-cleanup-snippet
    (lambda (grammar-directories)
      #~(begin
          (use-modules (guix build utils))
          ;; FIXME: Language not found.
          (delete-file-recursively "test/highlight")
-         #$(tree-sitter-delete-generated-files grammar-directories))))))
+         #$(tree-sitter-delete-generated-files grammar-directories)))))
 
 (define-public tree-sitter-firrtl
   (let ((version "0.8.0")
