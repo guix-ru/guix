@@ -1655,8 +1655,8 @@ which will be used as a snippet in origin."
 (define-public tree-sitter-racket
   (tree-sitter-grammar
    "racket" "Racket"
-   "1x9x6pn7l578xlm1cmg5w0cy2zk34qywsn0jzf1j8phwf7k66bxg"
-   "0.23.0-1"
+   "01p8iwb00yks4lxnhyvrxnddpdd8m591gngqcjnq7hfn5334qaa1"
+   "0.25.0"
    #:repository-url "https://github.com/6cdh/tree-sitter-racket"))
 
 (define-public tree-sitter-readline
