@@ -1680,11 +1680,11 @@ which will be used as a snippet in origin."
 
 (define-public tree-sitter-rego
   (let ((version "1.0.0")
-        (commit "20b5a5958c837bc9f74b231022a68a594a313f6d")
-        (revision "0"))
+        (commit "da2a1f63cd877efb05d56de61fe516e90012b9a7")
+        (revision "1"))
     (tree-sitter-grammar
      "rego" "Rego"
-     "0cmja3gd5nbmi251qc14hh1cbfd7i0mydx74qxs30qvix6q5a2az"
+     "1yrgy4xy33vz53p6yzir2m02vq9r668nnnw4rm017s7scg36r1hl"
      (git-version version revision commit)
      #:commit commit
      #:repository-url
