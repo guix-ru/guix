@@ -611,15 +611,9 @@ which will be used as a snippet in origin."
 (define-public tree-sitter-devicetree
   (tree-sitter-grammar
    "devicetree" "Devicetree"
-   "13rm15p9mrdklys0d720xy386pnvirxxjswg0wi1m87hs8i49qns"
-   "0.11.1"
-   #:repository-url "https://github.com/joelspadin/tree-sitter-devicetree"
-   #:get-cleanup-snippet
-   (lambda (grammar-directories)
-     #~(begin
-         (for-each delete-file '("parser.exp" "parser.lib"))
-         #$(tree-sitter-delete-generated-files grammar-directories)))
-   #:license license:expat))
+   "0ghqmakv1y2y16xp8x95drqnqgrjqd6i7izbl7h1xs566kispjc8"
+   "0.15.0"
+   #:repository-url "https://github.com/joelspadin/tree-sitter-devicetree"))
 
 (define-public tree-sitter-dockerfile
   (tree-sitter-grammar
