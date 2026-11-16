@@ -1730,8 +1730,8 @@ which will be used as a snippet in origin."
 (define-public tree-sitter-rust
   (tree-sitter-grammar
    "rust" "Rust"
-   "0x7xqxspdfnbgn9nvrsl2rsnrjbs01i5hy8k8p5wwk2j358hjyyb"
-   "0.24.0"))
+   "1ihdch4c6fxiywrpyc5qa1x5xf41s6g08x0cbc1k8p1il83svkif"
+   "0.24.2"))
 
 (define-public tree-sitter-scala
   (tree-sitter-grammar
