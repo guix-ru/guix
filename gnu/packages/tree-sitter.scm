@@ -1105,8 +1105,8 @@ which will be used as a snippet in origin."
 (define-public tree-sitter-julia
   (tree-sitter-grammar
    "julia" "Julia"
-   "0xi04a48ly438gar25bkkvvr8by4dd013cnafbjdysqjfs04q2wg"
-   "0.23.1"))
+   "0758dgqc9wi47z4n6yg4vqb9gz11r36b6g25knfn8ngg5rps6k96"
+   "0.25.0"))
 
 (define-public tree-sitter-just
   (tree-sitter-grammar
