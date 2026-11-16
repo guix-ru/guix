@@ -1528,8 +1528,8 @@ which will be used as a snippet in origin."
 (define-public tree-sitter-prisma
   (tree-sitter-grammar
    "prisma" "Prisma"
-   "144l2w7ky5imd7yvp1n6lgbyy5kq6kx4c2ja43yk15k3258pf52v"
-   "1.5.1"
+   "1113l2q1khkrblp92z3fgkc0h1mzfm6s69qgjkaq7sikdm84fksl"
+   "1.6.0"
    #:repository-url "https://github.com/victorhqc/tree-sitter-prisma"
    #:license license:expat))
 
