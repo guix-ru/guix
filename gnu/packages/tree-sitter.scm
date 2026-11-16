@@ -2140,11 +2140,10 @@ files.")))
 (define-public tree-sitter-vimdoc
   (tree-sitter-grammar "vimdoc"
    "Vimdoc"
-   "18f1dr3j79axg6yqrvm0fc2w4cil403al9xifc4h4vkkp6hg6y9b"
-   "4.1.0"
+   "1p5yljaqbrdj27csznrqyxh7cfclqvxwwa9fxpb19f262r3gf4dd"
+   "4.3.0"
    #:repository-url
-   "https://github.com/neovim/tree-sitter-vimdoc"
-   #:license license:expat))
+   "https://github.com/neovim/tree-sitter-vimdoc"))
 
 (define-public tree-sitter-vue
   (let ((commit "22bdfa6c9fc0f5ffa44c6e938ec46869ac8a99ff")
