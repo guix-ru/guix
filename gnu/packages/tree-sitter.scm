@@ -1130,8 +1130,8 @@ which will be used as a snippet in origin."
 (define-public tree-sitter-kdl
   (tree-sitter-grammar
    "kdl" "KDL"
-   "1015x24ffrvzb0m0wbqdzmaqavpnjw0gvcagxi9b6vj3n1ynm0ps"
-   "1.1.0"
+   "0iawd5lprbfgp56wlgs6s6yr71bvrp9iikkcg6bmcd0gfin5mp9s"
+   "2.0.0"
    #:repository-url "https://github.com/tree-sitter-grammars/tree-sitter-kdl"))
 
 (define-public tree-sitter-kotlin
