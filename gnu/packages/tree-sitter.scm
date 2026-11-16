@@ -1825,14 +1825,11 @@ which will be used as a snippet in origin."
      "https://github.com/GordianDziwis/tree-sitter-sparql")))
 
 (define-public tree-sitter-sql
-  (let ((commit "7b51ecda191d36b92f5a90a8d1bc3faef1c7b8b8")
-        (revision "0"))
-    (tree-sitter-grammar
-     "sql" "SQL"
-     "1lvm4x24ac9r4fy4ghpypyz1q771bafwkjvn0ma5zh82900q7xvr"
-     (git-version "0.3.11" revision commit)
-     #:commit commit
-     #:repository-url "https://github.com/DerekStride/tree-sitter-sql")))
+  (tree-sitter-grammar
+   "sql" "SQL"
+   "03s26d342mhyjsfhmis96i1bjhnidqgs1176a05di3k3bhb668wi"
+   "0.3.13"
+   #:repository-url "https://github.com/DerekStride/tree-sitter-sql"))
 
 (define-public tree-sitter-squirrel
   (let ((commit "072c969749e66f000dba35a33c387650e203e96e")
