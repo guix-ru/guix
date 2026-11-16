@@ -1732,8 +1732,8 @@ which will be used as a snippet in origin."
 (define-public tree-sitter-scheme
   (tree-sitter-grammar
    "scheme" "Scheme (R5RS, R6RS, R7RS)"
-   "108ln1j2fcsrphy6jp9bq3qravp42w4hqb4cvpzx6a3dslkpv116"
-   "0.24.7-1"
+   "0b40x2zzh39cf9ln04snvvpg8aaqp069cpq3yqmapphpfdwx127n"
+   "0.25.0"
    #:repository-url "https://github.com/6cdh/tree-sitter-scheme"))
 
 (define-public tree-sitter-scss
