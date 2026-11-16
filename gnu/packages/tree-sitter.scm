@@ -551,13 +551,16 @@ which will be used as a snippet in origin."
    "0.23.2"))
 
 (define-public tree-sitter-csv
-  (tree-sitter-grammar
-   "csv" "CSV"
-   "0a1giyifli78chnshzzw4q6y7gqlfkg6mlmvb7kzbw9ss9hlx2rb"
-   "1.2.0"
-   #:repository-url
-   "https://github.com/tree-sitter-grammars/tree-sitter-csv"
-   #:grammar-directories '("csv" "psv" "tsv")))
+  (let ((commit "f6bf6e35eb0b95fbadea4bb39cb9709507fcb181")
+        (revision "0"))
+    (tree-sitter-grammar
+     "csv" "CSV"
+     "0ynzq40f3421xfcf483b1jshzcrfnb5p9mx22q5zbgqs7s8v8rgn"
+     (git-version "1.2.0" revision commit)
+     #:repository-url
+     "https://github.com/tree-sitter-grammars/tree-sitter-csv"
+     #:commit commit
+     #:grammar-directories '("csv" "psv" "tsv"))))
 
 (define-public tree-sitter-cuda
   (tree-sitter-grammar
