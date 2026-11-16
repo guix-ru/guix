@@ -664,17 +664,10 @@ which will be used as a snippet in origin."
 (define-public tree-sitter-elixir
   (tree-sitter-grammar
    "elixir" "Elixir"
-   "12i0z8afdzcznn5dzrssr7b7jx4h7wss4xvbh3nz12j6makc7kzl"
-   "0.3.4"
+   "095k4zmpgnmszm8ljxpy93q0gyxks4c6b2vawiw5hw39iyvzx7qb"
+   "0.3.5"
    #:article "an"
    #:repository-url "https://github.com/elixir-lang/tree-sitter-elixir"
-   #:get-cleanup-snippet
-   (lambda (grammar-directories)
-     #~(begin
-         ;; FIXME: Failure - row: 18, column: 4, expected highlight
-         ;; 'comment.doc', actual highlights: none.
-         (delete-file "test/highlight/module.ex")
-         #$(tree-sitter-delete-generated-files grammar-directories)))
    #:license (list license:asl2.0 license:expat)))
 
 (define-public tree-sitter-elm
