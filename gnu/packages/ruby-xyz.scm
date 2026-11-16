@@ -4572,6 +4572,39 @@ hash keys and look-ups, and a pseudo-object interface.")
     (home-page "https://gitlab.com/oauth-xx/snaky_hash")
     (license license:expat)))
 
+(define-public ruby-uri
+  (package
+    (name "ruby-uri")
+    (version "1.1.4")
+    (source
+     (origin
+       (method git-fetch) ;for tests
+       (uri (git-reference
+             (url "https://github.com/ruby/uri")
+             (commit (string-append "v" version))))
+       (file-name (git-file-name name version))
+       (sha256
+        (base32 "0m77n8kxhbayf1151z56kl1p6jpzpivyi7bfj2fd285iv3r5fmrq"))))
+    (build-system ruby-build-system)
+    (arguments
+     (list
+      #:phases
+      #~(modify-phases %standard-phases
+          (add-before 'check 'skip-failing-tests
+            (lambda _
+              (substitute* "test/uri/test_common.rb"
+                ;; Incompatible Ractor usage.
+                (("def test_ractor" def)
+                 (string-append def ";omit"))))))))
+    (native-inputs (list ruby-test-unit ruby-test-unit-ruby-core))
+    (synopsis "Uniform Resource Identifiers module for Ruby")
+    (description
+     "This package is a module providing classes to handle @acronym{URI,
+Uniform Resource Identifiers}.  This gem is included in the standard
+library.")
+    (home-page "https://github.com/ruby/uri")
+    (license (list license:ruby license:bsd-2))))
+
 (define-public ruby-useragent
   (package
     (name "ruby-useragent")
