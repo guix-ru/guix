@@ -970,13 +970,8 @@ which will be used as a snippet in origin."
 (define-public tree-sitter-haskell
   (tree-sitter-grammar
    "haskell" "Haskell"
-   "08qzkvyc830k56j5lglfzmlp03ygixf9vlrpazbndqvqk20n56xa"
-   "0.15.0"
-   #:get-cleanup-snippet
-   (lambda (grammar-directories)
-     #~(begin
-         (delete-file "test/highlight/Basic.hs") ;FIXME: Language not found.
-         #$(tree-sitter-delete-generated-files grammar-directories)))))
+   "0d36z4jv0smrznzbj1jnr4nn47vl67nm6xnl8ap423b8l00q10j7"
+   "0.24.1"))
 
 (define-public tree-sitter-haxe
   (let ((commit "a55f3e2cf1e4449200fd089a80d3af642bcf5f94")
