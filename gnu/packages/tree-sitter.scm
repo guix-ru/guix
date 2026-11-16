@@ -773,14 +773,12 @@ which will be used as a snippet in origin."
      "https://github.com/tree-sitter-grammars/tree-sitter-func")))
 
 (define-public tree-sitter-gdscript
-  (let ((version "6.0.0")
-        ;; Can't use the tag above directly; the build at that tag is
-        ;; non‑deterministic, so pin to a later commit.
-        (commit "839cd921c8aa8b79c9afe2eb71a6a7bfa809e995")
-        (revision "0"))
+  (let ((version "6.1.0")
+        (commit "872e2e96905892c954da4101c74b884d0155f4d8")
+        (revision "1"))
     (tree-sitter-grammar
      "gdscript" "GDScript"
-     "00icy0dpdmhz2lfa35npvj26y0m37f0l73asxn7f2prmpm2jsm8c"
+     "0pkba18wykxdd7kzam3zflk042hs0f7s6r593yrb4jm7y34h7f8c"
      (git-version version revision commit)
      #:repository-url
      "https://github.com/PrestonKnopp/tree-sitter-gdscript"
