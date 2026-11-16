@@ -1613,7 +1613,7 @@ blacklisted.certs.pem"
              ;; 'openjdk-15-xcursor-no-dynamic.patch' doesn't apply anymore;
              ;; the fix should be pursued in libx11 (see:
              ;; https://issues.guix.gnu.org/54654)
-             (patches '())))))
+             (patches (search-patches "openjdk-21-fix-uabs-name-collision.patch"))))))
 
 (define-public openjdk24
   (make-openjdk
