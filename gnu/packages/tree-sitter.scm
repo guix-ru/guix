@@ -2180,21 +2180,14 @@ files.")))
      #:license license:asl2.0)))
 
 (define-public tree-sitter-wgsl
-  (let ((commit "809fe422b879021afb65a1899093fa87bc6e02df")
-        (revision "0"))
+  (let ((commit "52e3c620a9c316cc8c1d504dd1908eb8cebe255b")
+        (revision "1"))
     (tree-sitter-grammar
      "wgsl" "WebGPU Shading Language (WGSL)"
-     "05a7yas33y4jfj1ac1n49xll0kmpsic4y5hffqavhm2zffpwmqbc"
+     "0yr9zk0zfgq2n9lyg12w9lfdzmjzfc9g28gspcphvw8ybdvham1a"
      (git-version "0.0.9" revision commit)
      #:commit commit
      #:repository-url "https://github.com/gpuweb/tree-sitter-wgsl"
-     #:get-cleanup-snippet
-     (lambda (grammar-directories)
-       #~(begin
-           (use-modules (guix build utils))
-           ;; FIXME: Invalid node type const_assert_statement.
-           (delete-file "queries/highlights.scm")
-           #$(tree-sitter-delete-generated-files grammar-directories)))
      #:license license:w3c)))
 
 (define-public tree-sitter-xcompose
