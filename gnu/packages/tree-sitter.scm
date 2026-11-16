@@ -2137,11 +2137,11 @@ files.")))
    "https://github.com/neovim/tree-sitter-vimdoc"))
 
 (define-public tree-sitter-vue
-  (let ((commit "22bdfa6c9fc0f5ffa44c6e938ec46869ac8a99ff")
-        (revision "0"))
+  (let ((commit "ce8011a414fdf8091f4e4071752efc376f4afb08")
+        (revision "1"))
     (tree-sitter-grammar
      "vue" "Vue.js"
-     "1mi18x54g8rxz98jrpzh2gi7ii93sq743aws9i7qc139jas98y9f"
+     "0ns0d2pgr34i9hjxdb9ayxlgk7697j1l1vqy4vlrf2li3c6k4am4"
      (git-version "0.1.0" revision commit)
      #:commit commit
      #:repository-url
