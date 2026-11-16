@@ -636,11 +636,11 @@ which will be used as a snippet in origin."
 
 (define-public tree-sitter-doxygen
   (let ((version "1.1.0")
-        (commit "1e28054cb5be80d5febac082706225e42eff14e6")
-        (revision "0"))
+        (commit "6069b1815b139080d6c562b5ff9ae2296cbc6602")
+        (revision "1"))
     (tree-sitter-grammar
      "doxygen" "Doxygen"
-     "11xflk40xp7x7f4h9knhy997k79psrw3ik9m0xkc2vzqi57l9by2"
+     "1zrp6s1h02nnzpvn4h1imphvpzxxsi2krlaabb070n9li7kn2z4w"
      (git-version version revision commit)
      #:commit commit
      #:repository-url
