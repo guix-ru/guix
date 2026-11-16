@@ -649,9 +649,9 @@ which will be used as a snippet in origin."
 (define-public tree-sitter-elisp
   (tree-sitter-grammar
    "elisp" "Emacs Lisp"
-   "0xymhprxa7kamc9cvlprg8s2rm61qcvbfazggny9kw45yj8rqvak"
-   "1.5.0"
-   #:commit "1.5.0"
+   "1np39hazy6dlxi5jaj50060h8vyrrq8w5mpql4pw556fck8vyx2l"
+   "1.7.2"
+   #:commit "1.7.2"
    #:repository-url "https://github.com/Wilfred/tree-sitter-elisp"
    #:get-cleanup-snippet
    (lambda (grammar-directories)
