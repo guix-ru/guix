@@ -1145,8 +1145,8 @@ which will be used as a snippet in origin."
 (define-public tree-sitter-latex
   (tree-sitter-grammar
    "latex" "LaTeX"
-   "18dyda7299imb6i2jnjpr7z2jdrjn804c3958nkkpxzzfhbq39h7"
-   "0.4.0"
+   "0sxxydq0lmfybvwfkzkvy5mp8hyqmadpl6pqxwqb5h6s44wnkgcx"
+   "0.6.0"
    #:repository-url "https://github.com/latex-lsp/tree-sitter-latex"))
 
 (define-public tree-sitter-linkerscript
