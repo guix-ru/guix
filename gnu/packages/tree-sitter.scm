@@ -565,8 +565,8 @@ which will be used as a snippet in origin."
 (define-public tree-sitter-cuda
   (tree-sitter-grammar
    "cuda" "Cuda"
-   "116fa26bjh6a88kdshqq5hp6fq4ik95dpaiidw8rn90xxwwl0zxi"
-   "0.21.1"
+   "004wng426p1dpymbmnwkisza0n9nzyjsadhixg4fy4jz3rksnsmk"
+   "0.21.2"
    #:repository-url
    "https://github.com/tree-sitter-grammars/tree-sitter-cuda"
    #:inputs (list tree-sitter-c
