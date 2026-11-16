@@ -285,6 +285,37 @@ scripts from simple YAML configuration.")
     (home-page "https://docopt.org/")
     (license license:expat)))
 
+(define-public ruby-drb
+  (package
+    (name "ruby-drb")
+    (version "2.3.2")
+    (source
+     (origin
+       (method git-fetch) ;for tests
+       (uri (git-reference
+             (url "https://github.com/ruby/drb")
+             (commit (string-append "v" version))))
+       (file-name (git-file-name name version))
+       (sha256
+        (base32 "0x9vs8xh77nkssd54wsh59r5llp0gbww5jx306sriyp8v8icj3sp"))))
+    (build-system ruby-build-system)
+    (arguments
+     (list
+      #:phases
+      #~(modify-phases %standard-phases
+          ;; This avoids loading Ruby's bundled older dRuby gem.
+          (add-before 'check 'prepend-library-path
+            (lambda _
+              (setenv "RUBYLIB" "lib"))))))
+    (native-inputs (list ruby-test-unit ruby-test-unit-ruby-core))
+    (synopsis "Distributed object system for Ruby")
+    (description "The dRuby is a distributed object system for Ruby.  It allows an
+object in one Ruby process to invoke methods on an object in another
+Ruby process on the same or a different machine.  This gem is included
+in the standard library.")
+    (home-page "https://github.com/ruby/drb")
+    (license (list license:ruby license:bsd-2))))
+
 (define-public ruby-erb
   (package
     (name "ruby-erb")
