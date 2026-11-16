@@ -1630,6 +1630,9 @@ blacklisted.certs.pem"
   (make-openjdk
    openjdk24 "25.0.2"
    "03aa34lscr3qbdl6qz3gqyp0nzkqfj02362mzmpkiq3y2g5xdnrj"
+   (source (origin
+             (inherit (package-source base))
+             (patches '())))
    (arguments
     (substitute-keyword-arguments arguments
       ((#:configure-flags flags #~(list))
