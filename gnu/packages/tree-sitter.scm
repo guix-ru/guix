@@ -1726,8 +1726,8 @@ which will be used as a snippet in origin."
 (define-public tree-sitter-scala
   (tree-sitter-grammar
    "scala" "Scala"
-   "02awiraj5mmgyi31yzxyxarkkl41qksm3lm41pq9c6bmyqpir2y6"
-   "0.23.4"))
+   "0d9bh4gichs60z94j15dhl99ar4lfbawngvh68yrqndbshchjajk"
+   "0.26.13"))
 
 (define-public tree-sitter-scheme
   (tree-sitter-grammar
