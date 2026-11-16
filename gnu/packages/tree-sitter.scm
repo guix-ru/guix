@@ -470,12 +470,15 @@ which will be used as a snippet in origin."
      #:commit commit)))
 
 (define-public tree-sitter-clarity
-  (tree-sitter-grammar
-   "clarity" "Clarity"
-   "14qprf98199rnlr6hrjmzvn6d3ch9z8yxgjxva6m6gk9hcyyfy84"
-   "0.0.5"
-   #:repository-url
-   "https://github.com/xlittlerag/tree-sitter-clarity"))
+  (let ((commit "f3b7520fa336e877fc7bb180902e325d465da052")
+        (revision "0"))
+    (tree-sitter-grammar
+     "clarity" "Clarity"
+     "1jm2gzrqbbsys4n4ka6vlchcsdlaki3rddjkv5a0plh2ak4mdshb"
+     (git-version "0.0.5" revision commit)
+     #:repository-url
+     "https://github.com/xlittlerag/tree-sitter-clarity"
+     #:commit commit)))
 
 (define-public tree-sitter-clisp
   (tree-sitter-grammar
