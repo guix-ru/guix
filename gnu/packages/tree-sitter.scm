@@ -2224,8 +2224,8 @@ files.")))
 (define-public tree-sitter-yaml
   (tree-sitter-grammar
    "yaml" "YAML"
-   "0z5fz9hiafzapi0ijhyz8np6rksq6c1pb16xv1vhnlfh75rg6zyv"
-   "0.7.0"
+   "03jxl8ibqxhkjjba1bdbz2avdlhb1c5v5kb4hys6yb8ry0wr6zh5"
+   "0.7.2"
    #:repository-url "https://github.com/tree-sitter-grammars/tree-sitter-yaml"))
 
 (define-public tree-sitter-yuck
