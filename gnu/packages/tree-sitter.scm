@@ -671,22 +671,19 @@ which will be used as a snippet in origin."
    #:license (list license:asl2.0 license:expat)))
 
 (define-public tree-sitter-elm
-  (let ((commit "3b373a3ccb48f31aa4b7ddc9092e2f5e24ab7aed")
-        (revision "0"))
-    (tree-sitter-grammar
-     "elm" "Elm"
-     "1cfkqi1vgxg7bkdda1vy9wqz6ap61fwjcdv9qzkcfzxaqr5z8dbw"
-     (git-version "5.7.0" revision commit)
-     #:article "an"
-     #:repository-url "https://github.com/elm-tooling/tree-sitter-elm"
-     #:commit commit
-     #:get-cleanup-snippet
-     (lambda (grammar-directories)
-       #~(begin
-           (for-each
-            delete-file
-            '("docs/js/tree-sitter-elm.wasm" "docs/js/tree-sitter.wasm"))
-           #$(tree-sitter-delete-generated-files grammar-directories))))))
+  (tree-sitter-grammar
+   "elm" "Elm"
+   "018mb5n6gqaq3b8l38ifaz4cm8546r76y51zlxzdfnb0730yjmqw"
+   "5.9.4"
+   #:article "an"
+   #:repository-url "https://github.com/elm-tooling/tree-sitter-elm"
+   #:get-cleanup-snippet
+   (lambda (grammar-directories)
+     #~(begin
+         (for-each
+          delete-file
+          '("docs/js/tree-sitter-elm.wasm" "docs/js/tree-sitter.wasm"))
+         #$(tree-sitter-delete-generated-files grammar-directories)))))
 
 (define-public tree-sitter-embedded-template
   (tree-sitter-grammar
