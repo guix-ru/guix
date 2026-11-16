@@ -922,11 +922,11 @@ which will be used as a snippet in origin."
 
 (define-public tree-sitter-groovy
   (let ((version "0.0.1")
-        (commit "86911590a8e46d71301c66468e5620d9faa5b6af")
-        (revision "0"))
+        (commit "2a6ddd558b6aa39c5b77d8db9fe9baf817486b2c")
+        (revision "1"))
     (tree-sitter-grammar
      "groovy" "Groovy"
-     "0vbsg5xkdja6xyp8nm7g9fs4ndaq3qz6lq8vk9c7l2znw6bb17gb"
+     "1pfm3ba8zfybwyinvwr5n0mfngbn4lfc6ypxkdvbbsxlnvq8c8al"
      (git-version version revision commit)
      #:commit commit
      #:repository-url
