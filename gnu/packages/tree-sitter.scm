@@ -723,9 +723,9 @@ which will be used as a snippet in origin."
 (define-public tree-sitter-fish
   (tree-sitter-grammar
    "fish" "Fish"
-   "1l8qmmligfcpf4amqghdv9c4nvs5wbhiifhl7016l7793rfzl235"
-   "3.6.0"
-   #:commit "3.6.0"
+   "1ycd7vb6r6j87hkqd5ky73rcava8jascrv3nwlkipmfnsqqqd9wz"
+   "3.7.0"
+   #:commit "3.7.0"
    #:repository-url
    "https://github.com/ram02z/tree-sitter-fish"
    #:get-cleanup-snippet
