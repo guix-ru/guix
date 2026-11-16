@@ -1279,10 +1279,9 @@ which will be used as a snippet in origin."
 (define-public tree-sitter-matlab
   (tree-sitter-grammar
    "matlab" "Matlab"
-   "1kcg16aa9swk4a73klp72rib15ljz7zjlr97rr134laym4x0fnvl"
-   "1.0.4"
-   #:repository-url "https://github.com/acristoffers/tree-sitter-matlab"
-   #:license license:expat))
+   "0r32jnbybzhc9b11faa3kw6bymsqmn75rz30l0q4yvbdpxa6c1ky"
+   "1.3.3"
+   #:repository-url "https://github.com/acristoffers/tree-sitter-matlab"))
 
 (define-public tree-sitter-mermaid
   (let ((version "0.0.2") ; In package.json, but untagged
