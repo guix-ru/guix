@@ -1576,7 +1576,8 @@ blacklisted.certs.pem"
    (source (origin
              (inherit (package-source base))
              (patches (search-patches "openjdk-15-xcursor-no-dynamic.patch"
-                                      "openjdk-21-fix-rpath.patch"))))
+                                      "openjdk-21-fix-rpath.patch"
+                                      "openjdk-21-fix-uabs-name-collision.patch"))))
    (arguments
     (substitute-keyword-arguments arguments
       ((#:phases phases)
