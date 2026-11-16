@@ -1067,6 +1067,17 @@ which will be used as a snippet in origin."
 (define-public tree-sitter-javascript
   (tree-sitter-grammar
    "javascript" "JavaScript(JSX)"
+   "1qdjpfxw9z1icx3jc3k006yj76lcqydkvbk4ji3wk4xy854zz66q"
+   "0.25.0"))
+
+;; The TypeScript and QML grammars extend the JavaScript grammar but do not
+;; support version 0.25 yet: tree-sitter-typescript fails to generate its
+;; parser, and tree-sitter-qml and tree-sitter-qmljs fail their tests.
+;; Remove this variant once they do. See
+;; <https://github.com/tree-sitter/tree-sitter-typescript/pull/357>.
+(define-public tree-sitter-javascript-0.23
+  (tree-sitter-grammar
+   "javascript" "JavaScript(JSX)"
    "03v1gpr5lnifrk4lns690fviid8p02wn7hfdwp3ynp7lh1cid63a"
    "0.23.1"))
 
@@ -1589,7 +1600,7 @@ which will be used as a snippet in origin."
      (git-version version revision commit)
      #:repository-url "https://github.com/yuja/tree-sitter-qmljs"
      #:commit commit
-     #:inputs (delay (list tree-sitter-javascript tree-sitter-typescript))
+     #:inputs (delay (list tree-sitter-javascript-0.23 tree-sitter-typescript))
      #:license license:expat)))
 
 (define-public tree-sitter-qmldir
@@ -1611,7 +1622,7 @@ which will be used as a snippet in origin."
    "0.2.0"
    #:commit "0.2.0"
    #:repository-url "https://github.com/yuja/tree-sitter-qmljs"
-   #:inputs (delay (list tree-sitter-javascript
+   #:inputs (delay (list tree-sitter-javascript-0.23
                          tree-sitter-typescript))))
 
 (define-public tree-sitter-query
@@ -2003,7 +2014,7 @@ files.")))
    "typescript" "TypeScript and TSX"
    "0rlhhqp9dv6y0iljb4bf90d89f07zkfnsrxjb6rvw985ibwpjkh9"
    "0.23.2"
-   #:inputs (list tree-sitter-javascript)
+   #:inputs (list tree-sitter-javascript-0.23)
    #:grammar-directories '("typescript" "tsx")))
 
 (define-public tree-sitter-typst
