@@ -1,0 +1,85 @@
+Fix highlight tests that fail with tree-sitter 0.26.11.
+
+Taken from upstream commit f4a01eb75d8c43e1d31456a503eec914ad4956f6.
+
+Upstream status: merged after v0.6.0
+
+From f4a01eb75d8c43e1d31456a503eec914ad4956f6 Mon Sep 17 00:00:00 2001
+From: Peter Hill <peter.hill@york.ac.uk>
+Date: Fri, 23 Oct 2026 12:14:04 +0100
+Subject: [PATCH] Fix highlighter tests for tree-sitter 0.27
+
+Not sure why these were passing with tree-sitter 0.26!
+---
+ queries/highlights.scm        | 7 +++++--
+ test/highlight/blocks.f90     | 2 +-
+ test/highlight/constructs.f90 | 4 ++--
+ 3 files changed, 8 insertions(+), 5 deletions(-)
+
+diff --git a/queries/highlights.scm b/queries/highlights.scm
+index 67f6331..adcaf36 100644
+--- a/queries/highlights.scm
++++ b/queries/highlights.scm
+@@ -95,13 +95,13 @@
+ (do_statement "do" @keyword)
+ (while_statement "while" @keyword)
+ (if_statement ["if" "then"] @keyword)
+-(elseif_clause ["else" "if" "elseif"] @keyword)
++(elseif_clause ["else" "if" "elseif" "then"] @keyword)
+ (else_clause "else" @keyword)
+ (open_statement "open" @keyword)
+ (write_statement "write" @keyword)
+ (private_statement "private" @keyword)
+ (public_statement "public" @keyword)
+-
++(data_statement "data" @keyword)
+ 
+ (select_case_statement "select" @keyword "case" @keyword)
+ (select_type_statement "select" @keyword "type" @keyword)
+@@ -203,5 +203,8 @@
+ (keyword_argument
+   name: (identifier) @keyword)
+ 
++(keyword_statement
++  (identifier) @attribute)
++
+ (derived_type_member_expression
+   (type_member) @property)
+diff --git a/test/highlight/blocks.f90 b/test/highlight/blocks.f90
+index 70c0ae7..c4cf25e 100644
+--- a/test/highlight/blocks.f90
++++ b/test/highlight/blocks.f90
+@@ -10,7 +10,7 @@ program block_demo
+   !       ^ variable
+   print *, y
+   ! <- keyword
+-  !        ^ !variable
++  !        ^ variable
+   block
+     ! <- keyword
+     real :: x = 3.142
+diff --git a/test/highlight/constructs.f90 b/test/highlight/constructs.f90
+index d6d603a..e99812c 100644
+--- a/test/highlight/constructs.f90
++++ b/test/highlight/constructs.f90
+@@ -11,7 +11,7 @@ PROGRAM TEST
+   !     ^ operator
+   !        ^ punctuation.bracket
+   !          ^ variable
+-  !               ^ number
++  !              ^ number
+ 
+   if(x > 1 .and. 2 <= x) x = 4
+   ! <- keyword
+@@ -30,7 +30,7 @@ PROGRAM TEST
+     ! <- keyword
+     !  ^ keyword
+     !                ^ operator
+-    !                               ^ keyword
++    !                             ^ keyword
+     x = 2
+   elseif (arg(1:1) /= "x") then
+     ! <- keyword
+-- 
+2.55.0
+

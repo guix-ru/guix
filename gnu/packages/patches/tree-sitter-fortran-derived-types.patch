@@ -1,0 +1,361 @@
+Fix highlight tests that fail with tree-sitter 0.26.11.  This commit
+fixes the test 'types.f90'.
+
+Taken from upstream commit a0f9352008eaf7c6f9f2f375d697a58c4d93ec24,
+with changes to the generated files (src/parser.c, src/grammar.json,
+and src/node-types.json) removed, as they do not apply to v0.6.0 and
+Guix regenerates them from grammar.js anyway.
+
+Upstream status: merged after v0.6.0
+
+From a0f9352008eaf7c6f9f2f375d697a58c4d93ec24 Mon Sep 17 00:00:00 2001
+From: Peter Hill <peter.hill@york.ac.uk>
+Date: Thu, 10 Sep 2026 17:37:54 +0100
+Subject: [PATCH] Fix use of derived types in array literals and other places
+
+Previously, we accepted:
+
+```f90
+[type(identifier)::]
+```
+
+but this is invalid. Instead, should be:
+
+```f90
+[identifier::]
+```
+
+Type names now appear much more consistently as either:
+
+- `(intrinsic_type)`, or
+- `(derived_type (type_name))`
+
+Closes #179
+---
+ grammar.js                  | 58 ++++++++++++++-----------
+ queries/highlights.scm      |  3 ++
+ test/corpus/expressions.txt | 15 +++++++
+ test/corpus/statements.txt  | 85 +++++++++++++++++++++++++++++++++++--
+ 4 files changed, 134 insertions(+), 27 deletions(-)
+
+diff --git a/grammar.js b/grammar.js
+index bc94ad0..348838a 100644
+--- a/grammar.js
++++ b/grammar.js
+@@ -83,6 +83,7 @@ module.exports = grammar({
+ 
+   conflicts: $ => [
+     [$._expression, $.complex_literal],
++    [$._expression, $._type_name],
+     [$._argument_list, $.parenthesized_expression],
+     [$.case_statement],
+     [$.data_set, $._expression],
+@@ -478,8 +479,7 @@ module.exports = grammar({
+       prec.right(1, choice(
+         $.procedure_attributes,
+         $.procedure_qualifier,
+-        field('type', $.intrinsic_type),
+-        field('type', $.derived_type)
++        field('type', $._decl_type_spec),
+       ))),
+ 
+     procedure_attributes: $ => prec(1, seq(
+@@ -621,10 +621,7 @@ module.exports = grammar({
+       caseInsensitive('implicit'),
+       choice(
+         commaSep1(seq(
+-          choice(
+-            $.intrinsic_type,
+-            $.derived_type
+-          ),
++          $._decl_type_spec,
+           '(',
+           commaSep1($.implicit_range),
+           ')'
+@@ -776,8 +773,6 @@ module.exports = grammar({
+ 
+     end_type_statement: $ => blockStructureEnding1($, 'type', $._name),
+ 
+-    _type_name: $ => alias($.identifier, $.type_name),
+-
+     derived_type_procedures: $ => seq(
+       $.contains_statement,
+       repeat(choice(
+@@ -867,8 +862,7 @@ module.exports = grammar({
+ 
+     variable_declaration: $ => seq(
+       field('type', choice(
+-        $.intrinsic_type,
+-        $.derived_type,
++        $._decl_type_spec,
+         alias($.procedure_declaration, $.procedure),
+         $.declared_type,
+       )),
+@@ -893,8 +887,7 @@ module.exports = grammar({
+         optional(
+           choice(
+             alias($.identifier, $.procedure_interface),
+-            $.intrinsic_type,
+-            $.derived_type,
++            $._decl_type_spec,
+           )
+         ),
+         ')'
+@@ -979,12 +972,31 @@ module.exports = grammar({
+       optional(field('kind', $.kind)),
+     ),
+ 
++    _type_name: $ => alias($.identifier, $.type_name),
++
++    // These next few nodes are very similar, the difference is whether or not
++    // derived types require the `type(..)` keyword or not. There are a couple
++    // of contexts where it's not used, because Fortran.
++
++    _derived_type: $ => seq(
++      field('name', $._type_name),
++      optional(field('kind', $.kind))
++    ),
++
++    // Derived type doesn't use `type(..)`
++    _non_decl_type_spec: $ => choice(
++      $.intrinsic_type,
++      alias($._derived_type, $.derived_type),
++    ),
++
+     derived_type: $ => seq(
+       choice(caseInsensitive('type'), caseInsensitive('class')),
+       '(',
+       // Strictly, only `class` can be unlimited polymorphic
+       choice(
+         seq(
++          // We don't use one of the type-spec nodes here so that we get the
++          // `kind` node as a _sibling_ rather than a child
+           field('name', choice(
+             prec.dynamic(1, alias($._intrinsic_type, $.intrinsic_type)),
+             $._type_name,
+@@ -996,6 +1008,12 @@ module.exports = grammar({
+       ')'
+     ),
+ 
++    // Derive type requires `type(..)`
++    _decl_type_spec: $ => choice(
++      $.intrinsic_type,
++      $.derived_type,
++    ),
++
+     declared_type: $ => seq(
+       choice(
+         caseInsensitive('typeof'),
+@@ -1630,7 +1648,7 @@ module.exports = grammar({
+             whiteSpacedKeyword('class', 'is')
+           ),
+           choice(
+-            seq('(', field('type', choice($.intrinsic_type, $.identifier)), ')'),
++            seq('(', field('type', $._non_decl_type_spec), ')'),
+           ),
+         ),
+         seq(
+@@ -1883,13 +1901,7 @@ module.exports = grammar({
+     allocate_statement: $ => seq(
+       caseInsensitive('allocate'),
+       '(',
+-      optional(field('type', seq(
+-        choice(
+-          $.intrinsic_type,
+-          $.identifier,
+-        ),
+-        '::'
+-      ))),
++      optional(field('type', seq($._non_decl_type_spec, '::'))),
+       commaSep1(field('allocation', choice(
+         $.identifier,
+         $.derived_type_member_expression,
+@@ -2150,12 +2162,10 @@ module.exports = grammar({
+ 
+     _array_constructor_f2003: $ => seq('[', $._ac_value_list, ']'),
+ 
+-    _type_spec: $ => seq(choice($.intrinsic_type, $.derived_type), '::'),
+-
+     _ac_value_list: $ => choice(
+-      field('type', $._type_spec),
++      seq(field('type', $._non_decl_type_spec), '::'),
+       seq(
+-        optional(field('type', $._type_spec)),
++        optional(seq(field('type', $._non_decl_type_spec), '::')),
+         commaSep1($._expression)
+       )
+     ),
+diff --git a/queries/highlights.scm b/queries/highlights.scm
+index a56775c..67f6331 100644
+--- a/queries/highlights.scm
++++ b/queries/highlights.scm
+@@ -194,6 +194,9 @@
+ (end_module_procedure_statement
+   (name) @function)
+ 
++(end_type_statement
++  (name) @type)
++
+ (subroutine_call
+   (identifier) @function)
+ 
+diff --git a/test/corpus/expressions.txt b/test/corpus/expressions.txt
+index de59dac..aa8249a 100644
+--- a/test/corpus/expressions.txt
++++ b/test/corpus/expressions.txt
+@@ -953,9 +953,11 @@ Array Constructors
+ 
+ program array_constructors
+   implicit none
++  type foo; end type foo
+   integer :: i
+   integer, dimension(3) :: array1 = (/ (i, i=1, 3) /), array2 = [(j, integer(kind=8)::j=1,64)]
+   real, dimension(10) :: array2
++  type(foo) :: array_foo = [foo::]
+ 
+   array2 = [((real(i - 1) / 10.), i=1, 10)]
+   array2 = [real::]
+@@ -973,6 +975,11 @@ end program array_constructors
+       (name))
+     (implicit_statement
+       (none))
++    (derived_type_definition
++      (derived_type_statement
++        (type_name))
++      (end_type_statement
++        (name)))
+     (variable_declaration
+       (intrinsic_type)
+       (identifier))
+@@ -1010,6 +1017,14 @@ end program array_constructors
+         (argument_list
+           (number_literal)))
+       (identifier))
++    (variable_declaration
++      (derived_type
++        (type_name))
++      (init_declarator
++        (identifier)
++        (array_literal
++          (derived_type
++            (type_name)))))
+     (assignment_statement
+       (identifier)
+       (array_literal
+diff --git a/test/corpus/statements.txt b/test/corpus/statements.txt
+index 1b5219c..c2d8f2d 100644
+--- a/test/corpus/statements.txt
++++ b/test/corpus/statements.txt
+@@ -2226,7 +2226,8 @@ end subroutine print_decorated_numbers
+           (output_item_list
+             (identifier))))
+       (type_statement
+-        (identifier)
++        (derived_type
++          (type_name))
+         (write_statement
+           (unit_identifier)
+           (format_identifier
+@@ -2910,7 +2911,8 @@ end program test
+       type: (intrinsic_type)
+       allocation: (identifier))
+     (allocate_statement
+-      type: (identifier)
++      type: (derived_type
++        name: (type_name))
+       allocation: (identifier)
+       (keyword_argument
+         name: (identifier)
+@@ -2919,7 +2921,8 @@ end program test
+       type: (intrinsic_type)
+       allocation: (identifier))
+     (allocate_statement
+-      type: (identifier)
++      type: (derived_type
++        name: (type_name))
+       allocation: (sized_allocation
+         (identifier)
+         (size
+@@ -3753,3 +3756,79 @@ end program test
+       (common_block))
+     (end_program_statement
+       (name))))
++
++================================================================================
++Parameterised Derived Types
++================================================================================
++
++module test
++  use iso_fortran_env, only: real64
++  type thing(size, len)
++    integer, kind :: size
++    integer, len :: len
++    real(kind=size) :: number
++    character(len=len) name
++  end type
++
++  type(thing(real64, 12)) :: a(0) = [thing(real64, 12)::]
++
++end module test
++
++--------------------------------------------------------------------------------
++
++(translation_unit
++  (module
++    (module_statement
++      (name))
++    (use_statement
++      (module_name)
++      (included_items
++        (identifier)))
++    (derived_type_definition
++      (derived_type_statement
++        (type_name)
++        (derived_type_parameter_list
++          (identifier)
++          (identifier)))
++      (variable_declaration
++        type: (intrinsic_type)
++        attribute: (type_qualifier)
++        declarator: (identifier))
++      (variable_declaration
++        type: (intrinsic_type)
++        attribute: (type_qualifier)
++        declarator: (identifier))
++      (variable_declaration
++        type: (intrinsic_type
++          kind: (kind
++            (keyword_argument
++              name: (identifier)
++              value: (identifier))))
++        declarator: (identifier))
++      (variable_declaration
++        type: (intrinsic_type
++          kind: (kind
++            (keyword_argument
++              name: (identifier)
++              value: (identifier))))
++        declarator: (identifier))
++      (end_type_statement))
++    (variable_declaration
++      type: (derived_type
++        name: (type_name)
++        kind: (kind
++          (identifier)
++          (number_literal)))
++      declarator: (init_declarator
++        left: (sized_declarator
++          (identifier)
++          (size
++            (number_literal)))
++        right: (array_literal
++          type: (derived_type
++            name: (type_name)
++            kind: (kind
++              (identifier)
++              (number_literal))))))
++    (end_module_statement
++      (name))))
+-- 
+2.55.0
+
