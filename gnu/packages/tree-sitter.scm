@@ -541,8 +541,8 @@ which will be used as a snippet in origin."
 (define-public tree-sitter-c-sharp
   (tree-sitter-grammar
    "c-sharp" "C#"
-   "0w6xdb8m38brhin0bmqsdqggdl95xqs3lbwq7azm5gg94agz9qf1"
-   "0.23.1"))
+   "16lnp3642y7c0j6qxhd0rviw1inkvss9px68xnw6h6050jbh141p"
+   "0.23.5"))
 
 (define-public tree-sitter-css
   (tree-sitter-grammar
