@@ -1591,17 +1591,13 @@ which will be used as a snippet in origin."
    "https://github.com/tree-sitter-grammars/tree-sitter-requirements"))
 
 (define-public tree-sitter-qml
-  (let ((version "0.2.0") ; Tagged, but we use a more recent commit
-        (commit "0889da4632bba3ec6f39ef4102625654890c15c1")
-        (revision "0"))
-    (tree-sitter-grammar
-     "qml" "Qml"
-     "1qdfwbqjnw7vcvq2dcx19c159b12kv2hvwrvbp7m9i5vl6szc22g"
-     (git-version version revision commit)
-     #:repository-url "https://github.com/yuja/tree-sitter-qmljs"
-     #:commit commit
-     #:inputs (delay (list tree-sitter-javascript-0.23 tree-sitter-typescript))
-     #:license license:expat)))
+  (tree-sitter-grammar
+   "qml" "Qml"
+   "09habm5nkdhjdqlmxbqhdh5k0xd977r5b22h0p3z6kc4sdlzyzb2"
+   "0.3.1"
+   #:repository-url "https://github.com/yuja/tree-sitter-qmljs"
+   #:commit "0.3.1"
+   #:inputs (delay (list tree-sitter-javascript-0.23 tree-sitter-typescript))))
 
 (define-public tree-sitter-qmldir
   (let ((version "0.2.2")
