@@ -1310,7 +1310,19 @@ which will be used as a snippet in origin."
    "netlinx" "NetLinx"
    "09q2w9g4bb8v603b4ykxn5g8ndqjfhrgskslsmzhy095r3jysb2q"
    "1.0.4"
-   #:repository-url "https://github.com/Norgate-AV/tree-sitter-netlinx"))
+   #:repository-url "https://github.com/Norgate-AV/tree-sitter-netlinx"
+   #:get-cleanup-snippet
+   (lambda (grammar-directories)
+     #~(begin
+         (use-modules (guix build utils))
+         ;; 'queries/locals.scm' contains an incorrect unreachable query
+         ;; that will be rejected by tree-sitter versions from 0.26.1.
+         ;; Therefore, this snippet is used to fix it.  For details, see
+         ;; https://codeberg.org/guix/guix/pulls/12563#issuecomment-27971221.
+         (substitute* "queries/locals.scm"
+           (("^  \\(identifier\\)\\) @_type")
+            "  (type_identifier)) @_type"))
+         #$(tree-sitter-delete-generated-files grammar-directories)))))
 
 (define-public tree-sitter-nim
   (let ((version "0.6.2")
