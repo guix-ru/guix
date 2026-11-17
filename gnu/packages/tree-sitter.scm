@@ -738,18 +738,21 @@ which will be used as a snippet in origin."
    #:license license:unlicense))
 
 (define-public tree-sitter-fortran
-  (let ((version "0.5.1")
-        ;; Can't use the tag above directly; the build at that tag is
-        ;; non‑deterministic, so pin to a later commit.
-        (commit "8334abca785db3a041292e3b3b818a82a55b238f")
-        (revision "0"))
-    (tree-sitter-grammar
-     "fortran" "Fortran"
-     "0iwjz7ks0barg6na966jbkvzi8whgys8qh6arxlaygr9b6mhq39i"
-     (git-version version revision commit)
-     #:repository-url
-     "https://github.com/stadelmanma/tree-sitter-fortran"
-     #:commit commit)))
+  (let ((base (tree-sitter-grammar
+               "fortran" "Fortran"
+               "10i2sqx1y8khvqkr5idg8rkwpzfiq997ikiaf13318yabyam3vwd"
+               "0.6.0"
+               #:repository-url
+               "https://github.com/stadelmanma/tree-sitter-fortran")))
+    (package
+      (inherit base)
+      (source
+       (origin
+         (inherit (package-source base))
+         (patches
+          (search-patches
+           "tree-sitter-fortran-derived-types.patch"
+           "tree-sitter-fortran-fix-highlight-tests.patch")))))))
 
 (define-public tree-sitter-f-sharp
   (tree-sitter-grammar
