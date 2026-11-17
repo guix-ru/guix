@@ -1614,9 +1614,9 @@ which will be used as a snippet in origin."
 (define-public tree-sitter-qmljs
   (tree-sitter-grammar
    "qmljs" "QML"
-   "1a1fxm73ag51qsi0wfg36jzcm6am9n1mwvhjv3f57fyjwcwigqp0"
-   "0.2.0"
-   #:commit "0.2.0"
+   "09habm5nkdhjdqlmxbqhdh5k0xd977r5b22h0p3z6kc4sdlzyzb2"
+   "0.3.1"
+   #:commit "0.3.1"
    #:repository-url "https://github.com/yuja/tree-sitter-qmljs"
    #:inputs (delay (list tree-sitter-javascript-0.23
                          tree-sitter-typescript))))
