@@ -1744,11 +1744,11 @@ which will be used as a snippet in origin."
    #:repository-url "https://github.com/6cdh/tree-sitter-scheme"))
 
 (define-public tree-sitter-scss
-  (let ((commit "bca847c1410f7dd97e13fbe7838b3c2c203fb473")
-        (revision "0"))
+  (let ((commit "5da5ba71a558b007b352c505bfcd9095ae337022")
+        (revision "1"))
     (tree-sitter-grammar
      "scss" "SCSS"
-     "0v5vrgwp2fln1pypff5pr329mghm5naahpn3sr7mkrja2n8gyy6a"
+     "125i7y647im786jrpai21nn09jxfvpaiybshpby6f18vjlzvsr02"
      (git-version "1.0.0" revision commit)
      #:commit commit
      #:repository-url
