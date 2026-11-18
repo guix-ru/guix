@@ -5067,28 +5067,6 @@ space, using the FUSE library.  Mounting a union file system allows you to
 UnionFS-FUSE additionally supports copy-on-write.")
     (license license:bsd-3)))
 
-(define fuse-static
-  (package (inherit fuse)
-    (name "fuse-static")
-    (source
-     (origin
-       (inherit (package-source fuse))
-       (modules '((guix build utils)))
-       (snippet
-        #~(begin
-            ;; Normally libfuse invokes mount(8) so that /etc/mtab is updated.
-            ;; Change calls to 'mtab_needs_update' to 0 so that it doesn't do
-            ;; that, allowing us to remove the dependency on util-linux
-            ;; (something that is useful in initrds.)
-            (substitute* "lib/mount_util.c"
-              (("mtab_needs_update[[:blank:]]*\\([a-z_]+\\)") "0")
-              (("/bin/") ""))))))
-    (arguments
-     (substitute-keyword-arguments arguments
-       ((#:configure-flags flags '())
-        #~(cons "-Ddefault_library=static"
-                #$flags))))))
-
 ;; Deprecated on 2026-11-29
 (define-deprecated/public-alias sshfs (@ (gnu packages ssh) sshfs))
 
