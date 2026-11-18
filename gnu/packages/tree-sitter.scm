@@ -1811,7 +1811,20 @@ which will be used as a snippet in origin."
    "0vbxghnihnmfdgg4a5j2g5s7fcff8axqmqa2y8yci434n35wgq3g"
    "1.2.13"
    #:repository-url
-   "https://github.com/JoranHonig/tree-sitter-solidity"))
+   "https://github.com/JoranHonig/tree-sitter-solidity"
+   #:get-cleanup-snippet
+   (lambda (grammar-directories)
+     #~(begin
+         (use-modules (guix build utils))
+         ;; 'queries/highlights.scm' contains an incorrect '.'
+         ;; anchor right before the inner group closes, that
+         ;; will be rejected by tree-sitter from 0.26.11.
+         ;; Because tree-sitter silently ignored the '.' anchor
+         ;; in previous versions, it has been removed from the snippet.
+         (substitute* "queries/highlights.scm"
+           (("@type \\.\\)\\)") "@type))"))
+         #$(tree-sitter-delete-generated-files
+            grammar-directories)))))
 
 (define-public tree-sitter-sparql
   (let* ((commit "1ef52d35a73a2a5f2e433ecfd1c751c1360a923b")
