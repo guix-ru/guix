@@ -5089,37 +5089,6 @@ UnionFS-FUSE additionally supports copy-on-write.")
         #~(cons "-Ddefault_library=static"
                 #$flags))))))
 
-(define-public unionfs-fuse/static
-  (package (inherit unionfs-fuse)
-    (synopsis "User-space union file system (statically linked)")
-    (name (string-append (package-name unionfs-fuse) "-static"))
-    (source
-     (origin
-       (inherit (package-source unionfs-fuse))
-       (modules '((guix build utils)))
-       (snippet
-        #~(begin
-            ;; Add -ldl to the libraries, because libfuse.a needs that.
-            (substitute* "src/CMakeLists.txt"
-              (("target_link_libraries(.*)\\)" _ libs)
-               (string-append "target_link_libraries"
-                              libs " dl)")))))))
-    (arguments
-     (substitute-keyword-arguments arguments
-       ((#:configure-flags flags #~'())
-        #~(cons "-DCMAKE_EXE_LINKER_FLAGS=-static" #$flags))
-       ((#:phases phases #~%standard-phases)
-        #~(modify-phases #$phases
-            (add-after 'install 'post-install
-              (lambda _
-                ;; By default, 'unionfs' keeps references to
-                ;; $glibc/share/locale and similar stuff.  Remove them.
-                (remove-store-references (string-append #$output "/bin/unionfs"))
-                ;; 'unionfsctl' has references to glibc as well.  Since
-                ;; we don't need it, remove it.
-                (delete-file (string-append #$output "/bin/unionfsctl"))))))))
-    (inputs (list fuse-static))))
-
 ;; Deprecated on 2026-11-29
 (define-deprecated/public-alias sshfs (@ (gnu packages ssh) sshfs))
 
