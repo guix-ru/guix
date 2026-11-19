@@ -526,14 +526,14 @@ This package is part of the KDE games module.")
 (define-public kmines
   (package
     (name "kmines")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/kmines-" version ".tar.xz"))
        (sha256
-        (base32 "0sndzackvaxhmsxha5jfigyxid53ansja94ck5haw81n68k9hjng"))))
+        (base32 "1a3dmgqzhnc5nw71n8r5nlyf8l61mqlb7pp2h230v2mf70hzlzxa"))))
     (build-system qt-build-system)
     (arguments
      (list #:qtbase qtbase
