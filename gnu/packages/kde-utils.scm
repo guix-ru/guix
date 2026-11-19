@@ -695,7 +695,7 @@ drive, USB stick, etc
 (define-public kcharselect
   (package
     (name "kcharselect")
-    (version "26.04.1")
+    (version "26.08.3")
     (source (origin
               (method url-fetch)
               (uri (string-append "mirror://kde/stable/release-service/"
@@ -703,7 +703,7 @@ drive, USB stick, etc
                                   ".tar.xz"))
               (sha256
                (base32
-                "07gcrmlm5chq839sxb5chvihg0fd7ranyx69lgv8c5lzicag12ls"))))
+                "1sd6a2yvq4kni1ihqf4l2w5123rr799k914qkgkmnzshd4l5qadp"))))
     (build-system qt-build-system)
     (arguments
      (list #:qtbase qtbase
