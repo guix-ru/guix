@@ -505,23 +505,17 @@ playing track and provides playback controls.")
 (define-public plasma-applet-window-buttons
   (package
     (name "plasma-applet-window-buttons")
-    (properties '((revision . "0")
-                  ;; The latest tagged version does not support KDecoration3.
-                  ;; So this commit is picked from the master branch.
-                  (commit . "b114cf23da4411d19c1f1600a98bfab5369fd950")))
-    (version (git-version "0.14.0"
-                          (assoc-ref properties 'revision)
-                          (assoc-ref properties 'commit)))
+    (version "0.14.0")
     (source
      (origin
        (method git-fetch)
        (uri
         (git-reference
           (url "https://github.com/moodyhunter/applet-window-buttons6")
-          (commit (assoc-ref properties 'commit))))
+          (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "165prymhrfk6nqq357qcq8yzvb5lakwaf1zs53krl1q4jgvizamf"))))
+        (base32 "17whjmnjg3nswsii2r7k1kwp7i9p4jimm0syjbaxpxwk082n0y8y"))))
     (build-system cmake-build-system)
     (arguments
      (list
