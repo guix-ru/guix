@@ -713,14 +713,14 @@ variety of formats.")
 (define-public k3b
   (package
     (name "k3b")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/k3b-" version ".tar.xz"))
        (sha256
-        (base32 "0ai74pxqiqm2vdbpy3mwaaxwigy7dsb4ivykyfqwl13iwzpm5109"))))
+        (base32 "1xfqkvkgpkcy9cflcjdldscwl45m5wl3mrmv8zm05npi469cj9m7"))))
     (build-system qt-build-system)
     (arguments
      (list
