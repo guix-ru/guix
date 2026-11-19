@@ -1607,14 +1607,14 @@ and retrieving certificates from LDAP servers.")
 (define-public kmail
   (package
     (name "kmail")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/kmail-" version ".tar.xz"))
        (sha256
-        (base32 "05x2nrq41xzbhhfn7d5pd4v88vabb96nraqlbln33w6q33yw7f55"))))
+        (base32 "0dh4ayv38w8crw35i2k36rfxdkh114p30cqnda8jhakpmd3kszdn"))))
     (build-system qt-build-system)
     (native-inputs
      (list extra-cmake-modules dbus kdoctools))
