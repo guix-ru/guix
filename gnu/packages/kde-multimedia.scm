@@ -416,14 +416,14 @@ This package is part of the KDE multimedia module.")
 (define-public elisa
   (package
     (name "elisa")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/elisa-" version ".tar.xz"))
        (sha256
-        (base32 "0vykp1iidnmz12063vhvgg9kxq1nh0f51yxyyc5xxw0kwkh150ia"))))
+        (base32 "012qipmp8sqi8jjpaai58mq0d87sy726wzghp51id8gkzk7x06hz"))))
     (build-system qt-build-system)
     (native-inputs
      (list extra-cmake-modules pkg-config dbus kdoctools
