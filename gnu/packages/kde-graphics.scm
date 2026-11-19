@@ -314,14 +314,14 @@ settings and rules that process and organize imported items on-the-fly.")
 (define-public gwenview
   (package
     (name "gwenview")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/gwenview-" version ".tar.xz"))
        (sha256
-        (base32 "1g83191ylv8r8c5vy11vdp4fpxz1ywrv5x4d2glcdhqygkcxdj27"))))
+        (base32 "1vibx8l4gk5p99s3qf6wsnkx7bjfhnadhvg2w9899r4hh9y91k8l"))))
     (build-system qt-build-system)
     (arguments
      (list #:qtbase qtbase
