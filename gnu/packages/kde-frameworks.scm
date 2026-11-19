@@ -1436,7 +1436,7 @@ to flat and hierarchical lists.")
 (define-public kplotting
   (package
     (name "kplotting")
-    (version "6.24.0")
+    (version "6.32.0")
     (source (origin
               (method url-fetch)
               (uri (string-append
@@ -1445,7 +1445,7 @@ to flat and hierarchical lists.")
                     name "-" version ".tar.xz"))
               (sha256
                (base32
-                "1kzyl3cbdybw1ysribs0iidwggla65ffr0j5ndg50nzvlmfym31r"))))
+                "0763ahxl866kh757nl4wz708jiv48y29jw97cpvq8wzgyhbgcknc"))))
     (build-system qt-build-system)
     (native-inputs
      (list extra-cmake-modules qttools))
