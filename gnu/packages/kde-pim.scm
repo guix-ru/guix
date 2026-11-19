@@ -568,14 +568,14 @@ PIM data into Akonadi for use in KDE PIM applications.")
 (define-public akregator
   (package
     (name "akregator")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/akregator-" version ".tar.xz"))
        (sha256
-        (base32 "1w3cqf3rfnbm0gaiw55l2v370cic2m3m3ki21vnzh63n0hf0hlv3"))))
+        (base32 "1kdxkk106w1337m236ay63k6l6pfsk34k0nq0b7p53nwwdcikyj4"))))
     (build-system qt-build-system)
     (arguments
      (list #:qtbase qtbase))
