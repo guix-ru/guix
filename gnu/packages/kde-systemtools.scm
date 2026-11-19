@@ -158,14 +158,14 @@ The main features of Dolphin are:
 (define-public kde-inotify-survey
   (package
     (name "kde-inotify-survey")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/kde-inotify-survey-" version ".tar.xz"))
        (sha256
-        (base32 "16844gn7zh97lf81h6g64hnnrral800kkd10q389j5i5cfnl1l1k"))))
+        (base32 "1qj03zh69vihsyqf7z49vmj5r0agxqqikd3rc0pfir7ca4mkhdhc"))))
     (build-system qt-build-system)
     (arguments
      (list #:qtbase qtbase))
