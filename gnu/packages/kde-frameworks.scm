@@ -3571,7 +3571,7 @@ window does not need focus for them to be activated.")
 (define-public kiconthemes
   (package
     (name "kiconthemes")
-    (version "6.24.0")
+    (version "6.32.0")
     (source (origin
               (method url-fetch)
               (uri (string-append
@@ -3580,7 +3580,7 @@ window does not need focus for them to be activated.")
                     name "-" version ".tar.xz"))
               (sha256
                (base32
-                "0mjrxpky387zmchbakn62qcci6gd4vmm43pqnsa3nsclmi0i3vjz"))))
+                "1f4drvg0lcgs92n1xjijvsrbhcaj7rq51img6v0jfmdg8qrgxm0v"))))
     (build-system qt-build-system)
     (propagated-inputs
      (list qtdeclarative)) ;required by iconthemesplugin.qmltypes
