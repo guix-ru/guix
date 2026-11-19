@@ -1332,14 +1332,14 @@ cryptography to the contents of the clipboard.")
 (define-public khealthcertificate
   (package
     (name "khealthcertificate")
-    (version "26.04.1")
+    (version "26.08.3")
     (source (origin
               (method url-fetch)
               (uri (string-append "mirror://kde/stable/release-service/" version
                                   "/src/khealthcertificate-" version ".tar.xz"))
               (sha256
                (base32
-                "1h9kgclzp7pvn8v2hnljh5c7glani3y6qihrj2lkb3g7j3pknawd"))))
+                "0z8xwqdym15z0kppm74pcnfhblp3zcvky2bxbq3998p53wfmqy8x"))))
     (build-system qt-build-system)
     (arguments
      (list
