@@ -2600,14 +2600,14 @@ PulseAudio.")
 (define-public plasma-pass
   (package
     (name "plasma-pass")
-    (version "1.3.0")
+    (version "1.3.1")
     (source (origin
               (method url-fetch)
-              (uri (string-append "mirror://kde/stable/plasma-pass/"
+              (uri (string-append "mirror://kde//stable/plasma-pass/"
                                   "plasma-pass-" version ".tar.xz"))
               (sha256
                (base32
-                "03ydwkk7qvw8hlr3phh5gzy6zf3rmh872a0n703h5dlacc4jbcwi"))))
+                "0algzsid7qll2njb1ig8sjb1k1wkk9h8kn9yy63k5ji2qmfri22s"))))
     (build-system qt-build-system)
     (native-inputs (list extra-cmake-modules))
     (inputs (list ki18n kitemmodels kwindowsystem kio
