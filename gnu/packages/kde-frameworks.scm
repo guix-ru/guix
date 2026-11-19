@@ -1166,7 +1166,7 @@ other special events for a geographical region.")
 (define-public ki18n
   (package
     (name "ki18n")
-    (version "6.24.0")
+    (version "6.32.0")
     (source (origin
               (method url-fetch)
               (uri (string-append
@@ -1175,7 +1175,7 @@ other special events for a geographical region.")
                     name "-" version ".tar.xz"))
               (sha256
                (base32
-                "0mqbbic2kcg72fmgmv09d578kmx9c3cim9dv9m6whr172lfbc93l"))))
+                "0zq13p5217ap3b19893zvw80y8khavnzc5ka9nqz632iwy0v6x5m"))))
     (build-system cmake-build-system)
     (propagated-inputs
      (list gettext-minimal ;required by KF6I18nConfig.cmake
