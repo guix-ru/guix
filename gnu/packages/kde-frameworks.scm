@@ -1974,7 +1974,7 @@ libpulse.")
 (define-public qqc2-desktop-style
   (package
     (name "qqc2-desktop-style")
-    (version "6.24.0")
+    (version "6.32.0")
     (source (origin
               (method url-fetch)
               (uri (string-append
@@ -1983,7 +1983,7 @@ libpulse.")
                     name "-" version ".tar.xz"))
               (sha256
                (base32
-                "0r6y4aqv0pmfyqigvzclzpkfvcqa6dd2fj0r6whzs7bgb4dpm5j5"))))
+                "0f1szix18p0rl5p5ivwpdc5vwfkwqm5saa71jvmcrl155ik9q9jp"))))
     (build-system qt-build-system)
     (arguments
      (list
