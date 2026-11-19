@@ -4298,7 +4298,7 @@ typed.")
 (define-public kservice
   (package
     (name "kservice")
-    (version "6.24.0")
+    (version "6.32.0")
     (source (origin
               (method url-fetch)
               (uri (string-append
@@ -4307,14 +4307,14 @@ typed.")
                     name "-" version ".tar.xz"))
               (sha256
                (base32
-                "08wpffqzyl07b16h4vjk8x5wj77bmb2sz5nf1xnd2j99npxfbczp"))))
+                "0bhy0lxn56lcvzp6qv41nmym41sn1ivcglfm2cy5wc10f6n4ama9"))))
     (build-system cmake-build-system)
     (propagated-inputs
-     (list kconfig kcoreaddons kdoctools))
+     (list kconfig kcoreaddons))
     (native-inputs
-     (list bison extra-cmake-modules flex shared-mime-info))
+     (list bison extra-cmake-modules flex kdoctools shared-mime-info))
     (inputs
-     (list kcrash kdbusaddons kdoctools ki18n qtbase qtdeclarative))
+     (list kcrash kdbusaddons ki18n qtbase qtdeclarative))
     (arguments
      (list
       #:parallel-tests? #f
