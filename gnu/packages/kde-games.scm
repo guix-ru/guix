@@ -567,14 +567,14 @@ This package is part of the KDE games module.")
 (define-public konquest
   (package
     (name "konquest")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/"
                            version "/src/konquest-" version ".tar.xz"))
        (sha256
-        (base32 "1an8l67xi9fb0ls7sgfchkxixnhajw01ha36r4gdml71fz0q7dmr"))))
+        (base32 "1gsgkr7lx2xczz81j4j1xaz7n2f7xlhbqgfqz8zj5pj264ymjdni"))))
     (build-system qt-build-system)
     (arguments
      (list #:qtbase qtbase
