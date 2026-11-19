@@ -2183,14 +2183,14 @@ the KDE Plasma 6 desktop.")
 (define-public plasma-desktop
   (package
     (name "plasma-desktop")
-    (version "6.5.5")
+    (version "6.8.3")
     (source (origin
               (method url-fetch)
               (uri (string-append "mirror://kde/stable/plasma/" version
                                   "/" name "-" version ".tar.xz"))
               (sha256
                (base32
-                "1is6050gydb7jsq5hwx2x881y5bgfl5zmc6jbi22wnsp64jz2rr3"))))
+                "0w6k4rxsla333x8b8l8xs46kdmc3qldv2yrlvh3gimh523xhq1da"))))
     (build-system qt-build-system)
     (native-inputs (list extra-cmake-modules
                          dbus
@@ -2251,6 +2251,7 @@ the KDE Plasma 6 desktop.")
                   kwin
                   ksvg
                   plasma5support
+                  polkit-qt6
                   layer-shell-qt
                   libaccounts-qt6
                   libcanberra
