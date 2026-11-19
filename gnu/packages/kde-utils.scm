@@ -1058,14 +1058,14 @@ the schedule and venue information.")
 (define-public kontrast
   (package
     (name "kontrast")
-    (version "26.04.1")
+    (version "26.08.3")
     (source (origin
               (method url-fetch)
               (uri (string-append "mirror://kde/stable/release-service/"
                                   version "/src/kontrast-" version ".tar.xz"))
               (sha256
                (base32
-                "12fpfmm6qzyw3zcx4lharh6s370xz23jznhgvncp2759y6gi400b"))))
+                "03cic1klvcdc2xy4ak5jf71sdw8gybdd48im44d4v3rgx5bds6qd"))))
     (build-system qt-build-system)
     (arguments (list #:qtbase qtbase
                      #:tests? #f))
