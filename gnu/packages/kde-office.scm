@@ -380,7 +380,7 @@ icon and an accent color for each notebook.")
 (define-public tellico
   (package
     (name "tellico")
-    (version "4.1.3")
+    (version "4.3.1")
     (source (origin
               (method git-fetch)
               (uri (git-reference
@@ -388,7 +388,7 @@ icon and an accent color for each notebook.")
                     (commit (string-append "v" version))))
               (file-name (git-file-name name version))
               (sha256
-               (base32 "0930jh6b9cl3jvhmfv00l6566vsnpwkf6shz5w0hn67j0vpvhk7s"))
+               (base32 "01h9vw0q9iw169bjilm5jm4awxz93528kzksr8pii3sf6ndc5416"))
               (modules '((guix build utils)))
               (snippet
                ;; Fix including QtPrintSupport.
