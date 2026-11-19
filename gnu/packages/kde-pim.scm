@@ -934,14 +934,14 @@ calendaring applications.")
 (define-public kcalutils
   (package
     (name "kcalutils")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/kcalutils-" version ".tar.xz"))
        (sha256
-        (base32 "09bpgh61b19dh49dxdd5v80xzx6ya1g32clfm70zfmjf7xc94m5z"))))
+        (base32 "0gc27svvgnp264myvw21caf712il61clvaccf0jdrsy0lw6qh7xa"))))
     (build-system qt-build-system)
     (propagated-inputs
      (list kcoreaddons kconfig kcalendarcore))
