@@ -1985,14 +1985,14 @@ This package is part of the KDE games module.")
 (define-public skladnik
   (package
     (name "skladnik")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/skladnik-" version ".tar.xz"))
        (sha256
-        (base32 "1rhhajnwamdwj9pswab5hncvrgcn0iw5qip73c6812vnj8wda4x2"))))
+        (base32 "0zlhc0hf0nmbzq7n316jgii3smb6i6ipr4p35rc5a5jv6ai1574g"))))
     (build-system qt-build-system)
     (arguments
      (list #:qtbase qtbase
