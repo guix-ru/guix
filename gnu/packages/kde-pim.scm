@@ -176,14 +176,14 @@ multi-floor indoor maps.")
 (define-public akonadi
   (package
     (name "akonadi")
-    (version "26.04.1")
+    (version "26.08.3")
     (source (origin
               (method url-fetch)
               (uri (string-append "mirror://kde/stable/release-service/"
                                   version "/src/akonadi-" version ".tar.xz"))
               (sha256
                (base32
-                "0fj5npjz20mm8b037j3a152ngm5prf6766ghlx59y87lzcdnfphk"))
+                "18q2pf53mpvmgcjmyzmwqkbknj4z72nr44m9fi7xqbzf20zzgs84"))
               (patches (search-patches "akonadi-paths.patch"
                                        "akonadi-timestamps.patch"))))
     (build-system qt-build-system)
@@ -249,7 +249,8 @@ test"
                                          "akonadi-sqlite-itemsynctest")
                                        "|")
                           ")")
-           #:configure-flags #~'("-DDATABASE_BACKEND=SQLITE") ;lightweight
+           #:configure-flags #~'("-DDATABASE_BACKEND=SQLITE" ;lightweight
+                                 "-DBUILD_PYTHON_BINDINGS=OFF")
            #:modules `((ice-9 textual-ports)
                        ,@%qt-build-system-modules)
            #:phases
