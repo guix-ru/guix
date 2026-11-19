@@ -485,14 +485,14 @@ This package is part of the KDE games module.")
 (define-public kbreakout
   (package
     (name "kbreakout")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/kbreakout-" version ".tar.xz"))
        (sha256
-        (base32 "1mn6dfn2ggmnhc8nz4bzwwfbcf9ry2qmmvyz532z4023z6d2jrq1"))))
+        (base32 "13nz0zzfj6dyshslc2rjksf7a709lkgh55qx8m4yc7fs6jxjj7hk"))))
     (build-system qt-build-system)
     (arguments
      (list #:qtbase qtbase
