@@ -2522,7 +2522,7 @@ from DocBook files.")
 (define-public kfilemetadata
   (package
     (name "kfilemetadata")
-    (version "6.24.0")
+    (version "6.32.0")
     (source (origin
               (method url-fetch)
               (uri (string-append
@@ -2531,7 +2531,7 @@ from DocBook files.")
                     name "-" version ".tar.xz"))
               (sha256
                (base32
-                "08yfl8d7zbgajfm2axgrvklr0d82fvbrbzhiyrk1zbzrmkmw5z9f"))))
+                "06i426qp0vjkzn1qqkl8dhrcl3nzimpaqr5jv6ak0qajgs2wnkzp"))))
     (build-system cmake-build-system)
     (arguments
      (list
