@@ -146,14 +146,14 @@ multi-floor indoor maps.")
 (define-public grantleetheme
   (package
     (name "grantleetheme")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/grantleetheme-" version ".tar.xz"))
        (sha256
-        (base32 "0kzx4n6gsa6g0p12b8387zc757y2xl3rg12wpb9zmg4jh6nlfm6n"))))
+        (base32 "0jmsf9ahplya1vcys84aj4pkf0al4x6wy7zjv1qpdy2i1a00zm8p"))))
     (build-system qt-build-system)
     (arguments (list
                 #:qtbase qtbase
