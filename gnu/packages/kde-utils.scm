@@ -662,14 +662,14 @@ drive, USB stick, etc
 (define-public kcalc
   (package
     (name "kcalc")
-    (version "26.04.1")
+    (version "26.08.3")
     (source (origin
               (method url-fetch)
               (uri (string-append "mirror://kde/stable/release-service/"
                                   version "/src/kcalc-" version ".tar.xz"))
               (sha256
                (base32
-                "0b621gb4m4hhhxqfvzlxbwppav6hpmmjqbs9jxjxbkxkr65gll4b"))))
+                "0dkpdmgi66fqik9yqrxxj39xm9r7002bs172g3d09mhp3311fj13"))))
     (build-system qt-build-system)
     (arguments (list #:qtbase qtbase))
     (native-inputs (list extra-cmake-modules kdoctools))
