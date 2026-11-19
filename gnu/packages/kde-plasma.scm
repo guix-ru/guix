@@ -437,14 +437,14 @@ games, and tools.")
 (define-public flatpak-kcm
   (package
     (name "flatpak-kcm")
-    (version "6.5.5")
+    (version "6.8.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/plasma/" version
                            "/flatpak-kcm-" version ".tar.xz"))
        (sha256
-        (base32 "01nja6crs17nq8jrnsmrnlnyfjvz85frdllvslw85mmf8jzq6b7j"))))
+        (base32 "1dbpk8h2901jslldzpqwz4iryrkzwhbj60chrqjrci5xr0cxhcrl"))))
     (build-system qt-build-system)
     (arguments
      (list #:qtbase qtbase))
