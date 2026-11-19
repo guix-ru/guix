@@ -49,6 +49,7 @@
 ;;; Copyright © 2025,2026 Simen Endsjø <contact@simendsjo.me>
 ;;; Copyright © 2025 Ashish SHUKLA <ashish.is@lostca.se>
 ;;; Copyright © 2025 vga <v@vgz.li>
+;;; Copyright © 2026 Igorj Gorjaĉev <igor@goryachev.org>
 ;;;
 ;;; This file is part of GNU Guix.
 ;;;
@@ -84,6 +85,7 @@
   #:use-module (guix build-system asdf)
   #:use-module (guix build-system emacs)
   #:use-module (guix build-system gnu)
+  #:use-module (guix build-system janet)
   #:use-module (guix build-system pyproject)
   #:use-module (guix build-system trivial)
   #:use-module (gnu packages audio)
@@ -35873,3 +35875,25 @@ vectors, but also potentially large files or generators of infinite data.")
 
 (define-public ecl-cl-transducers
   (sbcl-package->ecl-package sbcl-cl-transducers))
+
+(define-public janet-testament
+  (let ((commit "c3a7f380b3ac5a3174c96eeed971ef71622df684")
+        (revision "0"))
+    (package
+      (name "janet-testament")
+      (version (git-version "0.0.0" revision commit))
+      (source
+       (origin
+         (method git-fetch)
+         (uri (git-reference
+                (url "https://github.com/pyrmont/testament")
+                (commit commit)))
+         (file-name (git-file-name name version))
+         (sha256
+          (base32 "15vkkvbv6h4m4bdd30z2bx1gijy6lm2g6ahmxj1hy8xhp71w581j"))))
+      (build-system janet-build-system)
+      (home-page "https://github.com/pyrmont/testament")
+      (synopsis "Testing library for Janet")
+      (description "Testament is a testing library for Janet.  It takes
+inspiration Clojure's clojure.test library.")
+      (license license:expat))))
