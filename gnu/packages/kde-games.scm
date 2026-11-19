@@ -1864,14 +1864,14 @@ This package is part of the KDE games module.")
 (define-public knights
   (package
     (name "knights")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/knights-" version ".tar.xz"))
        (sha256
-        (base32 "0gs3kz37gjv08fh8cxnh62irc2ikdgra3j6vpx384nh4c5m8kfj1"))))
+        (base32 "07ybfasprf2ynhwb06bq0isfnk52nkf4fabhxxwq6hdk971lfpzf"))))
     (build-system qt-build-system)
     (arguments
      (list #:qtbase qtbase
