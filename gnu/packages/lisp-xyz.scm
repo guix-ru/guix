@@ -35908,6 +35908,44 @@ vectors, but also potentially large files or generators of infinite data.")
       (description "Argy-Bargy is a fancy argument parsing library for Janet.")
       (license license:expat))))
 
+(define-public janet-lemongrass
+  (let ((commit "9d63f31c5500a88cda49a2c6ef88610ec6bfd1ba")
+        (revision "0"))
+    (package
+      (name "janet-lemongrass")
+      (version (git-version "0.0.0" revision commit))
+      (source
+       (origin
+         (method git-fetch)
+         (uri (git-reference
+                (url "https://github.com/pyrmont/lemongrass")
+                (commit commit)))
+         (modules '((guix build utils)))
+         (snippet #~(delete-file-recursively "deps"))
+         (file-name (git-file-name name version))
+         (sha256
+          (base32 "00rmn08qz2ql949cq8qr3xkhssrxs9h39hk0dzyfg6nfmjrv83h7"))))
+      (build-system janet-build-system)
+      (arguments
+       (list #:phases
+             #~(modify-phases %standard-phases
+                 (add-before 'install 'drop-deps
+                   (lambda _
+                     (substitute* "info.jdn"
+                       (("\"deps\"") ""))))
+                 (add-after 'install 'fix-install
+                   (lambda _
+                     (rename-file (string-append #$output "/lib/janet/bin")
+                                  (string-append #$output "/bin")))))))
+      (native-inputs (list janet-testament))
+      (inputs (list janet-argy-bargy))
+      (home-page "https://github.com/pyrmont/lemongrass")
+      (synopsis "HTML and XML library for Janet")
+      (description "Lemongrass is a pure Janet library for converting between
+markup languages like HTML and XML and Janet data structures written in Hiccup
+syntax.  It comes with a CLI utility for converting at the command line.")
+      (license license:expat))))
+
 (define-public janet-testament
   (let ((commit "c3a7f380b3ac5a3174c96eeed971ef71622df684")
         (revision "0"))
