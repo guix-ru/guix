@@ -3073,14 +3073,14 @@ hardware management, and a high degree of customizability.")
 (define-public print-manager
   (package
     (name "print-manager")
-    (version "6.5.5")
+    (version "6.8.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/plasma/" version
                            "/print-manager-" version ".tar.xz"))
        (sha256
-        (base32 "09dsz1hqvfpspskgdrbf341xp6rark9rq6n38z67lcbs7vaqc11s"))))
+        (base32 "16ivacc87khlyqf2dpgphzxyqa19m4gacwkssll2bh5zmf621sxm"))))
     (build-system qt-build-system)
     (native-inputs
      (list extra-cmake-modules))
@@ -3091,7 +3091,9 @@ hardware management, and a high degree of customizability.")
            kconfigwidgets
            kcoreaddons
            kdbusaddons
+           kdeclarative
            kirigami
+           kirigami-addons
            ki18n
            kio
            knotifications
