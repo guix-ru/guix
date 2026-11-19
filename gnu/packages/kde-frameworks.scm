@@ -4989,7 +4989,7 @@ applications.")
 (define-public kde-frameworkintegration
   (package
     (name "kde-frameworkintegration")
-    (version "6.24.0")
+    (version "6.32.0")
     (source (origin
               (method url-fetch)
               (uri (string-append
@@ -4998,7 +4998,7 @@ applications.")
                     "frameworkintegration-" version ".tar.xz"))
               (sha256
                (base32
-                "0rbxlwphillpy9p099bhqxjncabi3sk01qkfvw33xii103l77x5a"))))
+                "04m98xsyw9779xyy6sjawk1x0dljw29zkw0s12rb13409r1i6kl7"))))
     (build-system cmake-build-system)
     ;; As required by KF6FrameworkIntegrationConfig.cmake.
     (propagated-inputs
