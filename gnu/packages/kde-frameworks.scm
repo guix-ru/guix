@@ -200,7 +200,7 @@ common build settings used in software produced by the KDE community.")
 (define-public kquickcharts
   (package
     (name "kquickcharts")
-    (version "6.24.0")
+    (version "6.32.0")
     (source (origin
               (method url-fetch)
               (uri (string-append "mirror://kde/stable/frameworks/"
@@ -208,7 +208,7 @@ common build settings used in software produced by the KDE community.")
                                   "/" name "-" version ".tar.xz"))
               (sha256
                (base32
-                "1aqspnvgj3pq82vvq4n60q39p7vccb672ybiqifj4b3y36l18jiv"))))
+                "0iih0pqvvxppxq43kimql8y3zb5s492m2gl3jkil7ykk9x86wrwz"))))
     (build-system qt-build-system)
     (arguments (list #:qtbase qtbase))
     ;; These packages are required by the QML modules.
