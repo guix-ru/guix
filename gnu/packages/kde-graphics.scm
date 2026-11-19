@@ -405,14 +405,14 @@ annotating features.")
 (define-public kdegraphics-mobipocket
   (package
     (name "kdegraphics-mobipocket")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/" name "-" version ".tar.xz"))
        (sha256
-        (base32 "1ggpkwa4s8zg0x5zdpakdck2d44am21n88lk72cg80j464vkhdfy"))))
+        (base32 "0f0z5xzk0478r7y8didfnwi3y4q27563ns3xz5vx6brkcs69fpga"))))
     (build-system cmake-build-system)
     (arguments
      (list #:tests? #f
