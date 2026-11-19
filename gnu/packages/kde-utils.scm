@@ -1401,14 +1401,14 @@ great on your desktop.")
 (define-public ktimer
   (package
     (name "ktimer")
-    (version "26.04.1")
+    (version "26.08.3")
     (source (origin
               (method url-fetch)
               (uri (string-append "mirror://kde/stable/release-service/" version
                                   "/src/ktimer-" version ".tar.xz"))
               (sha256
                (base32
-                "171b5vaf82rls2yfng1gjjjn658j8b2qyamvb9g9wnc62h1m5zxm"))))
+                "0vvw9iarghwg0kdqjaxvci1znh3ciqr9xyxcvi1ky6101i7bl1v5"))))
     (build-system qt-build-system)
     (native-inputs
      (list extra-cmake-modules
