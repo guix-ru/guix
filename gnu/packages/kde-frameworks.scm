@@ -2026,7 +2026,7 @@ feel.")
 (define-public solid
   (package
     (name "solid")
-    (version "6.24.0")
+    (version "6.32.0")
     (source (origin
               (method url-fetch)
               (uri (string-append
@@ -2035,7 +2035,7 @@ feel.")
                     name "-" version ".tar.xz"))
               (sha256
                (base32
-                "1zak58rkwm9m0zw2ag29g6q894vccq5hfyc8j7cwvzrjzw46jl1g"))))
+                "0200rqdmdsaa16acxrr72gqz8f7hsjvsn605rrzhki83ah3ac84n"))))
     (build-system cmake-build-system)
     (propagated-inputs
      (list qtdeclarative)) ;required by sonnetquickplugin.qmltypes
