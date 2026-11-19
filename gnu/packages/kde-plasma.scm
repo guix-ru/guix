@@ -964,7 +964,7 @@ computer's hardware.")
 (define-public kmenuedit
   (package
     (name "kmenuedit")
-    (version "6.5.5")
+    (version "6.8.3")
     (source (origin
               (method url-fetch)
               (uri (string-append "mirror://kde/stable/plasma/"
@@ -972,7 +972,7 @@ computer's hardware.")
                                   ".tar.xz"))
               (sha256
                (base32
-                "17q23zyx46xjafsyvyvm2rf0i6fli000i0xvw04x1j1dbqhdh1a5"))))
+                "0cy35yycd53zjjaz0w9fqz0hz3xgy3lbjwpz33cwil5hqp703908"))))
     (build-system qt-build-system)
     (arguments (list #:qtbase qtbase
                      #:tests? #f))
