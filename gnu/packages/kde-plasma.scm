@@ -552,7 +552,7 @@ desktop.")
 (define-public krdp
   (package
     (name "krdp")
-    (version "6.5.5")
+    (version "6.8.3")
     (source (origin
               (method url-fetch)
               (uri (string-append "mirror://kde/stable/plasma/"
@@ -560,7 +560,7 @@ desktop.")
                                   version ".tar.xz"))
               (sha256
                (base32
-                "1g9r2wdp3g8c53ypjlc1zm4akmic3z8zqqdgfbc3l0b207vnraw1"))))
+                "02x436l1001pjxbwsrc8dlfl6rv3qd52cq1afmjvdrzkw2jyb04a"))))
     (build-system qt-build-system)
     (arguments (list #:qtbase qtbase
                      #:tests? #f
@@ -579,25 +579,26 @@ desktop.")
                          pkg-config
                          ;; for wayland-scanner
                          wayland))
-    (inputs (list
-             freerdp
-             kconfig
-             kcmutils
-             kcoreaddons
-             kcrash
-             kdbusaddons
-             kguiaddons
-             ki18n
-             kpipewire
-             kstatusnotifieritem
-             linux-pam
-             openssl
-             plasma-wayland-protocols
-             qtdeclarative
-             qtkeychain-qt6
-             qtwayland
-             wayland-protocols
-             wayland))
+    (inputs (list freerdp
+                  kconfig
+                  kcmutils
+                  kcoreaddons
+                  kcrash
+                  kdbusaddons
+                  kguiaddons
+                  ki18n
+                  kirigami-addons
+                  kpipewire
+                  kstatusnotifieritem
+                  libei
+                  linux-pam
+                  openssl
+                  plasma-wayland-protocols
+                  qtdeclarative
+                  qtkeychain-qt6
+                  qtwayland
+                  wayland-protocols
+                  wayland))
     (synopsis "Library and examples for creating an RDP server")
     (description "This package provides a library and examples for creating an
 RDP server.")
