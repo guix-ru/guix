@@ -1140,7 +1140,7 @@ PipeWire in Qt projects.")
 (define-public kscreen
   (package
     (name "kscreen")
-    (version "6.5.5")
+    (version "6.8.3")
     (source (origin
               (method url-fetch)
               (uri (string-append "mirror://kde/stable/plasma/"
@@ -1148,7 +1148,7 @@ PipeWire in Qt projects.")
                                   ".tar.xz"))
               (sha256
                (base32
-                "0gy5hc7cvh9g88g0xyy3cs8w3zm8vw46jmbpkqr2f5jyh8ra5j87"))))
+                "0wwagbp3gz5smb6hyl9y44c82dcv4479737ici59fgxvnvcflvc6"))))
     (build-system cmake-build-system)
     (arguments
      ;; TODO: All tests fail
@@ -1167,6 +1167,7 @@ PipeWire in Qt projects.")
                   ki18n
                   kiconthemes
                   kimageformats
+                  kitemmodels
                   ksvg
                   kwindowsystem
                   kxmlgui
@@ -1175,6 +1176,7 @@ PipeWire in Qt projects.")
                   libplasma
                   libxi
                   libxkbcommon
+                  plasma5support
                   plasma-wayland-protocols
                   qtbase
                   qtsensors
