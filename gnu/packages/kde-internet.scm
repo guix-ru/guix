@@ -182,18 +182,14 @@ framework.  It builds XMPP clients complying with the XMPP Compliance Suites
 (define-public kaidan
   (package
     (name "kaidan")
-    (version "0.15.0")
+    (version "0.17.0")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/unstable/kaidan/" version
                            "/kaidan-" version ".tar.xz"))
-       (modules '((guix build utils)))
-       (snippet
-        #~(begin
-            (delete-file-recursively "3rdparty")))
        (sha256
-        (base32 "11g4lifji6gh9zmpgyx4dnmxyzzwkhhj84j2w9r4bvgqm2pxdhnd"))))
+        (base32 "1xg4sbfxmgv8409c4v4vg30290mhljvf7yq6c3ykgljdm59scqd0"))))
     (build-system qt-build-system)
     (arguments
      (list
