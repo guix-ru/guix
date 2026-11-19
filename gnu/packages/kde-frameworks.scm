@@ -549,7 +549,7 @@ documentation.")
 (define-public karchive
   (package
     (name "karchive")
-    (version "6.24.0")
+    (version "6.32.0")
     (source (origin
               (method url-fetch)
               (uri (string-append "mirror://kde/stable/frameworks/"
@@ -557,7 +557,7 @@ documentation.")
                                   "/" name "-" version ".tar.xz"))
               (sha256
                (base32
-                "038d2pzxk9r99jl4j0pvmbsklx0yw9mvpn0nsnz0pr0jj0fam3xn"))))
+                "07zv0wab1hpak07n2rpip5y37i6pj6yjl8c7z175m85fw2dpss1h"))))
     (build-system cmake-build-system)
     (arguments
      (list #:test-exclude "karchivetest"
