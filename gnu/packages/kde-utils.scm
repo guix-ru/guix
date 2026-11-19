@@ -778,14 +778,14 @@ and timers can also wake the system from suspend.")
 (define-public kdialog
   (package
     (name "kdialog")
-    (version "26.04.1")
+    (version "26.08.3")
     (source (origin
               (method url-fetch)
               (uri (string-append "mirror://kde/stable/release-service/"
                                   version "/src/kdialog-" version ".tar.xz"))
               (sha256
                (base32
-                "00df8i14yv3q14gjna7gwbqmgzvadnb8fxc6wcip484bwsilwwb4"))))
+                "0rlsccg1gaz274w4pd6y484p03l668q4ljb6bm9w09lzs8qdzjv4"))))
     (build-system qt-build-system)
     (arguments (list #:qtbase qtbase
                      #:tests? #f))
