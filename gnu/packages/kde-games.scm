@@ -1823,14 +1823,14 @@ This package is part of the KDE games module.")
 (define-public kjumpingcube
   (package
     (name "kjumpingcube")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/kjumpingcube-" version ".tar.xz"))
        (sha256
-        (base32 "0r098bqbh9i0ihvrkhichaczbxm6gdq5yhrihfwx2v7glca3p72d"))))
+        (base32 "04scdmmjx35zj9ir1fdapw491jva06qf3gyflwknfxi196ylv3x6"))))
     (build-system qt-build-system)
     (arguments
      (list #:qtbase qtbase
