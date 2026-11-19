@@ -9767,6 +9767,10 @@ fn main() {
   (crate-source "easy-cast" "0.5.4"
                 "0ay3h4irzyiml1w1r4fa64vbhb6cpwjdzv5xfi32xz19q8whbx13"))
 
+(define rust-easy-color-0.1.13
+  (crate-source "easy_color" "0.1.13"
+                "1l587k07blbw8b7bvfqs1lrw78mapc5m6v1bb70dfywr61hc2bha"))
+
 (define rust-easyfft-0.4.2
   (crate-source "easyfft" "0.4.2"
                 "0pxp43ghikknx8c4yvfh6za22k9nf3nf6fvk3mpkp2mdybp3jzkn"))
@@ -17099,6 +17103,10 @@ fn main() {
 (define rust-hidapi-1.5.0
   (crate-source "hidapi" "1.5.0"
                 "1rwrxjw0zii2xz43jbx1d9zb3mbj03xma4fpk54gf2jpnvj590br"))
+
+(define rust-hidapi-2.6.7
+  (crate-source "hidapi" "2.6.7"
+                "19izzwnnq41dlzhx5rlrn2krddv6gbi44w3kzrvayyl84wfhx341"))
 
 (define rust-hifijson-0.2.3
   (crate-source "hifijson" "0.2.3"
@@ -29492,6 +29500,10 @@ fn main() {
   (crate-source "qcms" "0.3.0"
                 "1yihv9rsa0qc4mmhzp8f0xdfrnkw7q8l7kr4ivcyb9amszazrv7d"))
 
+(define rust-qmk-via-api-0.8.0
+  (crate-source "qmk-via-api" "0.8.0"
+                "1dnqfwvjn32zqrxsijr4n6wlyhhl0g98hpmazlg71fhj3a5fabs9"))
+
 (define rust-qoi-0.4.1
   (crate-source "qoi" "0.4.1"
                 "00c0wkb112annn2wl72ixyd78mf56p4lxkhlmsggx65l3v3n8vbz"
@@ -38087,6 +38099,10 @@ fn main() {
   (crate-source "toml_edit" "0.25.19+spec-1.1.0"
                 "063j62l4wsmxpvbiqfw89avzxhv79a3rz6ngw552dmsq9266hhyx"))
 
+(define rust-toml-edit-0.25.20+spec-1.1.0
+  (crate-source "toml_edit" "0.25.20+spec-1.1.0"
+                "0wwf7cq3574plx88970km5jp7x483akmny8p7rcddnyn07i60qz7"))
+
 (define rust-toml-edit-0.25.21+spec-1.1.0
   (crate-source "toml_edit" "0.25.21+spec-1.1.0"
                 "1946x2mzf8x8f05cfw4i7qzj3ij83qjmrc36xi1z6nyy8smpsjc8"))
@@ -45001,6 +45017,10 @@ fn main() {
   ;; Affected by: RUSTSEC-2026-0278
   (crate-source "zbus_polkit" "3.0.1"
                 "04vq8iksqx3z6bnig3nzch3yhmzh00sv1yfl6a3gfsbxn7a6ksq7"))
+
+(define rust-zbus-polkit-5.1.0
+  (crate-source "zbus_polkit" "5.1.0"
+                "1bhr62m3g1ik5ls51lx9cgwc29ik4mqrqsrfkh6ywzvaqgd50g98"))
 
 (define rust-zbus-utils-6.1.0
   (crate-source "zbus_utils" "6.1.0"
@@ -75453,6 +75473,107 @@ vulnerabilities in crates."
                rust-windows-x86-64-msvc-0.53.1
                rust-winres-0.1.12
                rust-zmij-1.0.23))
+ (kameleon-qml-helper =>
+                      (list rust-async-broadcast-0.7.2
+                            rust-async-recursion-1.2.0
+                            rust-async-trait-0.1.92
+                            rust-autocfg-1.5.1
+                            rust-bitflags-2.13.2
+                            rust-bumpalo-3.20.4
+                            rust-bytes-1.12.2
+                            rust-cc-1.11.3
+                            rust-cfg-if-1.0.5
+                            rust-easy-color-0.1.13
+                            rust-either-1.19.0
+                            rust-endi-1.1.1
+                            rust-enumflags2-0.7.12
+                            rust-enumflags2-derive-0.7.12
+                            rust-equivalent-1.0.3
+                            rust-errno-0.3.15
+                            rust-event-listener-5.4.2
+                            rust-event-listener-strategy-0.5.4
+                            rust-fastrand-2.5.0
+                            rust-find-msvc-tools-0.1.15
+                            rust-futures-core-0.3.34
+                            rust-futures-io-0.3.34
+                            rust-futures-lite-2.6.1
+                            rust-futures-task-0.3.34
+                            rust-futures-util-0.3.34
+                            rust-getrandom-0.2.17
+                            rust-getrandom-0.4.3
+                            rust-hashbrown-0.17.1
+                            rust-heck-0.5.0
+                            rust-hex-0.4.3
+                            rust-hidapi-2.6.7
+                            rust-indexmap-2.14.2
+                            rust-itertools-0.14.0
+                            rust-js-sys-0.3.107
+                            rust-libc-0.2.191
+                            rust-linux-raw-sys-0.12.1
+                            rust-memchr-2.8.3
+                            rust-memoffset-0.9.1
+                            rust-mio-1.2.5
+                            rust-num-enum-0.7.6
+                            rust-num-enum-derive-0.7.6
+                            rust-once-cell-1.21.4
+                            rust-ordered-stream-0.2.0
+                            rust-parking-2.2.1
+                            rust-pin-project-lite-0.2.18
+                            rust-pkg-config-0.3.34
+                            rust-ppv-lite86-0.2.21
+                            rust-proc-macro-crate-3.5.0
+                            rust-proc-macro2-1.0.107
+                            rust-qmk-via-api-0.8.0
+                            rust-quote-1.0.47
+                            rust-r-efi-6.0.0
+                            rust-rand-0.8.8
+                            rust-rand-chacha-0.3.1
+                            rust-rand-core-0.6.4
+                            rust-rustix-1.1.6
+                            rust-rustversion-1.0.23
+                            rust-serde-1.0.229
+                            rust-serde-core-1.0.229
+                            rust-serde-derive-1.0.229
+                            rust-serde-repr-0.1.21
+                            rust-shlex-2.0.1
+                            rust-signal-hook-registry-1.4.8
+                            rust-slab-0.4.12
+                            rust-socket2-0.6.5
+                            rust-static-assertions-1.1.0
+                            rust-strum-0.28.0
+                            rust-strum-macros-0.28.0
+                            rust-syn-2.0.119
+                            rust-syn-3.0.10
+                            rust-tempfile-3.27.0
+                            rust-tokio-1.54.1
+                            rust-tokio-macros-2.7.2
+                            rust-toml-datetime-1.1.3+spec-1.1.0
+                            rust-toml-edit-0.25.20+spec-1.1.0
+                            rust-toml-parser-1.1.6+spec-1.1.0
+                            rust-tracing-0.1.44
+                            rust-tracing-attributes-0.1.31
+                            rust-tracing-core-0.1.36
+                            rust-uds-windows-1.2.1
+                            rust-unicode-ident-1.0.27
+                            rust-uuid-1.29.3
+                            rust-wasi-0.11.1+wasi-snapshot-preview1
+                            rust-wasm-bindgen-0.2.130
+                            rust-wasm-bindgen-macro-0.2.130
+                            rust-wasm-bindgen-macro-support-0.2.130
+                            rust-wasm-bindgen-shared-0.2.130
+                            rust-windows-link-0.2.1
+                            rust-windows-sys-0.61.2
+                            rust-winnow-1.0.5
+                            rust-zbus-5.19.0
+                            rust-zbus-macros-5.19.0
+                            rust-zbus-names-4.3.5
+                            rust-zbus-polkit-5.1.0
+                            rust-zcheapstr-1.4.0
+                            rust-zerocopy-0.8.64
+                            rust-zerocopy-derive-0.8.64
+                            rust-zvariant-5.15.1
+                            rust-zvariant-derive-5.15.1
+                            rust-zvariant-utils-4.2.0))
  (kanata =>
          (list rust-addr2line-0.25.1
                rust-adler2-2.0.1

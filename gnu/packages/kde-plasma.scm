@@ -33,6 +33,7 @@
   #:use-module ((guix licenses) #:prefix license:)
   #:use-module (guix gexp)
   #:use-module (guix utils)
+  #:use-module (guix build-system cargo)
   #:use-module (guix build-system cmake)
   #:use-module (guix build-system trivial)
   #:use-module (guix build-system qt)
@@ -42,6 +43,7 @@
   #:use-module (gnu packages boost)
   #:use-module (gnu packages authentication)
   #:use-module (gnu packages bash)
+  #:use-module (gnu packages cmake)
   #:use-module (gnu packages compression)
   #:use-module (gnu packages crypto)
   #:use-module (gnu packages cups)
@@ -87,6 +89,7 @@
   #:use-module (gnu packages python)
   #:use-module (gnu packages package-management) ; flatpak
   #:use-module (gnu packages rdesktop)
+  #:use-module (gnu packages rust)
   #:use-module (gnu packages sdl)
   #:use-module (gnu packages unicode)
   #:use-module (gnu packages video)
@@ -722,26 +725,46 @@ KDE Frameworks 5 to better interact with the system.")
 (define-public kdeplasma-addons
   (package
     (name "kdeplasma-addons")
-    (version "6.5.5")
+    (version "6.8.3")
     (source (origin
               (method url-fetch)
               (uri (string-append "mirror://kde/stable/plasma/" version
                                   "/" name "-" version ".tar.xz"))
               (sha256
                (base32
-                "1jzmhhhjxl8fc2y1p7nm7cq8dfc53nx8mw3w06aqp6aqfac9pdij"))))
+                "1yhjs3dxmjl9fcdv85a4b9dhpa2qp2684fqq5nd43chnj673vh0n"))))
     (build-system qt-build-system)
     (arguments
      (list #:qtbase qtbase
            #:test-exclude "converterrunnertest"
-           #:phases #~(modify-phases %standard-phases
-                        (add-before 'check 'check-setup
-                          (lambda* (#:key inputs #:allow-other-keys)
-
-                            (setenv "TZDIR"
-                                    (search-input-directory
-                                     inputs "share/zoneinfo")))))))
-    ;; These packages are required by th QML modules.
+           #:imported-modules
+           `(,@%qt-build-system-modules
+             ,@%cargo-build-system-modules)
+           #:modules
+           '(((guix build cargo-build-system) #:prefix cargo:)
+             (guix build qt-build-system)
+             (guix build utils))
+           #:phases
+           #~(modify-phases %standard-phases
+               (add-before 'configure 'change-directory-to-qmk-helper
+                 (lambda args
+                   (chdir "kdeds/kameleon/qmk/kameleon-qmk-helper")
+                   (for-each
+                    (lambda (phase)
+                      (format #t "Running cargo phase: ~a~%" phase)
+                      (apply (assoc-ref cargo:%standard-phases phase) args))
+                    '(unpack-rust-crates
+                      configure
+                      check-for-pregenerated-files
+                      patch-cargo-checksums
+                      build))
+                   (chdir "../../../../")))
+               (add-before 'check 'check-setup
+                 (lambda* (#:key inputs #:allow-other-keys)
+                   (setenv "TZDIR"
+                           (search-input-directory
+                            inputs "share/zoneinfo")))))))
+    ;; These packages are required by the QML modules.
     (propagated-inputs (list kcmutils
                              kconfig
                              kcoreaddons ;PlasmaPotdProviderConfig.cmake
@@ -755,24 +778,31 @@ KDE Frameworks 5 to better interact with the system.")
                              plasma5support
                              qt5compat
                              qtdeclarative))
-    (native-inputs (list extra-cmake-modules tzdata-for-tests))
-    (inputs (list karchive
-                  kauth
-                  kdbusaddons
-                  kholidays
-                  ki18n
-                  kio
-                  kglobalaccel
-                  kxmlgui
-                  knotifications
-                  krunner
-                  kservice
-                  kunitconversion
-                  knewstuff
-                  purpose
-                  sonnet
-                  ;; qtwebengine ; Optional for online dictionary
-                  qtdeclarative))
+    (native-inputs (list corrosion
+                         extra-cmake-modules
+                         pkg-config
+                         rust
+                         `(,rust "cargo")
+                         tzdata-for-tests))
+    (inputs (cons* eudev
+                   karchive
+                   kauth
+                   kdbusaddons
+                   kholidays
+                   ki18n
+                   kio
+                   kglobalaccel
+                   kxmlgui
+                   knotifications
+                   krunner
+                   kservice
+                   kunitconversion
+                   knewstuff
+                   purpose
+                   sonnet
+                   ;; qtwebengine ; Optional for online dictionary
+                   qtdeclarative
+                   (cargo-inputs 'kameleon-qml-helper)))
     (synopsis "Add-ons to improve your Plasma experience")
     (description
      "This package provides multiple addons for the Plasma Desktop.")
