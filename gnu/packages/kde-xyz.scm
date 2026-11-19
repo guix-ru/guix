@@ -158,7 +158,7 @@ Bug fixes:
 (define-public kwin-effects-rounded-corners
   (package
     (name "kwin-effects-rounded-corners")
-    (version "0.8.6")
+    (version "0.11.0")
     (source
      (origin
        (method git-fetch)
@@ -168,7 +168,7 @@ Bug fixes:
           (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "03d13vg7qcbw3sc1j25r5dilhyinjr58k3487zc1cn18smp2iydz"))))
+        (base32 "056j8sv6abwqqjbv7f5dc68sl0l741a1k1cnp4rdmvb182x5gmdd"))))
     (build-system cmake-build-system)
     (arguments
      (list
@@ -184,6 +184,7 @@ Bug fixes:
            libepoxy
            libxcb
            qtbase
+           vulkan-loader
            wayland))
     (home-page "https://github.com/matinlotfali/KDE-Rounded-Corners")
     (synopsis "Round the corners for your windows in KDE Plasma")
