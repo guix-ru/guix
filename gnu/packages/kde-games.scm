@@ -889,14 +889,14 @@ This package is part of the KDE games module.")
 (define-public kdiamond
   (package
     (name "kdiamond")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/kdiamond-" version ".tar.xz"))
        (sha256
-        (base32 "1q4wlibl1v8rd3fxj9ghnd2mkislcrc4j1fm5j3v2g5dfazjjhw9"))))
+        (base32 "1kjz1ahm61ms07h752fq7npqgv00hcnl3jfdv3ifind8fink35vg"))))
     (build-system qt-build-system)
     (arguments
      (list #:qtbase qtbase
