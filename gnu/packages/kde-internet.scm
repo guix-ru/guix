@@ -145,7 +145,7 @@ framework.  It builds XMPP clients complying with the XMPP Compliance Suites
 (define-public falkon
   (package
     (name "falkon")
-    (version "26.08.2")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
@@ -153,7 +153,7 @@ framework.  It builds XMPP clients complying with the XMPP Compliance Suites
                            "/src/falkon-" version ".tar.xz"))
        (sha256
         (base32
-         "01vgc52g8plw1zldg2r735df65dq0j8lh3iixniybbhjzfvd17pm"))))
+         "048w4l6517fkyzjxbyzm3l4gl3r6i8vnaxdnk9vf5zfbgnffnbdb"))))
     (build-system qt-build-system)
     (arguments
      (list #:qtbase qtbase))
