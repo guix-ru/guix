@@ -2934,7 +2934,7 @@ and communicating with them using a pty.")
 (define-public kunitconversion
   (package
     (name "kunitconversion")
-    (version "6.24.0")
+    (version "6.32.0")
     (source (origin
               (method url-fetch)
               (uri (string-append
@@ -2943,7 +2943,7 @@ and communicating with them using a pty.")
                     name "-" version ".tar.xz"))
               (sha256
                (base32
-                "19lzjwa5f5ndgg34pmfv2n34pychal5mdsmwbrmxa0n390p5ikd0"))))
+                "1zgcwz2wxlch2ind6sylwqmi972y9b41yi25w0vd1qvyryjp4pmg"))))
     (build-system cmake-build-system)
     (native-inputs
      (list extra-cmake-modules))
