@@ -1442,7 +1442,7 @@ with a ksysguardd daemon, which may also run on a remote system.")
 (define-public kwallet-pam
   (package
     (name "kwallet-pam")
-    (version "6.5.5")
+    (version "6.8.3")
     (source (origin
               (method url-fetch)
               (uri (string-append "mirror://kde/stable/plasma/"
@@ -1450,7 +1450,7 @@ with a ksysguardd daemon, which may also run on a remote system.")
                                   ".tar.xz"))
               (sha256
                (base32
-                "1dhpxf1xqkch68kqmaq08ynwixxs6d0pkz75dziyyyijf7z03yhl"))))
+                "19rffzy8mhjf8ir776x845pl2bnm5p8bmqm89dw0nsy3mcdlabf7"))))
     (build-system qt-build-system)
     (arguments
      (list
