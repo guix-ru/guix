@@ -446,14 +446,14 @@ with emails through Akonadi easier.")
 (define-public akonadi-search
   (package
     (name "akonadi-search")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/akonadi-search-" version ".tar.xz"))
        (sha256
-        (base32 "0gsyp50i2hr92z6brn2s26cf8i0q1k4fq28v5wnirdmf9wl40fia"))))
+        (base32 "00a1yzdsqrircwy1xkhqy7x74016g2x0k258bnv3k6lfwpd3nc8q"))))
     (build-system qt-build-system)
     (propagated-inputs
      (list akonadi
