@@ -4917,7 +4917,7 @@ need.")
 (define-public ktextaddons
   (package
     (name "ktextaddons")
-    (version "2.0.0")
+    (version "2.2.0")
     (source
      (origin
        (method url-fetch)
@@ -4925,7 +4925,7 @@ need.")
              "mirror://kde/stable/" name "/" name "-" version ".tar.xz"))
        (sha256
         (base32
-         "0yfyz6rlfkx1a3wa360ydgfz668l1s42qd25n3995vqblv6dl081"))))
+         "10asrmjkx1fjdlml8538vfnxq88xcdbpg96jv0czlxnfhamqzdr6"))))
     (build-system qt-build-system)
     (arguments
      (list #:qtbase qtbase
