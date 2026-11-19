@@ -2391,7 +2391,7 @@ activities effectively, without being distracting.")
 (define-public plasma-integration
   (package
     (name "plasma-integration")
-    (version "6.5.5")
+    (version "6.8.3")
     (source (origin
               (method url-fetch)
               (uri (string-append "mirror://kde/stable/plasma/"
@@ -2399,7 +2399,7 @@ activities effectively, without being distracting.")
                                   version ".tar.xz"))
               (sha256
                (base32
-                "1ig33m92i2iq18djn75mj4lfz8nxrfqm3jnwpkws2wh7vidghnmd"))))
+                "0nvfh5scb5h5spzjsq1lj8244qg45l55bplq6165i7qmg56hfbp3"))))
     (build-system qt-build-system)
     (arguments
      (list #:qtbase qtbase
