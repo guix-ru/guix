@@ -2277,7 +2277,7 @@ utilities.")
 (define-public kcompletion
   (package
     (name "kcompletion")
-    (version "6.24.0")
+    (version "6.32.0")
     (source (origin
               (method url-fetch)
               (uri (string-append
@@ -2286,7 +2286,7 @@ utilities.")
                     name "-" version ".tar.xz"))
               (sha256
                (base32
-                "1mbhsgg5amv76vnnms399n9hsksc0lgz5mqhfa6mbnmqvkrbipqv"))))
+                "1iywjfdnfr1cimaic6pg57savb10q885c9ihgjq1h6xgabww1j0y"))))
     (build-system qt-build-system)
     (native-inputs
      (list extra-cmake-modules qttools))
