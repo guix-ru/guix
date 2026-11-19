@@ -503,14 +503,14 @@ the functionality of the KDE resource and network access abstractions.")
 (define-public kio-zeroconf
   (package
     (name "kio-zeroconf")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/kio-zeroconf-" version ".tar.xz"))
        (sha256
-        (base32 "0dqasyz1ykb2nrid6hfgx7h56gh5z27mcpbsvz0qkggzb2nad4qz"))))
+        (base32 "16qfwrxpxzc2z82n35q3rw1xn92a8dp42qj93m0rvizgm6iv6pzw"))))
     (build-system qt-build-system)
     (native-inputs
      (list extra-cmake-modules))
