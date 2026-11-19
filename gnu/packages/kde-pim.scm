@@ -828,14 +828,14 @@ CalDAV server.")
 (define-public kaccounts-integration
   (package
     (name "kaccounts-integration")
-    (version "26.04.1")
+    (version "26.08.3")
     (source (origin
               (method url-fetch)
               (uri (string-append "mirror://kde/stable/release-service/"
                                   version "/src/" name "-" version ".tar.xz"))
               (sha256
                (base32
-                "0ln3qr400bpassc79xnpwnjdqfgmdd75mf0ghgf950npxaf0fjh1"))))
+                "1056aq71k8isfgkmvbvhfyv87rvlwyhxwbcvn3q6nyl65fq9q93v"))))
     (build-system qt-build-system)
     (propagated-inputs
      (list kcoreaddons libaccounts-qt6 signond-qt6))
