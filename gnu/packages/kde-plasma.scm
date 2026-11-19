@@ -2645,7 +2645,7 @@ adding, modifying and removing contacts.")
 (define-public plasma-thunderbolt
   (package
     (name "plasma-thunderbolt")
-    (version "6.5.5")
+    (version "6.8.3")
     (source (origin
               (method url-fetch)
               (uri (string-append "mirror://kde/stable/plasma/"
@@ -2653,7 +2653,7 @@ adding, modifying and removing contacts.")
                                   version ".tar.xz"))
               (sha256
                (base32
-                "0ac66xxkzvw6k9dy39klxfnxkgx47qzpqhy2dj49khyi2ckq0yzg"))))
+                "1mz6891gx5kndcqjbvrkldvj9zh1a7cm99l4jibsh5r27s68v659"))))
     (build-system qt-build-system)
     (arguments
      (list #:qtbase qtbase
