@@ -1015,14 +1015,14 @@ It's features include:
 (define-public kongress
   (package
     (name "kongress")
-    (version "26.04.1")
+    (version "26.08.3")
     (source (origin
               (method url-fetch)
               (uri (string-append "mirror://kde/stable/release-service/" version
                                   "/src/kongress-" version ".tar.xz"))
               (sha256
                (base32
-                "0dqy2yjvfsxq655ccaca3hgzrp4yaswqw2srj3zibcq2998l24rl"))))
+                "1p6wibbiziq1akg53kr8nf1k24aw1x0i9s3qp99ih725nf7si7m0"))))
     (build-system qt-build-system)
     (native-inputs (list extra-cmake-modules python-minimal))
     ;; NOTE: Reporting bugs is linked to web browser, better not link it and let
