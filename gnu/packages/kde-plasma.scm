@@ -2794,7 +2794,7 @@ sensors, process information and other system resources.")
 (define-public plasma-welcome
   (package
     (name "plasma-welcome")
-    (version "6.5.5")
+    (version "6.8.3")
     (source (origin
               (method url-fetch)
               (uri (string-append "mirror://kde/stable/plasma/"
@@ -2803,31 +2803,33 @@ sensors, process information and other system resources.")
                                   version ".tar.xz"))
               (sha256
                (base32
-                "0809w105akkz9dyxdcav1dx86d88hc8dv82pd1w7y1076nm9rqij"))))
+                "1s54hpkpg1jw4bkd8sbbdfqc8fb21pn7y7lbvd8fw5pji32ji8ys"))))
     (build-system qt-build-system)
     (native-inputs
      (list extra-cmake-modules pkg-config))
     (inputs
-     (list kcoreaddons
+     (list kaccounts-integration
+           kconfigwidgets
+           kcoreaddons
+           kcrash
+           kcmutils
            kdbusaddons
            kdeclarative
-           ki18n
-           kio
-           kconfigwidgets
-           kcmutils
-           ksvg
+           kglobalaccel
            kirigami
            kirigami-addons
+           kio
+           ki18n
            knotifications
-           kservice
            knewstuff
-           kaccounts-integration
-           signond-qt6
+           kservice
+           ksvg
            kuserfeedback
-           libaccounts-qt6
            kwindowsystem
-           networkmanager-qt
+           libaccounts-qt6
            libplasma
+           networkmanager-qt
+           signond-qt6
            qtdeclarative
            qtsvg
            qtwayland))
