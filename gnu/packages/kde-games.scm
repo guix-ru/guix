@@ -694,14 +694,14 @@ This package is part of the KDE games module.")
 (define-public ksudoku
   (package
     (name "ksudoku")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/"
                            version "/src/ksudoku-" version ".tar.xz"))
        (sha256
-        (base32 "0hjs5k38g845bhqw5g5mdpawqgqv8nvz6dxcb61dg7g5hspjygsy"))))
+        (base32 "080bb39yp8znws5zvipyfr9ln06x1nm2z5wzlfamx8fhpbmhraq9"))))
     (build-system qt-build-system)
     (arguments
      (list #:qtbase qtbase
