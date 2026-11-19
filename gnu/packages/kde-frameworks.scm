@@ -1271,7 +1271,7 @@ or user activity.")
 (define-public kirigami
   (package
     (name "kirigami")
-    (version "6.24.0")
+    (version "6.32.0")
     (source (origin
               (method url-fetch)
               (uri (string-append
@@ -1280,7 +1280,7 @@ or user activity.")
                     "kirigami-" version ".tar.xz"))
               (sha256
                (base32
-                "1kmhlpg14593dmrx2y9idf7lmba9snwbwda34i27v1j9wgglfckv"))))
+                "1mznkh966kd3iqwljyzq5jf3xnwlqhsimk9v71n7518qmprkxc8w"))))
     (build-system cmake-build-system)
     (arguments
      (list
