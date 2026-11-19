@@ -726,7 +726,7 @@ which can be used to add custom colors to the popup menu.")
 (define-public kcolorscheme
   (package
     (name "kcolorscheme")
-    (version "6.24.0")
+    (version "6.32.0")
     (source (origin
               (method url-fetch)
               (uri (string-append
@@ -736,7 +736,7 @@ which can be used to add custom colors to the popup menu.")
 
               (sha256
                (base32
-                "1ic43vipiwdyviylcj2n2j8lnjcqr52rc148hnnlk04vbqay1jg9"))))
+                "05drs94m9xk1abvb71mkrgc8l7xflv2i8fifpqfc8sb6ljpp6p13"))))
     (build-system qt-build-system)
     (native-inputs (list extra-cmake-modules))
     (inputs (list kguiaddons ki18n
@@ -749,7 +749,7 @@ which can be used to add custom colors to the popup menu.")
                 #:tests? #f
                 #:qtbase qtbase))
     (synopsis "Classes to read and interact with KColorScheme")
-    (description "This package provide a Classes to read and interact with
+    (description "This package provides a Classes to read and interact with
 KColorScheme.")
     (home-page "https://community.kde.org/Frameworks")
     (license (list license:cc0
