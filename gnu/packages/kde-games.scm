@@ -974,14 +974,14 @@ This package is part of the KDE games module.")
 (define-public kblackbox
   (package
     (name "kblackbox")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/kblackbox-" version ".tar.xz"))
        (sha256
-        (base32 "0zrbsric78hn67mw3j4x8nfdpwkd3068jv8ingm1hbpfkljzl1pc"))))
+        (base32 "04sj8ndxlkf1rvj8hfi7xvd537v7910f6c9rsj7nc02ydkl5z80s"))))
     (build-system qt-build-system)
     (arguments
      (list #:qtbase qtbase
