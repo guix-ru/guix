@@ -2094,14 +2094,14 @@ information in non-ASCII character sets.")
 (define-public kontactinterface
   (package
     (name "kontactinterface")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/kontactinterface-" version ".tar.xz"))
        (sha256
-        (base32 "1d8s1afv42f4p6kbbrikcmzm47pkfn5hxa33z5q6lvb714c8gk5f"))))
+        (base32 "1r9gxc1py58hqjqppcq6jsrky5h5xvdzddws1xxqsmvbxj6nspq3"))))
     (build-system qt-build-system)
     (propagated-inputs
      (list kparts)) ;required by KPim6KontactInterfaceConfigVersion.cmake
