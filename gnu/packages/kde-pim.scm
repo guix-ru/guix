@@ -1786,14 +1786,14 @@ KMail.")
 (define-public kmailcommon
   (package
     (name "kmailcommon")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/mailcommon-" version ".tar.xz"))
        (sha256
-        (base32 "16jqc9m9l6xxbp3vwis2wbr4vp2by4n1y4r378yasp0q9zsj8z7s"))))
+        (base32 "0c9m7c0vnvsfp26yf94sdj266x80vx6091sw6xg0cclg67w7d39g"))))
     (properties `((upstream-name . "mailcommon")))
     (build-system qt-build-system)
     (native-inputs
