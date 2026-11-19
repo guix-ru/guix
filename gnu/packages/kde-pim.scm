@@ -2537,14 +2537,14 @@ standard protocols for e-mail transmission.")
 (define-public ktnef
   (package
     (name "ktnef")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/ktnef-" version ".tar.xz"))
        (sha256
-        (base32 "0asv490dzdrrhca662qa306qnwz08ggd5xzn1xrhd8wyahfdcnqv"))))
+        (base32 "18cz436zfdw51a05sf7hxji1w3xhh90vx5v2av11y2w4fhw97nxs"))))
     (build-system qt-build-system)
     (propagated-inputs
      (list kcalendarcore)) ;required by KPim6TnefConfig.cmake
