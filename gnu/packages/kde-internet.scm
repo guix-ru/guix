@@ -314,7 +314,7 @@ This package is part of the KDE networking module.")
 (define-public kdeconnect
   (package
     (name "kdeconnect")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
@@ -323,7 +323,7 @@ This package is part of the KDE networking module.")
                            version ".tar.xz"))
        (sha256
         (base32
-         "0f55wf25nyr39p25ismxgvsdcx58gk82rs0w450f9jdadkhpg0n5"))))
+         "1z9rjasmjkrzpi8af8vn684a6m1pvg6g9c8lmw99y0qmrj8a2m7m"))))
     (build-system qt-build-system)
     (arguments
      (list #:qtbase qtbase
