@@ -2790,7 +2790,7 @@ covers feedback and persistent events.")
 (define-public kpackage
   (package
     (name "kpackage")
-    (version "6.24.0")
+    (version "6.32.0")
     (source (origin
               (method url-fetch)
               (uri (string-append
@@ -2799,7 +2799,7 @@ covers feedback and persistent events.")
                     name "-" version ".tar.xz"))
               (sha256
                (base32
-                "0x607kz7ig8a6qlwbpg305klf7654x08z530hxbghr57c5gw7q2h"))
+                "1jp3jm4q7krcgjw1qiaf38xgkm33vzbi0d08pplrr8jnb559z5gk"))
               (modules '((guix build utils)))
               ;; Allow following paths or symlinks outside this package.
               (snippet
@@ -2808,12 +2808,11 @@ covers feedback and persistent events.")
                      "bool externalPaths = true;")))))
     (build-system cmake-build-system)
     (native-inputs
-     (list extra-cmake-modules))
+     (list extra-cmake-modules kdoctools))
     (propagated-inputs (list kcoreaddons))
     (inputs
      (list karchive
            kconfig
-           kdoctools
            ki18n
            qtbase))
     (arguments
