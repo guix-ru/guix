@@ -108,7 +108,7 @@
 (define-public libplasma
   (package
     (name "libplasma")
-    (version "6.5.5")
+    (version "6.8.3")
     (source (origin
               (method url-fetch)
               (uri (string-append "mirror://kde/stable/plasma/"
@@ -116,7 +116,7 @@
                                   version ".tar.xz"))
               (sha256
                (base32
-                "06m7p25860ka49yqrm8f1a0z6ykyyfh8zkch496hzfch1yyzk23x"))))
+                "1i2lq92lmshgvqpb7hdyqnq1a09daw0s784zybqwqzbcv7r83w3n"))))
     (build-system qt-build-system)
     (propagated-inputs
      (list kconfig         ;PlasmaConfig.cmake
@@ -146,6 +146,7 @@
              qtsvg
              qtwayland
              wayland
+             wayland-protocols
              libxkbcommon))
     (arguments
      (list #:qtbase qtbase
