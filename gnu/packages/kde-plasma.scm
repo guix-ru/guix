@@ -1057,7 +1057,7 @@ temperature based on time of day, etc.")
 (define-public koi
   (package
     (name "koi")
-    (version "0.6")
+    (version "0.7")
     (source
      (origin
        (method git-fetch)
@@ -1066,7 +1066,7 @@ temperature based on time of day, etc.")
              (commit version)))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1xhrdkfsyn2qpiscp4smd2gr4vfplaid1m6lqh4lhasscvwx45k1"))))
+        (base32 "1rri96mh2dch2gsmi47bcxj65imrwpgzf6r27d674vicpynfsj8y"))))
     (build-system qt-build-system)
     (inputs (list kconfig
                   kcoreaddons
