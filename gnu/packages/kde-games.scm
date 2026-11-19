@@ -228,14 +228,14 @@ This package is part of the KDE games module.")
 (define-public kolf
   (package
     (name "kolf")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/kolf-" version ".tar.xz"))
        (sha256
-        (base32 "13qlbah6fyhap3wjgycbs6jiadnar2rnd2w6ws723pgd0pl60wkq"))))
+        (base32 "08jv61nscighbrrym3mlnp93v1sab3z2r51hdhcmbpp70dl5qipm"))))
     (build-system qt-build-system)
     (arguments
      (list #:qtbase qtbase
