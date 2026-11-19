@@ -1186,14 +1186,14 @@ KDE Plasma Workspaces.")
 (define-public ksshaskpass
   (package
     (name "ksshaskpass")
-    (version "6.5.5")
+    (version "6.8.3")
     (source (origin
               (method url-fetch)
               (uri (string-append "mirror://kde/stable/plasma/" version
                                   "/ksshaskpass-" version ".tar.xz"))
               (sha256
                (base32
-                "1jvbxhamibl3d4r5nlpn1si4xxw8045q6nn37nsidfa2cjgp47hr"))))
+                "0a1i7vm0xpbgx78s62fhkvdy3bik137f1rbhywa6gllrq4yd9b4k"))))
     (build-system qt-build-system)
     (arguments
      (list #:qtbase qtbase
@@ -1201,7 +1201,7 @@ KDE Plasma Workspaces.")
     (native-inputs
      (list extra-cmake-modules kdoctools))
     (inputs
-     (list kcoreaddons ki18n kwallet kwidgetsaddons qtwayland))
+     (list kconfig kcoreaddons ki18n kwallet kwidgetsaddons qtkeychain-qt6 qtwayland))
     (home-page "https://invent.kde.org/plasma/ksshaskpass")
     (synopsis "Front-end for ssh-add using kwallet")
     (description "Ksshaskpass is a front-end for @code{ssh-add} which stores the
