@@ -331,14 +331,14 @@ accessibility clients such as screen readers.")
 (define-public qca
   (package
     (name "qca")
-    (version "2.3.10")
+    (version "2.3.12")
     (source
       (origin
         (method url-fetch)
         (uri (string-append "mirror://kde/stable/qca/" version
                             "/qca-" version ".tar.xz"))
         (sha256
-         (base32 "00jas7hf8l0y9yixwrscvk0c6vkj3h9bn9ljf5jr6m9xm4np4nqw"))))
+         (base32 "1hvjfmshrf6gisj5j3h3qbfk9ykp06b408fdqjh3xmvj0amb78nl"))))
     (build-system cmake-build-system)
     (native-inputs
      (list pkg-config))
