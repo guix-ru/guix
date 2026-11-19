@@ -52,14 +52,14 @@
 (define-public libkdegames
   (package
     (name "libkdegames")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/libkdegames-" version ".tar.xz"))
        (sha256
-        (base32 "055gy1rxd7mmip0j50brmcqy3x1jxg6n3jcn9fd8gdqyhmhkpj1i"))))
+        (base32 "06ixyc9ma34gy0bbd7ycr7w6ckw4l5bblz6sv566ndi1frjzwhx5"))))
     (build-system qt-build-system)
     (arguments (list #:qtbase qtbase))
     (propagated-inputs
