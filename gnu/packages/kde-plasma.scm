@@ -1999,7 +1999,7 @@ with other frameworks.")
 (define-public plasma-activities-stats
   (package
     (name "plasma-activities-stats")
-    (version "6.5.5")
+    (version "6.8.3")
     (source (origin
               (method url-fetch)
               (uri (string-append "mirror://kde/stable/plasma/"
@@ -2007,7 +2007,7 @@ with other frameworks.")
                                   version ".tar.xz"))
               (sha256
                (base32
-                "041a466iz29b8gjk3r1g8wa14chkd6279zaj89596gyk81l1na3z"))))
+                "07qlxhsxmxj63csgd2j0f5ahx9lv9dpx38vajs5lklv0ckr1ys48"))))
     (build-system cmake-build-system)
     (arguments (list #:tests? #f))
     (native-inputs
