@@ -1018,14 +1018,14 @@ This package is part of the KDE games module.")
 (define-public knetwalk
   (package
     (name "knetwalk")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/knetwalk-" version ".tar.xz"))
        (sha256
-        (base32 "1n8kjcvx6k6n7r1qvbsc4xrsgka1zf4syh9mw82nqkw6bhq9ap5w"))))
+        (base32 "0s6w4axa6q68gxgka8xxi7bq3wj10iqzk8n0siy81mz2nc6ayiim"))))
     (build-system qt-build-system)
     (arguments (list #:qtbase qtbase))
     (native-inputs
