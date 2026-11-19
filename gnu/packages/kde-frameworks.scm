@@ -425,7 +425,7 @@ http://freedesktop.org/wiki/Specifications/open-collaboration-services/")
 (define-public bluez-qt
   (package
     (name "bluez-qt")
-    (version "6.24.0")
+    (version "6.32.0")
     (source (origin
               (method url-fetch)
               (uri (string-append
@@ -434,7 +434,7 @@ http://freedesktop.org/wiki/Specifications/open-collaboration-services/")
                     name "-" version ".tar.xz"))
               (sha256
                (base32
-                "1cssbvi3ap7sbk70sllkkc10409ha7zfphwsskd1f15zl9ygfz4h"))))
+                "0syds8c45zp8xcrqqd8ds8dk8l9xcx6k3v7k47ll5qgicr9p1yak"))))
     (build-system cmake-build-system)
     (propagated-inputs
      (list qtdeclarative)) ;required by bluezqtextensionplugin.qmltypes
