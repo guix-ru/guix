@@ -254,14 +254,14 @@ decorations.")
 (define-public breeze
   (package
     (name "breeze")
-    (version "6.5.5")
+    (version "6.8.3")
     (source (origin
               (method url-fetch)
               (uri (string-append "mirror://kde/stable/plasma/" version "/"
                                   name "-" version ".tar.xz"))
               (sha256
                (base32
-                "14557bmdvdp00ppri4s8i2pg441m40mz0ql484fbki464fyzgcq9"))))
+                "1qipg43dqidr9cq101h5g9sjdc49f9xfvmr3g8nj2zrrkwgsciqx"))))
     (build-system qt-build-system)
     ;; TODO: Check whether is makes sence splitting into several outputs.
     (native-inputs
