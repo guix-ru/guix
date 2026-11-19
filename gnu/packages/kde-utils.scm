@@ -1234,8 +1234,8 @@ sentences to be re-spoken.")
      (list license:gpl2+ license:fdl1.2+))))
 
 (define-public krename
-  (let ((commit "33b6d5eec7284d82b9d15c4ea43949b0864a2567")
-         (revision "0"))
+  (let ((commit "e747ff54a3d632be18344624a12994774a88f0d2")
+         (revision "1"))
     (package
       (name "krename")
       (version (git-version "5.0.2" revision commit))
@@ -1247,7 +1247,7 @@ sentences to be re-spoken.")
                 (file-name (git-file-name name version))
                 (sha256
                  (base32
-                  "1v056qf4fd1jny0n4n0wka9j0bdx9ii4s0ljb8f2fqgpi2wj57lm"))))
+                  "1vlws9m6id7ridxrnz244jr7w23jm6d9w9b547q4znw28vblk98y"))))
       (build-system qt-build-system)
       (arguments
        (list #:qtbase qtbase
