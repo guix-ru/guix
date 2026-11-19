@@ -57,14 +57,14 @@
 (define-public dolphin-plugins
   (package
     (name "dolphin-plugins")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/dolphin-plugins-" version ".tar.xz"))
        (sha256
-        (base32 "00kdy1h3ig5avxms05iz2yq2nzkypqr4y1wk9zx8arzgcf8y1x7g"))))
+        (base32 "12h2n9s91msyf4m3li95qz6sgixisfzpxnjg67wc2xgw3aw83s1h"))))
     (build-system qt-build-system)
     (native-inputs
      (list extra-cmake-modules))
