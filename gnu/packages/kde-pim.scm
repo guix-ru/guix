@@ -338,14 +338,14 @@ collection and item views.")
 (define-public akonadi-contacts
   (package
     (name "akonadi-contacts")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/akonadi-contacts-" version ".tar.xz"))
        (sha256
-        (base32 "0851vb1w40j5ich0wn39lc5bwp4gsrx4gd3mj4765rl40msa4fz6"))))
+        (base32 "0qwr1gyjadr29yc3844qa4sdzj6y5rg9cva0yd10mw4d5m53pgny"))))
     (build-system qt-build-system)
     (propagated-inputs
      (list akonadi kcontacts grantleetheme))
