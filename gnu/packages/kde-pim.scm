@@ -2876,14 +2876,14 @@ part.")
 (define-public zanshin
   (package
     (name "zanshin")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/zanshin-" version ".tar.xz"))
        (sha256
-        (base32 "0id8i3c7rv3nmvsq3jpzxilwsicrag5737grdkivjskk9pmmjp5p"))))
+        (base32 "0y92maqnkhwwnm1xgd0piq2sc0p39q5w32lm9qh64wp9w5j7bn6l"))))
     (build-system qt-build-system)
     (arguments
      (list ;; TODO: Do not exclude this test when
