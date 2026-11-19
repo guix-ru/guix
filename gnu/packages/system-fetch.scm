@@ -7,8 +7,11 @@
 ;;; Copyright © 2020 Michael Rohleder <mike@rohleder.de>
 ;;; Copyright © 2020, 2023 Bavier <bavier@posteo.net>
 ;;; Copyright © 2023 Juliana Sims <juli@incana.org>
-;;; Copyright © 2025 Artyom V. Poptsov <poptsov.artyom@gmail.com>
-;;; Copyright © 2026 Luca Kredel <luca.kredel@web.de>
+;;; Copyright © 2024 Richard Sent <richard@freakingpenguin.com>
+;;; Copyright © 2025 Dariqq <dariqq@posteo.net>
+;;; Copyright © 2025-2026 Ashish SHUKLA <ashish.is@lostca.se>
+;;; Copyright © 2025-2026 Artyom V. Poptsov <poptsov.artyom@gmail.com>
+;;; Copyright © 2025-2026 Luca Kredel <luca.kredel@web.de>
 
 ;;; This file is part of GNU Guix.
 ;;;
@@ -27,6 +30,7 @@
 
 (define-module (gnu packages system-fetch)
   #:use-module ((guix licenses) #:prefix license:)
+  #:use-module (guix build-system cmake)
   #:use-module (guix build-system gnu)
   #:use-module (guix build-system trivial)
   #:use-module (guix git-download)
@@ -36,9 +40,20 @@
   #:use-module (gnu packages algebra)
   #:use-module (gnu packages base)
   #:use-module (gnu packages bash)
+  #:use-module (gnu packages c)
+  #:use-module (gnu packages compression)
+  #:use-module (gnu packages file-systems)
+  #:use-module (gnu packages freedesktop)
   #:use-module (gnu packages gawk)
+  #:use-module (gnu packages gl)
+  #:use-module (gnu packages glib)
+  #:use-module (gnu packages imagemagick)
+  #:use-module (gnu packages hurd)
   #:use-module (gnu packages linux)
   #:use-module (gnu packages ncurses)
+  #:use-module (gnu packages pciutils)
+  #:use-module (gnu packages pkg-config)
+  #:use-module (gnu packages python)
   #:use-module (gnu packages xdisorg)
   #:use-module (gnu packages xorg))
 
@@ -109,6 +124,68 @@ you are running, what theme or icon set you are using, etc.")
       (description "This package provides a simple, configurable system
 information tool.")
       (license license:expat))))
+
+(define-public fastfetch-minimal
+  (package
+    (name "fastfetch-minimal")
+    (version "2.72.0")
+    (source
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+             (url "https://github.com/fastfetch-cli/fastfetch")
+             (commit version)))
+       (file-name (git-file-name name version))
+       (sha256
+        (base32 "0pfq4mskzz4wqndqs13bah7fps3435ns47fmainmrjsy6lwi6zz5"))
+       (modules '((guix build utils)))
+       (snippet #~(delete-file-recursively "src/3rdparty"))))
+    (build-system cmake-build-system)
+    (arguments
+     (list
+      #:configure-flags #~(list "-DENABLE_SYSTEM_YYJSON=ON"
+                                "-DENABLE_WCWIDTH=OFF"
+                                "-DBUILD_FLASHFETCH=OFF"
+                                "-DBUILD_TESTS=ON"
+                                "-DINSTALL_LICENSE=OFF")))
+    (inputs (append (if (target-hurd?) (list hurd) '()) (list yyjson)))
+    (native-inputs (list pkg-config python-minimal))
+    (home-page "https://github.com/fastfetch-cli/fastfetch")
+    (synopsis "Display system information in a stylized manner")
+    (description
+     "Fastfetch is a tool for fetching system information and displaying it in
+a stylized way.  Fastfetch displays this information next to a logo of the
+system distribution, akin to many similar tools.")
+    (license license:expat)))
+
+(define-public fastfetch
+  (package
+    (inherit fastfetch-minimal)
+    (name "fastfetch")
+    (arguments
+     (substitute-keyword-arguments arguments
+       ((#:configure-flags flags #~'())
+        #~(append #$flags
+                  (list  "-DBINARY_LINK_TYPE=dynamic"
+                         "-DENABLE_DIRECTX_HEADERS=OFF"
+                         (string-append "-DCUSTOM_PCI_IDS_PATH="
+                                        #$(this-package-input "hwdata")
+                                        "/share/hwdata/pci.ids")
+                         (string-append "-DCUSTOM_AMDGPU_IDS_PATH="
+                                        #$(this-package-input "libdrm")
+                                        "/share/libdrm/amdgpu.ids"))))))
+    (inputs
+     (modify-inputs inputs
+       (append dbus
+               glib
+               hwdata
+               imagemagick
+               libdrm
+               libxcb
+               mesa
+               wayland
+               zlib ;for imagemagick and an #ifdef
+               zfs)))))
 
 (define-public screenfetch
   (package

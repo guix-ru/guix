@@ -4354,67 +4354,13 @@ you are running, what theme or icon set you are using, etc.")
 ;; Deprecated on 2026-11-28
 (define-deprecated/public-alias pfetch (@ (gnu packages system-fetch) pfetch))
 
-(define-public fastfetch-minimal
-  (package
-    (name "fastfetch-minimal")
-    (version "2.72.0")
-    (source
-     (origin
-       (method git-fetch)
-       (uri (git-reference
-             (url "https://github.com/fastfetch-cli/fastfetch")
-             (commit version)))
-       (file-name (git-file-name name version))
-       (sha256
-        (base32 "0pfq4mskzz4wqndqs13bah7fps3435ns47fmainmrjsy6lwi6zz5"))
-       (modules '((guix build utils)))
-       (snippet #~(delete-file-recursively "src/3rdparty"))))
-    (build-system cmake-build-system)
-    (arguments
-     (list
-      #:configure-flags #~(list "-DENABLE_SYSTEM_YYJSON=ON"
-                                "-DENABLE_WCWIDTH=OFF"
-                                "-DBUILD_FLASHFETCH=OFF"
-                                "-DBUILD_TESTS=ON"
-                                "-DINSTALL_LICENSE=OFF")))
-    (inputs (append (if (target-hurd?) (list hurd) '()) (list yyjson)))
-    (native-inputs (list pkg-config python-minimal))
-    (home-page "https://github.com/fastfetch-cli/fastfetch")
-    (synopsis "Display system information in a stylized manner")
-    (description
-     "Fastfetch is a tool for fetching system information and displaying it in
-a stylized way.  Fastfetch displays this information next to a logo of the
-system distribution, akin to many similar tools.")
-    (license license:expat)))
+;; Deprecated on 2026-11-28
+(define-deprecated/public-alias fastfetch-minimal (@ (gnu packages system-fetch)
+                                                     fastfetch-minimal))
 
-(define-public fastfetch
-  (package
-    (inherit fastfetch-minimal)
-    (name "fastfetch")
-    (arguments
-     (substitute-keyword-arguments arguments
-       ((#:configure-flags flags #~'())
-        #~(append #$flags
-                  (list  "-DBINARY_LINK_TYPE=dynamic"
-                         "-DENABLE_DIRECTX_HEADERS=OFF"
-                         (string-append "-DCUSTOM_PCI_IDS_PATH="
-                                        #$(this-package-input "hwdata")
-                                        "/share/hwdata/pci.ids")
-                         (string-append "-DCUSTOM_AMDGPU_IDS_PATH="
-                                        #$(this-package-input "libdrm")
-                                        "/share/libdrm/amdgpu.ids"))))))
-    (inputs
-     (modify-inputs inputs
-       (append dbus
-               glib
-               hwdata
-               imagemagick
-               libdrm
-               libxcb
-               mesa
-               wayland
-               zlib ;for imagemagick and an #ifdef
-               zfs)))))
+;; Deprecated on 2026-11-28
+(define-deprecated/public-alias fastfetch (@ (gnu packages system-fetch)
+                                                     fastfetch))
 
 (define-public nnn
   (package
