@@ -459,14 +459,14 @@ include:
 (define-public massif-visualizer
   (package
     (name "massif-visualizer")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/massif-visualizer-" version ".tar.xz"))
        (sha256
-        (base32 "162791g0lbrl28b3w5y49wj8z7lzixzsdcpar3gjd0j612m0sm9z"))))
+        (base32 "1mfr6p872hhd9pqx8a317fak2p0gijvns5gq2xx1804c1i6hkkh1"))))
     (build-system qt-build-system)
     (native-inputs
      (list extra-cmake-modules pkg-config shared-mime-info))
