@@ -1301,14 +1301,14 @@ This package is part of the KDE games module.")
 (define-public kigo
   (package
     (name "kigo")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/kigo-" version ".tar.xz"))
        (sha256
-        (base32 "0xzdv6jm8f1chnnb2d550k6hdn5bla3iy1bczgkaagbmarvhcsnw"))))
+        (base32 "1p3czwc0wfz66zmxxk2yimj61j3xh54did6hfhxrcqlcfwsrvscb"))))
     (build-system qt-build-system)
     (arguments
      (list
