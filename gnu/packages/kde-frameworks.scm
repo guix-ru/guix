@@ -649,7 +649,7 @@ and the older vCalendar.")
 (define-public kcodecs
   (package
     (name "kcodecs")
-    (version "6.24.0")
+    (version "6.32.0")
     (source (origin
               (method url-fetch)
               (uri (string-append
@@ -658,7 +658,7 @@ and the older vCalendar.")
                     name "-" version ".tar.xz"))
               (sha256
                (base32
-                "1xynxx5633wa0xzwgcami134r3b15g2r9mjfv5jjy1afjiqs642h"))))
+                "173dkwykn3y204mb7wf1yvywdirpmdcdw7w1d7z8i16z01lsph9g"))))
     (build-system cmake-build-system)
     (native-inputs (list extra-cmake-modules gperf qttools))
     (inputs (list qtbase))
