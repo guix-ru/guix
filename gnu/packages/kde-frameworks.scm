@@ -4138,7 +4138,7 @@ notifications which can be embedded in your application.")
 (define-public kparts
   (package
     (name "kparts")
-    (version "6.24.0")
+    (version "6.32.0")
     (source (origin
               (method url-fetch)
               (uri (string-append
@@ -4147,7 +4147,7 @@ notifications which can be embedded in your application.")
                     name "-" version ".tar.xz"))
               (sha256
                (base32
-                "1rsl5zkphkg4ldbgvwn1cq79rjfw31f314zym9s7kxz0cwhvg85l"))))
+                "17d7r88pzq99d91jaq0z9qnjqm49avmq3z0d1z2b7c5072q3gr7j"))))
     (build-system qt-build-system)
     (arguments
      (list #:qtbase qtbase
