@@ -4860,7 +4860,7 @@ script engines.")
 (define-public purpose
   (package
     (name "purpose")
-    (version "6.24.0")
+    (version "6.32.0")
     (source (origin
               (method url-fetch)
               (uri (string-append
@@ -4869,7 +4869,7 @@ script engines.")
                     name "-" version ".tar.xz"))
               (sha256
                (base32
-                "0ixwpq2x4ga61mqdwpqka0kk8kg67hf9y7jql1aidgvrdwivlpg9"))))
+                "1q9mpwypbk27wa05afq3m8vx59rvnw9pgcalfi27va9h6yv7qyv0"))))
     (build-system cmake-build-system)
     (propagated-inputs
      (list kcoreaddons ;required by KF6PurposeConfig.cmake
