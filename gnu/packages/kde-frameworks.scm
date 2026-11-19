@@ -1342,7 +1342,7 @@ of applications that follow the Kirigami Human Interface Guidelines.")
 (define-public kitemmodels
   (package
     (name "kitemmodels")
-    (version "6.24.0")
+    (version "6.32.0")
     (source (origin
               (method url-fetch)
               (uri (string-append
@@ -1351,7 +1351,7 @@ of applications that follow the Kirigami Human Interface Guidelines.")
                     name "-" version ".tar.xz"))
               (sha256
                (base32
-                "09wpjnpmi45v7cjhbcqzr6ms5yqf6j9106k9ji54dwhdvr3vydk6"))))
+                "0y9imf799yrfp5557jnzh6fghymmf2di15vqc34zycq7zjyhsa1s"))))
     (build-system qt-build-system)
     ;; As required by itemmodelsplugin.qmltypes.
     (propagated-inputs
