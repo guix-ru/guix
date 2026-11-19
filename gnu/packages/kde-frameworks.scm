@@ -4584,7 +4584,7 @@ to separate the structure of documents from the data they contain.")
 (define-public kwallet
   (package
     (name "kwallet")
-    (version "6.24.0")
+    (version "6.32.0")
     (source (origin
               (method url-fetch)
               (uri (string-append
@@ -4593,7 +4593,7 @@ to separate the structure of documents from the data they contain.")
                     name "-" version ".tar.xz"))
               (sha256
                (base32
-                "084m9zjq401a2q2403lyxxl9cyb3v6i7vi4n63krmz524kn2cjh9"))))
+                "1yh7a45a8jgylk05g1xay2wh1xik2gajjb0miz4fpl8rfmhp93yn"))))
     (build-system cmake-build-system)
     (arguments
      (list #:test-exclude "fdo_secrets_test";seems to require network
@@ -4614,7 +4614,6 @@ to separate the structure of documents from the data they contain.")
            kcoreaddons
            kcrash
            kdbusaddons
-           kdoctools
            kiconthemes
            ki18n
            knotifications
