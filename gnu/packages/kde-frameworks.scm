@@ -3237,7 +3237,7 @@ KCModules can be created with the KConfigWidgets framework.")
 (define-public kconfigwidgets
   (package
     (name "kconfigwidgets")
-    (version "6.24.0")
+    (version "6.32.0")
     (source (origin
               (method url-fetch)
               (uri (string-append
@@ -3246,7 +3246,7 @@ KCModules can be created with the KConfigWidgets framework.")
                     name "-" version ".tar.xz"))
               (sha256
                (base32
-                "1w5f4wspgmlzd7smv9gq1kvnsk7xp9msc78gbk930vmxlm433x5s"))))
+                "13fssffy8h65yf1i6sqlb62a5dxb88lqa5h99na3w5f8qap60zwx"))))
     (build-system qt-build-system)
     (propagated-inputs
      (list kcodecs kconfig kcolorscheme kwidgetsaddons))
@@ -3269,18 +3269,11 @@ KCModules can be created with the KConfigWidgets framework.")
                       "klanguagenametest"
                       ;; The '' test fails since Qt 6.12.0 (see:
                       ;; <https://bugs.kde.org/show_bug.cgi?id=527315>).
-                      "khamburgermenutest"
-                      )
+                      "khamburgermenutest")
                     "|")
        ")")
       #:phases
       #~(modify-phases %standard-phases
-          (add-after 'unpack 'patch
-            (lambda _
-              (substitute* "src/khelpclient.cpp"
-                ;; make QDirIterator follow symlinks
-                (("^\\s*(QDirIterator it\\(.*, QDirIterator::Subdirectories)(\\);)" _ a b)
-                 (string-append a " | QDirIterator::FollowSymlinks" b)))))
           (replace 'check
             (lambda* (#:key tests? test-exclude #:allow-other-keys)
               (when tests?
