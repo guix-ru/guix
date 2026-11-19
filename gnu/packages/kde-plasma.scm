@@ -1398,14 +1398,14 @@ basic needs and easy to configure for those who want special setups.")
 (define-public libksysguard
   (package
     (name "libksysguard")
-    (version "6.5.5")
+    (version "6.8.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/plasma/" version
                            "/libksysguard-" version ".tar.xz"))
        (sha256
-        (base32 "0kbkvab6355b92p0q9fvwjrh4xvddnk2nzgj33pnmyhx5f0y9f12"))))
+        (base32 "1096vp21409nhrngy3356vbn5mk8y9rcknkaihp89km124js6jm4"))))
     (propagated-inputs
      (list ;; As required by KSysGuardConfig.cmake.
            kconfig ki18n
