@@ -1660,7 +1660,7 @@ represented by a QPoint or a QSize.")
 (define-public kwidgetsaddons
   (package
     (name "kwidgetsaddons")
-    (version "6.24.0")
+    (version "6.32.0")
     (source (origin
               (method url-fetch)
               (uri (string-append
@@ -1669,7 +1669,7 @@ represented by a QPoint or a QSize.")
                     name "-" version ".tar.xz"))
               (sha256
                (base32
-                "01q1qa2a79m28wz63b1ycvc541b10fgkfkysl7l7530digjn7rfz"))))
+                "1s9x2y7f8zl9jpnsckjs8biv62j8mmm96k6ibv0y86zmbnkgbcjk"))))
     (build-system qt-build-system)
     (native-inputs
      (list extra-cmake-modules qttools))
@@ -1679,6 +1679,8 @@ represented by a QPoint or a QSize.")
       #:configure-flags
       ;; XXX: build python bindings.
       #~(list "-DBUILD_PYTHON_BINDINGS=OFF")
+      ;; hideLaterShouldHideAfterDelay
+      ;; function time: 300000ms, total time: 300009ms
       #:test-exclude "ktooltipwidgettest"
       #:phases
       #~(modify-phases %standard-phases
@@ -1686,7 +1688,6 @@ represented by a QPoint or a QSize.")
             (lambda* (#:key tests? parallel-tests? test-exclude
                       #:allow-other-keys)
               (when tests?
-                ;; hideLaterShouldHideAfterDelay function time: 300000ms, total time: 300009ms
                 (invoke "ctest" "-E" test-exclude
                         "-j"
                         (if parallel-tests?
