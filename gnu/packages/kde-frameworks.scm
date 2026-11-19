@@ -3131,7 +3131,7 @@ using the XBEL format.")
 (define-public kcmutils
   (package
     (name "kcmutils")
-    (version "6.24.0")
+    (version "6.32.0")
     (source (origin
               (method url-fetch)
               (uri (string-append
@@ -3140,7 +3140,7 @@ using the XBEL format.")
                     name "-" version ".tar.xz"))
               (sha256
                (base32
-                "12p5x0z38h6lymq8gqsgr7x4a9bxk0yssls0vp4ip8ak5c04ccw9"))))
+                "17m0yq35dlisb09g7gcq1diqz0gq30bwr4g1k1rd68b9grw9acs7"))))
     (build-system qt-build-system)
     (propagated-inputs
      (list kconfigwidgets
