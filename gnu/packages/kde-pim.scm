@@ -1375,14 +1375,14 @@ test and recovery certificates.")
 (define-public kidentitymanagement
   (package
     (name "kidentitymanagement")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/kidentitymanagement-" version ".tar.xz"))
        (sha256
-        (base32 "142mzv5r3fss4939j91lnc8av3nkcl1wg43zsb4lfkmk5dda74sf"))))
+        (base32 "19b49gqwldhj8gmfkz7cbshbpr3lx6qqw0kgvmf6q4njf8jwwwhl"))))
     (build-system qt-build-system)
     (propagated-inputs
      (list ;; As required by KPim6IdentityManagementCoreConfig.cmake.
