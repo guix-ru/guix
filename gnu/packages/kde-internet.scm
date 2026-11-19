@@ -42,6 +42,7 @@
   #:use-module (gnu packages compression)
   #:use-module (gnu packages crypto)
   #:use-module (gnu packages freedesktop)
+  #:use-module (gnu packages gcc)
   #:use-module (gnu packages glib)
   #:use-module (gnu packages gnupg)
   #:use-module (gnu packages gperf)
@@ -791,14 +792,14 @@ UnifiedPush} client library and distributor daemon.")
 (define-public neochat
   (package
     (name "neochat")
-    (version "26.04.3")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/"
                            version "/src/" name "-" version ".tar.xz"))
        (sha256
-        (base32 "03vzivl2s2j8fvpw52jc8i32wyr191q681f08mpjirdxg1l104vq"))))
+        (base32 "10awal2l5gygis3400v495s3rymh7qir92qmhdcc4vhichgqjn08"))))
     (build-system qt-build-system)
     (arguments
      (list #:qtbase qtbase
@@ -813,7 +814,11 @@ UnifiedPush} client library and distributor daemon.")
                                        "|")
                           ")")))
     (native-inputs
-     (list extra-cmake-modules kdoctools pkg-config python-minimal))
+     (list extra-cmake-modules
+           gcc-15 ;; std::vector::insert_range is used
+           kdoctools
+           pkg-config
+           python-minimal))
     (inputs
      (list cmark
            icu4c
