@@ -78,14 +78,14 @@
 (define-public kopeninghours
   (package
     (name "kopeninghours")
-    (version "26.04.1")
+    (version "26.08.3")
     (source (origin
               (method url-fetch)
               (uri (string-append "mirror://kde/stable/release-service/"
                                   version "/src/" name "-" version ".tar.xz"))
               (sha256
                (base32
-                "11wbqi86192kdb32zrlhp202n0cnnjjicddc0r7b8h9s3mvwii5k"))))
+                "06i48ns2vxabdwirbfcl7y525z7p92f791axxldpxwwbwdvm4y0d"))))
     (build-system cmake-build-system)
     (arguments
      (list
