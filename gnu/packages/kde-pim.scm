@@ -2207,14 +2207,14 @@ It features:
 (define-public korganizer
   (package
     (name "korganizer")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/korganizer-" version ".tar.xz"))
        (sha256
-        (base32 "1nysr47k85240qg36x5j1m5milkk1387bnijc026r6pfwvnyi4hv"))))
+        (base32 "196a5b3zdxfcgbhg2cygjixzqa39m63zvpdalwnb6a2md9nx4xl8"))))
     (build-system qt-build-system)
     (native-inputs
      (list extra-cmake-modules dbus qttools kdoctools tzdata-for-tests))
