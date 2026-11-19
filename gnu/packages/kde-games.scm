@@ -1147,14 +1147,14 @@ This package is part of the KDE games module.")
 (define-public ksirk
   (package
     (name "ksirk")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/ksirk-" version ".tar.xz"))
        (sha256
-        (base32 "0wyhp4hcz7qd2593h457r1xgkjj9vhkz1lxc1kxwvvzmw817r39s"))))
+        (base32 "1rd9wmgmbxh2ahdjih5060aaxpmmb3l59awnn7a00d0jsxnhgf90"))))
     (build-system qt-build-system)
     (native-inputs
      (list extra-cmake-modules kdoctools))
