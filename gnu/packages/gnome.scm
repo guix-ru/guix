@@ -10697,36 +10697,6 @@ used via GObject Introspection, and is a thin wrapper around the libcanberra C
 library.")
     (license license:lgpl2.1+)))
 
-(define-public libzapojit
-  (let ((revision "1")
-        (commit "99d49bac5edc4afdcac742a0a142908e405597b0"))
-    (package
-      (name "libzapojit")
-      (version (git-version "0.0.3" revision commit))
-      (source
-       (origin
-         (method git-fetch)
-         (uri (git-reference
-               (url "https://gitlab.gnome.org/Archive/libzapojit")
-               (commit commit)))
-         (file-name (git-file-name name version))
-         (sha256
-          (base32 "12frqg925rmic3rf37h5vs48xdy3mfi4ip24v0bl73h5sxy8n828"))))
-      (build-system gnu-build-system)
-      (native-inputs
-       (list autoconf autoconf-archive automake
-             `(,glib "bin")
-             gtk-doc/stable gobject-introspection
-             intltool libtool pkg-config))
-      (inputs
-       (list gnome-online-accounts json-glib librest))
-      (home-page "https://wiki.gnome.org/Projects/Zapojit")
-      (synopsis "Library for accessing SkyDrive and Hotmail")
-      (description
-       "Libzapojit is a GLib-based library for accessing online service APIs of
-Microsoft SkyDrive and Hotmail, using their REST protocols.")
-      (license license:lgpl2.1+))))
-
 (define-public gnome-clocks
   (package
     (name "gnome-clocks")
