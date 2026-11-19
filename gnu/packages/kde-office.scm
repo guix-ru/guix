@@ -252,13 +252,13 @@ translation engines.")
 (define-public ghostwriter
   (package
     (name "ghostwriter")
-    (version "26.08.2")
+    (version "26.08.3")
     (source (origin
               (method url-fetch)
               (uri (string-append "mirror://kde/stable/release-service/" version
                                   "/src/ghostwriter-" version ".tar.xz"))
               (sha256
-               (base32 "000ps9qzkap2d4qyz25sw2jc9rq43r6crl6wyqrnmg0589h5vb83"))))
+               (base32 "02r4hwrwphwrbgwl0c37jmj7glsq4mq88zfyd6xf4fvwlwm99qyb"))))
     (build-system qt-build-system)
     (arguments
      (list #:qtbase qtbase
