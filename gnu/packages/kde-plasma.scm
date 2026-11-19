@@ -809,7 +809,7 @@ KDE Frameworks 5 to better interact with the system.")
 (define-public kglobalacceld
   (package
     (name "kglobalacceld")
-    (version "6.5.5")
+    (version "6.8.3")
     (source (origin
               (method url-fetch)
               (uri (string-append "mirror://kde/stable/plasma/"
@@ -817,7 +817,7 @@ KDE Frameworks 5 to better interact with the system.")
                                   version ".tar.xz"))
               (sha256
                (base32
-                "0xh1vifpdjsgipndvzzsxdz02da3ylq6hbcyv4a1w47dazcm4gka"))))
+                "1ij5mg75rhkanaw860x587a0qnracb0dbx4j7rqx318yjlyqpyp0"))))
     (build-system qt-build-system)
     (arguments (list #:qtbase qtbase
                      #:phases
@@ -827,11 +827,12 @@ KDE Frameworks 5 to better interact with the system.")
                              (setenv "HOME" (getcwd))))
                          (replace 'check
                            (lambda* (#:key tests? parallel-tests? #:allow-other-keys)
-                             (invoke "dbus-launch" "ctest" "-j"
-                                     (if parallel-tests?
-                                         (number->string (parallel-job-count))
-                                         "1")))))))
-    (native-inputs (list extra-cmake-modules dbus))
+                             (system "Xvfb :1 &")
+                             (setenv "DISPLAY" ":1")
+                             (invoke "dbus-launch" "ctest" "-j" "1"))))))
+    (native-inputs (list extra-cmake-modules
+                         dbus
+                         xorg-server-for-tests))
     (inputs (list kconfig
                   kcoreaddons
                   kcrash
