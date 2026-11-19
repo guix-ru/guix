@@ -888,14 +888,14 @@ functionality")
 (define-public kinfocenter
   (package
     (name "kinfocenter")
-    (version "6.5.5")
+    (version "6.8.3")
     (source (origin
               (method url-fetch)
               (uri (string-append "mirror://kde/stable/plasma/" version
                                   "/" name "-" version ".tar.xz"))
               (sha256
                (base32
-                "075qslmnxzgz07m5lrbbpnb5cj1pmb79mmbz877i8r409jgqyysn"))))
+                "00qslfdh05b2b5023p9711zlqwzg2qr7wwmsdlqxakk3kk780kpi"))))
     (build-system qt-build-system)
     (arguments
      (list
@@ -980,6 +980,9 @@ functionality")
                   mesa-utils
                   pciutils
                   libplasma
+                  qtgraphs
+                  qtquick3d
+                  qtshadertools
                   qttools
                   qtwayland
                   solid
