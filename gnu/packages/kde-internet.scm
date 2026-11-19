@@ -411,7 +411,7 @@ communicate with each other.  Here's a few things KDE Connect can do:
 (define-public kio-extras
   (package
     (name "kio-extras")
-    (version "26.04.1")
+    (version "26.08.3")
     (source (origin
               (method url-fetch)
               (uri (string-append "mirror://kde/stable/release-service/"
@@ -419,7 +419,7 @@ communicate with each other.  Here's a few things KDE Connect can do:
                                   version ".tar.xz"))
               (sha256
                (base32
-                "0k0rw6g47ryyz16wgdywbh5rrwyj87ppyd2zwpfwmfzhwpxn8fpm"))
+                "10472s77247wx3xj1d4k56rqm476jfpsd03848nd0b0n3c4y3waz"))
               (modules '((guix build utils)))
               (snippet
                ;; Fix including libproxy.
@@ -456,7 +456,12 @@ communicate with each other.  Here's a few things KDE Connect can do:
                         (string-append "Exec=" kio "/libexec/kf" kf-version
                                        "/kiod" kf-version "\n")))))))))
     (propagated-inputs (list kio)) ;required by KioArchive6Config.cmake
-    (native-inputs (list extra-cmake-modules dbus kdoctools pkg-config qttools))
+    (native-inputs (list extra-cmake-modules
+                         dbus
+                         kdoctools
+                         pkg-config
+                         python ;; needed for tests
+                         qttools))
     ;; TODO: libappimage
     (inputs (list gperf
                   imath
