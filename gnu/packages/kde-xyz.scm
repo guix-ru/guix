@@ -326,7 +326,7 @@ chatbots such as @uref{https://duck.ai/, Duck.ai}.")
 (define-public plasma-applet-kurve
   (package
     (name "plasma-applet-kurve")
-    (version "3.5.0")
+    (version "3.6.1")
     (source
      (origin
        (method git-fetch)
@@ -336,7 +336,7 @@ chatbots such as @uref{https://duck.ai/, Duck.ai}.")
           (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0vghdlrrdc2fc8qrph9annmjcg2ibyfy2mp3xqvvn4f3y3vgscl3"))))
+        (base32 "1armml9wsgciccr1zhvx2j8grsa6ysyd4qi65bf6r914p8xirccs"))))
     (build-system cmake-build-system)
     (arguments
      (list
