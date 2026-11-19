@@ -1238,7 +1238,7 @@ translation scripting.")
 (define-public kidletime
   (package
     (name "kidletime")
-    (version "6.24.0")
+    (version "6.32.0")
     (source
      (origin
        (method url-fetch)
@@ -1246,7 +1246,7 @@ translation scripting.")
                            (version-major+minor version) "/"
                            name "-" version ".tar.xz"))
        (sha256
-        (base32 "01nb7jx545alp9ag5jaa8902f5xyxzxgafwpx5aiy2lhj73y135y"))))
+        (base32 "1gn1filv3fnnxyb4q1l4ryyfbjcl2phpsdwvhswgh2zqlpskzdd7"))))
     (build-system cmake-build-system)
     (arguments (list #:tests? #f))
     (native-inputs
