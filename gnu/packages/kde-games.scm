@@ -844,14 +844,14 @@ This package is part of the KDE games module.")
 (define-public kgoldrunner
   (package
     (name "kgoldrunner")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/kgoldrunner-" version ".tar.xz"))
        (sha256
-        (base32 "1d7wkz6pis04cz40n8xpgwj47dxhmgrjz3xplgn00ybrbisczmml"))))
+        (base32 "0wwsvlqh81qnkldckv5hl0g0r6fpghacc2aypsn69bvikgxs1nc7"))))
     (build-system qt-build-system)
     (arguments
      (list #:qtbase qtbase
