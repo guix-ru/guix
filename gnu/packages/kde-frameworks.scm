@@ -1551,17 +1551,18 @@ integration with a custom editor as well as a ready-to-use
 (define-public plasma-wayland-protocols
   (package
     (name "plasma-wayland-protocols")
-    (version "1.20.0")
+    (version "1.23.0")
     (source (origin
               (method url-fetch)
               (uri (string-append "mirror://kde/stable/" name "/"
                                   name "-" version ".tar.xz"))
               (sha256
                (base32
-                "0slxlyahdcsd10k1qan0s3hizcafjq6vy2k75scfa711c8abn64q"))))
-    (build-system cmake-build-system)
+                "0f7i7rahnkpkbqr44s2nl73ds6a8cmvbmb1djjaxfbnygf8svi8n"))))
+    (build-system qt-build-system)
     (native-inputs (list extra-cmake-modules wayland))
-    (arguments '(#:tests? #f))          ;no tests
+    (arguments (list #:qtbase qtbase
+                     #:tests? #f))          ;no tests
     (home-page "https://community.kde.org/Frameworks")
     (synopsis "KDE Plasma Wayland Protocols")
     (description
