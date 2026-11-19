@@ -2651,14 +2651,14 @@ various Google services.")
 (define-public libkleo
   (package
     (name "libkleo")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/libkleo-" version ".tar.xz"))
        (sha256
-        (base32 "1p6f5iykb5scv1bvgvjqqgxy59dbsqhk5gmaxls11llq0pwzwik3"))))
+        (base32 "19xp9i8ks3jjpbvvl38q0d636njbrafh770kl2xvsq5g829ng5fd"))))
     (build-system qt-build-system)
     (native-inputs
      (list extra-cmake-modules kdoctools qttools))
