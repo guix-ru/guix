@@ -54,6 +54,7 @@
   #:use-module (gnu packages ruby)
   #:use-module (gnu packages ruby-xyz)
   #:use-module (gnu packages search)
+  #:use-module (gnu packages ssh)
   #:use-module (gnu packages vnc)
   #:use-module (gnu packages perl)
   #:use-module (gnu packages xml)
@@ -362,14 +363,14 @@ document meta data file.")
 (define-public konsole
   (package
     (name "konsole")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/konsole-" version ".tar.xz"))
        (sha256
-        (base32 "0qyrcs8bcp0g7igyirc1n6cdr9qsdnk9g2cf8mhiq8349fydlnac"))))
+        (base32 "0c6lv9hh9an5qymvph5n9zzddgqixaw03c7a503bw3rh938d329i"))))
     (build-system qt-build-system)
     (native-inputs
      (list extra-cmake-modules kdoctools zlib))
@@ -395,6 +396,7 @@ document meta data file.")
            kwidgetsaddons
            kwindowsystem
            kxmlgui
+           libssh
            breeze-icons ;; default icon set
            qt5compat
            qtwayland
