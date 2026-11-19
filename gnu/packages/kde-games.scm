@@ -797,14 +797,14 @@ This package is part of the KDE games module.")
 (define-public klines
   (package
     (name "klines")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/klines-" version ".tar.xz"))
        (sha256
-        (base32 "193hg84y5d01yyyqn8y76nry88li55hivp7il4b5620yl691jlv5"))))
+        (base32 "12m3rwhcqzyb70acwjq4bk7nxrrjn9bwzckmkjam8jn0zra3nmch"))))
     (build-system qt-build-system)
     (arguments
      (list #:qtbase qtbase
