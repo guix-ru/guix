@@ -2839,14 +2839,14 @@ NOTE: plsase add akonadi and kdepim-runtime to system package.")
 (define-public mimetreeparser
   (package
     (name "mimetreeparser")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/mimetreeparser-" version ".tar.xz"))
        (sha256
-        (base32 "06c2yrcn2jwk9rdldifh5b4ahhmi4j3jzlshhfa9ln1xkfpwkvjs"))))
+        (base32 "0gd1ky56dl77i41rxkng58jy3fjjly9ifhmy36jkifk6xqcbd66w"))))
     (build-system qt-build-system)
     (native-inputs
      (list extra-cmake-modules))
