@@ -1434,43 +1434,39 @@ timers for each task can be started, stopped, changed, or looped.")
     (license license:gpl2+)))
 
 (define-public kxstitch
-  (let ((commit "bfe934ffc2c2dfa1cc554bc4483a3285b027b00c")
-        (revision "0"))
-    (package
-      (name "kxstitch")
-      (version (git-version "2.2.0" revision commit))
-      (source (origin
-                (method git-fetch)
-                (uri (git-reference
-                       (url "https://invent.kde.org/graphics/kxstitch.git/")
-                       (commit commit)))
-                (file-name (git-file-name name version))
-                (sha256
-                 (base32
-                  "1vhan3pmbm80bh0kdrsmzda2pir3921m8flm1haw8nf5i706gk87"))))
-      (build-system qt-build-system)
-      (native-inputs
-       (list extra-cmake-modules kdoctools pkg-config))
-      (inputs
-       (list kcompletion
-             kconfigwidgets
-             kguiaddons
-             ki18n
-             kio
-             ktextwidgets
-             kwidgetsaddons
-             kxmlgui
-             kconfig
-             imagemagick
+  (package
+    (name "kxstitch")
+    (version "3.0.0")
+    (source
+     (origin
+       (method url-fetch)
+       (uri (string-append "mirror://kde/stable/kxstitch/" version
+                           "/kxstitch-" version ".tar.xz"))
+       (sha256
+        (base32 "13pjwyy0hb5xa1x8jwn9yy8gd8svliz3xg73bsgcqgl9f4clqs5q"))))
+    (build-system qt-build-system)
+    (native-inputs
+     (list extra-cmake-modules kdoctools pkg-config))
+    (inputs
+     (list kcompletion
+           kconfigwidgets
+           kguiaddons
+           ki18n
+           kio
+           ktextwidgets
+           kwidgetsaddons
+           kxmlgui
+           kconfig
+           imagemagick
            qtwayland))
-      (arguments (list #:qtbase qtbase
-                       #:tests? #f))
-      (home-page "https://apps.kde.org/kxstitch/")
-      (synopsis "Create and print cross stitch patterns")
-      (description
-       "KXStitch allows creating and printing cross stitch patterns, which can
+    (arguments (list #:qtbase qtbase
+                     #:tests? #f))
+    (home-page "https://apps.kde.org/kxstitch/")
+    (synopsis "Create and print cross stitch patterns")
+    (description
+     "KXStitch allows creating and printing cross stitch patterns, which can
 either be created or generated from a image.")
-      (license license:gpl2+))))
+    (license license:gpl2+)))
 
 (define-public okteta
   (package
