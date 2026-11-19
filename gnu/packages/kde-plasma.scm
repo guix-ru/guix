@@ -216,14 +216,14 @@ decorations.")
 (define-public bluedevil
   (package
     (name "bluedevil")
-    (version "6.5.5")
+    (version "6.8.3")
     (source (origin
               (method url-fetch)
               (uri (string-append "mirror://kde/stable/plasma/" version "/"
                                   name "-" version ".tar.xz"))
               (sha256
                (base32
-                "1dndb6zcsk2qsqj4cpnw6z6zvyj4nrnd076mgxl4rvs20k6lpcyj"))))
+                "0sxkzf8hng37qm26h1pvnpn0yzd02i26qcmzzabbg1prfnzbvhsj"))))
     (build-system qt-build-system)
     (arguments (list #:qtbase qtbase
                      #:tests? #f))
