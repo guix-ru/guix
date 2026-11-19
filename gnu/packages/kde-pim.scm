@@ -1112,14 +1112,14 @@ as KMail, KAddressBook etc.")
 (define-public kdepim-runtime
   (package
     (name "kdepim-runtime")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/kdepim-runtime-" version ".tar.xz"))
        (sha256
-        (base32 "1k8bqpdwfl7xbiyvw0abgfyx1xwypd9drbs5nlvdb9mpj8vnij92"))))
+        (base32 "0h1c5y5piyjxqfcmzrnjvfk0nasr73cddclfyh4lnsicgrjkvlnc"))))
     (build-system qt-build-system)
     (native-inputs
      (list extra-cmake-modules dbus kdoctools libxslt shared-mime-info))
