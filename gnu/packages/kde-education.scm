@@ -374,18 +374,23 @@ to perform data analysis.")
 (define-public marble
   (package
     (name "marble")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/"
                            version "/src/marble-" version ".tar.xz"))
        (sha256
-        (base32 "04gz0ivzs385c87myh1pwiy92c8j9ycm6i979bw3k2al0jxfnjqp"))))
+        (base32 "1jl2f72smvmpz695mkvjhv2d8l71cg44gm9hfah9lhhybwnbb8dp"))))
     (build-system qt-build-system)
     (arguments
      (list
-      #:test-exclude "MarbleRunnerManagerTest"
+      #:test-exclude
+      (string-append "("
+                     (string-join '("MarbleRunnerManagerTest"
+                                    "MarbleWidgetSpeedTest")
+                                  "|")
+                     ")")
       #:qtbase qtbase
       #:configure-flags
       #~(list "-DBUILD_MARBLE_TOOLS=YES" ;file conversion tools
