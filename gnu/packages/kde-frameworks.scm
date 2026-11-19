@@ -1506,7 +1506,7 @@ re-coloring and on-disk caching.")
 (define-public ksyntaxhighlighting
   (package
     (name "ksyntaxhighlighting")
-    (version "6.24.0")
+    (version "6.32.0")
     (source (origin
               (method url-fetch)
               (uri (string-append
@@ -1515,7 +1515,7 @@ re-coloring and on-disk caching.")
                     "syntax-highlighting-" version ".tar.xz"))
               (sha256
                (base32
-                "0va8cn579kn2c6lfv1jzpd9yp0gclpxd9ixrj7xfqw31vi35j706"))))
+                "0rsalk11w702pj05kb14jxwz4567ddg3c0laaz89la892l0027an"))))
     (build-system cmake-build-system)
     (propagated-inputs
      (list qtdeclarative)) ;required by kquicksyntaxhighlightingplugin.qmltypes
