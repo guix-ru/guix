@@ -974,14 +974,14 @@ functions for accessing calendar data using the kcalcore API.")
 (define-public kdepim-addons
   (package
     (name "kdepim-addons")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/kdepim-addons-" version ".tar.xz"))
        (sha256
-        (base32 "1acdi068phbjx0xcb7wimalxnpsdivn99jzl15ax5schp50fdsqw"))
+        (base32 "189a2paz07pbbgc1j0dvl45ski22zrjk6gml3mzvbzbw4s9h3yj2"))
        ;; Could be removed when updating to release after 26.08
        (patches (search-patches "kdepim-addons-fix-test.patch"))))
     (build-system qt-build-system)
