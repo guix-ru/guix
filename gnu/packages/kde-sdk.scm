@@ -115,14 +115,14 @@ PO template files.")
 (define-public libkomparediff2
   (package
     (name "libkomparediff2")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/libkomparediff2-" version ".tar.xz"))
        (sha256
-        (base32 "1bs15wqkqykmln4y3px7kqanfddxs3d9vzhylcvm7rm49xadwk9x"))))
+        (base32 "0kvdhfqy09r62m4xdi28xy6p91csnyvy8j1p5x266i7nvjsydjc7"))))
     (propagated-inputs
      (list kconfig kxmlgui)) ;as required by KompareDiff2Config.cmake
     (native-inputs
