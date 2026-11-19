@@ -2421,7 +2421,7 @@ application crashes.")
 (define-public kdoctools
   (package
     (name "kdoctools")
-    (version "6.24.0")
+    (version "6.32.0")
     (source (origin
               (method url-fetch)
               (uri (string-append
@@ -2430,7 +2430,7 @@ application crashes.")
                     name "-" version ".tar.xz"))
               (sha256
                (base32
-                "1m30jqnksgn8cjyyq9fwwq75g32pr0hfbb8lq7316f3q5z2m3qxf"))))
+                "03d155i0aa7x5jygkdppmchbf9jwnf6li8iqdpc6wmqrqjw6q6s3"))))
     (build-system cmake-build-system)
     (native-inputs
      (list extra-cmake-modules))
