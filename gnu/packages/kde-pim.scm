@@ -1545,14 +1545,14 @@ protocol for querying and modifying directory services running over TCP/IP.")
 (define-public kleopatra
   (package
     (name "kleopatra")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/kleopatra-" version ".tar.xz"))
        (sha256
-        (base32 "0pald72540z9rnnrhgmxsx27xgwmc45i0whjs74bih5ck8ggzw9v"))))
+        (base32 "1d1qmjwymgw0karqghrxgsnvsdkhamh8szv3dvm9bcwzy9cd0039"))))
     (build-system qt-build-system)
     (native-inputs
      (list dbus extra-cmake-modules gnupg ;; TODO: Remove after gpgme uses fixed path
@@ -1567,6 +1567,7 @@ protocol for querying and modifying directory services running over TCP/IP.")
            kcoreaddons
            kcrash
            kdbusaddons
+           kdsingleapplication
            kguiaddons
            ki18n
            kio
