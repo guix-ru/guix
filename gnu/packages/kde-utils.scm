@@ -446,14 +446,14 @@ models such as Ollama.")
 (define-public kamera
   (package
     (name "kamera")
-    (version "26.04.1")
+    (version "26.08.3")
     (source (origin
               (method url-fetch)
               (uri (string-append "mirror://kde/stable/release-service/"
                                   version "/src/kamera-" version ".tar.xz"))
               (sha256
                (base32
-                "1j7hxfi3pkjdm554wg4r3blri5f92r5dicym4n33sv3sqpkyb3fr"))))
+                "1kaimlfsynlz80n9i7bwgzksg83lv3xvjdrvjif6vxs4s2pfr8hy"))))
     (build-system qt-build-system)
     (arguments
      (list #:qtbase qtbase
