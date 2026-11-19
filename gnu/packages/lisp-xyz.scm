@@ -35876,6 +35876,38 @@ vectors, but also potentially large files or generators of infinite data.")
 (define-public ecl-cl-transducers
   (sbcl-package->ecl-package sbcl-cl-transducers))
 
+(define-public janet-argy-bargy
+  (let ((commit "52717efa211a7937bfff05c78b70da293358fcca")
+        (revision "0"))
+    (package
+      (name "janet-argy-bargy")
+      (version (git-version "0.0.0" revision commit))
+      (source
+       (origin
+         (method git-fetch)
+         (uri (git-reference
+                (url "https://github.com/pyrmont/argy-bargy")
+                (commit commit)))
+         (modules '((guix build utils)))
+         (snippet #~(delete-file-recursively "deps"))
+         (file-name (git-file-name name version))
+         (sha256
+          (base32 "1lkpxq0g0fnrp2x9bqly7qzmz8xmzxmhii6jxszpmk9frmssxjmc"))))
+      (build-system janet-build-system)
+      (arguments
+       (list #:phases
+             #~(modify-phases %standard-phases
+                 (add-after 'unpack 'fix-info.jdn
+                   (lambda _
+                     (substitute* "info.jdn"
+                       (("\"argy-bargy\\.janet\"" all)
+                        (string-append "[" all "]"))))))))
+      (native-inputs (list janet-testament))
+      (home-page "https://github.com/pyrmont/argy-bargy")
+      (synopsis "Argument parsing library for Janet")
+      (description "Argy-Bargy is a fancy argument parsing library for Janet.")
+      (license license:expat))))
+
 (define-public janet-testament
   (let ((commit "c3a7f380b3ac5a3174c96eeed971ef71622df684")
         (revision "0"))
