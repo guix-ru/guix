@@ -90,7 +90,7 @@ Dolphin with the version control systems: Bzr, Git, Mercurial, Subversion.")
 (define-public poxml
   (package
     (name "poxml")
-    (version "26.04.1")
+    (version "26.08.3")
     (source (origin
               (method url-fetch)
               (uri
@@ -98,7 +98,7 @@ Dolphin with the version control systems: Bzr, Git, Mercurial, Subversion.")
                               "/src/poxml-" version ".tar.xz"))
               (sha256
                (base32
-                "0acn5579ivvrsij4lf2c8rbxy9fbv8vx8linpcr7gnr7l2mhy2vs"))))
+                "0mfkk9xgd0d7khmvav2am2i2yqyn7kmiqlqg3wm22yphwvkbfi7h"))))
     (build-system cmake-build-system)
     (native-inputs
      (list extra-cmake-modules kdoctools))
