@@ -6739,36 +6739,9 @@ stored in an SQL database.")
 (define-deprecated/public-alias yoctofetch (@ (gnu packages system-fetch)
                                               yoctofetch))
 
-(define-public zeptofetch
-  (package
-    (name "zeptofetch")
-    (version "2.3.3")
-    (source
-     (origin
-       (method git-fetch)
-       (uri (git-reference
-             (url "https://github.com/Gur0v/zeptofetch")
-             (commit (string-append "v" version))))
-       (file-name (git-file-name name version))
-       (sha256
-        (base32 "1iwbz0qkd62ig1v3i3mhf4298jh36xgfc7lb816ishdr7h4i4zhr"))))
-    (build-system gnu-build-system)
-    (arguments
-     (list
-      #:make-flags
-      #~(list (string-append "PREFIX=" #$output)
-              (string-append "CC=" #$(cc-for-target)))
-      #:phases
-      #~(modify-phases %standard-phases
-          (delete 'configure)))) ; No configure script.
-    (home-page "https://github.com/Gur0v/zeptofetch")
-    (synopsis
-     "Fast, minimal system information tool for Linux and FreeBSD")
-    (description
-     "This package provides a system fetch tool, similar to
-@command{neofetch}, @command{fastfetch}, etc.  It is lightweight and
-has a focus on performance.")
-    (license license:gpl3+)))
+;; Deprecated on 2026-11-28
+(define-deprecated/public-alias zeptofetch (@ (gnu packages system-fetch)
+                                              zeptofetch))
 
 (define-public zzz
   (package
