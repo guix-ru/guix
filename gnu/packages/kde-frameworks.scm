@@ -1576,7 +1576,7 @@ protocols used in KDE Plasma.")
 (define-public kwayland
   (package
     (name "kwayland")
-    (version "6.5.5")
+    (version "6.8.3")
     (source (origin
               (method url-fetch)
               (uri (string-append "mirror://kde/stable/plasma/"
@@ -1584,7 +1584,7 @@ protocols used in KDE Plasma.")
                                   version ".tar.xz"))
               (sha256
                (base32
-                "15ykrwi0mnxx2sg7x5hdpggxkqpzdp9f22wl56sgiiyfvrg11c2x"))))
+                "0mla6zhflplms2swj6alnzphivkks1lpvp5ljvi785vgp1a04280"))))
     (build-system qt-build-system)
     (native-inputs
      (list extra-cmake-modules pkg-config
