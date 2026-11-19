@@ -2749,14 +2749,14 @@ vaults.")
 (define-public plasma-systemmonitor
   (package
     (name "plasma-systemmonitor")
-    (version "6.5.5")
+    (version "6.8.3")
     (source (origin
               (method url-fetch)
               (uri (string-append "mirror://kde/stable/plasma/" version "/"
                                   name "-" version ".tar.xz"))
               (sha256
                (base32
-                "1zpi7v9mmnwvd0cy8cinmy0583m1dbkgg1lami9jn3sibnlkzscb"))))
+                "1v84n18f1n39kynmpqd7lvy6hhj0ifljg9ndc790r78dpm1zhs7k"))))
     (build-system qt-build-system)
     (native-inputs (list extra-cmake-modules))
     ;; These packages are required by the QML modules.
