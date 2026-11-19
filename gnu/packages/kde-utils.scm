@@ -805,8 +805,8 @@ shell scripts.")
     (license license:gpl2+)))
 
 (define-public keurocalc
-  (let ((commit "c6e83859624de10210ad6b839c473dd8ea7a0e83") ; just one release
-        (revision "2"))
+  (let ((commit "2baf5ac4ddc77dbb2974207555c259093d51bcfe") ; just one release
+        (revision "3"))
     (package
       (name "keurocalc")
       (version (git-version "1.3.0" revision commit))
@@ -818,7 +818,7 @@ shell scripts.")
                 (file-name (git-file-name name version))
                 (sha256
                  (base32
-                  "040x28lnirwply5ph5xz3jcmx7c10qifmwcjgvqymlgqhcfkda0r"))))
+                  "0s580312w33v95zwnkvhvf2d0sgggpd052wdnmwy20n894h0z323"))))
       (build-system qt-build-system)
       (native-inputs (list extra-cmake-modules kdoctools))
       (inputs (list kconfig
