@@ -1928,14 +1928,14 @@ This package is part of the KDE games module.")
 (define-public kpat
   (package
     (name "kpat")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/kpat-" version ".tar.xz"))
        (sha256
-        (base32 "0ymjhr60q8wpv5v01gcjymq9c4rw0v7km9slz1q3jmlqrhim3a9m"))))
+        (base32 "0mg416n5q282lqciwl8ndk7znwqy9yak02pfwqdrqasxqpqdk086"))))
     (build-system qt-build-system)
     (arguments
      (list #:qtbase qtbase
