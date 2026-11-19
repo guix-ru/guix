@@ -2996,7 +2996,7 @@ between feed formats.")
 (define-public baloo
   (package
     (name "baloo")
-    (version "6.24.0")
+    (version "6.32.0")
     (source (origin
               (method url-fetch)
               (uri (string-append
@@ -3005,7 +3005,7 @@ between feed formats.")
                     name "-" version ".tar.xz"))
               (sha256
                (base32
-                "1r2w361axff4mfc3khsq8zd9dly5yavlz4vir606nqxr2xl6fwhz"))))
+                "1mys6j3x06kxx3zh073csxyib5db3al3159fgp1clw5hv90hwp1h"))))
     (build-system cmake-build-system)
     (propagated-inputs
      (list kcoreaddons     ;required by KF6BalooConfig.cmake
