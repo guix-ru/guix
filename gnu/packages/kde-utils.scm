@@ -305,14 +305,14 @@ your computer.")
 (define-public francis
   (package
     (name "francis")
-    (version "26.04.1")
+    (version "26.08.3")
     (source (origin
               (method url-fetch)
               (uri (string-append "mirror://kde/stable/release-service/"
                                   version "/src/francis-" version ".tar.xz"))
               (sha256
                (base32
-                "1pmd3d97k5jgd2wra1zm64nqa783h4ihw7wrzad94iag08m2lhr9"))))
+                "0xgsll1b27bfjn094lyjs6nsrs7zxi9hlvdzyma4w3kdvxqvfdc3"))))
     (build-system qt-build-system)
     (native-inputs (list extra-cmake-modules))
     (inputs (list kirigami
