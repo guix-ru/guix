@@ -3360,14 +3360,14 @@ of a Plasma shell.")
 (define-public system-settings
   (package
     (name "system-settings")
-    (version "6.5.5")
+    (version "6.8.3")
     (source (origin
               (method url-fetch)
               (uri (string-append "mirror://kde/stable/plasma/" version
                                   "/systemsettings-" version ".tar.xz"))
               (sha256
                (base32
-                "1in23i5zwfkg1nh5nl699qx9f0f2jr996gplgrz7ibbbwq3zwxw6"))))
+                "1rp9ijzwz69k1557xhhqnixylmpc419n42i3afn0n0xa15jm6kqb"))))
     (build-system qt-build-system)
     (native-inputs (list extra-cmake-modules))
     (inputs (list kaccounts-integration
