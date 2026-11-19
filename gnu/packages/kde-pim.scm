@@ -1416,14 +1416,14 @@ test and recovery certificates.")
 (define-public kimap
   (package
     (name "kimap")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/kimap-" version ".tar.xz"))
        (sha256
-        (base32 "1a3mj2fpinpfdrb60y4shmdczj3j3hda2w0wcs6d86rz9f9lrg1p"))))
+        (base32 "0slp5yygg86ik0jw28wdf8bqp96w5m3mdhqhpgbcxcpha8v4xixk"))))
     (build-system qt-build-system)
     (propagated-inputs
      (list kcoreaddons kmime))
@@ -1433,7 +1433,8 @@ test and recovery certificates.")
      (list cyrus-sasl
            kcodecs
            ki18n
-           kio))
+           kio
+           kmime))
     (arguments (list #:qtbase qtbase))
     (home-page "https://api.kde.org/kdepim/kimap/html/index.html")
     (synopsis "Library for handling IMAP")
