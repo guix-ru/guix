@@ -4092,7 +4092,7 @@ specification.")
 (define-public knotifyconfig
   (package
     (name "knotifyconfig")
-    (version "6.24.0")
+    (version "6.32.0")
     (source (origin
               (method url-fetch)
               (uri (string-append
@@ -4101,7 +4101,7 @@ specification.")
                     name "-" version ".tar.xz"))
               (sha256
                (base32
-                "1dl33mp0pgmwjgbdw4fz4d2aps73rnl4nhrjzf48hlvapiz91sj6"))))
+                "0yihnp0qpxg6f464p7p7a6sc2c5c7cm9sca14pwcrisagf2ik3kh"))))
     (build-system cmake-build-system)
     (arguments (list #:tests? #f))
     (native-inputs
