@@ -49,7 +49,6 @@
 ;;; Copyright © 2021 pineapples <guixuser6392@protonmail.com>
 ;;; Copyright © 2021 Petr Hodina <phodina@protonmail.com>
 ;;; Copyright © 2021-2026 Artyom V. Poptsov <poptsov.artyom@gmail.com>
-;;; Copyright © 2022 Wamm K. D. <jaft.r@outlook.com>
 ;;; Copyright © 2022 Roman Riabenko <roman@riabenko.com>
 ;;; Copyright © 2022 Petr Hodina <phodina@protonmail.com>
 ;;; Copyright © 2022 Andreas Rammhold <andreas@rammhold.de>
@@ -62,7 +61,6 @@
 ;;; Copyright © 2023 Alexey Abramov <levenson@mmer.org>
 ;;; Copyright © 2023 Bruno Victal <mirai@makinata.eu>
 ;;; Copyright © 2023 Tobias Kortkamp <tobias.kortkamp@gmail.com>
-;;; Copyright © 2023 Jaeme Sifat <jaeme@runbox.com>
 ;;; Copyright © 2023 Nicolas Graves <ngraves@ngraves.fr>
 ;;; Copyright © 2023 Tomás Ortín Fernández <tomasortin@mailbox.org>
 ;;; Copyright © 2024 dan <i@dan.games>
@@ -4311,34 +4309,8 @@ Intel DRM Driver.")
 (define-deprecated/public-alias neofetch (@ (gnu packages system-fetch)
                                             neofetch))
 
-(define-public hyfetch
-  (package
-    (name "hyfetch")
-    (version "2.0.5")
-    (source
-     (origin
-       (method git-fetch)
-       (uri (git-reference
-             (url "https://github.com/hykilpikonna/hyfetch")
-             (commit version)))
-       (file-name (git-file-name name version))
-       (sha256
-        (base32 "1xb0m7mna6mm3gc823c40rfdhnw39afdr3g7kb4cqrc21s7fdd5y"))))
-    (build-system pyproject-build-system)
-    (native-inputs
-     (list python-hatchling
-           python-pytest))
-    (inputs
-     (list python-typing-extensions))
-    (home-page "https://github.com/hykilpikonna/HyFetch")
-    (synopsis "@code{neofetch} with pride flags <3")
-    (description "HyFetch is a command-line system information tool fork of
-@code{neofetch}.  HyFetch displays information about your system next to your
-OS logo in ASCII representation.  The ASCII representation is then colored in
-the pattern of the pride flag of your choice.  The main purpose of HyFetch is to
-be used in screenshots to show other users what operating system or distribution
-you are running, what theme or icon set you are using, etc.")
-    (license license:expat)))
+;; Deprecated on 2026-11-28
+(define-deprecated/public-alias hyfetch (@ (gnu packages system-fetch) hyfetch))
 
 ;; Deprecated on 2026-11-28
 (define-deprecated/public-alias uwufetch (@ (gnu packages system-fetch)
