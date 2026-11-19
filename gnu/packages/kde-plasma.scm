@@ -1809,19 +1809,29 @@ on top of Baloo.")
 (define-public xdg-desktop-portal-kde
   (package
     (name "xdg-desktop-portal-kde")
-    (version "6.5.5")
+    (version "6.8.3")
     (source (origin
               (method url-fetch)
               (uri (string-append "mirror://kde/stable/plasma/" version "/"
                                   name "-" version ".tar.xz"))
               (sha256
                (base32
-                "0afdz1ch70m83sy1rf0whdjyfhjp4bxi1w45c8i9mcq5ga3g31x2"))))
+                "02d1hkpgr9ivdbcqmgxvlym9r2q50xybkhncpxnsf0d1drqrbmnp"))))
     (build-system qt-build-system)
     (arguments (list
-                #:tests? #f ;; colorschemetest test fail, because require dbus.
-                #:qtbase qtbase))
-    (native-inputs (list extra-cmake-modules pkg-config
+                #:qtbase qtbase
+                #:phases
+                #~(modify-phases %standard-phases
+                    (replace 'check
+                      (lambda* (#:key tests? test-exclude #:allow-other-keys)
+                        (when tests?
+                          (invoke "dbus-launch" "ctest"
+                                  "--rerun-failed" "--output-on-failure" "-E"
+                                  test-exclude)))))))
+    (native-inputs (list dbus
+                         extra-cmake-modules
+                         gcc-15
+                         pkg-config
                          ;; require by test.
                          python-minimal
                          python-pygobject))
@@ -1829,24 +1839,26 @@ on top of Baloo.")
                   kcoreaddons
                   kconfig
                   kcrash
+                  kglobalaccel
+                  kguiaddons
                   ki18n
                   kdeclarative
+                  kiconthemes
                   kio
                   kirigami
                   knotifications
-                  libplasma
-                  plasma-wayland-protocols
+                  kpipewire
                   kstatusnotifieritem
                   kwayland
                   kwidgetsaddons
                   kwindowsystem
-                  kiconthemes
+                  libplasma
+                  libxkbcommon
+                  pipewire
+                  plasma-wayland-protocols
                   qtdeclarative
                   qtwayland
                   wayland
-                  kglobalaccel
-                  kguiaddons
-                  libxkbcommon
                   wayland-protocols))
     (propagated-inputs
      (list xdg-desktop-portal))
