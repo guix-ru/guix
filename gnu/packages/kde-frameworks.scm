@@ -3059,7 +3059,7 @@ maintaining an index of the contents of your files.")
 (define-public kbookmarks
   (package
     (name "kbookmarks")
-    (version "6.24.0")
+    (version "6.32.0")
     (source (origin
               (method url-fetch)
               (uri (string-append
@@ -3068,7 +3068,7 @@ maintaining an index of the contents of your files.")
                     name "-" version ".tar.xz"))
               (sha256
                (base32
-                "0pcdsqiwwb5wkk49g1mj4c43n9w5ik6kl31d2zkkjnbzqxbs1bg2"))))
+                "0wm4a8aprwww6df366ai66z7ck87fmgzh69kxyaqggcidw6xp5m7"))))
     (build-system cmake-build-system)
     (propagated-inputs
      (list kwidgetsaddons))
