@@ -1696,14 +1696,14 @@ This package is part of the KDE games module.")
 (define-public knavalbattle
   (package
     (name "knavalbattle")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/knavalbattle-" version ".tar.xz"))
        (sha256
-        (base32 "0ss4kxg1ayh8sk77dcc90mrvvfv0gf0b3gprhprmr63cb06wgnvx"))))
+        (base32 "1vlzrsjal03gv8bdjilac0km75zh1n7vda2vl7n8mcx3xh13kxz8"))))
     (build-system qt-build-system)
     (arguments
      (list #:qtbase qtbase
