@@ -229,14 +229,14 @@ unmount drives and view them in a file manager.")
 (define-public khelpcenter
   (package
     (name "khelpcenter")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/khelpcenter-" version ".tar.xz"))
        (sha256
-        (base32 "05sv551p3iavvk4hyxwr08h0a59hb89dl82q7cmrfdrsy2ykikb5"))))
+        (base32 "0k1qrif9l1mzcg617hwn3j8l2hsqglsan7w6v4n4x5cvrvqijcca"))))
     (build-system qt-build-system)
     (arguments
      (list #:qtbase qtbase))
