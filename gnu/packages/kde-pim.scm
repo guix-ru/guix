@@ -2708,7 +2708,7 @@ KDE using certificate-based crypto.")
 (define-public libksieve
   (package
     (name "libksieve")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
@@ -2716,7 +2716,7 @@ KDE using certificate-based crypto.")
                            "/src/libksieve-" version ".tar.xz"))
        (sha256
         (base32
-	 "09gghzy7a77xmcr0gy04sh7h1ym8zv4qjvi0pylap8phgnm9wqb3"))))
+	 "1cnzffnxdva668is8iqdfdhaigm5h6q827mqakfi0z85j65hngy8"))))
     (build-system qt-build-system)
     (propagated-inputs
      (list ksyntaxhighlighting)) ;required by KPim6KManageSieveConfig.cmake
