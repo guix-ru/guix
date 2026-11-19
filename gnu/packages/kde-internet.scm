@@ -111,7 +111,7 @@ KDSoap.")
   (package
     (name "qxmpp")
     ;; kaidan requires a precise version
-    (version "1.17.0")
+    (version "1.17.2")
     (source
      (origin
        (method git-fetch)
@@ -120,7 +120,7 @@ KDSoap.")
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "154bma8i6c8c7ms58n06jsfmgg13q58scq4hvzp8sa0zb8cqw6va"))))
+        (base32 "1yb1wyz2dbzk7m5r590adr8sz9lb7x4bww4zx1zw4abqbclysnv0"))))
     (build-system qt-build-system)
     (arguments
      `(#:qtbase ,qtbase
