@@ -4434,7 +4434,7 @@ Items.")
 (define-public ktexteditor
   (package
     (name "ktexteditor")
-    (version "6.24.0")
+    (version "6.32.0")
     (source (origin
               (method url-fetch)
               (uri (string-append
@@ -4443,7 +4443,7 @@ Items.")
                     "ktexteditor-" version ".tar.xz"))
               (sha256
                (base32
-                "1qvq7wvjdcwcc2b03ddyq61fp03qmp1kgy29m0h0xb8jfxvkqw7x"))))
+                "116h81kchf7wh9p33jfnha9fg8s896k1aqvdiav8w59imkn0dn8k"))))
     (build-system cmake-build-system)
     (propagated-inputs
      (list kparts
