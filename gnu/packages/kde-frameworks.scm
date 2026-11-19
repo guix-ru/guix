@@ -1143,7 +1143,7 @@ interfaces in the areas of colors, fonts, text, images, keyboard input.")
 (define-public kholidays
   (package
     (name "kholidays")
-    (version "6.24.0")
+    (version "6.32.0")
     (source (origin
               (method url-fetch)
               (uri (string-append
@@ -1151,7 +1151,7 @@ interfaces in the areas of colors, fonts, text, images, keyboard input.")
                     (version-major+minor version) "/"
                     name "-" version ".tar.xz"))
               (sha256
-               (base32 "1gmp35sp5via3aphzrj3c2dapdbvjmgnc6pqgwqf10iv03mc98wl"))))
+               (base32 "19qpzjskf0prqh11566kj0nv6705hkzcdmv0gqzskfy5n7hfvbm6"))))
     (build-system cmake-build-system)
     ;; As required by kholidaysdeclarativeplugin.qmltypes.
     (propagated-inputs (list qtdeclarative))
