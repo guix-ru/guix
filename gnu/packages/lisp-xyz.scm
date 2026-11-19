@@ -35967,3 +35967,29 @@ syntax.  It comes with a CLI utility for converting at the command line.")
       (description "Testament is a testing library for Janet.  It takes
 inspiration Clojure's clojure.test library.")
       (license license:expat))))
+
+(define-public janet-wayland
+  (let ((commit "0aea1ae8c2b462d609fc739acceeb9ead315c07f")
+        (revision "0"))
+    (package
+      (name "janet-wayland")
+      (version (git-version "0.0.0" revision commit))
+      (source
+       (origin
+         (method git-fetch)
+         (uri (git-reference
+                (url "https://codeberg.org/ifreund/janet-wayland")
+                (commit commit)))
+         (file-name (git-file-name name version))
+         (sha256
+          (base32 "1ma4s4qalp9rakqfqmwvck2f90aicnlgyvanp58iic1g239dk8wr"))))
+      (build-system janet-build-system)
+      (arguments
+       (list #:tests? #f)) ; no tests
+      (native-inputs (list pkg-config))
+      (propagated-inputs (list janet-lemongrass wayland))
+      (home-page "https://codeberg.org/ifreund/janet-wayland")
+      (synopsis "wayland bindings for Janet")
+      (description
+       "Ergonomic Wayland protocol scanner and libwayland bindings for Janet.")
+      (license license:expat))))
