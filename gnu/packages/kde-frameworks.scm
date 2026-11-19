@@ -2898,7 +2898,7 @@ were traditional plugins.")
 (define-public kpty
   (package
     (name "kpty")
-    (version "6.24.0")
+    (version "6.32.0")
     (source (origin
               (method url-fetch)
               (uri (string-append
@@ -2907,7 +2907,7 @@ were traditional plugins.")
                     name "-" version ".tar.xz"))
               (sha256
                (base32
-                "06c35dwzb7jhl148y0fmnn5xj8vmfac8jlpx10q8ga0ih97z3br7"))))
+                "0lk19ysvvzw3zh5fv77jq8z9i9x5147d8y7v624vk8ckwkp6z2pd"))))
     (build-system cmake-build-system)
     (propagated-inputs
      (list kcoreaddons)) ;required by KF6PtyConfig.cmake
