@@ -107,7 +107,7 @@
 (define-public extra-cmake-modules
   (package
     (name "extra-cmake-modules")
-    (version "6.24.0")
+    (version "6.32.0")
     (source (origin
               (method url-fetch)
               (uri (string-append
@@ -116,7 +116,7 @@
                     name "-" version ".tar.xz"))
               (sha256
                (base32
-                "18z6l65n6zhaqsyg0s61j87mkl7yykfj17am0af0k3jqfvhzgwwf"))))
+                "04lk7ng48ifla762q9my172c1cvqaplaql1ymkk3n1zbh8mlwprh"))))
     (build-system cmake-build-system)
     (native-inputs
      ;; Add test dependency, except on armhf where building it is too
