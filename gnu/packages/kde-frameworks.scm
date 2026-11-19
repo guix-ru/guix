@@ -1732,7 +1732,7 @@ kwidgetsaddons-kcolumnresizertest)")))))))))
 (define-public kwindowsystem
   (package
     (name "kwindowsystem")
-    (version "6.24.0")
+    (version "6.32.0")
     (source (origin
               (method url-fetch)
               (uri (string-append
@@ -1741,7 +1741,7 @@ kwidgetsaddons-kcolumnresizertest)")))))))))
                     name "-" version ".tar.xz"))
               (sha256
                (base32
-                "0n1yy5ll31rrnhqd3vfn60qpg4pxgkx1y37arrii5f786rcdk492"))))
+                "187kfkpx0yjpnpdr2q6212g8p84vjg229khpr6ngah6782wjx8s3"))))
     (build-system cmake-build-system)
     (propagated-inputs
      (list qtdeclarative)) ;required by KWindowSystem.qmltypes
