@@ -592,7 +592,7 @@ title and the icon of the active window.")
 (define-public plasma-wallpaper-active-blur
   (package
     (name "plasma-wallpaper-active-blur")
-    (version "3.5.1")
+    (version "3.6.0")
     (source
      (origin
        (method git-fetch)
@@ -602,7 +602,7 @@ title and the icon of the active window.")
           (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "066jbvg51zwsmhk67wnlbirgb6ynjkbr5fi230dm5pmhkb8c8isg"))))
+        (base32 "1shqgvb8792ipnb4hrhhpq2py5p543vzqz0i5iy707h0h7psv27w"))))
     (build-system copy-build-system)
     (arguments
      (list
