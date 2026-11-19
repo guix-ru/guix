@@ -66,14 +66,14 @@
 (define-public ark
   (package
     (name "ark")
-    (version "26.04.1")
+    (version "26.08.3")
     (source (origin
               (method url-fetch)
               (uri (string-append "mirror://kde/stable/release-service/" version
                                   "/src/ark-" version ".tar.xz"))
               (sha256
                (base32
-                "0wcccrdfadllcafz9mdavbp9yafmylh72anv5j89j16mnm746mg3"))
+                "0ynaqzwb7nyjh1cx1pgn74x6n8bp65n81vdr0b77dsscf57ky1lp"))
               ;; The libarchive package in Guix does not support
               ;; xar; disable related tests.
               (patches (search-patches "ark-skip-xar-test.patch"))))
