@@ -1518,14 +1518,14 @@ model and itinerary extraction code.")
 (define-public kldap
   (package
     (name "kldap")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/kldap-" version ".tar.xz"))
        (sha256
-        (base32 "0nfwqckwawkq7qlbm1b7xvi9d4pp7kwg20kmzh6rqbdirdicwqsa"))))
+        (base32 "1hlp2p9b1kzym5dwjawi6rrqjbn22x9kf97gds7v8axbc770wim3"))))
     (build-system qt-build-system)
     (native-inputs
      (list extra-cmake-modules kdoctools))
