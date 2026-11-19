@@ -1703,7 +1703,7 @@ conjunction with the KDE Plasma Desktop.")
 (define-public milou
   (package
     (name "milou")
-    (version "6.5.5")
+    (version "6.8.3")
     (source (origin
               (method url-fetch)
               (uri (string-append "mirror://kde/stable/plasma/"
@@ -1711,7 +1711,7 @@ conjunction with the KDE Plasma Desktop.")
                                   version ".tar.xz"))
               (sha256
                (base32
-                "1pc97l90l7fw6s6lmqkh22rci24d8b48ycwpv404iyyr0ad0j7g8"))))
+                "11lg2frnvnz7q14pv2h36fgvhx3ysv4brzxflk5pf8pqz4068w47"))))
     (build-system qt-build-system)
     ;; As required to be imported by the plasmoid on runtime.
     (propagated-inputs (list kirigami libplasma qtdeclarative))
