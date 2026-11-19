@@ -1734,14 +1734,14 @@ manager from KDE.")
 (define-public kmail-account-wizard
   (package
     (name "kmail-account-wizard")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/kmail-account-wizard-" version ".tar.xz"))
        (sha256
-        (base32 "0lysc3m4b4zjscmp2i5xb9fnaql9mxrmaf1c4cjc93y0pna5k2sh"))))
+        (base32 "0pfh85bfal6y4gkz583yll6ffwqxdbq2zkcb2fn3s49amvsjfi6x"))))
     (build-system qt-build-system)
     (native-inputs
      (list extra-cmake-modules shared-mime-info))
