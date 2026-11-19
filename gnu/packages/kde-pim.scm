@@ -1947,14 +1947,14 @@ mail transport.")
 (define-public kmbox
   (package
     (name "kmbox")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/kmbox-" version ".tar.xz"))
        (sha256
-        (base32 "1k5w6cr5hqyg5ql9k6gjrjf64c99088hhwacpqbfq5cyhmvwci9z"))))
+        (base32 "1b8b4z20fm50ix9p7pq1c0794h78r7scx5mi9b9y1cmjc31y55xq"))))
     (build-system qt-build-system)
     (propagated-inputs
      (list kmime)) ;required by KPim6MboxConfig.cmake
