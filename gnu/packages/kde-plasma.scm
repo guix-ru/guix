@@ -780,7 +780,7 @@ KDE Frameworks 5 to better interact with the system.")
 (define-public kgamma
   (package
     (name "kgamma")
-    (version "6.5.5")
+    (version "6.7.6")
     (source (origin
               (method url-fetch)
               (uri (string-append "mirror://kde/stable/plasma/"
@@ -788,7 +788,7 @@ KDE Frameworks 5 to better interact with the system.")
                                   version ".tar.xz"))
               (sha256
                (base32
-                "0diypww98nkidh5k2h9xb96av3v1hpxr18h76jyb1hindljmldrc"))))
+                "0rniwgvlh4mh49r0500qf48f96g2vxswch1302xnfsk9cykkafr3"))))
     (build-system qt-build-system)
     (arguments
      (list #:qtbase qtbase
