@@ -703,14 +703,14 @@ information.")
 (define-public kincidenceeditor
   (package
     (name "kincidenceeditor")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/incidenceeditor-" version ".tar.xz"))
        (sha256
-        (base32 "0k6r7gsiklwkmr81rwdkbpd95id2kqmg68i0qi4qqcd9md9226s0"))))
+        (base32 "14yfjd4bw68hgd4srm9iwzlk7jp67pb2wl37zjm8p43g7sj1f5ck"))))
     (properties `((upstream-name . "incidenceeditor")))
     (build-system qt-build-system)
     (propagated-inputs
@@ -730,6 +730,7 @@ information.")
            kdbusaddons
            kdiagram
            kguiaddons
+           kholidays
            ki18n
            kiconthemes
            kidentitymanagement
