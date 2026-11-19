@@ -730,7 +730,7 @@ characters.")
 (define-public kclock
   (package
     (name "kclock")
-    (version "25.12.3")
+    (version "26.11.80")
     (source (origin
               (method git-fetch)
               (uri (git-reference
@@ -739,7 +739,7 @@ characters.")
               (file-name (git-file-name name version))
               (sha256
                (base32
-                "1c1j1ya7s9y2y1287a4jh7w7ynnk68myzs79nh2k0wym74hk13kb"))))
+                "06f2ayy3va6gzll1xyd8hr85ssl7p12208452zgzqilbbi2k8z44"))))
     (build-system qt-build-system)
     (arguments (list #:qtbase qtbase    ;for Qt 6
                      #:tests? #f))      ;no tests
