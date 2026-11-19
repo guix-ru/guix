@@ -1205,14 +1205,14 @@ CDs.")
 (define-public plasmatube
   (package
     (name "plasmatube")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/plasmatube-" version ".tar.xz"))
        (sha256
-        (base32 "10xy1dnpmx1gz84p34jazkmnggfcym537claq8gd8y960nszx2cf"))))
+        (base32 "1scs1184x6czn6fc3q7gjck245z05ai8lbisip1mk3rprb6gndkz"))))
     (build-system qt-build-system)
     (native-inputs (list extra-cmake-modules pkg-config python-minimal))
     (inputs
