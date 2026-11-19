@@ -138,14 +138,14 @@ This package is part of the KDE games module.")
 (define-public ktuberling
   (package
     (name "ktuberling")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/ktuberling-" version ".tar.xz"))
        (sha256
-        (base32 "1xh3k98fs1d3wqizfzmwkvkqs8xn0phrjqgrxsdj8bpm4dwk0hbh"))))
+        (base32 "061k5ixc75gk78yrahmy28g5szxbgkymgdsj0rj2k5qgsphvn36h"))))
     (build-system qt-build-system)
     (arguments
      (list #:qtbase qtbase
