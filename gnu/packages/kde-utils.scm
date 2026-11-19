@@ -840,14 +840,14 @@ conversions between European currencies.")
 (define-public keysmith
   (package
     (name "keysmith")
-    (version "26.04.1")
+    (version "26.08.3")
     (source (origin
               (method url-fetch)
               (uri (string-append "mirror://kde/stable/release-service/"
                                   version "/src/keysmith-" version ".tar.xz"))
               (sha256
                (base32
-                "06xj78w9cs562hgwydfn1qd66hwczav4z8jh0cazp7k523srvvp5"))))
+                "0qbxk2ghr57d34mbbhsx7rlk2ggw2abxw2m419sgn72x32krwczb"))))
     (build-system qt-build-system)
     (native-inputs (list extra-cmake-modules pkg-config python-minimal))
     (inputs (list kconfig
