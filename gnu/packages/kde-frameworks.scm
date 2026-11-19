@@ -1921,7 +1921,7 @@ which are used in DBus communication.")
 (define-public prison
   (package
     (name "prison")
-    (version "6.24.0")
+    (version "6.32.0")
     (source
      (origin
        (method url-fetch)
@@ -1929,7 +1929,7 @@ which are used in DBus communication.")
                            (version-major+minor version) "/"
                            name "-" version ".tar.xz"))
        (sha256
-        (base32 "0d6dwkfxf4lpn9l0snclb24pj70is15dc8hz9jb5nh0fzm8jpsir"))))
+        (base32 "0w1rmfzy2p61jhifavn289fq4pqj21g2p6p0kzj35zjga7vh9n8k"))))
     (build-system cmake-build-system)
     (propagated-inputs
      (list qtdeclarative)) ;required by the QML modules
