@@ -4261,7 +4261,7 @@ to easily extend the contacts collection.")
 (define-public krunner
   (package
     (name "krunner")
-    (version "6.24.0")
+    (version "6.32.0")
     (source (origin
               (method url-fetch)
               (uri (string-append
@@ -4270,7 +4270,7 @@ to easily extend the contacts collection.")
                     name "-" version ".tar.xz"))
               (sha256
                (base32
-                "0kcfzw4803d114wca8vl66359nkgf7rihp1qkcrwmh1i58lxfxap"))))
+                "0aq5sbwkzchcrlh1lg3rsiv1b1mdxp2x33bbcxyg3zb0y6sjk5sz"))))
     (build-system qt-build-system)
     (propagated-inputs
      (list kcoreaddons))
