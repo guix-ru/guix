@@ -4490,7 +4490,7 @@ library.")
 (define-public ktextwidgets
   (package
     (name "ktextwidgets")
-    (version "6.24.0")
+    (version "6.32.0")
     (source (origin
               (method url-fetch)
               (uri (string-append
@@ -4499,7 +4499,7 @@ library.")
                     name "-" version ".tar.xz"))
               (sha256
                (base32
-                "05bd11il2zkblz5701h83rv08v6vl7sizk702gxcvasa04hpv3xs"))))
+                "110f6dmg9bl9vxm9465ajlhhjh3fy87xv6ws5ifnkg80sq8zk2vx"))))
     (build-system qt-build-system)
     (propagated-inputs
      (list ki18n sonnet))
