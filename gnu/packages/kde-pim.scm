@@ -860,14 +860,14 @@ management system and its Plasma integration components.")
 (define-public kaccounts-providers
   (package
     (name "kaccounts-providers")
-    (version "26.04.1")
+    (version "26.08.3")
     (source (origin
               (method url-fetch)
               (uri (string-append "mirror://kde/stable/release-service/"
                                   version "/src/" name "-" version ".tar.xz"))
               (sha256
                (base32
-                "1dxr7vkvdq8dx0751rl65rxg9r8lsn4vfk254fgcr49m9phw62ym"))))
+                "0fvlkjhfkf1ml0jzv98hpb7q7adkp7049brn46qnk289z7clzimy"))))
     (build-system qt-build-system)
     ;; These packages are required by the QML modules.
     (propagated-inputs
