@@ -1218,7 +1218,7 @@ call it if it is not associated to a terminal.")
 (define-public ksystemstats
   (package
     (name "ksystemstats")
-    (version "6.5.5")
+    (version "6.8.3")
     (source (origin
               (method url-fetch)
               (uri (string-append "mirror://kde/stable/plasma/"
@@ -1226,7 +1226,7 @@ call it if it is not associated to a terminal.")
                                   version ".tar.xz"))
               (sha256
                (base32
-                "17ffml9280f75p73m5b0mji5h2q577sfck2kv3y24kq87m09f465"))))
+                "1q0jm3pic1imxn2n7cbqki1kpc7zv8sgbllm5rjlhkh69lby89ki"))))
     (build-system qt-build-system)
     (arguments
      (list #:qtbase qtbase
