@@ -1762,7 +1762,7 @@ on top of Baloo.")
 (define-public oxygen-sounds
   (package
     (name "oxygen-sounds")
-    (version "6.5.5")
+    (version "6.8.3")
     (source (origin
               (method url-fetch)
               (uri (string-append "mirror://kde/stable/plasma/"
@@ -1770,9 +1770,10 @@ on top of Baloo.")
                                   version ".tar.xz"))
               (sha256
                (base32
-                "1kr43cqaj3cw8rag4kkrq3sw1cacxpjwaizzl3rrsxnr4fvavf2k"))))
-    (build-system cmake-build-system)
-    (arguments (list #:tests? #f))
+                "1mb0kgqvqrbw4bg87py0x4rg0f72sxwr4g3ha6gn1k9p7vd8zazs"))))
+    (build-system qt-build-system)
+    (arguments (list #:qtbase qtbase
+                     #:tests? #f))
     (native-inputs (list extra-cmake-modules))
     (home-page "https://community.kde.org/Frameworks")
     (synopsis "Sounds for the KDE desktop")
