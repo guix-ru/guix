@@ -377,7 +377,7 @@ annotating features.")
 (define-public kcolorchooser
   (package
     (name "kcolorchooser")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
@@ -385,7 +385,7 @@ annotating features.")
                            "/src/kcolorchooser-" version ".tar.xz"))
        (sha256
         (base32
-         "0kj8zgpm835cndkr6wysl67dyr82bdqppjhffdykf9a87figwp15"))))
+         "143a9aw0cv95ns6s4w69aj9ndvczl8p7p6h565b7gjw1l2kb9d93"))))
     (build-system qt-build-system)
     (native-inputs
      (list extra-cmake-modules))
