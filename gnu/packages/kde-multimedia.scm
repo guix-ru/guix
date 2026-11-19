@@ -925,14 +925,14 @@ camera.  Use it to take pictures and make videos to share.")
 (define-public kasts
   (package
     (name "kasts")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/kasts-" version ".tar.xz"))
        (sha256
-        (base32 "1i47nkyh8s4866bg0cc0q5ai41f0z9pj0i73qm382w0ygxhl35x5"))))
+        (base32 "1ysphk47vjkdab19wj3aicx152v1dsc5ghm87h5janlglzddmk5h"))))
     (build-system qt-build-system)
     (native-inputs (list pkg-config extra-cmake-modules))
     (inputs (list breeze-icons
