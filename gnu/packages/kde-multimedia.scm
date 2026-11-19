@@ -569,14 +569,14 @@ This package is part of the KDE multimedia module.")
 (define-public kdenlive
   (package
     (name "kdenlive")
-    (version "26.04.3")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/kdenlive-" version ".tar.xz"))
        (sha256
-        (base32 "0kif7zwb3pgb36y12f97vjlnmqx028r0z153izikkdqgdj7winy8"))))
+        (base32 "1vnampj0wi9icg7qp1qz2k83zqsh2dcl2dr8ngqx3azcav43vyjb"))))
     (build-system qt-build-system)
     (arguments
      ;; XXX otiotest seemingly freezes.  Additionally, tests/mixtest.cpp:818
