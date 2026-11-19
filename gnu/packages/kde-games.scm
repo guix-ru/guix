@@ -190,14 +190,14 @@ This package is part of the KDE games module.")
 (define-public picmi
   (package
     (name "picmi")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/picmi-" version ".tar.xz"))
        (sha256
-        (base32 "0l76bd4w8vszbaclz0mrbdz4p1k2a2r6xd2m56gzajzayg06ygvj"))))
+        (base32 "1wky5dgvymxgpm3rwsx13ljzhrv3ydpxzqr00k7cbay8zwrjimna"))))
     (build-system qt-build-system)
     (arguments (list #:qtbase qtbase))
     (native-inputs
