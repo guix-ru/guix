@@ -2130,14 +2130,14 @@ application \"Parts\" to be embedded as a Kontact component (or plugin).")
 (define-public kalarm
   (package
     (name "kalarm")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/kalarm-" version ".tar.xz"))
        (sha256
-        (base32 "173f0gsvfnsyc0dyzfn0b207xxp7a0zk7a2r851063rqicwl9ha5"))))
+        (base32 "0r57hd1hsf7w73jf2g50fjayllnps1d31vnxzzn6f3169lqv5n64"))))
     (build-system qt-build-system)
     (arguments
      (list #:qtbase qtbase
