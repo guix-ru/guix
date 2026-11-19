@@ -177,14 +177,14 @@ script engines.")
 (define-public aurorae
   (package
     (name "aurorae")
-    (version "6.5.5")
+    (version "6.8.3")
     (source (origin
               (method url-fetch)
               (uri (string-append "mirror://kde/stable/plasma/" version "/"
                                   name "-" version ".tar.xz"))
               (sha256
                (base32
-                "14ihqw2j8jwriqsmnvw3kgk0abdyywihvwfl68dx8vh47zfixl58"))))
+                "16fjc4vx7zwgidhy9f09574gk19x4is9jlzc44l7ln1jdz1ki7yb"))))
     (build-system qt-build-system)
     (arguments
      (list #:qtbase qtbase
