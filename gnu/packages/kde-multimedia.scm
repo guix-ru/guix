@@ -1029,14 +1029,14 @@ This package is part of the KDE multimedia module.")
 (define-public kwave
   (package
     (name "kwave")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/kwave-" version ".tar.xz"))
        (sha256
-        (base32 "0v36isr465d781d53gqssy7ijkgxlxvvn020bhxi22s7znw0g4za"))))
+        (base32 "0spxnmgc5y5b8i198qglrbsxxc9vkdhwzsfl44bk7j0kidk31jlf"))))
     (build-system qt-build-system)
     (native-inputs
      (list extra-cmake-modules (librsvg-for-system) pkg-config kdoctools
