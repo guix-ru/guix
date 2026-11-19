@@ -653,14 +653,14 @@ projects.")
 (define-public kid3
   (package
     (name "kid3")
-    (version "3.9.7")
+    (version "3.10.2")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/kid3/" version
                            "/kid3-" version ".tar.xz"))
        (sha256
-        (base32 "0q07f4fwh8lwbqi7qm2ga01a6hsqaarnr1vqi6npipnxskvyxkzr"))))
+        (base32 "1frpa0bbwf2pg7x766lb56wszhkndk0qbg13ab63azsgvs3nnxyf"))))
     (build-system qt-build-system)
     (arguments
      (list
