@@ -180,14 +180,14 @@ Currently available boards include:
 (define-public kalgebra
   (package
     (name "kalgebra")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/"
                            version "/src/kalgebra-" version ".tar.xz"))
        (sha256
-        (base32 "0br2ffh50p7l7w3ym5393vjcw8pzr3z9snqk9j99qdm1kpslxhck"))))
+        (base32 "0xn31dqyiiw4qqzkzqj8071xaq05vdc47axaag84sy4fb6n772vz"))))
     (build-system qt-build-system)
     (arguments
      (list
