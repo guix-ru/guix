@@ -91,14 +91,14 @@ charts.")
 (define-public analitza
   (package
     (name "analitza")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/"
                            version "/src/analitza-" version ".tar.xz"))
        (sha256
-        (base32 "1rn1w6spz776zl23ri5fdk499f7ihldkh3iv03cimda1l26h6v61"))))
+        (base32 "03r4j9xcmz98pzibw9rgml2lmisj8sng8da64vq0983xnpnv6vdy"))))
     ;; As required by the QML modules.
     (propagated-inputs (list qtdeclarative))
     (native-inputs (list extra-cmake-modules qttools))
