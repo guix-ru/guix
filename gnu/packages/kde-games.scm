@@ -758,14 +758,14 @@ This package is part of the KDE games module.")
 (define-public klickety
   (package
     (name "klickety")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/klickety-" version ".tar.xz"))
        (sha256
-        (base32 "0c62xn0ragm49bpkrdpd0askik5cw7caf30bfv29aydmg48pqqa1"))))
+        (base32 "18wg5s75hqdr61nrdk860bpf1dncxsx5k8yjca1kf4j1zbr50isk"))))
     (build-system qt-build-system)
     (arguments
      (list #:qtbase qtbase
