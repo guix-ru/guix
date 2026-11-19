@@ -1824,7 +1824,7 @@ lower level classes for interaction with the X Windowing System.")
 (define-public modemmanager-qt
   (package
     (name "modemmanager-qt")
-    (version "6.24.0")
+    (version "6.32.0")
     (source (origin
               (method url-fetch)
               (uri (string-append
@@ -1833,7 +1833,7 @@ lower level classes for interaction with the X Windowing System.")
                     name "-" version ".tar.xz"))
               (sha256
                (base32
-                "1lhfx225w9c7lrzr59pmhv90mgiz4fa40bamh1wrsz72367gyn66"))))
+                "11zyn09l5w4bxbg127m67rklxw6kjs0nn7rccjfdfdb0zf29vgmj"))))
     (build-system cmake-build-system)
     (native-inputs
      (list extra-cmake-modules dbus pkg-config))
