@@ -2042,14 +2042,14 @@ by which applications, and what documents have been linked to which activity.")
 (define-public plasma5support
   (package
     (name "plasma5support")
-    (version "6.5.5")
+    (version "6.8.3")
     (source (origin
               (method url-fetch)
               (uri (string-append "mirror://kde/stable/plasma/" version
                                   "/" name "-" version ".tar.xz"))
               (sha256
                (base32
-                "1zawikfndp60dqiwi8lbfn4m4a4g5rqjp8rs9k2s3ql5pdz3wbqs"))))
+                "01fic5ip1cwcdsljjmpnxrljiivjhm6g3jrhxhaxy06jn2h2jwz9"))))
     (build-system qt-build-system)
     (arguments (list #:qtbase qtbase
                      #:tests? #f)) ;no tests
