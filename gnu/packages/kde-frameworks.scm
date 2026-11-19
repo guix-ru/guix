@@ -1039,7 +1039,7 @@ as well as an API to create KDED modules.")
 (define-public kdnssd
   (package
     (name "kdnssd")
-    (version "6.24.0")
+    (version "6.32.0")
     (source (origin
               (method url-fetch)
               (uri (string-append
@@ -1048,7 +1048,7 @@ as well as an API to create KDED modules.")
                     name "-" version ".tar.xz"))
               (sha256
                (base32
-                "18693j6sqa7yymjn7b0pkxycfk6gfmgi5dsfdd1i2ahi2v9zdyrc"))))
+                "0hbb8qaik5s44jd9rss1zrp8s0yxva0a2m9khig6q0m6whadxy30"))))
     (build-system cmake-build-system)
     (native-inputs
      (list extra-cmake-modules qttools))
