@@ -2207,7 +2207,7 @@ with other frameworks.")
 (define-public kauth
   (package
     (name "kauth")
-    (version "6.24.0")
+    (version "6.32.0")
     (source (origin
               (method url-fetch)
               (uri (string-append
@@ -2216,7 +2216,7 @@ with other frameworks.")
                     name "-" version ".tar.xz"))
               (sha256
                (base32
-                "0k1qdzpb46zmjf10gcnwprfdgqw7wjdipn3dz0vb69154xz6d5pm"))
+                "0dz8vg28lnx80mvy3alw0bhs2d3fdpylg4lq7alvr17flacb5kav"))
               (modules '((guix build utils)))
               ;; Make packages using kauth put their policy files and helpers
               ;; into their own prefix.
