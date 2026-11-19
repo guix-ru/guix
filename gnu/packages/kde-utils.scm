@@ -621,14 +621,14 @@ Kate's features include:
 (define-public kbackup
   (package
     (name "kbackup")
-    (version "26.04.1")
+    (version "26.08.3")
     (source (origin
               (method url-fetch)
               (uri (string-append "mirror://kde/stable/release-service/"
                                   version "/src/kbackup-" version ".tar.xz"))
               (sha256
                (base32
-                "069jrc54v13q77i6qmy6irg25k5irzrxr3gckdwrf1nrrs04ykaq"))))
+                "0hdhpn7m83mbr7fqgphan554k6lrsnsqypp2bcx34gqn8p8lf6dd"))))
     (build-system qt-build-system)
     (native-inputs (list extra-cmake-modules))
     (inputs (list kguiaddons
