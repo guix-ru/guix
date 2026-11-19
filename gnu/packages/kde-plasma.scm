@@ -2923,15 +2923,14 @@ sensors, process information and other system resources.")
 (define-public plasma-workspace
   (package
     (name "plasma-workspace")
-    (version "6.5.5")
+    (version "6.8.3")
     (source (origin
               (method url-fetch)
               (uri (string-append "mirror://kde/stable/plasma/" version
                                   "/" name "-" version ".tar.xz"))
               (sha256
                (base32
-                "1m0zad6rcc8wjjpcpi1nxzz8h99d4hwxj7yfdm0jg7nxpcxpdc19"))
-              (patches (search-patches "plasma-workspace-qt-6.12.patch"))))
+                "1jzzaaf20hvr0kfwxzkp4yxx3ivrff03kxiy6pk2w98cjqnlx61z"))))
     (build-system qt-build-system)
     (native-inputs (list extra-cmake-modules kdoctools pkg-config qtsvg
                          qttools
@@ -3033,12 +3032,14 @@ sensors, process information and other system resources.")
                   qttools
                   qtwayland
                   ucd
+                  union
                   wayland
                   wayland-protocols
                   xcb-util
                   xcb-util-cursor
                   xcb-util-image
                   xcb-util-keysyms
+                  xcb-util-wm
                   xdotool                     ;for X11
                   xmessage
                   xrdb
