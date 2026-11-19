@@ -1655,14 +1655,14 @@ This package is part of the KDE games module.")
 (define-public kollision
   (package
     (name "kollision")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/kollision-" version ".tar.xz"))
        (sha256
-        (base32 "0kim3gg2hiqfgnm6bfj457lr40qskajd81chij5mm67f6rfh1mz7"))))
+        (base32 "1rlir1945hsn0rsadp0k1172y2a0ncxpna6kcgx601kgxyvzwnm7"))))
     (build-system qt-build-system)
     (arguments
      (list #:qtbase qtbase
