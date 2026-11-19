@@ -570,7 +570,7 @@ painting, image manipulating and icon editing.")
 (define-public krita
   (package
     (name "krita")
-    (version "5.2.16")
+    (version "6.0.4.1")
     (source
      (origin
        (method url-fetch)
@@ -578,7 +578,7 @@ painting, image manipulating and icon editing.")
              "mirror://kde/stable/krita/" version "/krita-" version
              ".tar.gz"))
        (sha256
-        (base32 "1d9wl7hzwip2zzgcff2gfmj6rg534dmidnqphfswjvgq46j80a1w"))
+        (base32 "1n724w28a10akxl57sckb7b7xd80bvbhc4pgsfhkll2q35901zza"))
        (patches (search-patches "krita-bump-sip-abi-version-to-12.8.patch"))))
     (build-system qt-build-system)
     (arguments
