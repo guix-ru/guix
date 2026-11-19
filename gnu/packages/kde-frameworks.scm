@@ -954,7 +954,7 @@ many more.")
 (define-public kdbusaddons
   (package
     (name "kdbusaddons")
-    (version "6.24.0")
+    (version "6.32.0")
     (source (origin
               (method url-fetch)
               (uri (string-append
@@ -963,7 +963,7 @@ many more.")
                     name "-" version ".tar.xz"))
               (sha256
                (base32
-                "04ddd3qj3kssn7hvp8iglak4q6mkgpwbiblzw1mp1zkxm4qi963n"))))
+                "0r1pwd36cjv8jzqawssrjm5fpycvj3m8cshzfpmiizycfl3rxpc4"))))
     (build-system qt-build-system)
     (native-inputs
      (list extra-cmake-modules dbus qttools))
