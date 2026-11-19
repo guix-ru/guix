@@ -721,14 +721,14 @@ as well as QR codes.")
 (define-public yakuake
   (package
     (name "yakuake")
-    (version "26.04.1")
+    (version "26.08.3")
     (source (origin
               (method url-fetch)
               (uri (string-append "mirror://kde/stable/release-service/" version
                                   "/src/yakuake-" version ".tar.xz"))
               (sha256
                (base32
-                "0mx4xy316hc29qs7hvbcmf31aazk7p65dc4xdj04rrws2rsmv9qs"))))
+                "0kf4mv0i2sz4fd4rqsxqrp99nb00l2rhj98nnr0jhjs8x01yzq0n"))))
     (build-system qt-build-system)
     (native-inputs
      (list extra-cmake-modules))
