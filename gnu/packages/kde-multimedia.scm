@@ -159,14 +159,14 @@ Phonon-VLC is a backend based on the VLC multimedia library.")
 (define-public audiocd-kio
   (package
     (name "audiocd-kio")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/audiocd-kio-" version ".tar.xz"))
        (sha256
-        (base32 "044q0brnxs0l5nfvf5qah3d5wq8jy8qw8mhh2n3vv5niz2cn93y9"))))
+        (base32 "1652rsxv0hgd9jjg7wf9ij032cg1zjaz4lifna7agc1h93a5d0mx"))))
     (build-system qt-build-system)
     (native-inputs
      (list extra-cmake-modules kdoctools))
