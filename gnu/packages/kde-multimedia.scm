@@ -485,14 +485,14 @@ its own database.  You can build and play your own playlist.")
 (define-public ffmpegthumbs
   (package
     (name "ffmpegthumbs")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/ffmpegthumbs-" version ".tar.xz"))
        (sha256
-        (base32 "1zplaxd1a7dpk72ijx72158qcj1gwbg7xvjvq90skx025xwgcf6z"))))
+        (base32 "0iv3xdlpwpn70fn0vaahxzk61k58snxyxcigj6k4h9jqqjq6snp5"))))
     (build-system qt-build-system)
     (native-inputs
      (list extra-cmake-modules pkg-config))
