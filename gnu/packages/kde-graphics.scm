@@ -751,14 +751,14 @@ decode RAW picture files.")
 (define-public libksane
   (package
     (name "libksane")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                              "/src/libksane-" version ".tar.xz"))
        (sha256
-        (base32 "07gf3zgs0vkiir9csbravmabf62m4d26481vmfpp4n7kg1gk6y4d"))))
+        (base32 "0wk4cbmcs0dcdbkhi8516588273a66ryag5pg9nh06crwsykmi8k"))))
     (build-system qt-build-system)
     (arguments
      (list #:qtbase qtbase
