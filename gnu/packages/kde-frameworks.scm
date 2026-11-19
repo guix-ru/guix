@@ -606,7 +606,7 @@ GZip format, via a subclass of QIODevice.")
 (define-public kcalendarcore
   (package
     (name "kcalendarcore")
-    (version "6.26.0")
+    (version "6.32.0")
     (source (origin
               (method url-fetch)
               (uri (string-append
@@ -615,10 +615,10 @@ GZip format, via a subclass of QIODevice.")
                     name "-" version ".tar.xz"))
               (sha256
                (base32
-                "0z5149i1xy40qll0jyc19z3izpcmmpgd7bvzdcml7n4jwgpf0srq"))))
+                "19yv6lhslxhv5qklxkls8s8ksgg0j0w31g6bah53m0s0248v1iv5"))))
     (build-system cmake-build-system)
     (native-inputs
-     (list extra-cmake-modules perl tzdata-for-tests))
+     (list extra-cmake-modules perl qttools tzdata-for-tests))
     (inputs (list libical qtbase qtdeclarative))
     (arguments
      (list
