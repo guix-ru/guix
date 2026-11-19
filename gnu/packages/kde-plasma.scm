@@ -2502,7 +2502,7 @@ integration of Qt applications when running on a KDE Plasma workspace.")
 (define-public plasma-nm
   (package
     (name "plasma-nm")
-    (version "6.5.5")
+    (version "6.8.3")
     (source (origin
               (method url-fetch)
               (uri (string-append "mirror://kde/stable/plasma/"
@@ -2510,10 +2510,22 @@ integration of Qt applications when running on a KDE Plasma workspace.")
                                   ".tar.xz"))
               (sha256
                (base32
-                "1862k0v2bv8g2avlmkffidy9hq4q8x2g03g8ibpb2pjzr0dny2gv"))))
+                "0m0m06s6phsdr7in91mpgynk6x67clqp27s0200j4qyyxw0nwpnx"))))
     (build-system qt-build-system)
     (arguments
-     (list #:qtbase qtbase))
+     (list #:qtbase qtbase
+           #:phases #~(modify-phases %standard-phases
+                        (delete 'check) ;; move after the install phase
+                        (add-after 'install 'check
+                          (lambda* (#:key tests? #:allow-other-keys)
+                            (when tests?
+                              (setenv "HOME" (getcwd))
+                              (setenv "QML_IMPORT_PATH"
+                                      (string-append #$output
+                                                     "/lib/qt6/qml:"
+                                                     (getenv "QML_IMPORT_PATH")))
+                              (invoke "ctest" "--rerun-failed"
+                                      "--output-on-failure")))))))
     (native-inputs (list extra-cmake-modules pkg-config))
     (home-page "https://invent.kde.org/plasma/plasma-nm")
     ;; These packages are required by the QML modules.
@@ -2526,13 +2538,16 @@ integration of Qt applications when running on a KDE Plasma workspace.")
                   kdbusaddons
                   kio
                   ki18n
+                  kirigami-addons
                   networkmanager-qt
                   knotifications
                   lz4
                   mobile-broadband-provider-info
                   modemmanager-qt
                   network-manager
+                  openssl
                   qca-qt6
+                  qtkeychain-qt6
                   kservice
                   solid
                   prison
