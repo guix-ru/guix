@@ -2275,7 +2275,7 @@ activities effectively, without being distracting.")
 (define-public plasma-disks
   (package
     (name "plasma-disks")
-    (version "6.5.5")
+    (version "6.8.3")
     (source (origin
               (method url-fetch)
               (uri (string-append "mirror://kde/stable/plasma/"
@@ -2283,7 +2283,7 @@ activities effectively, without being distracting.")
                                   version ".tar.xz"))
               (sha256
                (base32
-                "0xvbqhfni5r2rc7s4m3qsx9a85k0j1gcj7qvw0jwkzfipzmn6f6z"))))
+                "143d9ca491y05cpk9rwnsdgczsi88gapmzdn5as6z9vnaz9i5can"))))
     (build-system qt-build-system)
     (arguments (list
                 #:qtbase qtbase
