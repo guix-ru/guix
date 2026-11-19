@@ -288,14 +288,14 @@ programs.")
 (define-public akonadi-calendar
   (package
     (name "akonadi-calendar")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/akonadi-calendar-" version ".tar.xz"))
        (sha256
-        (base32 "1xq5fnd7c5nhcvm6xvkil1c109bsb2wix6lgiwmb65ic3inax73q"))))
+        (base32 "031dr5gb7mfrxg4w090ah6sgv68qzaxi4xmr58fzbb8ggsrkkmn4"))))
     (build-system qt-build-system)
     (native-inputs
      (list extra-cmake-modules))
@@ -328,7 +328,8 @@ programs.")
                              kidentitymanagement))
     (arguments
      (list #:qtbase qtbase
-           #:tests? #f))  ;; TODO: 1/1 test fails
+           #:tests? #f ;; TODO: 1/1 test fails
+           #:configure-flags #~(list "-DBUILD_PYTHON_BINDINGS=OFF")))
     (home-page "https://api.kde.org/kdepim/akonadi/html/index.html")
     (synopsis "Library providing calendar helpers for Akonadi items")
     (description "This library manages calendar specific actions for
