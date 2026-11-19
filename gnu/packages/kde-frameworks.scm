@@ -3517,7 +3517,7 @@ with su and ssh respectively.")
 (define-public kglobalaccel
   (package
     (name "kglobalaccel")
-    (version "6.24.0")
+    (version "6.32.0")
     (source (origin
               (method url-fetch)
               (uri (string-append
@@ -3526,7 +3526,7 @@ with su and ssh respectively.")
                     name "-" version ".tar.xz"))
               (sha256
                (base32
-                "02mgnnln3rhjgvps7gcxqgyqdx8p2sq63k0k4x0balg9jpsd3icx"))))
+                "0h0nrkw5nv7wg9x6dg29v0hq923m6k7z87dvfihg9y0y0kmi1bfm"))))
     (build-system qt-build-system)
     (native-inputs
      (list extra-cmake-modules pkg-config qttools))
