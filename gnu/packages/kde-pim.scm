@@ -1902,14 +1902,14 @@ e-mail client programs into KMail and KDE PIM.")
 (define-public kmailtransport
   (package
     (name "kmailtransport")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/kmailtransport-" version ".tar.xz"))
        (sha256
-        (base32 "0i4z0z810lqjgpbzyj0kccvsic4q3gcb23x8y7rhb07sa91ga1n9"))))
+        (base32 "1km7qz2svv9qqwf0al9ai92qxds36ywgkaqc8sh6n08c77nxzxvd"))))
     (build-system qt-build-system)
     (propagated-inputs
      (list kconfig)) ;required by KPim6MailTransportConfig.cmake
