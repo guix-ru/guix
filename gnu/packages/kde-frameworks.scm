@@ -1394,7 +1394,7 @@ model to observers
 (define-public kitemviews
   (package
     (name "kitemviews")
-    (version "6.24.0")
+    (version "6.32.0")
     (source (origin
               (method url-fetch)
               (uri (string-append
@@ -1403,7 +1403,7 @@ model to observers
                     name "-" version ".tar.xz"))
               (sha256
                (base32
-                "1yl2454fciq6psspkrjmj7xfjg08chsml4bk7s4yg0i7fw0qpwy7"))))
+                "0a7gvbyzj0xp3lw2gx63zhm7ccbzn3xach02msbf59nfwzcnkn7w"))))
     (build-system qt-build-system)
     (native-inputs
      (list extra-cmake-modules qttools))
