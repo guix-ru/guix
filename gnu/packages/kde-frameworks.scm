@@ -2133,7 +2133,7 @@ ASpell and HUNSPELL.")
 (define-public threadweaver
   (package
     (name "threadweaver")
-    (version "6.24.0")
+    (version "6.32.0")
     (source (origin
               (method url-fetch)
               (uri (string-append
@@ -2142,7 +2142,7 @@ ASpell and HUNSPELL.")
                     name "-" version ".tar.xz"))
               (sha256
                (base32
-                "0vylbrg1bkhghc8lra73valmnv5sxb8yjainr2ywvrwp2fb0hxma"))))
+                "018y43kn0hxpyzcg390vacxfg53arrmgdrzqgmyfqgfvvxn9xvmk"))))
     (build-system cmake-build-system)
     (native-inputs (list extra-cmake-modules))
     (inputs (list qtbase))
