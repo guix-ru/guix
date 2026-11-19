@@ -156,14 +156,14 @@ for scanner hardware.")
 (define-public colord-kde
   (package
     (name "colord-kde")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/colord-kde-" version ".tar.xz"))
        (sha256
-        (base32 "0dvv2wcvpbbq1lz2msid1zdbjny8y43d9mirw76yx3nn3cd7ibym"))))
+        (base32 "0n2rqw6flnj5lmfd2g2lld7zs9srcrqjvj8akz76jdnxg6ngyy1y"))))
     (build-system cmake-build-system)
     (arguments
      (list #:tests? #f)) ;no tests
