@@ -2623,7 +2623,7 @@ by applications to write metadata.")
 (define-public kimageformats
   (package
     (name "kimageformats")
-    (version "6.24.0")
+    (version "6.32.0")
     (source (origin
               (method url-fetch)
               (uri (string-append
@@ -2632,7 +2632,7 @@ by applications to write metadata.")
                     name "-" version ".tar.xz"))
               (sha256
                (base32
-                "1qhn9zh44ai8r37q41cj2z6k2s917bjz147k4dvf69r27s33b7by"))))
+                "0p2bh3cc13g41y5js3s9r0ycdik20y5q2797zh4vjd2dp3m6k019"))))
     (build-system cmake-build-system)
     (native-inputs
      (list extra-cmake-modules pkg-config))
