@@ -2763,14 +2763,14 @@ KDED module to handle authorization of Thunderbolt devices.")
 (define-public plasma-vault
   (package
     (name "plasma-vault")
-    (version "6.5.5")
+    (version "6.8.3")
     (source (origin
               (method url-fetch)
               (uri (string-append "mirror://kde/stable/plasma/" version
                                   "/" name "-" version ".tar.xz"))
               (sha256
                (base32
-                "0w7sraf7dq5rksqqkg43sa11ln9jksg7lkv2531vfv5wcgscy79x"))))
+                "1rpb9775a8mxvzzxi59vkzgrfhqyvnw44ps5549mm68mz9wj4mcq"))))
     (build-system qt-build-system)
     (native-inputs (list extra-cmake-modules pkg-config))
     ;; These packages are required by the QML modules.
