@@ -629,14 +629,14 @@ browser for easy news reading.")
 (define-public itinerary
   (package
     (name "itinerary")
-    (version "26.04.1")
+    (version "26.08.3")
     (source (origin
               (method url-fetch)
               (uri (string-append "mirror://kde/stable/release-service/"
                                   version "/src/" name "-" version ".tar.xz"))
               (sha256
                (base32
-                "10wws4nwxz0gv8y9sa91czpvl2s89sjgp9wbr8izjw7xxahq1dpc"))))
+                "1h3wd8cqg3737s9nl8sj8s2y4kspzskfpq7sf67b6dzr76q08yiy"))))
     (build-system qt-build-system)
     (arguments
      (list #:qtbase qtbase
