@@ -4,6 +4,8 @@
 ;;; Copyright © 2018 Rutger Helling <rhelling@mykolab.com>
 ;;; Copyright © 2020 Oleg Pykhalov <go.wigust@gmail.com>
 ;;; Copyright © 2020 Michael Rohleder <mike@rohleder.de>
+;;; Copyright © 2020, 2023 Bavier <bavier@posteo.net>
+;;; Copyright © 2025 Artyom V. Poptsov <poptsov.artyom@gmail.com>
 ;;; Copyright © 2026 Luca Kredel <luca.kredel@web.de>
 
 ;;; This file is part of GNU Guix.
@@ -24,9 +26,12 @@
 (define-module (gnu packages system-fetch)
   #:use-module ((guix licenses) #:prefix license:)
   #:use-module (guix build-system gnu)
+  #:use-module (guix build-system trivial)
   #:use-module (guix git-download)
   #:use-module (guix gexp)
-  #:use-module (guix packages))
+  #:use-module (guix packages)
+  #:use-module (gnu packages bash)
+  #:use-module (gnu packages ncurses))
 
 (define-public neofetch
   (package
@@ -56,6 +61,53 @@ Bash.  Neofetch displays information about your system next to an image, your OS
 logo, or any ASCII file of your choice.  The main purpose of Neofetch is to be
 used in screenshots to show other users what operating system or distribution
 you are running, what theme or icon set you are using, etc.")
+    (license license:expat)))
+
+(define-public ufetch
+  (package
+    (name "ufetch")
+    (version "0.4")
+    (source (origin
+              (method git-fetch)
+              (uri (git-reference
+                    (url "https://gitlab.com/jschx/ufetch.git")
+                    (commit (string-append "v" version))))
+              (file-name (git-file-name name version))
+              (sha256
+               (base32
+                "0858hq9lannyh4ipvrlk3syc576r2x6f6hr08n0hfsn3x3ndzjl9"))))
+    (build-system trivial-build-system)
+    (inputs
+     `(("bash" ,bash)
+       ("tput" ,ncurses)))
+    (arguments
+     `(#:modules ((guix build utils))
+       #:builder
+       (begin
+         (use-modules (guix build utils))
+         (let* ((source (assoc-ref %build-inputs "source"))
+                (output (assoc-ref %outputs "out"))
+                (bindir (string-append output "/bin"))
+                (docdir (string-append output "/share/doc/ufetch-" ,version))
+                (tput   (search-input-file %build-inputs "/bin/tput")))
+           (install-file (string-append source "/LICENSE") docdir)
+           (setenv "PATH" (string-append (assoc-ref %build-inputs "bash") "/bin"))
+           (mkdir-p bindir)
+           (for-each (lambda (src)
+                       (let ((dst (string-append bindir "/" (basename src))))
+                         (copy-file src dst)
+                         (patch-shebang dst)
+                         (substitute* dst (("tput") tput))))
+                     (find-files source "ufetch-[[:alpha:]]*$"))
+           ;; Note: the `ufetch` we create below will only work if run under
+           ;; the Guix System.  I.e. a user trying to run `ufetch` on a
+           ;; foreign distro will not get great results.  The `screenfetch`
+           ;; program does actual runtime detection of the operating system,
+           ;; and would be a better choice in such a situation.
+           (symlink "ufetch-guix" (string-append bindir "/ufetch"))))))
+    (home-page "https://gitlab.com/jschx/ufetch")
+    (synopsis "Tiny system info")
+    (description "This package provides a tiny system info utility.")
     (license license:expat)))
 
 (define-public yoctofetch
