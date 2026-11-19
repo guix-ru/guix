@@ -1861,7 +1861,7 @@ messages.")
 (define-public networkmanager-qt
   (package
     (name "networkmanager-qt")
-    (version "6.24.0")
+    (version "6.32.0")
     (source (origin
               (method url-fetch)
               (uri (string-append
@@ -1870,7 +1870,7 @@ messages.")
                     name "-" version ".tar.xz"))
               (sha256
                (base32
-                "1zqgxyig5x4yy7yvpzrm72yravb742rq2i17nj3kydalw204zm5r"))))
+                "181igwgaq6fqlq41argr7b1kzp6885bs2xbp6ya07flargmk9082"))))
     (build-system cmake-build-system)
     (native-inputs
      (list extra-cmake-modules dbus pkg-config))
