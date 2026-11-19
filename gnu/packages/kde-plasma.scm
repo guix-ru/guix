@@ -1733,7 +1733,7 @@ on top of Baloo.")
 (define-public qqc2-breeze-style
   (package
     (name "qqc2-breeze-style")
-    (version "6.5.5")
+    (version "6.8.3")
     (source (origin
               (method url-fetch)
               (uri (string-append "mirror://kde/stable/plasma/"
@@ -1741,7 +1741,7 @@ on top of Baloo.")
                                   version ".tar.xz"))
               (sha256
                (base32
-                "1bxmf7nw45hvl31a9diw5l9c7q1j13l00i5ma7bi2w8gax0vdrqw"))))
+                "0icx39vh5a5132i4chp37m26b7dymm60k3kgbhhd308p8xv1sl3k"))))
     (build-system qt-build-system)
     (arguments
      (list #:qtbase qtbase
