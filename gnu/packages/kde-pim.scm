@@ -114,14 +114,14 @@ opening hours expressions.")
 (define-public kosmindoormap
   (package
     (name "kosmindoormap")
-    (version "26.04.1")
+    (version "26.08.3")
     (source (origin
               (method url-fetch)
               (uri (string-append "mirror://kde/stable/release-service/"
                                   version "/src/" name "-" version ".tar.xz"))
               (sha256
                (base32
-                "0rcp7wk8yim07q3yzr4xs082rx1vpazy09ba2j244nkajls4w4bp"))))
+                "0487w6jd41i8db3a65m68yczx5z7k4cdx8bhrp17h5vnxqy4by3h"))))
     (build-system cmake-build-system)
     ;; As required by the QML modules.
     (propagated-inputs
