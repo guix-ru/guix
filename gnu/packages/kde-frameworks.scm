@@ -3480,7 +3480,7 @@ started on demand.")
 (define-public kdesu
   (package
     (name "kdesu")
-    (version "6.24.0")
+    (version "6.32.0")
     (source (origin
               (method url-fetch)
               (uri (string-append
@@ -3489,7 +3489,7 @@ started on demand.")
                     name "-" version ".tar.xz"))
               (sha256
                (base32
-                "1lq7m109ad1cd8dajq9xs7wr55rxcgsvpkifcg19cgag5h0dsnmy"))))
+                "12n073c2x9v55wsrdg8nz2v1ysabfbdd6vfg9hnpxglkybc4cgyv"))))
     (build-system cmake-build-system)
     (propagated-inputs
      (list kpty))
