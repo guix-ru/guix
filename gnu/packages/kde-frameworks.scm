@@ -4673,7 +4673,7 @@ the passwords on KDE work spaces.")
 (define-public kxmlgui
   (package
     (name "kxmlgui")
-    (version "6.24.0")
+    (version "6.32.0")
     (source (origin
               (method url-fetch)
               (uri (string-append
@@ -4682,7 +4682,7 @@ the passwords on KDE work spaces.")
                     name "-" version ".tar.xz"))
               (sha256
                (base32
-                "05ing5g40ycxxh50rz8zffqhxb28k3i7q5cxmqv8npb74drqhzzq"))))
+                "0f5barw3fr1vl2lacim9jzlrzv0xlfjisckpkfy75qrh9xfyd6rv"))))
     (build-system cmake-build-system)
     (propagated-inputs
      (list
