@@ -761,7 +761,7 @@ KColorScheme.")
 (define-public kconfig
   (package
     (name "kconfig")
-    (version "6.24.0")
+    (version "6.32.0")
     (source (origin
               (method url-fetch)
               (uri (string-append
@@ -770,7 +770,7 @@ KColorScheme.")
                     name "-" version ".tar.xz"))
               (sha256
                (base32
-                "07v5ngxycc39h0mp0yhvz6j7dpk54h7ham3g9bjsvlcv87cbvks5"))))
+                "1krzznc90di236hmr919ay0zlnqnhpfzzqri5s68mnq2dgmixjay"))))
     (build-system qt-build-system)
     (native-inputs
      (list dbus extra-cmake-modules inetutils qttools tzdata-for-tests))
