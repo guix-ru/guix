@@ -1251,14 +1251,14 @@ the running system.")
 (define-public layer-shell-qt
   (package
     (name "layer-shell-qt")
-    (version "6.5.5")
+    (version "6.8.3")
     (source (origin
               (method url-fetch)
               (uri (string-append "mirror://kde/stable/plasma/" version
                                   "/layer-shell-qt-" version ".tar.xz"))
               (sha256
                (base32
-                "049cmgz8i7ym1xdkakcvm7ak1y2yb58qnc6q1hrbqz4bbgjzwi38"))))
+                "17lgz6xbah1h42hl0p4hyy8x820sh5n9si006scsb5gb22z5cgmg"))))
     (build-system qt-build-system)
     (arguments
      (list #:qtbase qtbase
