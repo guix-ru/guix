@@ -47,21 +47,16 @@
 (define-public kde-material-you-colors
   (package
     (name "kde-material-you-colors")
-    ;; This commit fixes loading the widget on Qt version 6.9 or older.
-    (properties '((commit . "72421299789ce863d902dec38daaadaddc378b2e")
-                  (revision . "0")))
-    (version (git-version "2.2.0"
-                          (assoc-ref properties 'revision)
-                          (assoc-ref properties 'commit)))
+    (version "2.3.0")
     (source
      (origin
        (method git-fetch)
        (uri (git-reference
               (url "https://github.com/luisbocanegra/kde-material-you-colors")
-              (commit (assoc-ref properties 'commit))))
+              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0kp9ri500pn3x3pwjdik0ciqqpdk8yy749ldmasxjwfvk9ydzjjd"))))
+        (base32 "033f6pa4kr91brfzl3gvvs8mk75z06w6f5askkcvl452pcasahh7"))))
     (build-system pyproject-build-system)
     (arguments
      (list
