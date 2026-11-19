@@ -2571,14 +2571,14 @@ and allows one to view/extract message formatted text in Rich Text Format.")
 (define-public libkdepim
   (package
     (name "libkdepim")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/libkdepim-" version ".tar.xz"))
        (sha256
-        (base32 "0lp0ya9ljs4cl80kqd5729x75hh89viw5fnlaiicifj3nj1ll2h6"))))
+        (base32 "0y7k24ks6gzrp4cq25707qqnjj8hxg1jy14drb1l4i92npv3g1p6"))))
     (build-system qt-build-system)
     (native-inputs
      (list extra-cmake-modules qttools))
