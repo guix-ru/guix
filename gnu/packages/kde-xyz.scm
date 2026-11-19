@@ -42,6 +42,7 @@
   #:use-module (gnu packages python-web)
   #:use-module (gnu packages python-xyz)
   #:use-module (gnu packages qt)
+  #:use-module (gnu packages vulkan)
   #:use-module (gnu packages xorg))
 
 (define-public kde-material-you-colors
@@ -98,7 +99,7 @@ from your wallpaper for KDE Plasma.")
 (define-public kwin-effects-better-blur-dx
   (package
     (name "kwin-effects-better-blur-dx")
-    (version "2.4.1")
+    (version "2.6.0")
     (source
      (origin
        (method git-fetch)
@@ -108,7 +109,7 @@ from your wallpaper for KDE Plasma.")
           (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "11rn887ll3p3cnjbqlvwnaqb0drfc1a6h4f224j7wk0dzq6ymqvw"))))
+        (base32 "1n7s9vfagl21q7ga4wls9ng8djf47ldciggqqpihsxhw6cklgi08"))))
     (build-system cmake-build-system)
     (arguments
      (list
@@ -130,6 +131,7 @@ from your wallpaper for KDE Plasma.")
            libxcb
            qtbase
            qtdeclarative
+           vulkan-loader
            wayland))
     (home-page "https://github.com/xarblu/kwin-effects-better-blur-dx")
     (synopsis "Fork of the KDE Plasma 6 blur effect")
