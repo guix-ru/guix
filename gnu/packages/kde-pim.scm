@@ -2059,14 +2059,14 @@ kwebengineviewer.")
 (define-public kmime
   (package
     (name "kmime")
-    (version "26.04.1")
+    (version "26.04.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/kmime-" version ".tar.xz"))
        (sha256
-        (base32 "0sif8wbj1vk31skrpw7fd64wb0rf6i9ywzjfzkrgh447q9xnlqbr"))))
+        (base32 "12mfpf2fig6lkx7mv1zmdyrx2p2pzzzmqrrwywsvnbmdng9v0651"))))
     (build-system qt-build-system)
     (propagated-inputs
      (list kcodecs)) ;required by KPim6MimeConfig.cmake
