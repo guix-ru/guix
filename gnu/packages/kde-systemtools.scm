@@ -67,14 +67,14 @@
 (define-public baloo-widgets
   (package
     (name "baloo-widgets")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/baloo-widgets-" version ".tar.xz"))
        (sha256
-        (base32 "1l6wxf1bs8dm01b4ijjidaz5fn7dgs6xybpzhhasv00676j5cy38"))))
+        (base32 "0lvgln4wkg4kxpaypaxy6c7ma3nqjzkkwi2jjzvn9b6g5jpdlx3j"))))
     (build-system qt-build-system)
     (propagated-inputs
      (list kcoreaddons kio))
