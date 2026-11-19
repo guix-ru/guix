@@ -1086,7 +1086,7 @@ infrastructure.")
 (define-public kguiaddons
   (package
     (name "kguiaddons")
-    (version "6.24.0")
+    (version "6.32.0")
     (source (origin
               (method url-fetch)
               (uri (string-append
@@ -1095,7 +1095,7 @@ infrastructure.")
                     name "-" version ".tar.xz"))
               (sha256
                (base32
-                "1bsy753q7nsnmvm8abyh1758i0pm6jaxqplmnvhngg4wfdb4pr65"))))
+                "06p884bmbk8j2ik6gimlrwspz0jq1r526lb4g38rir41s5wzh6za"))))
     (build-system qt-build-system)
     ;; As required by kguiaddonsqml.qmltypes.
     (propagated-inputs (list qtdeclarative))
