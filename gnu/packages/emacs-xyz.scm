@@ -10445,27 +10445,34 @@ This package also includes relevant snippets for yasnippet.")
     (license license:expat)))
 
 (define-public emacs-gdscript-mode
-  (package
-    (name "emacs-gdscript-mode")
-    (version "1.4.0")
-    (source
-     (origin
-       (method git-fetch)
-       (uri (git-reference
-             (url "https://github.com/godotengine/emacs-gdscript-mode")
-             (commit version)))
-       (file-name (git-file-name name version))
-       (sha256
-        (base32 "09q0himrz7a6xgz0jmcl85qc5xhk5fwi6d2vw1n8qaiavm96ksdy"))))
-    (build-system emacs-build-system)
-    (home-page "https://github.com/godotengine/emacs-gdscript-mode")
-    (synopsis "GDScript support and syntax highlighting in Emacs")
-    (description
-     "This package adds support for the GDScript programming language from the
+  ;; No release since 12 Oct, 2020.
+  (let ((commit "fc7b7ece95da9ca0ffaafc602ac9c861f533f331")
+        (revision "0"))
+    (package
+      (name "emacs-gdscript-mode")
+      (version (git-version "1.4.0" revision commit))
+      (source
+       (origin
+         (method git-fetch)
+         (uri (git-reference
+               (url "https://github.com/godotengine/emacs-gdscript-mode")
+               (commit commit)))
+         (file-name (git-file-name name version))
+         (sha256
+          (base32 "160xyz278ifil9q2nn3qgcvbh1qxd8i20pya8xs32747cdda7976"))))
+      (build-system emacs-build-system)
+      (arguments
+       ;; Tests require Eask, not packaged.
+       (list
+        #:tests? #f))
+      (home-page "https://github.com/godotengine/emacs-gdscript-mode")
+      (synopsis "GDScript support and syntax highlighting in Emacs")
+      (description
+       "This package adds support for the GDScript programming language from the
 Godot game engine in Emacs.  It features all the essentials, e.g., syntax
 highlighting, code folding, indentation, automatic pairing, auto-completion,
 and code formatting.")
-    (license license:gpl3+)))
+      (license license:gpl3+))))
 
 (define-public emacs-ef-themes
   (package
