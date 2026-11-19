@@ -983,14 +983,14 @@ Its main features are:
 (define-public kmix
   (package
     (name "kmix")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/kmix-" version ".tar.xz"))
        (sha256
-        (base32 "1src7ljg78hv549l8i3527f45vmq9nk6kcxnjlsvif4snqspgvva"))))
+        (base32 "1a3gvl9n1m892sksfbqp3dlflazyv7kxzqjrhjxsi16jkv04jbbm"))))
     (build-system qt-build-system)
     (arguments (list #:qtbase qtbase))
     (native-inputs
