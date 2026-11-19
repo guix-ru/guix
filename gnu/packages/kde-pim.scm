@@ -2504,14 +2504,14 @@ text in the text edit to all kinds of markup, like HTML or BBCODE.")
 (define-public ksmtp
   (package
     (name "ksmtp")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/ksmtp-" version ".tar.xz"))
        (sha256
-        (base32 "1wf1ahj066r0b502dizs2gxlp0g45x10nydpkjvb2wbnflcixgw1"))))
+        (base32 "1mg84vyllcp7kbkqr9nsw0fyrwwq4p9d9n1ximi4lc9wa89ymc4i"))))
     (build-system qt-build-system)
     (propagated-inputs
      (list kcoreaddons)) ;required by KPim6SMTPConfig.cmake
