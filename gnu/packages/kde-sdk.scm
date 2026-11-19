@@ -494,14 +494,14 @@ compressed massif files can also be opened transparently.")
 (define-public umbrello
   (package
     (name "umbrello")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/umbrello-" version ".tar.xz"))
        (sha256
-        (base32 "0q10xla82rmkbchfbynvr3y7mjs2ngg4a0mznrv8smci829cxk6m"))))
+        (base32 "12nk1gws04l8yd43vh2b0sc4i3n5lwl13baar1rxxd0f27igx5b3"))))
     (build-system qt-build-system)
     (arguments
      (list #:qtbase qtbase
