@@ -691,13 +691,7 @@ your desktop or lock screen.")
 (define-public plasma-wallpaper-wallhaven-reborn
   (package
     (name "plasma-wallpaper-wallhaven-reborn")
-    ;; No tags are available. This commit is taken from the master branch.
-    (properties '((commit . "7f0220af0e6d4600be19e62bf5757b426787dfc8")
-                  (revision . "0")))
-    ;; Version is taken from file:///package/metadata.json.
-    (version (git-version "1.1.1"
-                          (assoc-ref properties 'revision)
-                          (assoc-ref properties 'commit)))
+    (version "2.1.0")
     (source
      (origin
        (method git-fetch)
@@ -705,10 +699,10 @@ your desktop or lock screen.")
         (git-reference
           (url (string-append "https://github.com/Blacksuan19/"
                               "plasma-wallpaper-wallhaven-reborn"))
-          (commit (assoc-ref properties 'commit))))
+          (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0ccqps83x4k241z17zk6rhc034bh6dirqjcw219sq40gm35ix56s"))))
+        (base32 "15v3r85fyf1ndpd6bgfz4h1gyy4p09gh1pmda34gpc8px3hfb8lw"))))
     (build-system copy-build-system)
     (arguments
      (list
