@@ -35993,3 +35993,28 @@ inspiration Clojure's clojure.test library.")
       (description
        "Ergonomic Wayland protocol scanner and libwayland bindings for Janet.")
       (license license:expat))))
+
+(define-public janet-xkbcommon
+  (let ((commit "ce36f665a8b271d3eac0ef60a1ec77bd79b02367")
+        (revision "0"))
+    (package
+      (name "janet-xkbcommon")
+      (version (git-version "0.0.0" revision commit))
+      (source
+       (origin
+         (method git-fetch)
+         (uri (git-reference
+                (url "https://codeberg.org/ifreund/janet-xkbcommon")
+                (commit commit)))
+         (file-name (git-file-name name version))
+         (sha256
+          (base32 "1w80ij1igv47jnf8p8sp3j5qb1k1la03igcxm6n6zgxm3c0gbdav"))))
+      (build-system janet-build-system)
+      (arguments
+       (list #:tests? #f)) ; no tests
+      (native-inputs (list pkg-config))
+      (propagated-inputs (list libxkbcommon))
+      (home-page "https://codeberg.org/ifreund/janet-xkbcommon")
+      (synopsis "@code{libxkbcommon} bindings for Janet")
+      (description "This package provides base libxkbcommon bindings for Janet.")
+      (license license:expat))))
