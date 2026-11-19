@@ -1300,8 +1300,8 @@ Its features include:
       (license license:gpl3+))))
 
 (define-public kronometer
-  (let ((commit "8cfa062655e89b4b0cad911af3acab6609b13ecd")
-        (revision "0"))
+  (let ((commit "f19f95632c0b1ffd35d1bb44c0f514106858989e")
+        (revision "1"))
     (package
       (name "kronometer")
       (version (git-version "2.3.0" revision commit))
@@ -1313,7 +1313,7 @@ Its features include:
                 (file-name (git-file-name name version))
                 (sha256
                  (base32
-                  "1vzdi9zyrx6s3l74yaxvd1y6729n51m23k0bxydwi36my3zml2kk"))))
+                  "1xzb5220nasrvarv9w0b1dyyv80xvr5sgjhb7sq3xm3k11b8jdq6"))))
       (build-system qt-build-system)
       (native-inputs
        (list extra-cmake-modules kdoctools))
