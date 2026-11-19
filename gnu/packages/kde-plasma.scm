@@ -2566,14 +2566,14 @@ connections.")
 (define-public plasma-mobile
   (package
     (name "plasma-mobile")
-    (version "6.5.5")
+    (version "6.8.3")
     (source (origin
               (method url-fetch)
               (uri (string-append "mirror://kde/stable/plasma/"
                                   version "/plasma-mobile-" version ".tar.xz"))
               (sha256
                (base32
-                "102lzxv9nwvi098cg467csh88b3pmi0kr8wcgc7nvhrl05kplzc4"))))
+                "035nf2vnl1p374svvsmh54nzs8kkinlmhjvbinz6pvzgm84zcvnn"))))
     (build-system cmake-build-system)
     (arguments (list #:tests? #f))      ;only small add-hoc test scripts
     (native-inputs (list extra-cmake-modules pkg-config qttools))
@@ -2606,6 +2606,7 @@ connections.")
                   qtbase
                   qtsensors
                   qtwayland
+                  vulkan-loader
                   wayland))
     (home-page "https://plasma-mobile.org/")
     (synopsis
