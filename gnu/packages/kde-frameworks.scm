@@ -460,7 +460,7 @@ Bluetooth stack.  It is used by the KDE Bluetooth stack, BlueDevil.")
 (define-public breeze-icons
   (package
     (name "breeze-icons")
-    (version "6.24.0")
+    (version "6.32.0")
     (source (origin
               (method url-fetch)
               (uri (string-append "mirror://kde/stable/frameworks/"
@@ -468,7 +468,7 @@ Bluetooth stack.  It is used by the KDE Bluetooth stack, BlueDevil.")
                                   "/" name "-" version ".tar.xz"))
               (sha256
                (base32
-                "12yymc4vafp6npiz0w4m8814ipir3d5mkr1ysm2mzy989f1pvmk3"))))
+                "13v273jxxkyzxyfqspf3syfrnxa0f4n3zclwpx6i1khf31zhh51y"))))
     (build-system cmake-build-system)
     (native-inputs
      (list extra-cmake-modules
