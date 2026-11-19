@@ -1114,14 +1114,14 @@ Its features include:
 (define-public libkcddb
   (package
     (name "libkcddb")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/libkcddb-" version ".tar.xz"))
        (sha256
-        (base32 "0j8r0z9hmmr6qbdlnvrhf57mz3w6mqmlrww8kzwpnip76s5bfwzs"))))
+        (base32 "17qwmfwm4v93mckd1d8q80wzff2v17jfpbfn1ik8yzwhgsn7g2wc"))))
     (build-system qt-build-system)
     (propagated-inputs
      (list kconfig)) ;as required by KCddb6Config.cmake
