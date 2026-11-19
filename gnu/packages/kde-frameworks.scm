@@ -1462,7 +1462,7 @@ pixel units.")
 (define-public ksvg
   (package
     (name "ksvg")
-    (version "6.24.0")
+    (version "6.32.0")
     (source (origin
               (method url-fetch)
               (uri (string-append
@@ -1471,7 +1471,7 @@ pixel units.")
                     name "-" version ".tar.xz"))
               (sha256
                (base32
-                "1lplh2af1nmpdxkwgxikfgc9dhny9i27yhp07pl54566nimizmn4"))))
+                "1mja6ylnrhwgck0i3ymmswdljpqibag5yh993n0q8fip8s6lk6c2"))))
     (build-system qt-build-system)
     (propagated-inputs
      (list qtdeclarative)) ;required by corebindingsplugin.qmltypes
