@@ -606,14 +606,14 @@ Features are:
 (define-public krdc
   (package
     (name "krdc")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/krdc-" version ".tar.xz"))
        (sha256
-        (base32 "162a8k8rbjxg94ry1q6gcnjh19ncbiw69bjn8fgx5hbim8m2qar1"))))
+        (base32 "0k4fs3y5lzidwmk1w0glr2d0h8akyym4f7kkw2mbwnmlqh5s404p"))))
     (build-system qt-build-system)
     (native-inputs
      (list extra-cmake-modules pkg-config kdoctools))
