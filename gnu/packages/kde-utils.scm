@@ -408,14 +408,14 @@ models such as Ollama.")
 (define-public kalm
   (package
     (name "kalm")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/kalm-" version ".tar.xz"))
        (sha256
-        (base32 "00qbbr61s6vhfiy602gaxwvgilgpi30h9sqvj270qaqb07rzh9wp"))))
+        (base32 "1c5yb6nzilfm4r3sdi8c4fki2wa2bsqf56kclcd6wzhmi1rd5q0c"))))
     (build-system qt-build-system)
     (arguments
      (list #:qtbase qtbase
