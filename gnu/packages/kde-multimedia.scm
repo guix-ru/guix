@@ -200,14 +200,14 @@ This package is part of the KDE multimedia module.")
 (define-public amarok
   (package
     (name "amarok")
-    (version "3.3.2")
+    (version "3.3.3")
     (source (origin
               (method url-fetch)
               (uri (string-append "mirror://kde/stable/amarok/" version
                                   "/amarok-" version ".tar.xz"))
               (sha256
                (base32
-                "02v6sf2v9hnkzzkxq3xszazxbswaymqhnvvyyf6f86wrsc4nnhxa"))))
+                "0vj34bb5dyw73fyffaz37hgxcwzm2n47d3lmf3abs34cglyyisb8"))))
     (build-system qt-build-system)
     (arguments
      (list #:qtbase qtbase
