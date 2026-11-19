@@ -189,14 +189,14 @@ structure.  It features:
 (define-public kcachegrind
   (package
     (name "kcachegrind")
-    (version "26.08.0")
+    (version "26.08.3")
     (source (origin
               (method url-fetch)
               (uri (string-append "mirror://kde/stable/release-service/" version
                                   "/src/kcachegrind-" version ".tar.xz"))
               (sha256
                (base32
-                "1px0bhz2fan4m4vbs1621gk5whmy2gl2pnx6a6xxdkhjdyarc0kn"))))
+                "0drajswpicd1ip6fkzl8351f92vqk9myy5ipb3p9zkzvvy2f60p4"))))
     (build-system cmake-build-system)
     (native-inputs
      (list extra-cmake-modules perl python qttools kdoctools))
