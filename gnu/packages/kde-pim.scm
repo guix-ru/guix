@@ -894,14 +894,14 @@ KAccounts system.")
 (define-public kcalendarsupport
   (package
     (name "kcalendarsupport")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/calendarsupport-" version ".tar.xz"))
        (sha256
-        (base32 "1fgdrjrjm1hg0sl776n97dv7358ygl5wwkr7zp9jj7z7zy9qx4rk"))))
+        (base32 "0vvhfssgnkgq5zvzr32a9jjd8k5132fbszgyrlvag8c49kqi3n57"))))
     (properties `((upstream-name . "calendarsupport")))
     (build-system qt-build-system)
     (native-inputs
