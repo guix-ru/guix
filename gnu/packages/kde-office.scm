@@ -65,7 +65,7 @@
 (define-public calligra
   (package
     (name "calligra")
-    (version "26.08.2")
+    (version "26.11.80")
     (source (origin
               (method git-fetch)
               (uri (git-reference
@@ -73,7 +73,7 @@
                      (commit (string-append "v" version))))
               (file-name (git-file-name name version))
               (sha256
-               (base32 "12zxm8fq215gdsc8xshak77f8vw51x50ccrs2cw1xl8piqbzibcj"))))
+               (base32 "14y0s4w05qidgchgl3alvzrgddwkxd6j1ic7wnra50za28kgjhn9"))))
     (build-system qt-build-system)
     (arguments
      (list #:qtbase qtbase
