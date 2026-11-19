@@ -3738,7 +3738,7 @@ consumption.")
 (define-public kio
   (package
     (name "kio")
-    (version "6.24.0")
+    (version "6.32.0")
     (source (origin
               (method url-fetch)
               (uri (string-append
@@ -3747,7 +3747,7 @@ consumption.")
                     name "-" version ".tar.xz"))
               (sha256
                (base32
-                "1i7kd12xv39zx9141298g3qdhf6vffshkp6cb3sr4kwj6yp2dglz"))))
+                "0n8b20xvbjzqwwm7yjawg7zmnyhjqykskw4261q418dp7lm30vfi"))))
     (build-system qt-build-system)
     (propagated-inputs
      (list acl
@@ -3832,6 +3832,12 @@ consumption.")
                 (("(^\\s*qCWarning(KIOD_CATEGORY) << \
 \"Error loading plugin:\")( << loader.errorString();)" _ a b)
                  (string-append a "<< name" b)))))
+          (add-after 'unpack 'patch-tests
+            (lambda _
+              (substitute* '("autotests/ksambashareloadtest.cpp"
+                             "autotests/filepreviewjobtest.cpp")
+                (("/bin/sh")
+                 (which "bash")))))
           (replace 'check
             (lambda* (#:key tests? test-exclude #:allow-other-keys)
               (when tests?
