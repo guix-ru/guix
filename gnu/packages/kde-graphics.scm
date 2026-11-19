@@ -98,14 +98,14 @@
 (define-public kquickimageeditor
   (package
     (name "kquickimageeditor")
-    (version "0.6.1")
+    (version "0.7.0.1")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/" name "/"
                            name "-" version ".tar.xz"))
        (sha256
-        (base32 "1ylrpb8znxcb4jg7hpcpdymj56pcrklnnscxdkilx0dvp45q0s5q"))))
+        (base32 "06iqvavj9rkbz9sndq4drdvp4lgbn1yfp9mmw6jww9ni9g234pxn"))))
     (build-system qt-build-system)
     (arguments
      (list #:qtbase qtbase
@@ -117,8 +117,9 @@
     (native-inputs
      (list extra-cmake-modules))
     (inputs
-     (list kconfig
-           opencv))
+     (list google-highway
+           kconfig
+           qtshadertools))
     (home-page "https://invent.kde.org/libraries/kquickimageeditor/")
     (synopsis "QtQuick components for image editing")
     (description "KQuickImageEditor is a set of QtQuick components providing
