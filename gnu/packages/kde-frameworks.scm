@@ -1897,15 +1897,15 @@ which are used in DBus communication.")
 (define-public oxygen-icons
   (package
     (name "oxygen-icons")
-    (version "6.1.0")
+    (version "6.2.0")
     (source (origin
               (method url-fetch)
               (uri (string-append
-                    "mirror://kde/stable/oxygen-icons/"
+                    "mirror://kde//stable/oxygen-icons/"
                     "/oxygen-icons" "-" version ".tar.xz"))
               (sha256
                (base32
-                "0s2d2zr10f6lypcjsp7x4srxczf8kmhipgya0x2pq1n5g489gjhn"))))
+                "1pfgp9f5m02cbn2z01myqxsd005dcir02lj00fmvpyvsdvsjxzb1"))))
     (build-system cmake-build-system)
     (native-inputs
      (list extra-cmake-modules
@@ -1914,7 +1914,7 @@ which are used in DBus communication.")
     (inputs (list qtbase))
     (home-page "https://community.kde.org/Frameworks")
     (synopsis "Oxygen provides the standard icon theme for the KDE desktop")
-    (description "Oxygen icon theme for the KDE desktop")
+    (description "Oxygen icon theme for the KDE desktop.")
     (license license:lgpl3+)))
 
 (define-public prison
