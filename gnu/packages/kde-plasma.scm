@@ -995,7 +995,7 @@ computer's hardware.")
 (define-public knighttime
   (package
     (name "knighttime")
-    (version "6.5.5")
+    (version "6.8.3")
     (source (origin
               (method url-fetch)
               (uri (string-append "mirror://kde/stable/plasma/"
@@ -1003,7 +1003,7 @@ computer's hardware.")
                                   ".tar.xz"))
               (sha256
                (base32
-                "18rnlxgsjhrvkyn85m022m6vam7bbfb52hrg5fxndy2rf2xk0951"))))
+                "0pvwgnc65hzv92ara09j8siaz3jz0xcwi8rnkkhdaad6y5xaar5k"))))
     (build-system qt-build-system)
     (arguments (list #:qtbase qtbase))
     (native-inputs (list extra-cmake-modules qttools))
