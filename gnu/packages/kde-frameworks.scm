@@ -2965,7 +2965,7 @@ gallons).")
 (define-public syndication
   (package
     (name "syndication")
-    (version "6.24.0")
+    (version "6.32.0")
     (source (origin
               (method url-fetch)
               (uri (string-append
@@ -2974,7 +2974,7 @@ gallons).")
                     name "-" version ".tar.xz"))
               (sha256
                (base32
-                "0p50d2kvhw2b2m99rbxaf8dvz2r2m1l43s9clbcqsfd04fzq5qlr"))))
+                "1w7xmcdk5xb7aqj2kj42l2ggh1shhsap536xgr2rxvan5r0pxz51"))))
     (build-system cmake-build-system)
     (native-inputs
      (list extra-cmake-modules))
