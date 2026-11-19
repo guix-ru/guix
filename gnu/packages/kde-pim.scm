@@ -2293,14 +2293,14 @@ and exchanging calendar data, vCalendar and iCalendar.")
 (define-public kpkpass
   (package
     (name "kpkpass")
-    (version "26.04.1")
+    (version "26.08.3")
     (source (origin
               (method url-fetch)
               (uri (string-append "mirror://kde/stable/release-service/" version
                                   "/src/kpkpass-" version ".tar.xz"))
               (sha256
                (base32
-                "1cbyha50892z0nxyb03y97qj1x3cy090w7hqk29v3iza7byx100h"))))
+                "1p2iy7hb30ifvgni2p4yjrkbhijwnljyxzs7fmvz3m827c47vicd"))))
     (build-system qt-build-system)
     (propagated-inputs (list karchive)) ;required by KPim6PkPassConfig.cmake
     (native-inputs (list extra-cmake-modules))
