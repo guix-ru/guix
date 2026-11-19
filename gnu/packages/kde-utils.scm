@@ -885,14 +885,14 @@ with support for QR scanning.")
 (define-public kfind
   (package
     (name "kfind")
-    (version "26.04.1")
+    (version "26.08.3")
     (source (origin
               (method url-fetch)
               (uri (string-append "mirror://kde/stable/release-service/"
                                   version "/src/kfind-" version ".tar.xz"))
               (sha256
                (base32
-                "03cq608wn2222k1gfbrnanwr6lcpli1g126nf363sn9fcp2cqvzj"))))
+                "0hjd3r82l3i4fjvm0a0dy2p4npbag8hf1w1axf2wd2cj7ypbxqac"))))
     (build-system qt-build-system)
     (arguments (list #:qtbase qtbase
                      #:tests? #f))
