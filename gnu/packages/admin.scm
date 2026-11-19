@@ -4344,57 +4344,9 @@ you are running, what theme or icon set you are using, etc.")
 (define-deprecated/public-alias uwufetch (@ (gnu packages system-fetch)
                                             uwufetch))
 
-(define-public screenfetch
-  (package
-    (name "screenfetch")
-    (version "3.9.9")
-    (source (origin
-              (method git-fetch)
-              (uri (git-reference
-                    (url "https://github.com/KittyKatt/screenFetch")
-                    (commit (string-append "v" version))))
-              (file-name (git-file-name name version))
-              (sha256
-               (base32
-                "0fly580235wmrqxgpf2mlblj587q05mikpsgaw1qq7z1nl44rmjh"))))
-    (build-system trivial-build-system)
-    (arguments
-     `(#:modules ((guix build utils))
-       #:builder
-       (begin
-         (use-modules (guix build utils))
-         (let ((source (assoc-ref %build-inputs "source"))
-               (out    (assoc-ref %outputs "out")))
-           (mkdir-p (string-append out "/bin/"))
-           (copy-file (string-append source "/screenfetch-dev")
-                      (string-append out "/bin/screenfetch"))
-           (install-file (string-append source "/screenfetch.1")
-                         (string-append out "/man/man1/"))
-           (install-file (string-append source "/COPYING")
-                         (string-append out "/share/doc/" ,name "-" ,version))
-           (substitute* (string-append out "/bin/screenfetch")
-             (("/usr/bin/env bash")
-              (search-input-file %build-inputs "/bin/bash")))
-           (wrap-program
-               (string-append out "/bin/screenfetch")
-             `("PATH" ":" prefix
-               (,(string-append (assoc-ref %build-inputs "bc") "/bin:"
-                                (assoc-ref %build-inputs "scrot") "/bin:"
-                                (assoc-ref %build-inputs "xdpyinfo") "/bin"
-                                (assoc-ref %build-inputs "xprop") "/bin"))))
-           (substitute* (string-append out "/bin/screenfetch")
-             (("#!#f")
-              (string-append "#!"
-                             (search-input-file %build-inputs
-                                                "/bin/bash"))))))))
-    (inputs
-     (list bash bc scrot xdpyinfo xprop))
-    (home-page "https://github.com/KittyKatt/screenFetch")
-    (synopsis "System information script")
-    (description "Bash screenshot information tool which can be used to
-generate those nifty terminal theme information and ASCII distribution logos in
-everyone's screenshots nowadays.")
-    (license license:gpl3)))
+;; Deprecated on 2026-11-28
+(define-deprecated/public-alias screenfetch (@ (gnu packages system-fetch)
+                                               screenfetch))
 
 ;; Deprecated on 2026-11-28
 (define-deprecated/public-alias ufetch (@ (gnu packages system-fetch) ufetch))
