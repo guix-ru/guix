@@ -807,14 +807,14 @@ picture metadata as EXIF/IPTC and XMP.")
 (define-public okular
   (package
     (name "okular")
-    (version "26.08.2")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/" name "-" version ".tar.xz"))
        (sha256
-        (base32 "1xf9bw3xifraprm8nalkgfmg6z6lgvx6kxmcszjsrhy6nyy9mczr"))))
+        (base32 "04kl308y2ls0akzw9zr82ilhdqjg3a79ywv361xs2sjfgcljgdcd"))))
     (build-system qt-build-system)
     (arguments
      (list
