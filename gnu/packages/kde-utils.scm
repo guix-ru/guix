@@ -1079,8 +1079,8 @@ combinations are distinct enough to be readable and accessible.")
     (license license:gpl3+)))
 
 (define-public libatcore
-  (let ((commit "c32a13a90d39e44dc5a8dcb601e2b4aa9c996428")
-        (revision "1"))
+  (let ((commit "31c9dc9fd3ab722aa2c2f0c24daffa42ea991405")
+        (revision "2"))
     (package
       (name "libatcore")
       (version (git-version "1.0.0" revision commit))
@@ -1092,7 +1092,7 @@ combinations are distinct enough to be readable and accessible.")
                 (file-name (git-file-name name version))
                 (sha256
                  (base32
-                  "1avcrnxml0iczy0n4xa3ryklbvawbk015wm7l82088qjz2zparcw"))))
+                  "0wg7iw6hdfsp33f3m74w0f6c8ly6xh1nnq2yjn0gvrflkvz01d9l"))))
       (build-system qt-build-system)
       (native-inputs (list extra-cmake-modules qttools))
       (inputs (list qtcharts qtdeclarative qtserialport))
