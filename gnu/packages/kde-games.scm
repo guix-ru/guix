@@ -1739,14 +1739,14 @@ This package is part of the KDE games module.")
 (define-public kreversi
   (package
     (name "kreversi")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/kreversi-" version ".tar.xz"))
        (sha256
-        (base32 "036a6s1q2szzh1ryyk4wfm11i0kkb47v3w1ffz06p1fwwsdjqmpz"))))
+        (base32 "0cn5nbqyl5f2vhanihjwgjy527y8a3781hbzjzw03iszkjs1dgn8"))))
     (build-system qt-build-system)
     (arguments
      (list #:qtbase qtbase
