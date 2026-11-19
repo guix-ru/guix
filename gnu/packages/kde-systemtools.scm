@@ -189,14 +189,14 @@ exhausted.")
 (define-public kdf
   (package
     (name "kdf")
-    (version "26.04.1")
+    (version "26.08.3")
     (source (origin
               (method url-fetch)
               (uri (string-append "mirror://kde/stable/release-service/"
                                   version "/src/kdf-" version ".tar.xz"))
               (sha256
                (base32
-                "1xdmqmdp4v7vf9z6h917wb6sg7a4y4i44j6w44m84h8a6w6b5c49"))))
+                "0vvxzz4dyzls5km5v2x0dvs0nkx523dli1g5r9ssmmjpknks4wks"))))
     (build-system qt-build-system)
     (native-inputs
      (list extra-cmake-modules kdoctools))
