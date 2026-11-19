@@ -99,14 +99,14 @@
 (define-public katomic
   (package
     (name "katomic")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/katomic-" version ".tar.xz"))
        (sha256
-        (base32 "0ys7166mcxzynqfb7p6x65zw9r7k9jh46m60yhmyqjw8bhz87dhx"))))
+        (base32 "1dfqw53304fgj0js3bd832fpbb79yczjb3slacdgs8b1a9hkjf48"))))
     (build-system qt-build-system)
     (arguments
      (list #:qtbase qtbase
