@@ -3331,7 +3331,7 @@ their settings.")
 (define-public kdeclarative
   (package
     (name "kdeclarative")
-    (version "6.24.0")
+    (version "6.32.0")
     (source (origin
               (method url-fetch)
               (uri (string-append
@@ -3340,7 +3340,7 @@ their settings.")
                     name "-" version ".tar.xz"))
               (sha256
                (base32
-                "05b92c5shmb1nq96w7c810q2pnraymsbr4jfhqb5lynfm1x6j3fh"))))
+                "0rziqx2nrj7ad5imkp92nqwkcqzjynjf8c4vwb6rxm71ndb7064y"))))
     (build-system cmake-build-system)
     (propagated-inputs
      (list kconfig qtdeclarative))
