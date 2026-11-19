@@ -592,14 +592,14 @@ It provides:
 (define-public kwalletmanager
   (package
     (name "kwalletmanager")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/kwalletmanager-" version ".tar.xz"))
        (sha256
-        (base32 "0kz7a7b7dvdyrm9wp6lnnnm17karxb8nn7v1gb4igk7gci6p5q3z"))))
+        (base32 "0mvmnq838dd554fvy9wnyz9b3nx9gkfzqgr3mlz2gzpixrn0l8d9"))))
     (build-system qt-build-system)
     (native-inputs
      (list extra-cmake-modules kdoctools))
