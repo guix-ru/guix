@@ -291,14 +291,14 @@ cmark processors if they are installed.")
 (define-public klevernotes
   (package
     (name "klevernotes")
-    (version "1.3.0")
+    (version "1.3.1")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/klevernotes/" version
                            "/klevernotes-" version ".tar.xz"))
        (sha256
-        (base32 "1vfx6mlxl21aahpb5jv8b0q0mwsd6a0y1rvz8z9xv1w05700pbah"))))
+        (base32 "1m6a3zjjj3wa1chg6i6gkj2bq11lvw1ixdv54jlqxggy6kskk36z"))))
     (build-system qt-build-system)
     (arguments
      (list
