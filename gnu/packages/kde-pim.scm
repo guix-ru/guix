@@ -2761,7 +2761,7 @@ is a Sieve parser and interpreter library for KDE.")
 (define-public merkuro
   (package
     (name "merkuro")
-    (version "26.04.1")
+    (version "26.08.3")
     (source (origin
               (method url-fetch)
               (uri (string-append "mirror://kde/stable/release-service/"
@@ -2769,7 +2769,7 @@ is a Sieve parser and interpreter library for KDE.")
                                   ".tar.xz"))
               (sha256
                (base32
-                "0k17h89mcnl9nk340s28yl7v00dd308zmylqsrz1703wgiwvm7b1"))))
+                "183k1g1wfxzk82dlpkhxkbpvzh2sdqjscijin0520vni6zzpybm3"))))
     (build-system qt-build-system)
     (arguments
      (list #:qtbase qtbase
