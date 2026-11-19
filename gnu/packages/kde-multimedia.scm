@@ -872,14 +872,14 @@ autoloading of subtitle files for use while playing video.")
 (define-public kamoso
   (package
     (name "kamoso")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/kamoso-" version ".tar.xz"))
        (sha256
-        (base32 "01b769wihi29gf6jsw71m7xjljqf2c79yq3vnsfrrn24rcnwsfmp"))))
+        (base32 "1sg5z23b6x6gs8602ap93fmkpbdknf0qdr6m2yp1zjnl5m4qfhb2"))))
     (build-system qt-build-system)
     (native-inputs
      (list
