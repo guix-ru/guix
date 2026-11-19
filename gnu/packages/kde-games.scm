@@ -931,14 +931,14 @@ This package is part of the KDE games module.")
 (define-public kfourinline
   (package
     (name "kfourinline")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/kfourinline-" version ".tar.xz"))
        (sha256
-        (base32 "1p1hd3v627gpbbblc5gsag6wvngxzviyziw216gvhnppjc1vkjhn"))))
+        (base32 "1mhrsniakybd9daxbqvfdz6ahp9mny14rmg1ddjlpsydc4248692"))))
     (build-system qt-build-system)
     (arguments
      (list #:qtbase qtbase
