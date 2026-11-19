@@ -1572,14 +1572,14 @@ remind you to take a break now and then.")
 (define-public sweeper
   (package
     (name "sweeper")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/sweeper-" version ".tar.xz"))
        (sha256
-        (base32 "1d4mzincqy5fzjbabbrgnf3i4zxj0k7szcq4qywgbmxqbpdb120s"))))
+        (base32 "1f6c7ybw9hgs04573mizbqfq1mx4vsf2n0rfj6p20fqw3jpcq5ab"))))
     (build-system qt-build-system)
     (arguments
      (list #:qtbase qtbase
