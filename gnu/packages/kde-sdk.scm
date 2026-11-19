@@ -410,14 +410,14 @@ submoduletest|cachetest|switchtest)")))))))
 (define-public kompare
   (package
     (name "kompare")
-    (version "26.04.1")
+    (version "26.08.3")
     (source (origin
               (method url-fetch)
               (uri (string-append "mirror://kde/stable/release-service/" version
                                   "/src/kompare-" version ".tar.xz"))
               (sha256
                (base32
-                "0gbzrqb9gyh4lkddhjlzanca5gizynjkva0gbifl3nfaa9dzfxfw"))))
+                "15pcpcgmbdmzjf62r86wz2bnxnccs52slqwfifhj96x6sb919d13"))))
     (build-system qt-build-system)
     (arguments
      (list #:qtbase qtbase
