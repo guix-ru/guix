@@ -1855,14 +1855,14 @@ dealing with email.")
 (define-public kmailimporter
   (package
     (name "kmailimporter")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/mailimporter-" version ".tar.xz"))
        (sha256
-        (base32 "0g8js5a2iqqpd4n1q0nz3z78jdqrvkana66yw1wjw6krway0lmpf"))))
+        (base32 "0ckzdn9n4xbxj03xmbmx0zr16mp4nbgqp9km8ll2z4jsw7jgx7gx"))))
     (properties `((upstream-name . "mailimporter")))
     (build-system qt-build-system)
     (native-inputs
