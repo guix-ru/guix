@@ -4407,7 +4407,7 @@ types or handled by application specific code.")
 (define-public kstatusnotifieritem
   (package
     (name "kstatusnotifieritem")
-    (version "6.24.0")
+    (version "6.32.0")
     (source (origin
               (method url-fetch)
               (uri (string-append
@@ -4416,7 +4416,7 @@ types or handled by application specific code.")
                     name "-" version ".tar.xz"))
               (sha256
                (base32
-                "1zw6z20yq587m48gg0msvpfi3319c1n6v6ij61rh0q3sqbf7fv7p"))))
+                "1nci31zdwb9qkbknb7zpyi01g1vv4zdpwhi3j7g2p6iispvypja6"))))
     (build-system qt-build-system)
     (arguments
      (list
