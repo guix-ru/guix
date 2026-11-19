@@ -770,14 +770,14 @@ information.")
 (define-public kaddressbook
   (package
     (name "kaddressbook")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/kaddressbook-" version ".tar.xz"))
        (sha256
-        (base32 "0axa7insp10xlr0ibiyqd5cr424nbap7y2vb98b48c0ayrw6z7qv"))))
+        (base32 "0arjhkf0qww5xhsfqllg3ldnhzs4d7hqaayqa76z9zxms650pl69"))))
     (build-system qt-build-system)
     (native-inputs
      (list extra-cmake-modules kdoctools))
