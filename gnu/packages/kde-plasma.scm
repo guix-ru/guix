@@ -1964,7 +1964,7 @@ for xdg-desktop-portal that is using Qt/KF5.")
 (define-public plasma-activities
   (package
     (name "plasma-activities")
-    (version "6.5.5")
+    (version "6.8.3")
     (source (origin
               (method url-fetch)
               (uri (string-append "mirror://kde/stable/plasma/"
@@ -1972,7 +1972,7 @@ for xdg-desktop-portal that is using Qt/KF5.")
                                   version ".tar.xz"))
               (sha256
                (base32
-                "04d5wmpd5328l3wa65dnn0b98fzrq01p14yfv0b04iy7ph79irag"))))
+                "1wc09hjjhflzxmb5x52cb2v29c7qzgnp901wz8d4nb2awy8w9lxx"))))
     (build-system qt-build-system)
     (native-inputs
      (list extra-cmake-modules))
