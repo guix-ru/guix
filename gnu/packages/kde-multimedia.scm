@@ -815,8 +815,8 @@ the available CD drives.")
      (list license:gpl2+ license:fdl1.2+))))
 
 (define-public kaffeine
-  (let* ((commit "0a363690f5b320ec55f190a4d32d09d73a8c86f1")
-         (revision "0"))
+  (let* ((commit "1223fa4e56f5dde0e3856feaf7c0c9983f9775e3")
+         (revision "1"))
     (package
       (name "kaffeine")
       (version (git-version "2.0.19" revision commit))
@@ -828,7 +828,7 @@ the available CD drives.")
                 (commit commit)))
          (file-name (git-file-name name version))
          (sha256
-          (base32 "0959sw7xdkv3blv6k1p7k91ki0s30ki54jh516n52lp6h48q6z1p"))))
+          (base32 "1ri7smh2q74qhn2rmgj4hrrzx1pnfxjhryf6v3xcwly2xqxfzk6p"))))
       (build-system qt-build-system)
       (native-inputs
        (list extra-cmake-modules pkg-config kdoctools))
