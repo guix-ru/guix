@@ -779,14 +779,14 @@ scanners.")
 (define-public libkexiv2
   (package
     (name "libkexiv2")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/" name "-" version ".tar.xz"))
        (sha256
-        (base32 "1rckkjqrh77wipmijhmzaz2d0qrnhcm6l6vjl1cx0qsbvc8cf9vq"))))
+        (base32 "09yrpraxxyyrg0s8ijg0inc327hj0yrgxmg41qsxhl60gfm9sjkz"))))
     (build-system cmake-build-system)
     (arguments
      (list
