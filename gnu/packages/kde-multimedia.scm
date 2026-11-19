@@ -363,13 +363,13 @@ This package is part of the KDE multimedia module.")
 (define-public haruna
   (package
     (name "haruna")
-    (version "1.8.1")
+    (version "1.9.1")
     (source (origin
               (method url-fetch)
               (uri (string-append "mirror://kde/stable/haruna/" version
                                   "/haruna-" version ".tar.xz"))
               (sha256
-               (base32 "0jsbzi4ni3aypsb2faj0n85y0qikhrzh3hwrd1hdm4hj2vim9w81"))))
+               (base32 "1p0vi56p6s1hwfrxxwjcgvz6slbf7aysg33r609fpzxsbgzjs852"))))
     (build-system qt-build-system)
     (arguments
      (list #:qtbase qtbase
