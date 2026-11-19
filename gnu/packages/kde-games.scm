@@ -372,14 +372,14 @@ This package is part of the KDE games module.")
 (define-public kshisen
   (package
     (name "kshisen")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/"
                            version "/src/kshisen-" version ".tar.xz"))
        (sha256
-        (base32 "1nwxbfbz4gjj4mscqd4ylx3hz97vj2s09d24vggmj4nslma3bbcs"))))
+        (base32 "0rm6l66gqwqdhs0kgy0jsv6mspm34vahpfanay2ipzfxb93aa5gc"))))
     (build-system qt-build-system)
     (native-inputs
      (list extra-cmake-modules
