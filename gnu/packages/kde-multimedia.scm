@@ -314,14 +314,14 @@ This package is part of the KDE multimedia module.")
 (define-public dragon
   (package
     (name "dragon")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/dragon-" version ".tar.xz"))
        (sha256
-        (base32 "0qkjk8q7jdhm1jni89djv6s28975iva03rjvvs0daqfhaxdlnai9"))))
+        (base32 "1qwnda24vikxniqjc35x3bpik3d8n1vv80chqcv6mlf5iaf423xl"))))
     (build-system qt-build-system)
     (native-inputs
      (list extra-cmake-modules kdoctools pkg-config))
