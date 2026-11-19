@@ -2315,14 +2315,14 @@ pass files.")
 (define-public kpimcommon
   (package
     (name "kpimcommon")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/pimcommon-" version ".tar.xz"))
        (sha256
-        (base32 "0v8jg1bbxwkd9h6lbvnm5h4hl5cri3401qmj0anqgl6qcrvhklkz"))))
+        (base32 "1v6j0shwz7q1a1yy0563w7qvpa4p2zkq7hirxd09g7bph5knpivn"))))
     (properties `((upstream-name . "pimcommon")))
     (build-system qt-build-system)
     (native-inputs
