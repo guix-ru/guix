@@ -474,7 +474,7 @@ are only roxying @code{dbus}.")
 (define-public kactivitymanagerd
   (package
     (name "kactivitymanagerd")
-    (version "6.5.5")
+    (version "6.8.3")
     (source (origin
               (method url-fetch)
               (uri (string-append "mirror://kde/stable/plasma/"
@@ -482,7 +482,7 @@ are only roxying @code{dbus}.")
                                   version ".tar.xz"))
               (sha256
                (base32
-                "1y7vf40s7lx325yd7hckjg4kkys0m3cpbzmjrafwc3qqby3gi847"))))
+                "1wbinh6jh4rd9dc15av0pmbffb231964sqf8sffpd59zd9np5s5c"))))
     (build-system qt-build-system)
     (arguments (list #:qtbase qtbase
                      #:tests? #f))
