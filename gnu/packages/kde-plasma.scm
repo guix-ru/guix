@@ -354,7 +354,7 @@ Breeze is the default theme for the KDE Plasma desktop.")
 (define-public discover
   (package
     (name "discover")
-    (version "6.5.5")
+    (version "6.8.3")
     (source (origin
               (method url-fetch)
               (uri (string-append "mirror://kde/stable/plasma/"
@@ -366,7 +366,7 @@ Breeze is the default theme for the KDE Plasma desktop.")
                                   ".tar.xz"))
               (sha256
                (base32
-                "0d4nd5rwzyyhsk5mphkrscarkxhsbigrcx7kn8anqwabhlnxs0j2"))))
+                "01w84p298kwslnjxvw4kr1dr3kcfcw862s6zswp64d6n93b53f6g"))))
     (build-system qt-build-system)
     (arguments
      (list #:qtbase qtbase
