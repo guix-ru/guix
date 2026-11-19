@@ -4006,7 +4006,7 @@ and desktop experiences.")
 (define-public knewstuff
   (package
     (name "knewstuff")
-    (version "6.24.0")
+    (version "6.32.0")
     (source (origin
               (method url-fetch)
               (uri (string-append
@@ -4015,7 +4015,7 @@ and desktop experiences.")
                     name "-" version ".tar.xz"))
               (sha256
                (base32
-                "019aisqf9njb33v292k32bzpqbqv8h0k4i1i041ndx6ib3hz8ncp"))))
+                "09xb2rprvvnyz93q9g0b6glycnxi565mrd1g0bsd2cdqdf2ibvli"))))
     (build-system qt-build-system)
     (propagated-inputs
      (list ;; Required by KF6NewStuffCoreConfig.cmake.
