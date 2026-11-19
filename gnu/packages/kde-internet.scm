@@ -963,7 +963,7 @@ desktop.  It supports:
 (define-public smb4k
   (package
     (name "smb4k")
-    (version "4.0.6")
+    (version "4.0.8")
     (source
      (origin
        (method git-fetch)
@@ -971,7 +971,7 @@ desktop.  It supports:
                            (commit version)))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1k0szca8dkl6awfcnn5yfzpdv6jcs5zp9x97vn5b3j5z2qfcawf7"))))
+        (base32 "00flyg0zn487ghjgb6qq2m9zn8nmnknnbc5z9a1bmlycwn0mr8cl"))))
     (build-system qt-build-system)
     (arguments (list
                 #:qtbase qtbase
