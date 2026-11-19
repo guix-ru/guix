@@ -3421,7 +3421,7 @@ that offer bindings to some of the Frameworks.")
 (define-public kded
   (package
     (name "kded")
-    (version "6.24.0")
+    (version "6.32.0")
     (source (origin
               (method url-fetch)
               (uri (string-append
@@ -3430,7 +3430,7 @@ that offer bindings to some of the Frameworks.")
                     name "-" version ".tar.xz"))
               (sha256
                (base32
-                "19djjsm19nsg4965pr91ajyjqyg9fw7hzsdbprf44q8903a822gn"))))
+                "0fv8xysqqxxb6kzvxl2rp13gzmrla41n5qpp54sqhyqr3r6i9ppa"))))
     (build-system qt-build-system)
     (arguments
      (list #:qtbase qtbase
@@ -3442,7 +3442,6 @@ that offer bindings to some of the Frameworks.")
            kcoreaddons
            kcrash
            kdbusaddons
-           kdoctools
            kservice
            qtwayland))
     (home-page "https://community.kde.org/Frameworks")
