@@ -610,14 +610,14 @@ This package is part of the KDE games module.")
 (define-public kbounce
   (package
     (name "kbounce")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/"
                            version "/src/kbounce-" version ".tar.xz"))
        (sha256
-        (base32 "1dndx57s210dh14l8mdbgw7fbsmx4yf2jdy56wwrqwbmi5pazfgc"))))
+        (base32 "0g6bmyjb5fdj1ml9i8l50544yjnxsccv53mqi9dk8hz7fa6a5j61"))))
     (build-system qt-build-system)
     (arguments
      (list #:qtbase qtbase
