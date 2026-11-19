@@ -2465,14 +2465,14 @@ unnecessary network operations.")
 (define-public kpimtextedit
   (package
     (name "kpimtextedit")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/kpimtextedit-" version ".tar.xz"))
        (sha256
-        (base32 "10h5z0ylpkhaba4czx0qmqcizj1slz7qcrn3kvhv70lw0dhwqw16"))))
+        (base32 "1iwz0vz5kkd9h6y3i4vi4n583skpkd9zb527n36ywhjc229lyiqg"))))
     (build-system qt-build-system)
     (propagated-inputs
      (list ktextaddons)) ;required by KPim6TextEditConfig.cmake
