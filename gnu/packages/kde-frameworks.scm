@@ -369,7 +369,7 @@ cards.")
 (define-public attica
   (package
     (name "attica")
-    (version "6.24.0")
+    (version "6.32.0")
     (source (origin
               (method url-fetch)
               (uri (string-append
@@ -378,7 +378,7 @@ cards.")
                     name "-" version ".tar.xz"))
               (sha256
                (base32
-                "1jxb22qn6vm966y38v0b9g1yynlrkgqf614ippykn2dsiwa7gsk7"))))
+                "16w37cp64dsvnhfz1m6q6dfji4f5ssf7wr7jplj3k8n695b54asg"))))
     (build-system cmake-build-system)
     (native-inputs
      (list extra-cmake-modules))
