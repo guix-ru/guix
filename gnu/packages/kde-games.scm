@@ -1106,14 +1106,14 @@ This package is part of the KDE games module.")
 (define-public granatier
   (package
     (name "granatier")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/granatier-" version ".tar.xz"))
        (sha256
-        (base32 "059fqfav12kkd3zwpkjpij7cfaxmy03w4q0r6psxpfxxgdfbyayp"))))
+        (base32 "0hpn1r31asvwdlmambli82n9x93ag15bc8rahms1g325jnw6hz98"))))
     (build-system qt-build-system)
     (native-inputs
      (list extra-cmake-modules kdoctools))
