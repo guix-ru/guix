@@ -43,6 +43,7 @@
   #:use-module (gnu packages kde-multimedia)
   #:use-module (gnu packages kde-pim)
   #:use-module (gnu packages libreoffice)
+  #:use-module (gnu packages machine-learning)
   #:use-module (gnu packages maths)
   #:use-module (gnu packages markup)
   #:use-module (gnu packages mp3)
@@ -164,14 +165,14 @@ Advanced plugins:
 (define-public crow-translate
   (package
     (name "crow-translate")
-    (version "4.0.2")
+    (version "4.1.0")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/crow-translate/" version
                            "/crow-translate-" version ".tar.gz"))
        (sha256
-        (base32 "0lrpxdgicbg0wj2cf0lif99pz5kiqck53qkm5385vymzn1w8wjz2"))
+        (base32 "18rg8sjrww57shvh7zrnih9qm49fpyi4xw5hgxi7dacs10mb5jkh"))
        (modules '((guix build utils)))
        (snippet
         '(begin
@@ -183,35 +184,33 @@ Advanced plugins:
            ;; Use system libraries instead.
            (substitute* "CMakeLists.txt"
              ((".*icon-theme\\.qrc.*$") "")
-             (("WITH_PIPER_TTS") "WITH_BUNDLED_ESPEAK_NG")
-             (("(.*WITH_BUNDLED_ESPEAK_NG.* )ON" all start)
-              (string-append start "OFF"))
-             (("Enable Piper neural TTS provider.*\"")
-              "Build bundled espeak-ng (requires onnxruntime)\"")
-             (("Piper TTS support disabled.*\"")
-              "Piper TTS support enabled with system espeak-ng\"")
              (("add_subdirectory.*qhotkey.*")
               (string-append "\nfind_package(PkgConfig)\n"
-                             "pkg_check_modules(eSpeak_NG REQUIRED espeak-ng)"
                              "\nfind_package(QHotkey REQUIRED)\n"))
-             (("QHotkey::QHotkey") "qhotkey")
-             (("( *)Qt6::TextToSpeech" all indent)
-              (string-append all "\n" indent "espeak-ng")))
+             (("QHotkey::QHotkey") "qhotkey"))
            ;; Link Qt6::Widgets.
            (substitute* "CMakeLists.txt"
              (("Qt6::TextToSpeech" all) (string-append all "\n    Qt6::Widgets")))
            ;; Include QGuiApplication in main.cpp.
            (substitute* "src/main.cpp"
              (("#include <QtCore>" all)
-              (string-append all "\n#include <QtGui/QGuiApplication>")))))))
+              (string-append all "\n#include <QtGui/QGuiApplication>")))
+           ;; Remove built-in theme initialization (kiconthemes will be used)
+           (for-each (lambda (file)
+                       (substitute* file
+                         (("Q_INIT_RESOURCE\\(icon_theme\\);") "")))
+                     '("src/main.cpp"
+                       "tests/test_mainwindow_features.cpp"
+                       "tests/test_translation.cpp"
+                       "tests/test_mainwindow_status.cpp"))))))
     (build-system qt-build-system)
     (arguments
      (list #:qtbase qtbase
-           #:tests? #f ; no tests
            #:configure-flags
            #~(list (string-append "-DCMAKE_CXX_FLAGS=-isystem "
                                   #$(this-package-input "qtbase")
-                                  "/include/qt6/QtWidgets"))
+                                  "/include/qt6/QtWidgets")
+                   "-DESPEAKNG_USE_SYSTEM=ON")
            #:phases
            #~(modify-phases %standard-phases
                (add-after 'unpack 'unbundle-singleapplication
@@ -226,7 +225,9 @@ Advanced plugins:
     (inputs
      (list breeze-icons
            espeak-ng
+           kiconthemes
            kwayland
+           onnxruntime
            qhotkey
            qtbase
            qtsvg
