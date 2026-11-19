@@ -2434,14 +2434,14 @@ transport data and for performing public transport journey queries.")
 (define-public libgravatar
   (package
     (name "libgravatar")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/libgravatar-" version ".tar.xz"))
        (sha256
-        (base32 "1ilmdp0pdnh5paag59kc8z61mrm2sbpnvkll1mxxgs28fhq6ir09"))))
+        (base32 "1b6x7ycryjk3j5cwhr0q73b84mkh2gzl6w9n2dv7q1k6pmxpwji6"))))
     (build-system cmake-build-system)
     (native-inputs (list extra-cmake-modules))
     (inputs (list kconfig
