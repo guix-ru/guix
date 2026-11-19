@@ -2376,7 +2376,7 @@ pass files.")
 (define-public kpublictransport
   (package
     (name "kpublictransport")
-    (version "26.04.1")
+    (version "26.08.3")
     (source (origin
               (method url-fetch)
               (uri (string-append "mirror://kde/stable/release-service/"
@@ -2384,7 +2384,7 @@ pass files.")
                                   ".tar.xz"))
               (sha256
                (base32
-                "1zvpww04bhgsx3dn2dv300vd7gkkby4kdsk25i0n5rl5mbkck4g4"))))
+                "19s7vrrx0zfg3zj0avaw7m5cpjcbl70jzlyh12n52cdn7rwxjfk0"))))
     (build-system qt-build-system)
     (arguments
      (list #:qtbase qtbase
