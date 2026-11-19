@@ -1568,14 +1568,14 @@ This package is part of the KDE games module.")
 (define-public killbots
   (package
     (name "killbots")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/killbots-" version ".tar.xz"))
        (sha256
-        (base32 "1gn0pmgkscnvg6rk0m215y96liphyf7xcif8gs2g1r2fm2qc1rgc"))))
+        (base32 "1cm44p7i8n4nzh90a1s1aix3lgbxkpgrxbrx2b9g0l2rdw3a176r"))))
     (build-system qt-build-system)
     (arguments
      (list #:qtbase qtbase
