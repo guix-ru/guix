@@ -652,14 +652,14 @@ This package is part of the KDE games module.")
 (define-public kblocks
   (package
     (name "kblocks")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/"
                            version "/src/kblocks-" version ".tar.xz"))
        (sha256
-        (base32 "1pj3wwiqnz1643lafnpafbjaqkhl2rgjj5r8l5v5q33gpkm4invy"))))
+        (base32 "0fzdij6vcjkl9p3bih1xv6ppzas0ji7gdhmzp5q17n1fx24320na"))))
     (build-system qt-build-system)
     (arguments (list #:qtbase qtbase))
     (native-inputs
