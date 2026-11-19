@@ -389,7 +389,7 @@ for KDE Plasma.")
 (define-public plasma-applet-panel-colorizer
   (package
     (name "plasma-applet-panel-colorizer")
-    (version "6.8.1")
+    (version "8.1.0")
     (source
      (origin
        (method git-fetch)
@@ -399,7 +399,7 @@ for KDE Plasma.")
           (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "00fpmpgzifbkjjg0r7yksmgmhj0a72x3kkiird6k2yipxr1kvxkq"))))
+        (base32 "18bq9zpjwv83q5nhq6yyzlfnmvggxhhwjncczkkhx37bv6yaxgz8"))))
     (build-system cmake-build-system)
     (arguments
      (list
