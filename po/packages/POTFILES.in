@@ -332,6 +332,7 @@ gnu/packages/storage.scm
 gnu/packages/sugar.scm
 gnu/packages/sync.scm
 gnu/packages/syncthing.scm
+gnu/packages/system-fetch.scm
 gnu/packages/tcl.scm
 gnu/packages/telegram.scm
 gnu/packages/telephony.scm
