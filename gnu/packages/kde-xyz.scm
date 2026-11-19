@@ -631,7 +631,7 @@ wallpaper when a window is active.")
 (define-public plasma-wallpaper-smart-video-wallpaper-reborn
   (package
     (name "plasma-wallpaper-smart-video-wallpaper-reborn")
-    (version "2.10.0")
+    (version "2.17.0")
     (source
      (origin
        (method git-fetch)
@@ -642,7 +642,7 @@ wallpaper when a window is active.")
           (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1fscmvn3xg491fmm5iyy2q07lvwqggmh7wnn23h5v5dnnzhbm6h1"))))
+        (base32 "0pf6ww2mfxnhrwar19ca7dci89wnr03fr15wp0z5xb28zvpjw8q0"))))
     (build-system cmake-build-system)
     (arguments
      (list
