@@ -270,20 +270,24 @@ for some KDevelop language plugins (Ruby, PHP, CSS...).")
 (define-public kdevelop
   (package
     (name "kdevelop")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/kdevelop-" version ".tar.xz"))
        (sha256
-        (base32 "0ss8yzf025zb7sra7kvifxs87va14fzmaqy1cjv1x21aks7lwdf9"))))
+        (base32 "0rvj6gy4yxhqqppl342fhxrxxhj7hy6w5mrirrygv98z4irrd41h"))))
     (build-system qt-build-system)
     ;; As required by KDevPlatformConfig.cmake.
     (propagated-inputs
      (list ktexteditor qt5compat qtwebengine threadweaver))
     (native-inputs
-     (list extra-cmake-modules pkg-config shared-mime-info qttools))
+     (list extra-cmake-modules
+           kdoctools
+           pkg-config
+           shared-mime-info
+           qttools))
     (inputs (list boost
                   clang-13
                   grantlee
