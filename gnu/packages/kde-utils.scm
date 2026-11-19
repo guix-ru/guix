@@ -181,8 +181,8 @@ well as CD-ROM images.")
       (license license:gpl3+))))
 
 (define-public basket
-  (let ((commit "bb230be9f6fb838b02ca85c45f9a0ca244efe967")
-        (revision "2"))
+  (let ((commit "02099978d6edbf1a9eb4b3f4a00dbeaa2918cf72")
+        (revision "3"))
     (package
       (name "basket")
       (version (git-version "2.49" revision commit))
@@ -194,7 +194,7 @@ well as CD-ROM images.")
                 (file-name (git-file-name name version))
                 (sha256
                  (base32
-                  "0r5f48vvahhmqfsl9svnkqg83y39570pa944yb9s09h10z96d16i"))))
+                  "05qmxlj4iylv4j4l6xnrm79xlm65f12bkvqxwzxxg7k02r1b31a0"))))
       (build-system qt-build-system)
       (arguments (list #:qtbase qtbase
                        #:configure-flags
@@ -224,11 +224,10 @@ well as CD-ROM images.")
                     kservice
                     ktextwidgets
                     kwidgetsaddons
-                    kwindowsystem
                     kxmlgui
                     libgit2
                     phonon
-                    qt5compat
+                    qtmultimedia
                     qtwayland))
       (home-page "https://invent.kde.org/utilities/basket")
       (synopsis "Notes and to-dos organizer")
