@@ -1208,14 +1208,14 @@ This package is part of the KDE games module.")
 (define-public palapeli
   (package
     (name "palapeli")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/palapeli-" version ".tar.xz"))
        (sha256
-        (base32 "0x0c5pw1qzr9jc3pw1i94xab64kyamlsfdlpxjaqznrqq2zxqm0q"))))
+        (base32 "1m4w1r4ib25b6kb5v6vhfpq3j65g4nhwgi90rvkr2prgm8glpn3i"))))
     (build-system qt-build-system)
     ;; As required by PalaConfig.cmake.
     (propagated-inputs
