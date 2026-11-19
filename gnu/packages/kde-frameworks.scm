@@ -499,7 +499,7 @@ It is the default icon theme for the KDE Plasma desktop.")
 (define-public kapidox
   (package
     (name "kapidox")
-    (version "6.24.0")
+    (version "6.32.0")
     (source (origin
               (method url-fetch)
               (uri (string-append
@@ -508,7 +508,7 @@ It is the default icon theme for the KDE Plasma desktop.")
                     name "-" version ".tar.xz"))
               (sha256
                (base32
-                "0vhyzf843sv861wj639aq8x7nd0s7rl2qkzjb87a8c7bh5xaj45b"))))
+                "0k6z7vvjflf663wivniaick31davx22ngvgz98agrcp19xd2jnxq"))))
     (build-system pyproject-build-system)
     (arguments
      (list #:tests? #f ; test need network
