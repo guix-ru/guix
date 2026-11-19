@@ -514,14 +514,14 @@ This package is part of the KDE multimedia module.")
 (define-public juk
   (package
     (name "juk")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/juk-" version ".tar.xz"))
        (sha256
-        (base32 "1kz6ck50q1pnpayzvganfh6agyi1zyxq9154mzf1gcm6zc7m570p"))))
+        (base32 "1n1r9zcl645k26bgwdb82pwffrxnhmd9168nvgwns7wnvpakmgdw"))))
     (build-system qt-build-system)
     (native-inputs
      (list extra-cmake-modules kdoctools))
