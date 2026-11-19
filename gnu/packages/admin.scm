@@ -4351,43 +4351,8 @@ you are running, what theme or icon set you are using, etc.")
 ;; Deprecated on 2026-11-28
 (define-deprecated/public-alias ufetch (@ (gnu packages system-fetch) ufetch))
 
-(define-public pfetch
-  (let ((commit "a906ff89680c78cec9785f3ff49ca8b272a0f96b")
-        (revision "1"))
-    (package
-      (name "pfetch")
-      (version (git-version "0.7.0" revision commit))
-      (source (origin
-                (method git-fetch)
-                (uri (git-reference
-                      (url "https://github.com/dylanaraps/pfetch")
-                      (commit commit)))
-                (file-name (git-file-name name version))
-                (sha256
-                 (base32
-                  "1yhf8mxjn58gjfdii3bpn8522gfaicd8jxjxvmwi2jz7fgvp0zpn"))))
-      (build-system trivial-build-system)
-      (inputs (list bash))
-      (arguments
-       `(#:modules ((guix build utils))
-         #:builder
-         (begin
-           (use-modules (guix build utils))
-           (let* ((source (lambda (f)
-                            (string-append (assoc-ref %build-inputs "source") "/" f)))
-                  (output (assoc-ref %outputs "out"))
-                  (docdir (string-append output "/share/doc/pfetch-" ,version)))
-             (install-file (source "LICENSE.md") docdir)
-             (install-file (source "README.md") docdir)
-             (install-file (source "pfetch") (string-append output "/bin"))
-             (patch-shebang
-              (string-append output "/bin/pfetch")
-              (list (string-append (assoc-ref %build-inputs "bash") "/bin")))))))
-      (home-page "https://github.com/dylanaraps/pfetch")
-      (synopsis "System information tool")
-      (description "This package provides a simple, configurable system
-information tool.")
-      (license license:expat))))
+;; Deprecated on 2026-11-28
+(define-deprecated/public-alias pfetch (@ (gnu packages system-fetch) pfetch))
 
 (define-public fastfetch-minimal
   (package
