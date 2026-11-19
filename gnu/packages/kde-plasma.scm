@@ -106,6 +106,7 @@
   #:use-module (gnu packages web)
   #:use-module (gnu packages tls)
   #:use-module (gnu packages xml)
+  #:use-module (gnu packages ocr)
   #:use-module (gnu packages opencl))
 
 (define-public libplasma
@@ -3287,20 +3288,22 @@ of a Plasma shell.")
 (define-public spectacle
   (package
     (name "spectacle")
-    (version "6.5.5")
+    (version "6.8.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/plasma/" version
                            "/spectacle-" version ".tar.xz"))
        (sha256
-        (base32 "1fljfn0lrnbhwfar07777f8gm6nvzrykbfzpfrk36l0ir2w2m50x"))))
+        (base32 "0nfbnh8kc3cq1lxrf22f4b3aqc30hw2cn6i519dgrv6l7dg2lh9c"))))
     (build-system qt-build-system)
     (arguments
      (list #:qtbase qtbase
            #:tests? #f)) ;no tests
     (native-inputs
-     (list extra-cmake-modules kdoctools))
+     (list extra-cmake-modules
+           kdoctools
+           pkg-config))
     (inputs
      (list kconfig
            kcoreaddons
@@ -3313,17 +3316,18 @@ of a Plasma shell.")
            kirigami
            knotifications
            kpipewire
+           kquickimageeditor
            kstatusnotifieritem
            kwidgetsaddons
            kwindowsystem
            kxmlgui
-           opencv
            prison
            purpose
            layer-shell-qt
            qtdeclarative
            qtmultimedia
            qtwayland
+           tesseract-ocr
            wayland
            wayland-protocols
            plasma-wayland-protocols
