@@ -1269,14 +1269,14 @@ package.")
 (define-public kgpg
   (package
     (name "kgpg")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/kgpg-" version ".tar.xz"))
        (sha256
-        (base32 "0138h096g21pfgscg7anpn0ww5r67cqpa1scrs5j50rykxdz7nml"))))
+        (base32 "0qfks6y9v1h0f501012fza3mxwi8dv83vpfjjy3kpb5f8msj1g3y"))))
     (build-system qt-build-system)
     (arguments
      (list #:qtbase qtbase
