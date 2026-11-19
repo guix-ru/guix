@@ -21,6 +21,7 @@
 # Copyright © 2023, 2024 Wilko Meyer <w@wmeyer.eu>
 # Copyright © 2024 gemmaro <gemmaro.dev@gmail.com>
 # Copyright © 2025 Florian Pelz <pelzflorian@pelzflorian.de>
+# Copyright © 2026 Igorj Gorjaĉev <igor@goryachev.org>
 #
 # This file is part of GNU Guix.
 #
@@ -175,6 +176,7 @@ MODULES =					\
   guix/build-system/guile.scm			\
   guix/build-system/hare.scm			\
   guix/build-system/haskell.scm		\
+  guix/build-system/janet.scm			\
   guix/build-system/julia.scm			\
   guix/build-system/linux-module.scm		\
   guix/build-system/luanti.scm		\
@@ -247,6 +249,7 @@ MODULES =					\
   guix/build/gnu-dist.scm			\
   guix/build/guile-build-system.scm		\
   guix/build/hare-build-system.scm		\
+  guix/build/janet-build-system.scm		\
   guix/build/luanti-build-system.scm		\
   guix/build/maven-build-system.scm		\
   guix/build/minetest-build-system.scm		\
