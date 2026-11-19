@@ -2667,7 +2667,7 @@ formats.")
 (define-public kjobwidgets
   (package
     (name "kjobwidgets")
-    (version "6.24.0")
+    (version "6.32.0")
     (source (origin
               (method url-fetch)
               (uri (string-append
@@ -2676,7 +2676,7 @@ formats.")
                     name "-" version ".tar.xz"))
               (sha256
                (base32
-                "0qcv9x2xpbbgabppqm2zzjd7c7xrhw760mkn2na87f99px4z9idk"))))
+                "1ljxnrp1l0m6d9ivn8hkq41cyfsyqq5b0z86ayrq46qq8qlfxslq"))))
     (build-system cmake-build-system)
     ;; As required by KF6JobWidgetsConfig.cmake.
     (propagated-inputs
