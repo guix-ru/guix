@@ -5044,7 +5044,7 @@ workspace.")
 (define-public kdav
   (package
     (name "kdav")
-    (version "6.24.0")
+    (version "6.32.0")
     (source
      (origin
        (method url-fetch)
@@ -5052,7 +5052,7 @@ workspace.")
                            (version-major+minor version) "/"
                            name "-" version ".tar.xz"))
        (sha256
-        (base32 "04r9chakc22i6srysh8w43944ak631941wmdpqphsfj0an36kidc"))))
+        (base32 "04hnd44x3ajgmcafqkmpp18ksqpgmwp12wib9vq0ns6c7hb1pjaq"))))
     (build-system qt-build-system)
     (native-inputs
      (list extra-cmake-modules))
