@@ -720,14 +720,14 @@ a full-featured client for BitTorrent.")
 (define-public libktorrent
   (package
     (name "libktorrent")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/"
                            version "/src/" name "-" version ".tar.xz"))
        (sha256
-        (base32 "1504la492m6fpfdn7gbwv2hj4r4fv3ba4bdrqx2lhy5zm4yipdia"))))
+        (base32 "0aza3p7damqrbmd301q2a9p8k989y0l5qc37077qd9nsvr13z6nc"))))
     (build-system qt-build-system)
     (arguments (list #:qtbase qtbase))
     (native-inputs
