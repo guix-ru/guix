@@ -1613,14 +1613,14 @@ This package is part of the KDE games module.")
 (define-public ksnakeduel
   (package
     (name "ksnakeduel")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/ksnakeduel-" version ".tar.xz"))
        (sha256
-        (base32 "1wdvvq68y4i3lxsqxg5h8x47qkz3b69d61kfwxm2hrvmgam6mrcb"))))
+        (base32 "08pw5iq5hzmlqwv5r534mbxapsiy4i5qb5j289hb3l081f5290gv"))))
     (build-system qt-build-system)
     (arguments
      (list #:qtbase qtbase
