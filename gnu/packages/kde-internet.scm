@@ -753,14 +753,14 @@ management, IP blocking lists.")
 (define-public kunifiedpush
   (package
     (name "kunifiedpush")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/"
                            version "/src/" name "-" version ".tar.xz"))
        (sha256
-        (base32 "1kq8hy43v4qb9lm0gl0zhnd8dv16vln6zx3zhj268cy27csgkrsb"))))
+        (base32 "1lg64fcbgkgg3flrbl3xlgvv26x613b4vzn206a6h59rascqjl01"))))
     (build-system qt-build-system)
     (arguments
      (list #:qtbase qtbase
