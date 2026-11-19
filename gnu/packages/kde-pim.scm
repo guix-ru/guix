@@ -509,7 +509,7 @@ Akonadi PIM data server.  It uses Xapian for indexing and querying.")
 (define-public akonadi-import-wizard
   (package
     (name "akonadi-import-wizard")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
@@ -517,7 +517,7 @@ Akonadi PIM data server.  It uses Xapian for indexing and querying.")
                            "/src/akonadi-import-wizard-" version
                            ".tar.xz"))
        (sha256
-        (base32 "102ngl7wnf5rmis2jp92j7a0wczzb7r50wmlcrv5rsjcsb748jvs"))))
+        (base32 "0g5006r55k83mr32vgshc1r8clx47wz1rp99s4bv6aazvvsixdz1"))))
     (build-system qt-build-system)
     (propagated-inputs
      (list kmailtransport))
