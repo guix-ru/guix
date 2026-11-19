@@ -504,7 +504,7 @@ concept.")
 (define-public klassy
   (package
     (name "klassy")
-    (version "6.5.2")
+    (version "6.7.3")
     (source
      (origin
        (method git-fetch)
@@ -513,7 +513,7 @@ concept.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1dx8fa15jb8j1rnw5cpw1zp5016kazigqbldc5sdnfzx9gs4q4xc"))))
+        (base32 "1xhry4n901lnc0b1mcy0aq4zj5ql5ww63plixa08d6vkaw3jwkjj"))))
     (build-system qt-build-system)
     (native-inputs (list extra-cmake-modules))
     (inputs (list qtsvg
