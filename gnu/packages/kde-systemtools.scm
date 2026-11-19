@@ -637,14 +637,14 @@ It provides:
 (define-public partitionmanager
   (package
     (name "partitionmanager")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/partitionmanager-" version ".tar.xz"))
        (sha256
-        (base32 "0x5aslnflsd8jxjixh99g2w36as2ggf21mkyc2jqysrzi39jy3sb"))))
+        (base32 "1nf3dprwj9yzh6210px0dplavbnsz2x8ajp896rzmp40myplvw5z"))))
     (build-system qt-build-system)
     (arguments
      (list #:qtbase qtbase
