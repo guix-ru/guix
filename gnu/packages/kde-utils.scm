@@ -479,14 +479,14 @@ to camera devices supported by @code{libgphoto2} using
 (define-public kate
   (package
     (name "kate")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/kate-" version ".tar.xz"))
        (sha256
-        (base32 "161109c15lby1fa2z321dd8b9va2pkjsn4j418gnx2j8gzff3k3l"))
+        (base32 "1hkidng3zz18dqrfnm9qhpdywyhap0iybgcx4v3bksxfv2fssag9"))
        (modules '((guix build utils)))
        ;; Unbundle SingleApplication.
        (snippet
