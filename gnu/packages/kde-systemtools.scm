@@ -94,14 +94,14 @@ This package contains GUI widgets for baloo.")
 (define-public dolphin
   (package
     (name "dolphin")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/dolphin-" version ".tar.xz"))
        (sha256
-        (base32 "0msgkvnq63k77zmspyf8pjfwzpfxiyqxyx5azs9g6iby5wcsakds"))
+        (base32 "0pd6qjkvarr1kh62zn4gajmfxnarg8am7fkvlad1py31lldqawwd"))
        (patches (search-patches "dolphin-qt-6.9-compatibility-fix.patch"))))
     (build-system qt-build-system)
     (propagated-inputs
