@@ -1784,14 +1784,14 @@ This package is part of the KDE games module.")
 (define-public ksquares
   (package
     (name "ksquares")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/ksquares-" version ".tar.xz"))
        (sha256
-        (base32 "01f2qnarrfi86p6iiajaqq4k51hc0wg0fs47g61cg15s6h851f6a"))))
+        (base32 "0lywzvkfspyx0qpl2g91sgyg4kdvmpsdg63my9p34c7jmvnpa7w8"))))
     (build-system qt-build-system)
     (arguments
      (list #:qtbase qtbase
