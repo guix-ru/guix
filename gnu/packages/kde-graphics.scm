@@ -128,14 +128,14 @@ image editing capabilities.")
 (define-public ksanecore
   (package
     (name "ksanecore")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                              "/src/ksanecore-" version ".tar.xz"))
        (sha256
-        (base32 "1qh5j8aljskh7lznbx760ps8xkgj4m8jvkfph8kwvbiz46avibbj"))))
+        (base32 "1p94cl1qlamh0dp3pd1xw69ghhqpvyb91q3wwqlngpfn7qcqf3rn"))))
     (build-system qt-build-system)
     (arguments
      (list #:qtbase qtbase
