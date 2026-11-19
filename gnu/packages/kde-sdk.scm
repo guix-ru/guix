@@ -146,14 +146,14 @@ used in KDE development tools Kompare and KDevelop.")
 (define-public kapptemplate
   (package
     (name "kapptemplate")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/kapptemplate-" version ".tar.xz"))
        (sha256
-        (base32 "06sdg9xiig4pplifph5rm5d885zkqf7lz8pw11izhicnxm7fkbbg"))))
+        (base32 "01gjlcrwrqgdc7cc7jrxmjsnzkkqcmdd2j05b4snnwdqyl9rpcic"))))
     (build-system qt-build-system)
     (arguments
      (list #:qtbase qtbase))
