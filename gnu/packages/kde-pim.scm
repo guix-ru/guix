@@ -1448,17 +1448,14 @@ easier to do so.")
 (define-public kitinerary
   (package
     (name "kitinerary")
-    (version "26.04.1")
+    (version "26.08.3")
     (source (origin
               (method url-fetch)
               (uri (string-append "mirror://kde/stable/release-service/"
                                   version "/src/kitinerary-" version ".tar.xz"))
               (sha256
                (base32
-                "1bajnx3h487s48gsgbkm23j89bw3xj5vq87f62bkcgc1vrkdq6jx"))
-              (patches (search-patches "kitinerary-poppler-26.06.patch"
-                                       "kitinerary-poppler-26.08.patch"
-                                       "kitinerary-add-missing-include.patch"))))
+                "1hhi41lybawld0a5nrpmvc8lg6mriz2y151lwplmgxp8mpq62qzc"))))
     (build-system qt-build-system)
     (arguments
      (list #:qtbase qtbase
