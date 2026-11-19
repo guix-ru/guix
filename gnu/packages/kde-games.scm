@@ -279,14 +279,14 @@ This package is part of the KDE games module.")
 (define-public libkmahjongg
   (package
     (name "libkmahjongg")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/"
                            version "/src/libkmahjongg-" version ".tar.xz"))
        (sha256
-        (base32 "0y1chr4hsfzghh02pavbbskknnbagdc8lyirss31d383mg8rr39f"))))
+        (base32 "0rxj5nz5gdn9q33vv9w32dkv1n9g9hnvgwyl7b19crgfvy272g6i"))))
     (build-system qt-build-system)
     (arguments
      (list
