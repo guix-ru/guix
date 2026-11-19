@@ -334,7 +334,7 @@ your computer.")
 (define-public isoimagewriter
   (package
     (name "isoimagewriter")
-    (version "26.04.1")
+    (version "26.08.3")
     (source (origin
               (method url-fetch)
               (uri (string-append "mirror://kde/stable/release-service/"
@@ -342,7 +342,7 @@ your computer.")
                                   ".tar.xz"))
               (sha256
                (base32
-                "1qyn3vswfnkaq34ykcn3slcvlv831b7vzhzsclh9d69vzpvdf1kq"))))
+                "0v6lwzn14r8i64xk20aw7yia9kvrhl29kmck1icj38w08x1bm3vn"))))
     (build-system qt-build-system)
     (native-inputs (list extra-cmake-modules))
     (inputs (list gpgmepp
