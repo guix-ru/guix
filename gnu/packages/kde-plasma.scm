@@ -1342,14 +1342,14 @@ the running system.")
 (define-public libkscreen
   (package
     (name "libkscreen")
-    (version "6.5.5")
+    (version "6.8.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/plasma/" version "/"
                            name "-" version ".tar.xz"))
        (sha256
-        (base32 "1yb1r2786fi0x304i4ky5ygxkba57vcxgvrl1a00djdhv1ng0nsr"))))
+        (base32 "1f2gz8rsshlbdc9a7k3pqhj29gxw252bv19ccfn3dajmpdbj23lg"))))
     (build-system qt-build-system)
     (arguments
      (list
