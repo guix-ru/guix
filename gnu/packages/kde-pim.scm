@@ -1220,14 +1220,14 @@ package.")
 (define-public keventviews
   (package
     (name "keventviews")
-    (version "26.04.1")
+    (version "26.08.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde/stable/release-service/" version
                            "/src/eventviews-" version ".tar.xz"))
        (sha256
-        (base32 "0yspc1by345h84ysgq0jrgs3yc73xppy2diinvmprna0pf5vld1v"))))
+        (base32 "19qgjxqc1l50lnr47yqaw170rglvkz9arc54i4pzd17pwicss65k"))))
     (properties `((upstream-name . "eventviews")))
     (build-system qt-build-system)
     (native-inputs
