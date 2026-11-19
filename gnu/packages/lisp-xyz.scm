@@ -7027,9 +7027,6 @@ Introspection, in the cl-gtk4 ASDF system.")
 (define-public cl-gtk4
   (sbcl-package->cl-source-package sbcl-cl-gtk4))
 
-(define-public ecl-cl-gtk4
-  (sbcl-package->ecl-package sbcl-cl-gtk4))
-
 (define-public sbcl-cl-hamt
   ;; No release
   (let ((commit "7a99eaaca1f952029def9ad5a2b80a612a712208"))
