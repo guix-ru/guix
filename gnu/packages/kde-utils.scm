@@ -366,23 +366,38 @@ your computer.")
 (define-public kaichat
   (package
     (name "kaichat")
-    (version "0.7.0")
+    (version "0.9.0")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde//stable/kaichat/kaichat-" version
                            ".tar.xz"))
        (sha256
-        (base32 "0bhargyi237zikpwrah95g7sdlf3860y65zlqd0nmanlnqgqklqc"))))
+        (base32 "085wzp0c9jjkqya5mm059p7wr2rvyw7xlxfr6jwfr7qb33n9jj2w"))))
     (build-system qt-build-system)
     (arguments
-     (list #:qtbase qtbase))
+     (list #:qtbase qtbase
+           #:phases
+           #~(modify-phases %standard-phases
+               (replace 'check
+                 (lambda* (#:key tests? test-exclude #:allow-other-keys)
+                   (when tests?
+                     (setenv "HOME" (getcwd))
+                     (setenv "XDG_RUNTIME_DIR" (getcwd))
+                     (invoke "dbus-launch" "ctest"
+                             "--rerun-failed" "--output-on-failure" "-E"
+                             test-exclude)))))))
     (native-inputs
-     (list extra-cmake-modules kdoctools))
+     (list dbus
+           extra-cmake-modules
+           kdoctools
+           shared-mime-info))
     (inputs
-     (list kcoreaddons
+     (list kcmutils
+           kcoreaddons
            kcrash
            kdbusaddons
+           kglobalaccel
            ki18n
            kiconthemes
            kio
@@ -390,6 +405,7 @@ your computer.")
            knotifyconfig
            kstatusnotifieritem
            ktextaddons
+           kuserfeedback
            kwidgetsaddons
            kwindowsystem
            kxmlgui
