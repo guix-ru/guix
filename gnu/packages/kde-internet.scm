@@ -882,14 +882,14 @@ protocol, supporting end-to-end encryption.  Its features include:
 (define-public ruqola
   (package
     (name "ruqola")
-    (version "2.7.1")
+    (version "2.9.1")
     (source (origin
               (method url-fetch)
               (uri (string-append "mirror://kde//stable/ruqola/ruqola-"
                                   version ".tar.xz"))
               (sha256
                (base32
-                "1pvdzpj5ajchm0mlwf3qd527j33vr0d6h0nkqxn15n9j5v3b5zbc"))))
+                "0lgpad9gv53a749by09hvli997lxbv183iprq7q05faxg3zk591f"))))
     (build-system qt-build-system)
     (arguments
      (list #:qtbase qtbase
@@ -918,6 +918,7 @@ protocol, supporting end-to-end encryption.  Its features include:
            ktextwidgets
            kwidgetsaddons
            kxmlgui
+           openssl
            plasma-activities
            prison
            purpose
