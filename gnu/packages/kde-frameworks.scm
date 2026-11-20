@@ -279,14 +279,15 @@ continuous display of high-volume data.")
   ;; FIXME: Check https://www.reddit.com/r/kde/comments/f7ojg9 for insights
   (package
     (name "kuserfeedback")
-    (version "1.3.0")
+    (version "6.32.0")
     (source
      (origin
        (method url-fetch)
-       (uri (string-append "mirror://kde/stable/kuserfeedback/"
-                           "/kuserfeedback-" version ".tar.xz"))
+       (uri (string-append "mirror://kde/stable/frameworks/"
+                                  (version-major+minor version)
+                                  "/" name "-" version ".tar.xz"))
        (sha256
-        (base32 "04zx5wfzqyargbvkbd66iabi4mfsn34qh5mbhpm90inx4aw0h8r5"))))
+        (base32 "1rayqy2bvcbzyd44vgnc4bf400jg9b7czxm7822571z4kpzssv0m"))))
     (build-system qt-build-system)
     (native-inputs
      (list extra-cmake-modules
@@ -4968,7 +4969,7 @@ need.")
 (define-public ktextaddons
   (package
     (name "ktextaddons")
-    (version "2.2.0")
+    (version "2.3.0")
     (source
      (origin
        (method url-fetch)
@@ -4976,7 +4977,7 @@ need.")
              "mirror://kde/stable/" name "/" name "-" version ".tar.xz"))
        (sha256
         (base32
-         "10asrmjkx1fjdlml8538vfnxq88xcdbpg96jv0czlxnfhamqzdr6"))))
+         "0d5wcbzn4x9a5k2kll7ngxqx1xws5sawl9rl9rxikcz6f9c0r9nv"))))
     (build-system qt-build-system)
     (arguments
      (list #:qtbase qtbase
@@ -5004,6 +5005,8 @@ test")
                      ;;   missing icons
                      ;;   translators plugins not available during tests
                      (invoke "ctest" "-E" test-exclude)))))))
+    (propagated-inputs
+     (list ksyntaxhighlighting))
     (native-inputs
      (list extra-cmake-modules
            qttools))
