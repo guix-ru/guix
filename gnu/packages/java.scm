@@ -1552,6 +1552,10 @@ blacklisted.certs.pem"
   (make-openjdk
    openjdk17 "20.0.2"
    "1af1v2c3d8x4c6shzl6cv9qwq7a4hn5map5pjh9vjcky0hkzd489"
+   (source (origin
+             (inherit (package-source base))
+             (patches (search-patches "openjdk-15-xcursor-no-dynamic.patch"
+                                      "openjdk-20-fix-uabs-name-collision.patch"))))
    (arguments
     (substitute-keyword-arguments arguments
       ((#:phases phases)
