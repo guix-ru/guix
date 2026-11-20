@@ -8622,7 +8622,7 @@ of flash storage.")
 (define-public libseccomp
   (package
     (name "libseccomp")
-    (version "2.6.0")
+    (version "2.6.2")
     (source (origin
               (method git-fetch)
               (uri (git-reference
@@ -8631,7 +8631,7 @@ of flash storage.")
               (file-name (git-file-name name version))
               (sha256
                (base32
-                "189yh66aj3z3jvns739qbj504f3mcl3w44pxxizw877pbj3kal11"))))
+                "11hhh1kcwxqz80qj6mil9mpfjgzl1v1rsrvsdmykzydpmrhzrwls"))))
     (build-system gnu-build-system)
     (arguments
      (list
