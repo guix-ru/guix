@@ -626,12 +626,12 @@ library used to build graphical interfaces."))))
           #~(modify-phases #$phases
               (add-before 'build 'generate-metadata
                 #$(write-module-descriptor
-                   '((string-append
-                      "org.apache.groovy.datetime.extensions."
-                      "DateTimeExtensions"))
-                   '((string-append
-                      "org.apache.groovy.datetime.extensions."
-                      "DateTimeStaticExtensions"))
+                   `(,(string-append
+                       "org.apache.groovy.datetime.extensions."
+                       "DateTimeExtensions"))
+                   `(,(string-append
+                       "org.apache.groovy.datetime.extensions."
+                       "DateTimeStaticExtensions"))
                    base))))))
       (native-inputs
        `(("groovy-test" ,groovy-test)
