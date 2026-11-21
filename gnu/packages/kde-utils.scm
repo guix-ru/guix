@@ -745,7 +745,7 @@ characters.")
 (define-public kclock
   (package
     (name "kclock")
-    (version "26.11.80")
+    (version "26.08.3")
     (source (origin
               (method git-fetch)
               (uri (git-reference
@@ -754,7 +754,7 @@ characters.")
               (file-name (git-file-name name version))
               (sha256
                (base32
-                "06f2ayy3va6gzll1xyd8hr85ssl7p12208452zgzqilbbi2k8z44"))))
+                "03sc0bgbgsx60dmf2lbfixv61yy7m15rwxcyjp5wszp8c06w7531"))))
     (build-system qt-build-system)
     (arguments (list #:qtbase qtbase    ;for Qt 6
                      #:tests? #f))      ;no tests
@@ -773,6 +773,7 @@ characters.")
            kstatusnotifieritem
            ksvg
            libplasma
+           plasma-wayland-protocols
            qqc2-desktop-style
            qtdeclarative
            qtmultimedia
