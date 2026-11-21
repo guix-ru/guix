@@ -2713,15 +2713,15 @@ PulseAudio.")
 (define-public plasma-phonebook
   (package
     (name "plasma-phonebook")
-    (version "24.02.0")
+    (version "26.08.3")
     (source (origin
               (method url-fetch)
-              (uri (string-append "mirror://kde/stable/plasma-phonebook/"
-                                  "plasma-phonebook-" version
+              (uri (string-append "mirror://kde/stable/release-service/" version
+                                  "/src/plasma-phonebook-" version
                                   ".tar.xz"))
               (sha256
                (base32
-                "1f2z3djq8q2z90vrn18k5qbiw8crhs69c5qvdnzxmp3s3f63bk4l"))))
+                "1r8xrkscwkhvqs9qzxjr8m9qg9my9i2mqfdal18dr599a7byhbrb"))))
     (build-system qt-build-system)
     (arguments (list #:qtbase qtbase
                      #:tests? #f))
