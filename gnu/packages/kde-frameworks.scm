@@ -1485,6 +1485,45 @@ to flat and hierarchical lists.")
      (list extra-cmake-modules qttools-5))
     (arguments '())))
 
+(define-public kmime
+  (package
+    (name "kmime")
+    (version "6.32.0")
+    (source
+     (origin
+       (method url-fetch)
+       (uri (string-append
+             "mirror://kde/stable/frameworks/"
+             (version-major+minor version) "/"
+             name "-" version ".tar.xz"))
+       (sha256
+        (base32 "0hbr7vra9ms3ga25v0gqi3vrf2rgw9inpxx006mzwsjb5y27021r"))))
+    (build-system qt-build-system)
+    (propagated-inputs
+     (list kcodecs))                    ;required by KPim6MimeConfig.cmake
+    (native-inputs
+     (list extra-cmake-modules qttools tzdata-for-tests))
+    (inputs
+     (list ki18n))
+    (arguments
+     (list #:qtbase qtbase
+           #:phases
+           #~(modify-phases %standard-phases
+               (add-after 'unpack 'fix-test-case
+                 (lambda* (#:key inputs tests? #:allow-other-keys)
+                   (when tests?
+                     (setenv "LC_ALL" "C.utf8") ;for 'testFancyFormat'
+                     (setenv "TZDIR" (search-input-directory
+                                      inputs "share/zoneinfo"))))))))
+    (home-page "https://api.kde.org/stable/kdepimlibs-apidocs/")
+    (synopsis "Library for handling MIME data")
+    (description "This library provides an API for handling MIME
+data.  MIME (Multipurpose Internet Mail Extensions) is an Internet Standard
+that extends the format of e-mail to support text in character sets other than
+US-ASCII, non-text attachments, multi-part message bodies, and header
+information in non-ASCII character sets.")
+    (license license:lgpl2.0+)))
+
 (define-public kplotting
   (package
     (name "kplotting")
