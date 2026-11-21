@@ -652,9 +652,9 @@ environment."))))
               (add-before 'build 'generate-metadata
                 #$(write-module-descriptor
                    '("org.apache.groovy.dateutil.extensions.DateUtilExtensions")
-                   '((string-append
-                      "org.apache.groovy.dateutil.extensions."
-                      "DateUtilStaticExtensions"))
+                   `(,(string-append
+                       "org.apache.groovy.dateutil.extensions."
+                       "DateUtilStaticExtensions"))
                    base))))))
       (native-inputs
        `(("groovy-test" ,groovy-test)
