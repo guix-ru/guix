@@ -4949,47 +4949,6 @@ async versions of all the standard connection and cursor methods, and context
 managers for automatically closing connections.")
     (license license:expat)))
 
-(define-public python-databases
-  (package
-    (name "python-databases")
-    (version "0.9.0")
-    (source
-     (origin
-       (method git-fetch)
-       (uri (git-reference
-              (url "https://github.com/encode/databases")
-              (commit version)))
-       (file-name (git-file-name name version))
-       (sha256
-        (base32 "1lwm1f8crkc4w7ffh11l7msnnbmfxlswwvyk3lkn118332l51zv5"))))
-    (build-system pyproject-build-system)
-    (arguments
-     (list
-      #:test-flags
-      ;; These need TEST_DATABASE_URLS set.
-      ;; TODO: Use "sqlite:///test.db"? See docs/contributing.md.
-      #~(list "--ignore=tests/test_databases.py"
-              "--ignore=tests/test_integration.py"
-              "--ignore=tests/test_connection_options.py")))
-    (native-inputs
-     (list python-httpx
-           python-psycopg
-           python-pytest
-           python-setuptools
-           python-starlette))
-    (propagated-inputs
-     (list python-aiosqlite
-           python-aiopg
-           python-aiomysql
-           python-asyncpg
-           python-asyncmy
-           python-sqlalchemy))
-    (home-page "https://github.com/encode/databases")
-    (synopsis "Asynchronous database abstraction library")
-    (description "Databases provides a wrapper around asynchronous database
-libraries with SQLALchemy.")
-    (license license:bsd-3)))
-
 (define-public python-psycopg2
   (package
     (name "python-psycopg2")
