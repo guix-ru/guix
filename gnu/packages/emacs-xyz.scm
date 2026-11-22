@@ -13650,39 +13650,33 @@ mode.")
     (license license:gpl3+)))
 
 (define-public emacs-combobulate
-  (let ((commit "17c71802eed2df1a6b25199784806da6763fb90c")
-        (revision "2"))
-    (package
-      (name "emacs-combobulate")
-      (version (git-version "0.2" revision commit))
-      (source
-       (origin
-         (method git-fetch)
-         (uri (git-reference
-               (url "https://github.com/mickeynp/combobulate")
-               (commit commit)))
-         (file-name (git-file-name name version))
-         (sha256
-          (base32 "14fv5nvll0v1i5zwn7xlf6n7g0yxl7vgkkxwj16dk4f7nxc3mvcv"))))
-      (build-system emacs-build-system)
-      (arguments (list #:test-command #~(list "ert-runner" "tests")))
-      (propagated-inputs
-       (list tree-sitter-javascript
-             tree-sitter-python
-             tree-sitter-typescript))
-      (native-inputs
-       (list emacs-ert-runner python-minimal))
-      (home-page "https://www.masteringemacs.org/article/combobulate-structured-movement-editing-treesitter")
-      (synopsis "Structured editing and navigation in Emacs with tree-sitter")
-      (description
-       "Combobulate is a package that adds structured editing and movement to
+  (package
+    (name "emacs-combobulate")
+    (version "1.0.0")
+    (source
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+              (url "https://github.com/mickeynp/combobulate")
+              (commit (string-append "v" version))))
+       (file-name (git-file-name name version))
+       (sha256
+        (base32 "0fnqwkd83ll5cbfp86pa20aifns0lm88xn4hm6dkml9kdbkivca5"))))
+    (build-system emacs-build-system)
+    (arguments (list #:test-command #~(list "ert-runner" "tests")))
+    (native-inputs
+     (list emacs-ert-runner python-minimal))
+    (home-page "https://www.masteringemacs.org/article/combobulate-structured-movement-editing-treesitter")
+    (synopsis "Structured editing and navigation in Emacs with tree-sitter")
+    (description
+     "Combobulate is a package that adds structured editing and movement to
 a wide range of programming languages.  Unlike most programming major modes
 that use error-prone imperative code and regular expressions to determine
 what's what in your code, Combobulate uses Emacs 29's tree-sitter library.
 Tree-sitter maintains a concrete syntax tree of your code; it gives
 Combobulate absolute clarity of all aspects of your code, enabling more
 correct movement and editing than you would otherwise have.")
-      (license license:gpl3+))))
+    (license license:gpl3+)))
 
 (define-public emacs-companion-mode
   ;; No tags or releases.
