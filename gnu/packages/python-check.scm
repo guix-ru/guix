@@ -4867,31 +4867,6 @@ friendly library for concurrency and async I/O in Python.")
     (description "This package provides a Twisted plugin for Pytest.")
     (license license:bsd-3)))
 
-(define-public python-pytest-vcr
-  ;; This commit fixes integration with pytest-5
-  (let ((commit "4d6c7b3e379a6a7cba0b8f9d20b704dc976e9f05")
-        (revision "1"))
-    (package
-      (name "python-pytest-vcr")
-      (version (git-version "1.0.2" revision commit))
-      (source
-       (origin
-         (method git-fetch)
-         (uri (git-reference
-               (url "https://github.com/ktosiek/pytest-vcr")
-               (commit commit)))
-         (file-name (git-file-name name version))
-         (sha256
-          (base32 "1yk988zi0la6zpcm3fff0mxf942di2jiymrfqas19nyngj5ygaqs"))))
-      (build-system pyproject-build-system)
-      (native-inputs (list python-urllib3 python-setuptools python-wheel))
-      (propagated-inputs (list python-pytest python-vcrpy))
-      (home-page "https://github.com/ktosiek/pytest-vcr")
-      (synopsis "Plugin for managing VCR.py cassettes")
-      (description
-       "This package is a pytest plugin for managing VCR.py cassettes.")
-      (license license:expat))))
-
 (define-public python-pytest-virtualenv
   (package
     (name "python-pytest-virtualenv")
