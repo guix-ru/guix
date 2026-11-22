@@ -335,14 +335,14 @@ and allows you to preview your content.")
 (define-public marknote
   (package
     (name "marknote")
-    (version "1.5.2")
+    (version "1.6.0")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://kde//stable/marknote"
                            "/marknote-" version ".tar.xz"))
        (sha256
-        (base32 "1dzfwdvb8is3nyb852ba9ljy00r098ff8a4bzfycs93sps10lnmw"))))
+        (base32 "1ac4ca0p1r4lyqb13h2yd0jzxgsc716gpg3lvn6imz929rhkkfyk"))))
     (build-system qt-build-system)
     (arguments
      (list #:qtbase qtbase
