@@ -136,6 +136,10 @@
             lookup-package-propagated-input
             lookup-package-direct-input
 
+            delete-inputs
+            prepend-inputs
+            append-inputs
+            replace-inputs
             prepend                               ;syntactic keyword
             replace                               ;syntactic keyword
             modify-inputs
@@ -1326,6 +1330,29 @@ otherwise."
     (syntax-violation 'replace
                       "'replace' may only be used within 'modify-inputs'"
                       s)))
+
+(define (delete-inputs inputs names)
+  "Delete list of NAMES from inputs."
+  (fold alist-delete inputs names))
+
+(define (prepend-inputs inputs packages)
+  "Prepend list of PACKAGES to inputs."
+  (append (map add-input-label packages) inputs))
+
+(define (append-inputs inputs packages)
+  "Append list of PACKAGES to inputs."
+  (append inputs (map add-input-label packages)))
+
+(define (replace-inputs inputs replacements)
+  "Replace REPLACEMENTS from inputs.
+REPLACEMENTS is an alist of name and package."
+  (fold
+   (lambda (replacement inputs)
+     (match replacement
+       ((name . replacement)
+        (replace-input name replacement inputs))))
+   inputs
+   replacements))
 
 (define-syntax modify-inputs
   (syntax-rules (delete prepend append replace)
