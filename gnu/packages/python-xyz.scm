@@ -12246,43 +12246,45 @@ Server (PLS).")
     (build-system pyproject-build-system)
     (arguments
      (list
+      ;; tests: 197 passed, 9 skipped, 1 deselected, 59 warnings
       #:test-flags
-      '(list "--ignore-glob" "**/test_autopep8_format.py"  ;avoid autopep8 dep
-             "-k"
-             (string-append
-              "not test_concurrent_ws_requests "  ; flaky
-              "and not test_pyqt_completion "  ; avoid pyqt5
-              "and not test_pandas_completion"))  ; avoid pandas
+      ;; pydocstyle is deprecated by upstream.
+      #~(list "--ignore=test/plugins/test_pydocstyle_lint.py"
+              "--deselect=test/plugins/test_completion.py::test_pyqt_completion")
       #:phases
       #~(modify-phases %standard-phases
           (add-after 'unpack 'relax-deps
+            ;; All of the listed dependences are optional, if not relaxed
+            ;; python-lsp-server fails during sanity check when used as input
+            ;; in other packages e.g. spider.
             (lambda _
               (substitute* "pyproject.toml"
                 (("autopep8>=2.0.4,<2.1.0") "autopep8")
                 (("pycodestyle>=2.12.0,<2.13.0") "pycodestyle")
+                ((".*pydocstyle.*") "")
                 (("pyflakes>=3.2.0,<3.3.0") "pyflakes"))))
           (add-before 'check 'set-HOME
             (lambda _ (setenv "HOME" "/tmp"))))))
-    (propagated-inputs
-     (list python-autopep8
-           python-black
-           python-docstring-to-markdown
-           python-flake8
-           python-jedi
-           python-lsp-jsonrpc
-           python-mccabe
-           python-pluggy
-           python-pycodestyle
-           python-pydocstyle
-           python-pyflakes
-           python-pylint
-           python-rope
-           python-ujson
-           python-whatthepatch
-           python-yapf))
+  (propagated-inputs
+   (list python-black
+         python-docstring-to-markdown
+         python-jedi
+         python-lsp-jsonrpc
+         python-pluggy
+         python-ujson
+         ;; [optional] for pluggings
+         python-autopep8
+         python-flake8
+         python-mccabe
+         python-pyflakes
+         python-pylint
+         python-rope
+         python-whatthepatch
+         python-yapf))
     (native-inputs
      (list python-flaky
            python-matplotlib
+           python-pandas-minimal
            python-pytest
            python-setuptools
            python-setuptools-scm
