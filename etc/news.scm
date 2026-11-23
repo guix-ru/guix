@@ -47,6 +47,33 @@
 (channel-news
  (version 0)
 
+ (entry (commit "0b72c93a788de0df6387c1387759436764b022ae")
+        (title
+         (en "New package transformation options to add, remove, or replace
+dependencies"))
+        (body
+         (en "The following package transformation options are now available:
+@itemize
+@item --prepend-native-inputs
+@item --prepend-inputs
+@item --prepend-propagated-inputs
+
+@item --append-native-inputs
+@item --append-inputs
+@item --append-propagated-inputs
+
+@item --delete-native-inputs
+@item --delete-inputs
+@item --delete-propagated-inputs
+
+@item --replace-native-inputs
+@item --replace-inputs
+@item --replace-propagated-inputs
+@end itemize
+
+Run @command{info \"(guix) Package Transformation Options\"} for more
+information.")))
+
  (entry (commit "23d191c3824341a7d4d074bebe60f3bf7aa9ccf0")
         (title
          (en "Default Bash profile skeleton no longer resets search paths")
