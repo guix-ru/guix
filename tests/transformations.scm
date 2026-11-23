@@ -188,6 +188,108 @@
                       (string=? (package-full-name dep)
                                 (package-full-name findutils)))))))))))
 
+(test-assert "options->transformation, prepend-inputs"
+  (let* ((p (dummy-package "foo"
+              (inputs (list coreutils))))
+         (t (options->transformation
+             '((prepend-inputs . "foo=busybox,findutils,grep"))))
+         (new (t p)))
+    (and (not (eq? new p))
+         (match (package-inputs new)
+           ((("busybox" dep1) ("findutils" dep2) ("grep" dep3) ("coreutils" dep4))
+            (and (string=? (package-full-name dep1)
+                           (package-full-name busybox))
+                 (string=? (package-full-name dep2)
+                           (package-full-name findutils))
+                 (string=? (package-full-name dep3)
+                           (package-full-name grep))
+                 (string=? (package-full-name dep4)
+                           (package-full-name coreutils))))))))
+
+(test-assert "options->transformation, append-inputs"
+  (let* ((p (dummy-package "foo"
+              (inputs (list coreutils))))
+         (t (options->transformation
+             '((append-inputs . "foo=busybox,findutils,grep"))))
+         (new (t p)))
+    (and (not (eq? new p))
+         (match (package-inputs new)
+           ((("coreutils" dep1) ("busybox" dep2) ("findutils" dep3) ("grep" dep4))
+            (and (string=? (package-full-name dep1)
+                           (package-full-name coreutils))
+                 (string=? (package-full-name dep2)
+                           (package-full-name busybox))
+                 (string=? (package-full-name dep3)
+                           (package-full-name findutils))
+                 (string=? (package-full-name dep4)
+                           (package-full-name grep))))))))
+
+(test-assert "options->transformation, delete-inputs"
+  (let* ((p (dummy-package "foo"
+              (inputs (list coreutils findutils grep))))
+         (t (options->transformation
+             '((delete-inputs . "foo=coreutils,findutils,grep"))))
+         (new (t p)))
+    (and (not (eq? new p))
+         (null? (package-inputs new)))))
+
+(test-assert "options->transformation, replace-inputs"
+  (let* ((p (dummy-package "foo"
+              (inputs (list coreutils findutils grep))))
+         (t (options->transformation
+             '((replace-inputs
+                . "foo=coreutils=busybox,findutils=hello,grep=sed"))))
+         (new (t p)))
+    (and (not (eq? new p))
+         (match (package-inputs new)
+           ((("coreutils" dep1) ("findutils" dep2) ("grep" dep3))
+            (and (string=? (package-full-name dep1)
+                           (package-full-name busybox))
+                 (string=? (package-full-name dep2)
+                           (package-full-name hello))
+                 (string=? (package-full-name dep3)
+                           (package-full-name sed))))))))
+
+(test-assert "options->transformation, inputs transformations only affect relevant package"
+  (let* ((foo (dummy-package "foo"
+                (inputs (list coreutils glibc binutils))))
+         (bar (dummy-package "bar"
+                (inputs (list coreutils glibc binutils))))
+         (t (options->transformation
+             '((replace-inputs . "foo=hello=busybox,findutils=which")
+               (delete-inputs  . "foo=coreutils,binutils")
+               (append-inputs  . "foo=tar,diffutils,findutils")
+               (prepend-inputs . "foo=hello,grep,sed"))))
+         (new-foo (t foo))
+         (new-bar (t bar)))
+    (and (not (eq? new-foo foo))
+         (match (package-inputs new-foo)
+           ((("hello" dep1) ("grep" dep2) ("sed" dep3) ("glibc" dep4)
+             ("tar" dep5) ("diffutils" dep6) ("findutils" dep7))
+            (and (string=? (package-full-name dep1)
+                           (package-full-name busybox))
+                 (string=? (package-full-name dep2)
+                           (package-full-name grep))
+                 (string=? (package-full-name dep3)
+                           (package-full-name sed))
+                 (string=? (package-full-name dep4)
+                           (package-full-name glibc))
+                 (string=? (package-full-name dep5)
+                           (package-full-name tar))
+                 (string=? (package-full-name dep6)
+                           (package-full-name diffutils))
+                 (string=? (package-full-name dep7)
+                           (package-full-name which)))))
+         (not (eq? new-bar bar))
+         (match (package-inputs new-bar)
+           ((("coreutils" dep1) ("glibc" dep2) ("binutils" dep3))
+            (and (string=? (package-full-name dep1)
+                           (package-full-name coreutils))
+                 (string=? (package-full-name dep2)
+                           (package-full-name glibc))
+                 (string=? (package-full-name dep3)
+                           (package-full-name binutils))))))))
+
 ;; The following test requires grafting enabled, but it becomes extremely
 ;; expensive if there's a graft on glibc or other package deep in the graph.
 (when (package-replacement (@ (gnu packages commencement) glibc-final))

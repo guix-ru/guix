@@ -14988,6 +14988,31 @@ Systems}).  Note that some packages use a customized @code{check} phase
 that does not respect a @code{#:tests? #f} setting.  Therefore,
 @option{--without-tests} has no effect on these packages.
 
+@cindex inputs, manipulation
+@item  --prepend-native-inputs=@var{package}=@var{packages}[,@dots{}]
+@itemx --prepend-inputs=@var{package}=@var{packages}[,@dots{}]
+@itemx --prepend-propagated-inputs=@var{package}=@var{packages}[,@dots{}]
+Prepend @var{packages} to the respective field of @var{package},
+separated by commas.
+
+@item  --append-native-inputs=@var{package}=@var{packages}[,@dots{}]
+@itemx --append-inputs=@var{package}=@var{packages}[,@dots{}]
+@itemx --append-propagated-inputs=@var{package}=@var{packages}[,@dots{}]
+Append @var{packages} to the respective field of @var{package},
+separated by commas.
+
+@item  --delete-native-inputs=@var{package}=@var{packages}[,@dots{}]
+@itemx --delete-inputs=@var{package}=@var{packages}[,@dots{}]
+@itemx --delete-propagated-inputs=@var{package}=@var{packages}[,@dots{}]
+Delete @var{packages} from the respective field of @var{package},
+separated by commas.
+
+@item  --replace-native-inputs=@var{package}=@var{input}=@var{replacement}[,@dots{}]
+@itemx --replace-inputs=@var{package}=@var{input}=@var{replacement}[,@dots{}]
+@itemx --replace-propagated-inputs=@var{package}=@var{input}=@var{replacement}[,@dots{}]
+Replace @var{input} from the respective field of @var{package} with
+@var{replacement}, separated by commas.
+
 @end table
 
 Wondering how to achieve the same effect using Scheme code, for example

@@ -29,6 +29,7 @@
 ;;; Code:
 
 (define-module (guix transformations)
+  #:use-module (gnu packages)
   #:use-module ((guix config) #:select (%system))
   #:use-module (guix i18n)
   #:use-module (guix store)
@@ -220,6 +221,147 @@ called \"guile\" must be replaced with a dependency on a version 2.1 of
       (if (package? obj)
           (rewrite obj)
           obj))))
+
+(define (evaluate-input-specs specs)
+  "Parse SPECS, a list of strings like \"guile@2.2.4,glibc@2.33\" and return a
+list of names as expected by 'delete-inputs'.  Raise an error if an element of
+SPECS uses invalid syntax."
+  (define not-equal
+    (char-set-complement (char-set #\=)))
+
+  (let ((spec (match specs
+                ;; XXX: specs is now always a list of 1 spec, see
+                ;; 'options->transformation' implementation.
+                ((spec)
+                 spec))))
+    (match (string-tokenize spec not-equal)
+      ((pkg input-names)
+       (values pkg (string-split input-names #\,)))
+      (_
+       (raise (formatted-message
+               (G_ "invalid input specification: ~s")
+               spec))))))
+
+(define-syntax-rule (transform-delete-inputs field)
+  (lambda (specs)
+    "Return a procedure that, when passed a SPECS representing a comma
+separated list of names, removes the packages with those names from the
+respective field.  SPECS is a string like \"guile,glibc\" meaning that, a
+package called \"guile\" and a package called \"glibc\" will be removed from
+the respective field of the package this transformation applies to."
+    (let* ((pkg specs* (evaluate-input-specs specs)))
+      (lambda (obj)
+        (if (and (package? obj)
+                 (string=? (package-name obj)
+                           pkg))
+            (package/inherit obj
+              (field (delete-inputs field specs*)))
+            (package/inherit obj
+              ;; XXX: this 'deleted-inputs' property is just to mark the
+              ;; package as processed so 'options->transformation' does warn
+              ;; about the transformation not affecting a package that anyways
+              ;; is not targeted by the specification.
+              (properties `((deleted-inputs . #t)
+                            ,@(package-properties obj)))))))))
+
+(define transform-package-delete-native-inputs
+  (transform-delete-inputs native-inputs))
+(define transform-package-delete-inputs
+  (transform-delete-inputs inputs))
+(define transform-package-delete-propagated-inputs
+  (transform-delete-inputs propagated-inputs))
+
+(define-syntax-rule (transform-add-inputs field operation)
+  (lambda (specs)
+    "Return a procedure that, when passed a SPECS representing a comma
+separated list of package specs, adds the corresponding packages to the
+respective field.  SPECS is a string like \"guile@2.2.4,glibc@2.33\" meaning
+that, a package called \"guile\" at version 2.2.4 and a package \"glibc\" at
+version 2.33 will be added to the respective field of the package this
+transformation applies to."
+    (let* ((pkg specs* (evaluate-input-specs specs))
+           (packages (map specification->package specs*)))
+      (lambda (obj)
+        (if (and (package? obj)
+                 (string=? (package-name obj)
+                           pkg))
+            (package/inherit obj
+              (field (operation field packages)))
+            (package/inherit obj
+              ;; XXX: this 'added-inputs' property is just to mark the package
+              ;; as processed so 'options->transformation' does warn about the
+              ;; transformation not affecting a package that anyways is not
+              ;; targeted by the specification.
+              (properties `((added-inputs . #t)
+                            ,@(package-properties obj)))))))))
+
+(define transform-package-prepend-native-inputs
+  (transform-add-inputs native-inputs prepend-inputs))
+(define transform-package-append-native-inputs
+  (transform-add-inputs native-inputs append-inputs))
+(define transform-package-prepend-inputs
+  (transform-add-inputs inputs prepend-inputs))
+(define transform-package-append-inputs
+  (transform-add-inputs inputs append-inputs))
+(define transform-package-prepend-propagated-inputs
+  (transform-add-inputs propagated-inputs prepend-inputs))
+(define transform-package-append-propagated-inputs
+  (transform-add-inputs propagated-inputs append-inputs))
+
+(define (evaluate-package-replacement-specs specs)
+  "Parse SPECS, a list of strings like
+\"cockatrice=qtwayland=guile@2.2.4,protobuf=cowsay\" and return a list of
+names as expected by 'replace-inputs'.  Raise an error if an element of SPECS
+uses invalid syntax."
+  (define not-equal
+    (char-set-complement (char-set #\=)))
+  (define not-comma
+    (char-set-complement (char-set #\,)))
+
+  (match specs
+    ;; XXX: specs is now always a list of 1 spec, see
+    ;; 'options->transformation' implementation.
+    ((spec)
+     (let* ((separator-position (string-index spec #\=))
+            (pkg (string-take spec separator-position))
+            (replacements (string-drop spec (1+ separator-position))))
+       (values
+        pkg
+        (map (lambda (replacement)
+               (match (string-tokenize replacement not-equal)
+                 ((name replacement)
+                  (cons name (specification->package replacement)))
+                 (_
+                  (raise (formatted-message
+                          (G_ "invalid source replacement specification: ~s")
+                          spec)))))
+             (string-tokenize replacements not-comma)))))))
+
+(define-syntax-rule (transform-replace-inputs field)
+  (lambda (specs)
+    "Return a procedure that, when passed a SPECS representing a comma
+separated list of NAME and PACKAGE pairs, replaces packages with a name
+matching NAME from the respective field with PACKAGE.  SPEC is a string like
+\"guile=guile@2.2.4,cowsay=vitetris\" meaning that, a package called \"guile\"
+will be replaced by another package called \"guile\" at version 2.2.4 and a
+package \"cowsay\" will be replaced by a package called \"vitetris\"."
+    (let ((pkg replacements (evaluate-package-replacement-specs specs)))
+      (lambda (obj)
+        (if (and (package? obj)
+                 (string=? (package-name obj)
+                           pkg))
+            (package/inherit obj
+              (field (replace-inputs field replacements)))
+            (package/inherit obj
+              (properties `((replaced-inputs . #t)
+                            ,@(package-properties obj)))))))))
+
+(define transform-package-replace-native-inputs
+  (transform-replace-inputs native-inputs))
+(define transform-package-replace-inputs
+  (transform-replace-inputs inputs))
+(define transform-package-replace-propagated-inputs
+  (transform-replace-inputs propagated-inputs))
 
 (define (transform-package-inputs/graft replacement-specs)
   "Return a procedure that, when passed a package, replaces its direct
@@ -1101,7 +1243,19 @@ are replaced by the specified upstream version."
   ;; key used in the option alist, and the cdr is the transformation
   ;; procedure; it is called with two arguments: the store, and a list of
   ;; things to build.
-  `((with-source . ,transform-package-source)
+  `((delete-native-inputs      . ,transform-package-delete-native-inputs)
+    (delete-inputs             . ,transform-package-delete-inputs)
+    (delete-propagated-inputs  . ,transform-package-delete-propagated-inputs)
+    (prepend-native-inputs     . ,transform-package-prepend-native-inputs)
+    (prepend-inputs            . ,transform-package-prepend-inputs)
+    (prepend-propagated-inputs . ,transform-package-prepend-propagated-inputs)
+    (append-native-inputs      . ,transform-package-append-native-inputs)
+    (append-inputs             . ,transform-package-append-inputs)
+    (append-propagated-inputs  . ,transform-package-append-propagated-inputs)
+    (replace-native-inputs     . ,transform-package-replace-native-inputs)
+    (replace-inputs            . ,transform-package-replace-inputs)
+    (replace-propagated-inputs . ,transform-package-replace-propagated-inputs)
+    (with-source . ,transform-package-source)
     (with-input  . ,transform-package-inputs)
     (with-graft  . ,transform-package-inputs/graft)
     (with-branch . ,transform-package-source-branch)
@@ -1160,7 +1314,31 @@ external resources."
                     (apply values
                            (alist-cons symbol arg result)
                            rest)))))
-    (list (option '("with-source") #t #f
+    (list (option '("delete-native-inputs") #t #f
+                  (parser 'delete-native-inputs))
+          (option '("delete-inputs") #t #f
+                  (parser 'delete-inputs))
+          (option '("delete-propagated-inputs") #t #f
+                  (parser 'delete-propagated-inputs))
+          (option '("prepend-native-inputs") #t #f
+                  (parser 'prepend-native-inputs))
+          (option '("prepend-inputs") #t #f
+                  (parser 'prepend-inputs))
+          (option '("prepend-propagated-inputs") #t #f
+                  (parser 'prepend-propagated-inputs))
+          (option '("append-native-inputs") #t #f
+                  (parser 'append-native-inputs))
+          (option '("append-inputs") #t #f
+                  (parser 'append-inputs))
+          (option '("append-propagated-inputs") #t #f
+                  (parser 'append-propagated-inputs))
+          (option '("replace-native-inputs") #t #f
+                  (parser 'replace-native-inputs))
+          (option '("replace-inputs") #t #f
+                  (parser 'replace-inputs))
+          (option '("replace-propagated-inputs") #t #f
+                  (parser 'replace-propagated-inputs))
+          (option '("with-source") #t #f
                   (parser 'with-source))
           (option '("with-input") #t #f
                   (parser 'with-input))
@@ -1263,7 +1441,31 @@ building for ~a instead of ~a, so tuning cannot be guessed~%")
                          build PACKAGE and preserve its debug info"))
   (display (G_ "
       --without-tests=PACKAGE
-                         build PACKAGE without running its tests")))
+                         build PACKAGE without running its tests"))
+  (display (G_ "
+      --prepend-native-inputs=PACKAGE=PACKAGES[,...]
+      --prepend-inputs=PACKAGE=PACKAGES[,...]
+      --prepend-propagated-inputs=PACKAGE=PACKAGES[,...]
+                         prepend PACKAGES to the respective field of PACKAGE,
+                         separated by commas."))
+  (display (G_ "
+      --append-native-inputs=PACKAGE=PACKAGES[,...]
+      --append-inputs=PACKAGE=PACKAGES[,...]
+      --append-propagated-inputs=PACKAGE=PACKAGES[,...]
+                         append PACKAGES to the respective field of PACKAGE,
+                         separated by commas."))
+  (display (G_ "
+      --delete-native-inputs=PACKAGE=PACKAGES[,...]
+      --delete-inputs=PACKAGE=PACKAGES[,...]
+      --delete-propagated-inputs=PACKAGE=PACKAGES[,...]
+                         delete PACKAGES from the respective field of PACKAGE,
+                         separated by commas."))
+  (display (G_ "
+      --replace-native-inputs=PACKAGE=INPUT=REPLACEMENT[,...]
+      --replace-inputs=PACKAGE=INPUT=REPLACEMENT[,...]
+      --replace-propagated-inputs=PACKAGE=INPUT=REPLACEMENT[,...]
+                         replace INPUT from the respective field of PACKAGE
+                         with REPLACEMENT, separated by commas.")))
 
 (define (show-transformation-options-help)
   "Show basic help for package transformation options."
