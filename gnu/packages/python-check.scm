@@ -3894,37 +3894,6 @@ allows you to use all four.")
 for the @code{pytest} framework.")
     (license license:expat)))
 
-(define-public python-pytest-pydocstyle
-  (package
-    (name "python-pytest-pydocstyle")
-    (version "2.4.0")
-    (source
-     (origin
-       (method git-fetch)
-       (uri (git-reference
-             (url "https://github.com/henry0312/pytest-pydocstyle")
-             (commit (string-append "v" version))))
-       (file-name (git-file-name name version))
-       (sha256
-        (base32 "08jaz92pzq6lqg64jbl9f6j0gdb622wl0qb2llfcy82grx2vv09q"))))
-    (build-system pyproject-build-system)
-    (arguments
-     (list
-      ;; XXX: pytest failed to import 'py.io', while python can.
-      #:tests? #f))
-    (native-inputs
-     (list python-pytest
-           python-pytest-isort
-           python-pytest-pycodestyle
-           python-setuptools
-           python-wheel))
-    (propagated-inputs (list python-pydocstyle python-pytest)) ;apparently required
-    (home-page "https://github.com/henry0312/pytest-pydocstyle")
-    (synopsis "Pytest plugin to run @command{pydocstyle}")
-    (description
-     "This package provides a Pytest plugin to run @command{pydocstyle}.")
-    (license license:expat)))
-
 (define-public python-pytest-pylint
   (package
     (name "python-pytest-pylint")
