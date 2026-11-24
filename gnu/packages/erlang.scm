@@ -50,7 +50,7 @@
 (define-public erlang
   (package
     (name "erlang")
-    (version "28.5.0.8")
+    (version "28.5.0.9")
     (source (origin
               (method git-fetch)
               ;; The tarball from http://erlang.org/download contains many
@@ -62,7 +62,7 @@
               (file-name (git-file-name name version))
               (sha256
                (base32
-                "1pgwl3fkir9x9xwva9yyjw7f0m38may0zqr35jcgrh275ij289hc"))
+                "0xrp3s5ccglafszhj8x8zi25bbnyddxa3k0qvqa72kan4hypz1x3"))
               (patches (search-patches "erlang-man-path.patch"))))
     (build-system gnu-build-system)
     (native-inputs
@@ -75,7 +75,7 @@
                                "/OTP-" version "/otp_doc_man_" version ".tar.gz"))
            (sha256
             (base32
-             "1zc6a6pv3ndn2mm2dp5q6k5bgnq2y4mgcs3d6x0jm7c0zgjiaiym"))))))
+             "1g7csasb4n31cqplyiqqs8nybj3ggjqqxl7wb4apq9ihchvnqxyy"))))))
     (inputs
      (list ncurses openssl wxwidgets))
     (propagated-inputs
