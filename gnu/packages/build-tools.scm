@@ -599,6 +599,22 @@ files}, are written in a custom domain-specific language (@dfn{DSL}) that
 resembles Python.")
     (license license:asl2.0)))
 
+(define-public meson-1.12
+  (package
+    (inherit meson)
+    (version "1.12.1")
+    (source (origin
+              (method url-fetch)
+              (uri (string-append "https://github.com/mesonbuild/meson/"
+                                  "releases/download/" version  "/meson-"
+                                  version ".tar.gz"))
+              (sha256
+               (base32
+                "0hx7vc3syzp0nl989d9znnh8cy4m4ddgnhc29ib0rxwfkyh6q2mb"))
+              (patches
+               (search-patches "meson-1.12-gir-fallback-path.patch"
+                               "meson-keep-rpath-vicinity.patch"))))))
+
 (define-public meson-documentation
   (package
     (inherit meson)
