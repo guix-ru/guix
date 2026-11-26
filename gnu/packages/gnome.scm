@@ -6644,7 +6644,7 @@ as well as the ability to take screenshots.")
            gsettings-desktop-schemas
            gst-libav
            gst-plugins-base
-           gst-plugins-good
+           gst-plugins-good-gtk+
            gstreamer
            gtk+
            libhandy
