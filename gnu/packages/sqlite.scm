@@ -122,7 +122,7 @@ is in the public domain.")
     (inherit sqlite)
     (version "3.54.1")
     (source (origin
-              (method url-fetch)
+              (inherit (package-source sqlite))
               (uri (sqlite-uri version 2026))
               (sha256
                (base32
