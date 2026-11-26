@@ -745,6 +745,16 @@ model to base your own plug-in on, here it is.")
     (home-page "https://gstreamer.freedesktop.org/")
     (license license:lgpl2.0+)))
 
+(define-public gst-plugins-good-gtk+
+  (package
+    (inherit gst-plugins-good)
+    (name "gst-plugins-good-gtk+")
+    (inputs
+     (modify-inputs inputs
+       (prepend gtk+)))
+    (arguments (substitute-keyword-arguments arguments
+                 ((#:disallowed-references _ '()) (list qtbase))))))
+
 (define-public gst-plugins-good-qt
   (package
     (inherit gst-plugins-good)
