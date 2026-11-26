@@ -1927,6 +1927,13 @@ SRC_HC_OPTS += -optc-mno-outline-atomics
               (lambda* (#:key inputs #:allow-other-keys)
                 (with-directory-excursion ".."
                   (invoke "tar" "xvf" (assoc-ref inputs "ghc-testsuite.tar.xz")))))
+            ;; binutils@2.39 warns for execstack deprecation by default, causing
+            ;; some tests to fail ; explicitely disable during linking instead.
+            (add-after 'unpack-testsuite 'fix-tests-with-binutils@2.39
+                (lambda _
+                  (substitute* "testsuite/mk/test.mk"
+                    (("^TEST_HC_OPTS = ")
+                     "TEST_HC_OPTS = -optl -Wl,-z,noexecstack "))))
             (add-after 'unpack-testsuite 'fix-/bin/sh-references
               (lambda* (#:key inputs #:allow-other-keys)
                 (substitute*
