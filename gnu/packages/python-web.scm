@@ -6353,7 +6353,7 @@ Some things HTTP Core does do:
            python-hatchling
            python-pytest
            python-trustme
-           python-uvicorn))
+           python-uvicorn-minimal))
     (propagated-inputs
      (list python-anyio
            python-httpcore2
