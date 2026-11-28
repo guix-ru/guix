@@ -12604,11 +12604,10 @@ and serve updated contents upon changes to the directory.")
     (version "1.0.9")
     (source
      (origin
-       ;; PyPI tarball does not contain tests.
        (method git-fetch)
        (uri (git-reference
-             (url "https://github.com/encode/httpcore")
-             (commit  version)))
+              (url "https://github.com/encode/httpcore")
+              (commit  version)))
        (file-name (git-file-name name version))
        (sha256
         (base32 "0yhm2n8qflpwjsjggyj757m0gw3n68al0my0ljybndwp933ipl32"))))
@@ -12620,13 +12619,12 @@ and serve updated contents upon changes to the directory.")
            python-pytest
            python-pytest-asyncio
            python-pytest-httpbin
-           python-pytest-trio
-           python-uvicorn
-           python-trustme))
+           python-pytest-trio))
     (propagated-inputs
-     (list python-anyio
-           python-certifi
+     (list python-certifi
            python-h11
+           ;; [optional]
+           python-anyio
            python-h2
            python-sniffio
            python-socksio
