@@ -480,34 +480,25 @@ used as authentication in IMAP mail servers.")
 (define-public python-a2wsgi
   (package
     (name "python-a2wsgi")
-    (version "1.10.7")
-    (source (origin
-              (method url-fetch)
-              (uri (pypi-uri "a2wsgi" version))
-              (sha256
-               (base32
-                "13ikyfmkx7hlrbg5rpcdm6kw4wcsy00giil3f72hpb6sw7vjyinf"))))
+    (version "1.10.10")
+    (source
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+              (url "https://github.com/abersheeran/a2wsgi")
+              (commit (string-append "v" version))))
+       (file-name (git-file-name name version))
+       (sha256
+        (base32 "1nh2nsb5b22r2mrw1j68kars3njqx7if5ksz6rx140lzvkcksx00"))))
     (build-system pyproject-build-system)
-    (arguments
-     (list
-      #:test-flags
-      #~(list "-k" (string-join
-                    (list "not test_starlette_stream_response"
-                          "test_starlette_base_http_middleware"
-                          "test_baize_stream_response"
-                          ;; Fails because of harmless whitespace differences.
-                          "test_wsgi_post")
-                    " and not "))
-      #:build-backend "pdm.backend"))
     (native-inputs
      (list python-pdm-backend
            python-pytest
-           ;; python-baize ; not packed yet
-           python-httpx-bootstrap
-           ;; Cycle: python-a2wsgi->python-uvicorn->
-           ;; python-httpx->python-starlette->python-a2wsgi
-           ;; python-starlette
-           python-pytest-asyncio))
+           python-pytest-asyncio
+           ;; Test with minimal variants of Web frameworks.
+           python-baize
+           python-httpx-minimal
+           python-starlette-minimal))
     (home-page "https://github.com/abersheeran/a2wsgi")
     (synopsis "Convert WSGI to ASGI or vice versa")
     (description
