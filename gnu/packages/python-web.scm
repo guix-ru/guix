@@ -12796,16 +12796,16 @@ Plus all the standard features of requests:
 (define-public python-httpx-ws
   (package
     (name "python-httpx-ws")
-    (version "0.9.0")
+    (version "0.10.0")
     (source
      (origin
        (method git-fetch)
        (uri (git-reference
-             (url "https://github.com/frankie567/httpx-ws")
-             (commit (string-append "v" version))))
+              (url "https://github.com/frankie567/httpx-ws")
+              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1hin6fndvfnx3mjgy30x0ghgjalikxavyj24klcknnly9sqzg83v"))))
+        (base32 "0gj34rz5v879mdkdl3r1iazn2ggl74c31k1p07y2wxpv3d2v76nq"))))
     (build-system pyproject-build-system)
     (propagated-inputs
      (list python-anyio
@@ -12814,12 +12814,12 @@ Plus all the standard features of requests:
            python-wsproto))
     (native-inputs
      (list nss-certs-for-test
-           python-hatch-regex-commit
            python-hatchling
            python-pytest
-           python-pytest-cov
-           python-starlette
-           python-uvicorn))
+           python-websockets
+           ;; Test with minimal variants of Web frameworks.
+           python-starlette-minimal
+           python-uvicorn-minimal))
     (home-page "https://github.com/frankie567/httpx-ws")
     (synopsis "WebSockets support for HTTPX")
     (description "This package provides @code{WebSockets} support for HTTPX.")
