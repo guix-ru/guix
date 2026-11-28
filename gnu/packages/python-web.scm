@@ -12397,22 +12397,16 @@ cython_always = true"))))))))
 (define-public python-uvicorn
   (package
     (name "python-uvicorn")
-   ;; 0.49.0 (2026-06-03), release does not work with python-websockets 16.0,
-   ;; see: <https://github.com/Kludex/uvicorn/pull/2985>.
-    (properties '((commit . "e8a31bca03254b8457c4c89596e310282cc33edc")
-                  (revision . "0")))
-    (version (git-version "0.49.0"
-                          (assoc-ref properties 'revision)
-                          (assoc-ref properties 'commit)))
+    (version "0.54.0")
     (source
      (origin
        (method git-fetch)
        (uri (git-reference
               (url "https://github.com/encode/uvicorn")
-              (commit (assoc-ref properties 'commit))))
+              (commit version)))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1vd1680a1k3jcdgc3jd5p3a6zmhz4r8bgzb7v7zhpxrkkdsisrxj"))))
+        (base32 "1lwyvpywhxapxhbpsnl93z6sq3ps3204qchlcj5zyhwcm2b5vx5m"))))
     (build-system pyproject-build-system)
     (arguments
      (list
@@ -12427,19 +12421,20 @@ cython_always = true"))))))))
      (list nss-certs-for-test
            python-a2wsgi
            python-hatchling
-           python-httpx-bootstrap
            python-pytest
            python-pytest-asyncio
            python-pytest-mock
            python-pytest-xdist
            python-requests
            python-trustme
-           python-wsproto))
+           python-wsproto
+           ;; Test with minimal variants of Web frameworks.
+           python-httpx2-minimal))
     (propagated-inputs
-     (list python-a2wsgi
-           python-click
-           python-dotenv
+     (list python-click
            python-h11
+           ;; [optional]
+           python-dotenv
            python-httptools
            python-pyyaml
            python-uvloop
