@@ -8909,12 +8909,12 @@ high-speed transfers via libcurl and frequently outperforms alternatives.")
            python-setuptools
            python-typer
            python-uv-build
-           python-uvicorn
            ;; Test with minimal variants of Web frameworks.
            python-django-minimal
            python-fastapi-minimal
            python-litestar-minimal
-           python-sanic-minimal))
+           python-sanic-minimal
+           python-uvicorn-minimal))
     (propagated-inputs
      (list python-cross-web
            python-graphql-core
