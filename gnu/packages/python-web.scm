@@ -14091,7 +14091,7 @@ applications.")
            python-slotscheck
            python-towncrier
            python-types-ujson
-           python-uvicorn))
+           python-uvicorn-minimal))
     (home-page "https://github.com/sanic-org/sanic/")
     (synopsis "Async Python web server/framework")
     (description
