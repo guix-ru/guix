@@ -1084,42 +1084,37 @@ or download them.  Alternatively use: @code{python -m piper.download_voices}.")
 (define-public python-pocket-tts
   (package
     (name "python-pocket-tts")
-    (version "1.1.1")
+    (version "2.1.0")
     (source
      (origin
        (method git-fetch)
        (uri (git-reference
-             (url "https://github.com/kyutai-labs/pocket-tts")
-             (commit (string-append "v" version))))
+              (url "https://github.com/kyutai-labs/pocket-tts")
+              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0b9xxyrwa8vsz6r6fi7p47z8rd7q2gjjnwq47br89zp2lkzym3zm"))))
+        (base32 "0gjyd71ankk66wrbaxiw6vsjflhin8h2mcml5cl065gmn6fz12af"))))
     (build-system pyproject-build-system)
-    (arguments
-     (list
-      #:test-flags
-      #~(list ;;; These tests try to download models from HuggingFace Hub.
-              "--ignore=tests/test_cli_generate.py"
-              "--ignore=tests/test_documentation_examples.py")))
+    (arguments (list #:tests? #f))     ;depends on remove models
     (propagated-inputs
      (list python-beartype
            python-einops
            python-fastapi
            python-huggingface-hub
+           python-multipart
            python-numpy
            python-pydantic
            python-pytorch
+           python-requests
            python-safetensors
            python-scipy
            python-sentencepiece
-           python-soundfile
            python-typer
            python-typing-extensions
            python-uvicorn))
     (native-inputs
      (list nss-certs-for-test
-           python-hatchling
-           python-pytest))
+           python-hatchling))
     (home-page "https://github.com/kyutai-labs/pocket-tts")
     (synopsis "Fast neural text-to-speech")
     (description
