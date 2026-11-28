@@ -2741,38 +2741,8 @@ more.")
 and some other stuff.")
     (license license:asl2.0)))
 
-(define-public macchina
-  (package
-    (name "macchina")
-    (version "6.4.0")
-    (source
-     (origin
-       (method url-fetch)
-       (uri (crate-uri "macchina" version))
-       (file-name (string-append name "-" version ".tar.gz"))
-       (sha256
-        (base32 "0m1hkf81njdbx69c2k3hp3dslq6xfh14hs8v7iadw3cl44dshb7r"))))
-    (build-system cargo-build-system)
-    (arguments
-     (list
-      #:install-source? #f
-      #:phases #~(modify-phases %standard-phases
-                   (add-after 'install 'install-extras
-                     (lambda* (#:key outputs #:allow-other-keys)
-                       (let* ((out (assoc-ref outputs "out"))
-                              (share (string-append out "/share"))
-                              (contrib (string-append share "/contrib")))
-                         (mkdir-p contrib)
-                         (copy-recursively "contrib" contrib)))))))
-    (native-inputs (list pkg-config))
-    (inputs (cons* libgit2 sqlite zlib (cargo-inputs 'macchina)))
-    (home-page "https://github.com/Macchina-CLI/macchina")
-    (synopsis "System information fetcher with an emphasis on performance")
-    (description
-     "This package provides a system information fetcher with an emphasis on
-performance.  Similar to neofetch, this package prints out system information
-on the terminal in a visually appealing way.")
-    (license license:expat)))
+;; Deprecated on 2026-11-28
+(define-deprecated/public-alias macchina (@ (gnu packages system-fetch) maccina))
 
 (define-public matugen
   (package
