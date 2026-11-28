@@ -3850,7 +3850,7 @@ this it tries to be opinion-free and very extendable.")
 (define-public python-engineio
   (package
     (name "python-engineio")
-    (version "4.13.4")
+    (version "4.15.1")
     (source
      (origin
        (method git-fetch)
@@ -3859,7 +3859,7 @@ this it tries to be opinion-free and very extendable.")
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1ndp68cqssjpvln958v236rg5jgpzy57vs3z45sz7xfscmbi893r"))))
+        (base32 "1g1mh6hvg8ffyszi3725wdqi0w654h9g3z48za9s1fca6c1m6skq"))))
     (build-system pyproject-build-system)
     (native-inputs
      (list python-pytest
