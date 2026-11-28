@@ -12660,21 +12660,20 @@ Some things HTTP Core does do:
 (define-public python-httpx
   (package
     (name "python-httpx")
-    (version "0.28.1")
+    (version "0.29.0")
     (source
      (origin
-       ;; PyPI tarball does not contain tests.
        (method git-fetch)
        (uri (git-reference
               (url "https://github.com/encode/httpx")
               (commit version)))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "00d6rb21xwazwb0sj68zhra0qxxcwkd0vv7bg3k1jg94dmk2w7xl"))))
+        (base32 "1yx7l5zlw0qmiggspirh39syvxzxx31r1h9f3rja2m12f7gyd7is"))))
     (build-system pyproject-build-system)
     (arguments
      (list
-      ;; 1401 passed, 1 skipped, 5 deselected
+      ;; tests: 1401 passed, 1 skipped, 5 deselected
       #:test-flags
       #~(list "-o" "asyncio_mode=auto"
               ;; CLI tests are broken.
@@ -12694,26 +12693,19 @@ Some things HTTP Core does do:
            python-pytest
            python-pytest-asyncio
            python-pytest-trio
-           python-setuptools
-           python-trio
            python-trustme
-           python-uvicorn))
+           python-uvicorn-minimal))
     (propagated-inputs
      (list python-anyio
            python-certifi
            python-httpcore
            python-idna
-           ;; [brotli]
+           ;; [optional]
            python-brotli
-           ;; [http2]
            python-h2
-           ;; [socks]
+           python-sniffio
            python-socksio
-           ;; [zstd]
-           python-zstandard
-           ;; For trio, see:
-           ;; <https://github.com/python-trio/trio/issues/2802>.
-           python-sniffio))
+           python-zstandard))
     (home-page "https://www.python-httpx.org/")
     (synopsis "HTTP client for Python")
     (description
