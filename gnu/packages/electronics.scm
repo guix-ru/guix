@@ -1835,6 +1835,14 @@ an embedded event driven algorithm.")
      (list
       #:phases
       #~(modify-phases %standard-phases
+         (add-after 'unpack 'relax-requirements
+           (lambda _
+             (substitute* "pyproject.toml"
+               ;; httpx package was in stagnation for a long time, the recent
+               ;; 0.29.0 (2026-11-26) update just drop support for Python 3.10
+               ;; without any functionality changes, it's save to relax the
+               ;; constrain.
+               (("httpx>=0.22.0,<0.29") "httpx"))))
           (add-after 'compress-documentation 'wrap-program
             (lambda _
               (wrap-program (string-append #$output "/bin/librelane")
