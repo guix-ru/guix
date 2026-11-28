@@ -4240,17 +4240,17 @@ origin than that of the web application.")
 (define-public python-fastapi
   (package
     (name "python-fastapi")
-    (version "0.142.3")
+    (version "0.165.0")
     (source
      (origin
        (method url-fetch)
        (uri (pypi-uri "fastapi" version))
        (sha256
-        (base32 "1lcjaw6qrnwrwbf7sivq7i0rq49kq85xwk105w3c5b5cz1wa972i"))))
+        (base32 "1ay0yd7nzd272wc0wbw2saj51y4qnqx05arm0pay3h8rhc9d956x"))))
     (build-system pyproject-build-system)
     (arguments
      (list
-      ;; tests: 3322 passed, 6 skipped, 5 xfailed
+      ;; tests: 4952 passed, 9 skipped, 1 xfailed
       #:test-flags
       #~(list "--numprocesses" (number->string (parallel-job-count))
               "--ignore=scripts"               ;not a part of FastAPI package
@@ -4269,7 +4269,8 @@ origin than that of the web application.")
               ;; AssertionError: 'Path does not exist non_existent_file.py'
               "--deselect=tests/test_fastapi_cli.py::test_fastapi_cli")))
     (native-inputs
-     (list python-anyio
+     (list python-a2wsgi
+           python-anyio
            python-dirty-equals
            python-flask
            python-inline-snapshot
