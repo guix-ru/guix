@@ -1846,6 +1846,9 @@ SRC_HC_OPTS += -optc-mno-outline-atomics
        (substitute-keyword-arguments arguments
          ((#:phases phases '%standard-phases)
           #~(modify-phases #$phases
+             ;; With GHC >= 9.2, GHC supports native codegen on aarch64, thus
+             ;; we do not need to use LLVM anymore and can skip this phase.
+             (delete 'set-target-llvm-programs)
              ;; Files don’t exist any more.
              (delete 'skip-tests)
              ;; File Common.hs has been moved to src/ in the 9.2 release.
@@ -1855,6 +1858,10 @@ SRC_HC_OPTS += -optc-mno-outline-atomics
                    (("\"cc\"") "\"gcc\""))))))
          ((#:tests? _ #f)
           #f)))
+      ;; With GHC >= 9.2 native codegen is supported for aarch64 (see ghc-9.0).
+      (inputs
+       (modify-inputs (package-inputs base)
+         (delete "llvm-12")))
       (native-inputs
        (cons*
         (list
