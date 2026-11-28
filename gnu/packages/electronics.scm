@@ -600,7 +600,8 @@ chip design and @acronym{EDA, Electronic Design Automation}.")
             (add-after 'unpack 'relax-requirements
               (lambda _
                 (substitute* "pyproject.toml"
-                  ((">=12,<15") ">=12"))))))))))
+                  ((">=12,<15") ">=12")
+                  ((">=0.22.0,<0.29") ">=0.22.0"))))))))))
 
 (define-public comedilib
   (package
