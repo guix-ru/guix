@@ -781,7 +781,8 @@ interactive environment for the functional language Haskell.")
                         (assoc-ref %build-inputs "gmp") "/include"))
       #:make-flags
       #~(list (string-append "CONFIG_SHELL=" (assoc-ref %build-inputs "bash")
-                             "/bin/bash"))
+                             "/bin/bash")
+              "HADDOCK_DOCS=NO")
       #:phases
       #~(modify-phases %standard-phases
           (replace 'bootstrap
@@ -911,7 +912,6 @@ interactive environment for the functional language Haskell.")
         "1vsgmic8csczl62ciz51iv8nhrkm72lyhbz7p7id13y2w7fcx46g"))))
     (build-system gnu-build-system)
     (supported-systems '("i686-linux" "x86_64-linux"))
-    (outputs '("out" "doc"))
     (inputs
      (list gmp
            ncurses
@@ -963,10 +963,8 @@ interactive environment for the functional language Haskell.")
             (string-append "--with-ffi-libraries=" ffi "/lib")
             (string-append "--with-ffi-includes=" ffi "/include")))
 
-       ;; FIXME: The user-guide needs dblatex, docbook-xsl and docbook-utils.
-       ;; Currently we do not have the last one.
-       ;; #:make-flags
-       ;; (list "BUILD_DOCBOOK_HTML = YES")
+       #:make-flags
+       #~(list "HADDOCK_DOCS=NO")
        #:phases
        #~(let* ((ghc-bootstrap-path
                   (string-append (getcwd) "/" #$name "-" #$version "/ghc-bin"))
@@ -1087,7 +1085,6 @@ interactive environment for the functional language Haskell.")
        (search-patches "ghc-8.0-fall-back-to-madv_dontneed.patch"))))
     (build-system gnu-build-system)
     (supported-systems '("i686-linux" "x86_64-linux"))
-    (outputs '("out" "doc"))
     (inputs
      ;; Use a LibFFI variant without static trampolines to work around
      ;; <https://gitlab.haskell.org/ghc/ghc/-/issues/20051>.
@@ -1136,6 +1133,8 @@ interactive environment for the functional language Haskell.")
             (string-append "--with-ffi-includes=" ffi "/include")
             (string-append "--with-curses-libraries=" ncurses "/lib")
             (string-append "--with-curses-includes=" ncurses "/include")))
+       #:make-flags
+       #~(list "HADDOCK_DOCS=NO")
        #:phases
        #~(modify-phases %standard-phases
            (add-after 'unpack 'unpack-testsuite
@@ -1308,30 +1307,6 @@ interactive environment for the functional language Haskell.")
                   (substitute* (find-files (string-append #$output "/lib/")
                                            "settings")
                     (("/gnu/store/.*/bin/(.*)" m program) program))))
-              (add-after 'install 'remove-unnecessary-haddock-references
-                (lambda* (#:key outputs #:allow-other-keys)
-                  ;; Remove references to "doc" output from "out" by rewriting
-                  ;; the "haddock-interfaces" fields and removing the optional
-                  ;; "haddock-html" field in the generated .conf files.
-                  (let ((doc (assoc-ref outputs "doc"))
-                        (out (assoc-ref outputs "out")))
-                    (with-fluids ((%default-port-encoding #f))
-                      (for-each
-                       (lambda (config-file)
-                         (substitute* config-file
-                           (("^haddock-html: .*") "\n")
-                           (((format #f "^haddock-interfaces: ~a" doc))
-                            (string-append "haddock-interfaces: " out))))
-                       (find-files (string-append out "/lib") ".conf")))
-                    ;; Move the referenced files to the "out" output.
-                    (for-each
-                     (lambda (haddock-file)
-                       (let* ((subdir (string-drop haddock-file
-                                                   (string-length doc)))
-                              (new    (string-append out subdir)))
-                         (mkdir-p (dirname new))
-                         (rename-file haddock-file new)))
-                     (find-files doc "\\.haddock$")))))
               (add-after 'unpack-testsuite 'skip-tests
                 (lambda _
                   ;; These two tests refer to the root user, which doesn't exist
@@ -1904,10 +1879,9 @@ SRC_HC_OPTS += -optc-mno-outline-atomics
                 (sha256
                  (base32
                   "0l87yb8hmd350klrp6lw2h9hjlla11pgzx1n4jlrfdvkgxmyvy5j"))))
-      (outputs (list "out" "doc"))
       (arguments
        (list
-        #:make-flags #~(list "-V" "--docs=no-sphinx")
+        #:make-flags #~(list "-V" "--docs=none")
        #:configure-flags
        #~(list
            (string-append "--with-gmp-libraries="
@@ -2041,39 +2015,11 @@ SRC_HC_OPTS += -optc-mno-outline-atomics
                        `("install"
                          ,@make-flags
                          ,(string-append "--prefix=" #$output)))))
-           (add-after 'install 'move-doc
-             (lambda* (#:key outputs #:allow-other-keys)
-               (let* ((out (assoc-ref outputs "out"))
-                      (doc (assoc-ref outputs "doc")))
-                 (mkdir-p (string-append doc "/share"))
-                 (rename-file
-                   (string-append out "/share/doc")
-                   (string-append doc "/share/doc")))))
-           (add-after 'install 'remove-unnecessary-references
-             (lambda* (#:key outputs #:allow-other-keys)
-               (substitute* (find-files (string-append (assoc-ref outputs "out") "/lib/")
-                                        "settings")
-                 (("/gnu/store/.*/bin/(.*)" m program) program))
-
-               ;; Remove references to "doc" output from "out" by rewriting
-               ;; the "haddock-interfaces" fields and removing the optional
-               ;; "haddock-html" field in the generated .conf files.
-               (let ((doc (assoc-ref outputs "doc"))
-                     (out (assoc-ref outputs "out")))
-                 (with-fluids ((%default-port-encoding #f))
-                   (for-each (lambda (config-file)
-                               (substitute* config-file
-                                 (("^haddock-html: .*") "\n")
-                                 (((format #f "^haddock-interfaces: ~a" doc))
-                                  (string-append "haddock-interfaces: " out))))
-                             (find-files (string-append out "/lib") ".conf")))
-                 ;; Move the referenced files to the "out" output.
-                 (for-each (lambda (haddock-file)
-                             (let* ((subdir (string-drop haddock-file (string-length doc)))
-                                    (new    (string-append out subdir)))
-                               (mkdir-p (dirname new))
-                               (rename-file haddock-file new)))
-                           (find-files doc "\\.haddock$")))))
+            (add-after 'install 'remove-unnecessary-references
+                 (lambda* (#:key outputs #:allow-other-keys)
+                   (substitute* (find-files (string-append (assoc-ref outputs "out") "/lib/")
+                                            "settings")
+                     (("/gnu/store/.*/bin/(.*)" m program) program))))
             (add-after 'install 'replace-$pkgroot
               (lambda* (#:key outputs #:allow-other-keys)
                 ((@ (srfi srfi-11) let*-values)
@@ -2152,8 +2098,14 @@ interactive environment for the functional language Haskell.")
             (base32
              "1pm84cgr3yg99r3srdjllgz6zig8h7dbwa597srwcnjp0nh41zam"))
           (patches (search-patches "ghc-9.10-cabal-support-package-path.patch"))))
+      (outputs (list "out" "doc"))
       (arguments
         (substitute-keyword-arguments (package-arguments base)
+          ((#:make-flags make-flags ''())
+           #~(cons "--docs=no-sphinx"
+                   (filter (lambda (flag)
+                             (not (string-prefix? "--docs=" flag)))
+                           #$make-flags)))
           ((#:phases phases #~%standard-phases)
            #~(modify-phases #$phases
                (replace 'check
@@ -2180,7 +2132,36 @@ interactive environment for the functional language Haskell.")
                                         "list_threads_and_misc_roots"
                                         "stack_misc_closures")))
                               "--skip-perf"))
-                     (format #t "test suite not run~%"))))))))
+                     (format #t "test suite not run~%"))))
+               (add-after 'install 'move-doc
+                 (lambda* (#:key outputs #:allow-other-keys)
+                   (let* ((out (assoc-ref outputs "out"))
+                          (doc (assoc-ref outputs "doc")))
+                     (mkdir-p (string-append doc "/share"))
+                     (rename-file
+                       (string-append out "/share/doc")
+                       (string-append doc "/share/doc")))))
+               (add-after 'install 'remove-unnecessary-haddock-references
+                 (lambda* (#:key outputs #:allow-other-keys)
+                   ;; Remove references to "doc" output from "out" by rewriting
+                   ;; the "haddock-interfaces" fields and removing the optional
+                   ;; "haddock-html" field in the generated .conf files.
+                   (let ((doc (assoc-ref outputs "doc"))
+                         (out (assoc-ref outputs "out")))
+                     (with-fluids ((%default-port-encoding #f))
+                       (for-each (lambda (config-file)
+                                   (substitute* config-file
+                                     (("^haddock-html: .*") "\n")
+                                     (((format #f "^haddock-interfaces: ~a" doc))
+                                      (string-append "haddock-interfaces: " out))))
+                                 (find-files (string-append out "/lib") ".conf")))
+                     ;; Move the referenced files to the "out" output.
+                     (for-each (lambda (haddock-file)
+                                 (let* ((subdir (string-drop haddock-file (string-length doc)))
+                                        (new    (string-append out subdir)))
+                                   (mkdir-p (dirname new))
+                                   (rename-file haddock-file new)))
+                               (find-files doc "\\.haddock$")))))))))
       (native-inputs
        (modify-inputs (package-native-inputs base)
          (replace "ghc" base)
