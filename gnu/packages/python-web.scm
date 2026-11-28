@@ -14115,7 +14115,7 @@ fast.  It allows the usage of the @code{async/await} syntax added in Python
 (define-public python-socketio
   (package
     (name "python-socketio")
-    (version "5.16.4")
+    (version "5.18.1")
     (source
      (origin
        (method git-fetch)
@@ -14124,15 +14124,8 @@ fast.  It allows the usage of the @code{async/await} syntax added in Python
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0695mq1nijlljkmpgn3nk6gfv34rzpgxrdsld1l1vix6gxyxna0y"))))
+        (base32 "0gdhanb789c4f9hma8jvsj2f5f1vag9q4khpckn647g9w6jdz6z8"))))
     (build-system pyproject-build-system)
-    (arguments
-     (list
-      ;; tests: 642 passed, 5 warnings
-      #:test-flags
-      ;; Tests freeze.
-      #~(list "--ignore=tests/async/test_admin.py"
-              "--ignore=tests/common/test_admin.py")))
     (native-inputs
      (list python-msgpack
            python-pytest
@@ -14140,7 +14133,7 @@ fast.  It allows the usage of the @code{async/await} syntax added in Python
            python-pytest-timeout
            python-redis
            python-setuptools
-           python-uvicorn
+           python-uvicorn-minimal
            python-valkey))
     (propagated-inputs
      (list python-bidict
