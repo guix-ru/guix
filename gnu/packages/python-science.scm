@@ -3407,7 +3407,7 @@ convention of suggesting best recommended practices for using
            python-setuptools
            python-setuptools-scm
            python-sphinx        ;some tets depent on it
-           python-uvicorn
+           python-uvicorn-minimal
            tzdata-for-tests))
     (inputs
      ;; [optional]
