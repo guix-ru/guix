@@ -15100,7 +15100,7 @@ SendGrid Web API v3 endpoints, including the new v3 /mail/send.")
 (define-public python-sse-starlette
   (package
     (name "python-sse-starlette")
-    (version "3.4.4")
+    (version "3.7.1")
     (source
      (origin
        (method git-fetch)
@@ -15109,27 +15109,24 @@ SendGrid Web API v3 endpoints, including the new v3 /mail/send.")
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0jzy3mjszl7fr524cggyf8k97x6jpykvmxldmm2ckmrqjpyj8jmz"))))
+        (base32 "1kqkl9r55h9sfarpzwp8mamq4p62xzc60k2cz13v1mdh62mqh5fq"))))
     (build-system pyproject-build-system)
     (arguments
      (list
       #:test-flags
-      #~(list
-         ;; XXX: Server fails to start.
-         "--ignore=tests/experimentation/test_multiple_consumers_asyncio.py"
-         "--ignore=tests/experimentation/test_multiple_consumers_threads.py"
-         ;; XXX: Missing test dependency - testcontainers, Docker is required.
-         "--ignore=tests/integration/test_multiple_consumers.py")))
+      ;; Docker is required.
+      #~(list "--ignore=tests/integration/test_multiple_consumers.py")))
     (native-inputs
      (list python-asgi-lifespan
-           python-httpx
            python-portend
            python-pytest
            python-pytest-asyncio
            python-psutil
            python-setuptools
            python-tenacity
-           python-uvicorn))
+           ;; Test with minimal variants of Web frameworks.
+           python-fastapi-minimal
+           python-uvicorn-minimal))
     (propagated-inputs
      (list python-anyio
            python-starlette))
