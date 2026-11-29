@@ -384,9 +384,6 @@ as well as specialized ones.  It features a highly customizable interface
 that is extensible via a plugin system.")
     (license license:gpl3+))) ; some files are lgplv3
 
-;; 2026-05-20
-(define-deprecated/public-alias gimp-3 gimp)
-
 (define-public libmypaint
   (package
     (name "libmypaint")
