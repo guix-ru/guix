@@ -514,7 +514,6 @@ GNU_SYSTEM_MODULES =				\
   %D%/packages/nickle.scm                       \
   %D%/packages/nicotine.scm                     \
   %D%/packages/nim.scm  			\
-  %D%/packages/ninja.scm			\
   %D%/packages/node.scm				\
   %D%/packages/node-xyz.scm			\
   %D%/packages/notcurses.scm			\

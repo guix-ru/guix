@@ -265,7 +265,6 @@ gnu/packages/netpbm.scm
 gnu/packages/nettle.scm
 gnu/packages/nfs.scm
 gnu/packages/nicotine.scm
-gnu/packages/ninja.scm
 gnu/packages/nss.scm
 gnu/packages/ntp.scm
 gnu/packages/nutrition.scm
