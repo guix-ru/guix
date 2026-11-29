@@ -555,7 +555,6 @@ of Rebar and Mix build systems and Hex.pm importer."
                       "gnu/packages/c.scm"
                       "gnu/packages/cmake.scm"
                       "gnu/packages/cpp.scm"
-                      "gnu/packages/ninja.scm"
                       "gnu/packages/valgrind.scm")))
 
 (define-team chicken
