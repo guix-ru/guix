@@ -7,7 +7,6 @@ gnu/packages/acct.scm
 gnu/packages/acl.scm
 gnu/packages/ada.scm
 gnu/packages/admin.scm
-gnu/packages/adns.scm
 gnu/packages/agda.scm
 gnu/packages/aidc.scm
 gnu/packages/algebra.scm
