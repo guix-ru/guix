@@ -1423,8 +1423,6 @@ as a package native input, in order to build TeX documentation.")
                         '()
                         (append default-packages packages))))))))
 
-(define-deprecated/public-alias texlive-updmap.cfg texlive-local-tree)
-
 (define-public texlive-12many
   (package
     (name "texlive-12many")
