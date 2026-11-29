@@ -541,8 +541,7 @@ of Rebar and Mix build systems and Hex.pm importer."
         #:description "Build tools and parser generators."
         #:scope (list "gnu/packages/assembly.scm"
                       "gnu/packages/autogen.scm"
-                      "gnu/packages/compiler-tools.scm"
-                      "gnu/packages/re2c.scm")))
+                      "gnu/packages/compiler-tools.scm")))
 
 (define-team c++
   (team 'c++
