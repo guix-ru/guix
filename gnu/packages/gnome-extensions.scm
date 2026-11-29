@@ -939,7 +939,7 @@ bar of the GNOME Shell.")
 (define-public gnome-shell-extension-weather-oclock
   (package
     (name "gnome-shell-extension-weather-oclock")
-    (version "50.4")
+    (version "51.0")
     (source (origin
               (method git-fetch)
               (uri (git-reference
@@ -947,7 +947,7 @@ bar of the GNOME Shell.")
                      (commit (string-append "v" version))))
               (sha256
                (base32
-                "1cxjgp46ij9y3dghb787qix1sa2c6n0rjq83hx67scgws0ja7a70"))
+                "0jpmpz48yb17xb7kzbbszmsnjgjxh1vm54w3cfsdpajgx8swrqiw"))
               (file-name (git-file-name name version))))
     (build-system gnu-build-system)
     (arguments
