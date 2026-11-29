@@ -691,47 +691,6 @@ dark, switch backgrounds and run custom commands at sunset and sunrise.")
     (home-page "https://nightthemeswitcher.romainvigier.fr")
     (license license:gpl2+)))
 
-(define-public gnome-shell-extension-noannoyance
-  ;; There are different forks of the NoAnnoyance extension. This is the one
-  ;; named “NoAnnoyance (fork)” at
-  ;; https://extensions.gnome.org/extension/6109/noannoyance-fork/ because it
-  ;; supports newer GNOME Shell versions than the previously used “NoAnnoyance
-  ;; v2”.
-  (let ((commit "8312e010908119b0b0a744c27e661c89b35eddb7")
-        ;; “NoAnnoyance v2” version 17 correlates with
-        ;; c6804a47063659f9f48d13a0942b78ce98aac72b, from which we count
-        ;; commits.
-        (revision "23"))
-    (package
-      (name "gnome-shell-extension-noannoyance")
-      (version (git-version "17" revision commit))
-      (source (origin
-                (method git-fetch)
-                (uri (git-reference
-                      (url "https://github.com/jirkavrba/noannoyance")
-                      (commit commit)))
-                (sha256
-                 (base32
-                  "1pf575pwm304cn4kdjdjcxiyjsggmkcy9mrar901an0xr4vbm3pg"))
-                (file-name (git-file-name name version))))
-      (build-system copy-build-system)
-      (arguments
-       (list
-        #:install-plan
-        #~'(("." "share/gnome-shell/extensions/noannoyance-fork@vrba.dev"))
-        #:phases
-        #~(modify-phases %standard-phases
-            (add-before 'install 'compile-schemas
-              (lambda _
-                (with-directory-excursion "schemas"
-                  (invoke "glib-compile-schemas" ".")))))))
-      (native-inputs (list `(,glib "bin")))
-      (synopsis "Remove 'Window is ready' annotation")
-      (description "One of the many extensions that remove this message.
-It uses ES6 syntax and claims to be more actively maintained than others.")
-      (home-page "https://extensions.gnome.org/extension/2182/noannoyance/")
-      (license license:gpl2))))
-
 (define-public gnome-shell-extension-paperwm
   (package
     (name "gnome-shell-extension-paperwm")
@@ -992,3 +951,6 @@ bar of the GNOME Shell.")
     (description "This extension removes the 'Window is ready' notification
 and disables it by disconnecting the shell's signal handler.")
     (license license:asl2.0))))
+
+(define-deprecated-package gnome-shell-extension-noannoyance
+  gnome-shell-extension-window-is-ready-remover)
