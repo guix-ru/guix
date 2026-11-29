@@ -442,7 +442,6 @@ gnu/packages/sugar\.scm                            @guix/sugar
 
 gnu/packages/admin\.scm                            @guix/sysadmin
 gnu/packages/acl\.scm                              @guix/sysadmin
-gnu/packages/adns\.scm                             @guix/sysadmin
 gnu/packages/antivirus\.scm                        @guix/sysadmin
 gnu/packages/apparmor\.scm                         @guix/sysadmin
 gnu/packages/authentication\.scm                   @guix/sysadmin
