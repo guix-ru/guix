@@ -1,0 +1,9 @@
+// -*- mode: javascript -*-
+import GIRepository from 'gi://GIRepository';
+
+const default_repository = GIRepository.Repository.dup_default()
+'@GI_TYPELIB_PATH@'
+    .split(':')
+    .forEach(path => default_repository.prepend_search_path(path))
+
+export default (await import('@WRAPPED_FILE@')).default
