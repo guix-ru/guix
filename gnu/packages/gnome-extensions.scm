@@ -796,7 +796,7 @@ notebooks and tiling window managers.")
               (lambda _
                 (substitute* "radio@hslbck.gmail.com/metadata.json"
                   (("shell-version.*47\"" all)
-                   (string-append all ", \"48\"")))))
+                   (string-append all ", \"48\", \"49\", \"50\"")))))
             (add-before 'install 'glib-compile-schemas
               (lambda _
                 (invoke "glib-compile-schemas"
