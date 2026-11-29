@@ -459,6 +459,7 @@ AUX_FILES =						\
   gnu/packages/aux-files/emacs/comp-integrity.el		\
   gnu/packages/aux-files/emacs/guix-emacs.el		\
   gnu/packages/aux-files/findclass.php			\
+  gnu/packages/aux-files/gjs-wrapper.in			\
   gnu/packages/aux-files/guix.vim			\
   gnu/packages/aux-files/guix-nvim.vim			\
   gnu/packages/aux-files/linux-libre/7.3-arm64.conf	\
