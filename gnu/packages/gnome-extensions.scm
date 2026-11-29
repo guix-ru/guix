@@ -671,7 +671,7 @@ certain elements or change animation speeds.")
 (define-public gnome-shell-extension-night-theme-switcher
   (package
     (name "gnome-shell-extension-night-theme-switcher")
-    (version "81")
+    (version "83")
     (source
      (origin
        (method git-fetch)
@@ -680,7 +680,7 @@ certain elements or change animation speeds.")
               "https://gitlab.com/rmnvgr/nightthemeswitcher-gnome-shell-extension")
              (commit version)))
        (sha256
-        (base32 "1q9dkfi2jj8x3sdavgn29vkwyj33v54f6rry5d672yb27awzig02"))
+        (base32 "10rax7c7nzcvn98vlcfmz4kjh32gzl6gq4lzkwyh1gcw3wmbzgag"))
        (file-name (git-file-name name version))))
     (build-system meson-build-system)
     (native-inputs (list pkg-config (list glib "bin")))
