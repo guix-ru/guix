@@ -3129,8 +3129,6 @@ configuration files, such as @file{.gitattributes}, @file{.gitignore}, and
 @file{.git/config}.")
     (license license:gpl3+)))
 
-(define-deprecated/public-alias git-modes emacs-git-modes)
-
 (define-public emacs-welcome-dashboard
   ;; No public release. Version string taken from source code.
   (let ((commit "591ba64cad383f6d9613922f034921b5e0f1a950")
