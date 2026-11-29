@@ -615,7 +615,7 @@ This provides a better mouse-based workflow and can be an alternative to a dock.
 (define-public gnome-shell-extension-just-perfection
   (package
     (name "gnome-shell-extension-just-perfection")
-    (version "36.0")
+    (version "37.0")
     (source (origin
               (method git-fetch)
               (uri (git-reference
@@ -624,7 +624,7 @@ This provides a better mouse-based workflow and can be an alternative to a dock.
               (file-name (git-file-name name version))
               (sha256
                (base32
-                "09yy9gdamgf8375na28kw3fp8j3cjcxk36wvw2hrci5c8palnmrv"))))
+                "04vhbz7pza2bijn7cyi8ga4dsb0gg42jwpafnpf395b0lrkik5vj"))))
     (build-system copy-build-system)
     (arguments
      (list
