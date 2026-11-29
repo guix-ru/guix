@@ -347,7 +347,7 @@ faster window switching.")
 (define-public gnome-shell-extension-dash-to-panel
   (package
     (name "gnome-shell-extension-dash-to-panel")
-    (version "73")
+    (version "74")
     (source (origin
               (method git-fetch)
               (uri (git-reference
@@ -355,7 +355,7 @@ faster window switching.")
                     (commit (string-append "v" version))))
               (sha256
                (base32
-                "002v8qx2wbpd1yi102p4rnww2hydn05lycgg4fvyad6i45fwkq9r"))
+                "1i8zj4039lzlprrmspwb25hgma0yr8678hkyhdwpqz2d2jbn210p"))
               (file-name (git-file-name name version))))
     (build-system gnu-build-system)
     (arguments
