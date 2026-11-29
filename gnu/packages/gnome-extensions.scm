@@ -966,3 +966,29 @@ bar of the GNOME Shell.")
  next to the clock on the top bar of the GNOME Shell.")
     (home-page "https://github.com/CleoMenezesJr/weather-oclock")
     (license license:gpl3+)))
+
+(define-public gnome-shell-extension-window-is-ready-remover
+  (let ((commit "708f994b1b9492119bdc2abc927096d7abe16860")
+        (revision "0"))
+   (package
+    (name "gnome-shell-extension-window-is-ready-remover")
+    (version (git-version "27" revision commit)) ; version from metadata.json
+    (source (origin
+              (method git-fetch)
+              (uri (git-reference
+                     (url "https://github.com/nunofarruca/WindowIsReady_Remover")
+                     (commit commit)))
+              (file-name (git-file-name name version))
+              (sha256
+               (base32
+                "0lb5j0gwi8w935k5c7piphgw1mbryfmcm2n9qdb6c3irry9400rh"))))
+    (build-system copy-build-system)
+    (arguments
+     (list #:install-plan
+           #~'(("windowIsReady_Remover@nunofarruca@gmail.com"
+                "share/gnome-shell/extensions/"))))
+    (home-page "https://github.com/nunofarruca/WindowIsReady_Remover")
+    (synopsis "Remove 'Window is ready' notification")
+    (description "This extension removes the 'Window is ready' notification
+and disables it by disconnecting the shell's signal handler.")
+    (license license:asl2.0))))
