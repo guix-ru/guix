@@ -327,7 +327,6 @@ GNU_SYSTEM_MODULES =				\
   %D%/packages/gettext.scm			\
   %D%/packages/ghostscript.scm			\
   %D%/packages/gimp.scm				\
-  %D%/packages/gkrellm.scm			\
   %D%/packages/gl.scm				\
   %D%/packages/glib.scm				\
   %D%/packages/gnome.scm			\
