@@ -10775,6 +10775,7 @@ store, and deliver content.  It contains Docker Registry 2.0 and libraries to
 interact with distribution components.")
     (license license:asl2.0)))
 
+;; Deprecated on 2026-10-07
 (define-deprecated/public-alias go-github-com-docker-docker
   (@ (gnu packages containers) go-github-com-docker-docker))
 

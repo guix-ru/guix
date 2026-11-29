@@ -3673,6 +3673,7 @@ like RGB (sRGB), HSL, CIELAB, CIELCh as well as ANSI 8-bit and 24-bit
 representations.")
     (license (list license:expat license:asl2.0))))
 
+;; Deprecated on 2026-08-13
 (define-deprecated/public-alias prettypst
   (@ (gnu packages typst) prettypst))
 
