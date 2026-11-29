@@ -3410,8 +3410,6 @@ to download videos from Austria's national television broadcaster.")
 video streaming services of the Finnish national broadcasting company Yle.")
     (license license:gpl3+)))
 
-(define-deprecated/public-alias youtube-dl yt-dlp)
-
 (define-public yt-dlp
   (package
     (name "yt-dlp")
