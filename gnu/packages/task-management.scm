@@ -658,9 +658,6 @@ a task.")
     (home-page "https://github.com/naggie/dstask")
     (license license:expat)))
 
-(define-deprecated/public-alias blanket
-  (@ (gnu packages gnome-circle) blanket))
-
 (define-public feathernotes
   (package
     (name "feathernotes")
