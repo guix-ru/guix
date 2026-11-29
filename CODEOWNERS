@@ -42,7 +42,6 @@ gnu/build/cmake-build-system\.scm                  @guix/cpp
 gnu/packages/c\.scm                                @guix/cpp
 gnu/packages/cmake\.scm                            @guix/cpp
 gnu/packages/cpp\.scm                              @guix/cpp
-gnu/packages/ninja\.scm                            @guix/cpp
 gnu/packages/valgrind\.scm                         @guix/cpp
 
 gnu/build-system/chicken\.scm                      @guix/chicken
