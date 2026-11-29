@@ -23102,8 +23102,6 @@ sequence motif analysis.")
 parser for Python.")
       (license license:expat))))
 
-(define-deprecated/public-alias python-pyvcf python-pyvcf3)
-
 (define-public nanosv
   (package
     (name "nanosv")
