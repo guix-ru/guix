@@ -10673,9 +10673,6 @@ specified duration and save it as a GIF encoded animated image file.")
       (home-page "https://git.gnome.org/browse/byzanz")
       (license license:gpl2+))))
 
-(define-deprecated/public-alias gnome-authenticator
-  (@ (gnu packages gnome-circle) gnome-authenticator))
-
 (define-public gsound
   (package
     (name "gsound")
@@ -10859,9 +10856,6 @@ desktop.  It supports multiple calendars, month, week and year view.")
     (description "GNOME To Do is a simplistic personal task manager designed
 to perfectly fit the GNOME desktop.")
     (license license:gpl3+)))
-
-(define-deprecated/public-alias dialect
-  (@ (gnu packages gnome-circle) dialect))
 
 (define-public gnome-dictionary
   (package
@@ -11881,9 +11875,6 @@ meson.project_source_root() / 'Cargo.toml',"))
 (define-deprecated-package cheese
   snapshot)
 
-(define-deprecated/public-alias secrets
-  (@ (gnu packages gnome-circle) secrets))
-
 (define-public sound-juicer
   (package
     (name "sound-juicer")
@@ -12587,9 +12578,6 @@ of the FAM (File Alteration Monitor) system.  This is a service provided by a
 library which detects when a file or a directory has been modified.")
     (license license:gpl2+)))
 
-(define-deprecated/public-alias gnome-mahjongg
-  (@ (gnu packages gnome-circle) gnome-mahjongg))
-
 (define-public gnome-themes-extra
   (package
     (name "gnome-themes-extra")
@@ -12672,9 +12660,6 @@ index files needed for Adwaita to be used outside of GNOME.")
 desktop environment.")
     (home-page "https://wiki.gnome.org/Apps/Gnote")
     (license license:gpl3+)))
-
-(define-deprecated/public-alias polari
-  (@ (gnu packages gnome-circle) polari))
 
 (define-public gnome-boxes
   (package
@@ -12995,9 +12980,6 @@ and toolbars.")
      "Setzer is a simple yet full-featured LaTeX editor written in Python with
 GTK.  It integrates well with the GNOME desktop environment.")
     (license license:gpl3+)))
-
-(define-deprecated/public-alias apostrophe
-  (@ (gnu packages gnome-circle) apostrophe))
 
 (define-public libratbag
   (package
@@ -13553,12 +13535,6 @@ writing GNOME-based software.  It features fuzzy search, auto-completion,
 a mini code map, documentation browsing, Git integration, an integrated
 profiler via Sysprof, debugging support, and more.")
     (license license:gpl3+)))
-
-(define-deprecated/public-alias komikku
-  (@ (gnu packages gnome-circle) komikku))
-
-(define-deprecated/public-alias komikku-servers
-  (@ (gnu packages gnome-circle) komikku-servers))
 
 (define-public gtranslator
   (package
