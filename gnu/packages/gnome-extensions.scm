@@ -157,7 +157,7 @@ animation of closing windowed applications.")
 (define-public gnome-shell-extension-caffeine
   (package
     (name "gnome-shell-extension-caffeine")
-    (version "59")
+    (version "61")
     (source
      (origin
        (method git-fetch)
@@ -167,7 +167,7 @@ animation of closing windowed applications.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0sv0iqfb6kjhgcg4pb59n91dyf667vax96kfhz5ik5hhx9n0z43w"))))
+        (base32 "0zqg46zqv3d1h0yyn5crxxy3n9hrs283i7bjzr83426r8irpi2vp"))))
     (build-system copy-build-system)
     (arguments
      (list
