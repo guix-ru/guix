@@ -12931,8 +12931,6 @@ include_dirs = ~:*~a/include~%"
            gfortran))
     (inputs (list bash openblas))))
 
-(define-deprecated/public-alias python-numpy-2 python-numpy)
-
 (define-public python-numpysane
   (package
     (name "python-numpysane")
@@ -19500,9 +19498,6 @@ specification.")
 is binding LibSass.")
     (license license:expat)))
 
-;; It may be removed after 2026-01-24.
-(define-deprecated/public-alias python-path-bootstrap python-path)
-
 (define-public python-pip-run
   (package
     (name "python-pip-run")
@@ -19553,9 +19548,6 @@ $ /tmp/env/bin/python ...
 $ rm -rf /tmp/env
 @end example")
     (license license:expat)))
-
-;; It may be removed after 2026-01-24.
-(define-deprecated/public-alias python-pip-run-bootstrap python-pip-run)
 
 (define-public python-libarchive-c
   (package
@@ -41757,9 +41749,6 @@ features useful for text console applications.")
        (uri (pypi-uri "urwid" version))
        (sha256
         (base32 "18ijvgf1l7jvmg45x1cysn3c9rdrg1w0405acig3hk7476cj7bck"))))))
-
-(define-deprecated/public-alias python-urwid-3
-  python-urwid)            ;may be removed after 2025-11-12
 
 (define-public python-urwid-for-zulip-term
   ;; zulip-term@0.7.0 requires exact 2.1.2 version otherwise some tests fail
