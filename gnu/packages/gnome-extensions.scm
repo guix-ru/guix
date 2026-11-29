@@ -272,7 +272,7 @@ that caches clipboard history.")
 (define-public gnome-shell-extension-customize-ibus
   (package
     (name "gnome-shell-extension-customize-ibus")
-    (version "92")
+    (version "94")
     (source
      (origin
        (method git-fetch)
@@ -281,7 +281,7 @@ that caches clipboard history.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0ijl4vvmc91bczyzh7sdix5732aw5a07k62hsy4z62lrjnpw7jb1"))))
+        (base32 "13nly8sx91hdmclzc21hvwqmdcd5zi9frznkwh4dgg8k34bm69dm"))))
     (build-system gnu-build-system)
     (arguments
      (list
