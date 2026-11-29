@@ -1587,9 +1587,6 @@ and Corrector} written in C that strives to keep the original behavior.")
       (home-page "https://github.com/blakemcbride/TECOC")
       (license license:bsd-3))))
 
-(define-deprecated/public-alias textpieces
-  (@ (gnu packages gnome-circle) textpieces))
-
 (define-public typstwriter
   (package
     (name "typstwriter")
