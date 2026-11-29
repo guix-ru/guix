@@ -603,7 +603,6 @@ GNU_SYSTEM_MODULES =				\
   %D%/packages/rcm.scm				\
   %D%/packages/rdesktop.scm			\
   %D%/packages/rdf.scm				\
-  %D%/packages/re2c.scm				\
   %D%/packages/readline.scm			\
   %D%/packages/rednotebook.scm			\
   %D%/packages/regex.scm				\
