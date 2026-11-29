@@ -542,7 +542,6 @@ of Rebar and Mix build systems and Hex.pm importer."
         #:scope (list "gnu/packages/assembly.scm"
                       "gnu/packages/autogen.scm"
                       "gnu/packages/compiler-tools.scm"
-                      "gnu/packages/oyacc.scm"
                       "gnu/packages/re2c.scm")))
 
 (define-team c++
