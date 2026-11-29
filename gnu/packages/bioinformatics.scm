@@ -9721,9 +9721,6 @@ resolution of binding sites through combining the information of both
 sequencing tag position and orientation.")
     (license license:bsd-3)))
 
-;; 2026-05-29
-(define-deprecated/public-alias macs-3 macs)
-
 (define-public maffilter
   (package
     (name "maffilter")
