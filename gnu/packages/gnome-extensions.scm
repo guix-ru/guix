@@ -226,7 +226,7 @@ current wallpaper.")
 (define-public gnome-shell-extension-clipboard-indicator
   (package
     (name "gnome-shell-extension-clipboard-indicator")
-    (version "71")
+    (version "73")
     (source (origin
               (method git-fetch)
               (uri (git-reference
@@ -238,7 +238,7 @@ current wallpaper.")
               (file-name (git-file-name name version))
               (sha256
                (base32
-                "087mrv3ad0cc7q0a9y8mgin1c6nx80pckmkpcbb67a8imjaaj7q5"))
+                "16dnb5jsyh1bvzi115ik9r99arrrhy62cm9xwngk696vrsdgsx21"))
               (modules '((guix build utils)))
               (snippet
                ;; Remove pre-compiled settings schemas and translations from
