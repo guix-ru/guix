@@ -307,7 +307,7 @@ behavior, system tray and input source indicator for IBus.")
 (define-public gnome-shell-extension-dash-to-dock
   (package
     (name "gnome-shell-extension-dash-to-dock")
-    (version "105")
+    (version "110")
     (source (origin
               (method git-fetch)
               (uri (git-reference
@@ -316,7 +316,7 @@ behavior, system tray and input source indicator for IBus.")
                                            version))))
               (sha256
                (base32
-                "08x5b3wy7gxr4dnylh4rakxa3xn0s1dyh5izjly2kcn4h1nw4p4x"))
+                "00f5447c21a5g212lv74pdbhzy3icylwhjdyb5kdi1xankq2rhab"))
               (file-name (git-file-name name version))))
     (build-system gnu-build-system)
     (arguments
