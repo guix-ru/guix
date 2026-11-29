@@ -735,7 +735,7 @@ It uses ES6 syntax and claims to be more actively maintained than others.")
 (define-public gnome-shell-extension-paperwm
   (package
     (name "gnome-shell-extension-paperwm")
-    (version "49.0.0")
+    (version "51.0.0")
     (source (origin
               (method git-fetch)
               (uri (git-reference
@@ -744,7 +744,7 @@ It uses ES6 syntax and claims to be more actively maintained than others.")
               (file-name (git-file-name name version))
               (sha256
                (base32
-                "12maipa07pywm8yjf01lxllqb06byw5xkm0g9v1gzvakdrr42c0a"))
+                "0zm849rcz3s23dc9sd3s75c8qzs2zyjsz7jjba3j3zl2afh6nkcv"))
               (snippet
                '(begin (delete-file "schemas/gschemas.compiled")))))
     (build-system copy-build-system)
