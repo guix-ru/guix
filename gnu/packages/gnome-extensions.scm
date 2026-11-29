@@ -420,7 +420,7 @@ intellihide and multimonitor support.")
 (define-public gnome-shell-extension-focus-timer
   (package
     (name "gnome-shell-extension-focus-timer")
-    (version "2")
+    (version "6")
     (source
      (origin
        (method git-fetch)
@@ -429,7 +429,7 @@ intellihide and multimonitor support.")
               "https://github.com/focustimerhq/gnome-shell-extension-focus-timer")
              (commit version)))
        (sha256
-        (base32 "0a8r4d37xncjrfjgp47fg275ris1pm26nvlpzg9x1g52kqxizggw"))
+        (base32 "03qg95v753zwjj6qar08jb2pbi9gszpdgfr3wm4pmvncsrsnj5bj"))
        (file-name (git-file-name name version))))
     (build-system meson-build-system)
     (native-inputs
