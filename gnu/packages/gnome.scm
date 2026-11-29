@@ -8826,7 +8826,7 @@ Cisco's AnyConnect SSL VPN.")
                   ;; so that 'network-manager-service-type' creates it.
                   (user-accounts . ("nm-openconnect"))))))
 
-
+;; Deprecated on 2026-09-15
 (define-deprecated/public-alias network-manager-fortisslvpn
   network-manager-openconnect)
 
@@ -8895,6 +8895,7 @@ to @acronym{VPNs, virtual private networks} via Libreswan.")
     (license license:gpl2+)
     (properties `((upstream-name . "NetworkManager-libreswan")))))
 
+;; Deprecated on 2026-09-16
 (define-deprecated/public-alias network-manager-vpnc
   network-manager-libreswan)
 
