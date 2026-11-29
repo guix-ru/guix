@@ -296,8 +296,6 @@ required structures.")
         . "https://www.linuxfromscratch.org/blfs/view/svn/postlfs/gnutls.html")
        (upstream-name . "gnutls")))))
 
-(define-deprecated/public-alias gnutls-latest gnutls)
-
 (define-public gnutls/dane
   ;; GnuTLS with build libgnutls-dane, implementing DNS-based
   ;; Authentication of Named Entities.  This is required for GNS functionality
