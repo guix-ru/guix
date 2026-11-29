@@ -544,8 +544,7 @@ of Rebar and Mix build systems and Hex.pm importer."
                       "gnu/packages/autotools.scm"
                       "gnu/packages/bison.scm"
                       "gnu/packages/compiler-tools.scm"
-                      "gnu/packages/m4.scm"
-                      "gnu/packages/re2c.scm")))
+                      "gnu/packages/m4.scm")))
 
 (define-team c++
   (team 'c++
