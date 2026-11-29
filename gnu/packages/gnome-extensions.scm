@@ -885,7 +885,7 @@ shell, including panels, corners, workspaces.")
 (define-public gnome-shell-extension-vitals
   (package
     (name "gnome-shell-extension-vitals")
-    (version "77.0.0")
+    (version "86.0.1")
     (source (origin
               (method git-fetch)
               (uri (git-reference
@@ -894,10 +894,9 @@ shell, including panels, corners, workspaces.")
               (file-name (git-file-name name version))
               (sha256
                (base32
-                "18ilc10j6rbh23fgi08zl27r4s5x30yx1w2ihbsfk9qjhphczirw"))
+                "12xfc7kcsb2iswav2qpnpbawg7a8qf9dyjvm6yjj60yqd5lxf3y3"))
               (modules '((guix build utils)))
               (snippet '(begin
-                          (delete-file "schemas/gschemas.compiled")
                           (for-each delete-file
                                     (find-files "locale" "\\.mo$"))))))
     (build-system copy-build-system)
