@@ -117,7 +117,7 @@ GNOME Shell, including the top panel, dash and overview.")
 (define-public gnome-shell-extension-burn-my-windows
   (package
     (name "gnome-shell-extension-burn-my-windows")
-    (version "48")
+    (version "49")
     (source
      (origin
        (method git-fetch)
@@ -126,7 +126,7 @@ GNOME Shell, including the top panel, dash and overview.")
              (commit (string-append "v" version))))
        (sha256
         (base32
-         "1fwzq8l0va7cw7df275rmazvq59p80f387qkiprrn7cvfcf4kk0a"))
+         "1zr2vk0ah70gxxb0f36v6b1r6xs7apz68p9jlnpz5vc6ycsrnnpq"))
        (file-name (git-file-name name version))))
     (build-system copy-build-system)
     (arguments
