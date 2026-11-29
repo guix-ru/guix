@@ -108,7 +108,6 @@ both WSD and eSCL.")
     (license (list license:gpl2+        ; the combined work
                    license:expat))))    ; http_parser.[ch]
 
-(define-deprecated/public-alias sane-backends-minimal sane)
 (define-public sane
   (package
     (name "sane")
