@@ -449,7 +449,7 @@ Requires the focus-timer application to be installed.")
 (define-public gnome-shell-extension-gsconnect
   (package
     (name "gnome-shell-extension-gsconnect")
-    (version "72")
+    (version "74")
     (source (origin
               (method git-fetch)
               (uri (git-reference
@@ -459,7 +459,7 @@ Requires the focus-timer application to be installed.")
               (file-name (git-file-name name version))
               (sha256
                (base32
-                "06ps946q53jfqi4ycapjb9755763z8p0dvd7jssw6l8h8ma11ly3"))))
+                "1l09y7skgamacm1pckn6iq2zrdq57g44i3cg0ri67fxynk0kndb9"))))
     (build-system meson-build-system)
     (arguments
      (list
