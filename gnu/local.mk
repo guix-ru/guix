@@ -332,6 +332,7 @@ GNU_SYSTEM_MODULES =				\
   %D%/packages/glib.scm				\
   %D%/packages/gnome.scm			\
   %D%/packages/gnome-circle.scm			\
+  %D%/packages/gnome-extensions.scm			\
   %D%/packages/gnome-xyz.scm			\
   %D%/packages/gnu-doc.scm			\
   %D%/packages/gnucash.scm			\
