@@ -7310,8 +7310,6 @@ Screenflick.")
 downloader.  It does not require a Youtube API key.")
     (license license:gpl3+)))
 
-(define-deprecated/public-alias mps-youtube python-yewtube)
-
 (define-public wf-recorder
   (package
     (name "wf-recorder")
