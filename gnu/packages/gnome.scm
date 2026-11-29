@@ -10950,31 +10950,37 @@ GNOME Shell appearance and extension, etc.")
       #:configure-flags #~'("-Dextension_set=all")
       #:phases
       #~(modify-phases %standard-phases
-          (add-after 'unpack 'wrap-extensions
-            (lambda _
+          (add-after 'install 'wrap-extensions
+            (lambda* (#:key inputs #:allow-other-keys)
               (use-modules (ice-9 textual-ports)
                            (guix build utils))
               (for-each
                (lambda (file-to-wrap)
-                 (with-atomic-file-replacement file-to-wrap
-                   (lambda (source wrapped)
-                     (format wrapped "'~a'.split(':').forEach("
-                             (getenv "GI_TYPELIB_PATH"))
-                     (display
-                      (string-append
-                       "path => imports.gi.GIRepository.Repository"
-                       ".dup_default().prepend_search_path(path));\n")
-                      wrapped)
-                     (dump-port source wrapped))))
-               (find-files "extensions" "(extension|prefs)\\.js")))))))
+                 (define wrapped-basename
+                   (string-append "." (basename file-to-wrap ".js")
+                                  "-wrapped.js"))
+                 (rename-file file-to-wrap
+                              (string-append (dirname file-to-wrap) "/"
+                                             wrapped-basename))
+                 (copy-file #$(local-file (search-auxiliary-file "gjs-wrapper.in"))
+                            file-to-wrap)
+                 (substitute* file-to-wrap
+                   (("@GI_TYPELIB_PATH@")
+                    (string-join
+                     (search-path-as-list '("lib/girepository-1.0")
+                                          (map cdr inputs))
+                     ":"))
+                   (("@WRAPPED_FILE@")
+                    (string-append "./" wrapped-basename))))
+               (find-files #$output "(extension|prefs)\\.js")))))))
     (native-inputs
      (list `(,glib "bin")
            gettext-minimal
-           gobject-introspection        ; to set GI_TYPELIB_PATH
            pkg-config))
     (inputs
      (list glib
-           gnome-menus))                ; for Applications Menu
+           gnome-menus                  ; for Applications Menu
+           libgtop))                    ; for System Monitor
     (synopsis "Extensions for GNOME Shell")
     (description "GNOME Shell extensions modify and extend GNOME Shell
 functionality and behavior.")
