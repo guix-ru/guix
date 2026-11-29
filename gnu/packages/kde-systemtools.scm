@@ -151,10 +151,6 @@ The main features of Dolphin are:
     (license ;; GPL for programs, FDL for documentation
      (list license:gpl2+ license:fdl1.2+))))
 
-;; XXX: Deprecated on <2026-05-20>
-(define-deprecated/public-alias dolphin-plugins
-  (@ (gnu packages kde-sdk) dolphin-plugins))
-
 (define-public kde-inotify-survey
   (package
     (name "kde-inotify-survey")
