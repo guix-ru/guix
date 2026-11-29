@@ -1217,7 +1217,6 @@ https://guix.gnu.org/security/ ."))
         "Networking, server clustering, high availability."
         #:scope (list "gnu/packages/admin.scm"
                       "gnu/packages/acl.scm"
-                      "gnu/packages/adns.scm"
                       "gnu/packages/antivirus.scm"
                       "gnu/packages/apparmor.scm"
                       "gnu/packages/authentication.scm"
