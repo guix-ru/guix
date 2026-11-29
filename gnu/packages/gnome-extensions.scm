@@ -54,7 +54,7 @@
 (define-public gnome-shell-extension-appindicator
   (package
     (name "gnome-shell-extension-appindicator")
-    (version "64")
+    (version "66")
     (source (origin
               (method git-fetch)
               (uri (git-reference
@@ -63,7 +63,7 @@
                     (commit (string-append "v" version))))
               (sha256
                (base32
-                "0dznpw7lfzh1rdr1sp37qjxgad8wghf81xz1dl9ahi0sclxb3lw9"))
+                "092l6hiz78qbmqm446bscj76kmzadm1ibq1i3m1s3pr0wdh2a29x"))
               (file-name (git-file-name name version))))
     (build-system meson-build-system)
     (native-inputs (list jq gettext-minimal
