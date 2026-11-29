@@ -849,7 +849,7 @@ Ubuntu Unity Shell.")
 (define-public gnome-shell-extension-v-shell
   (package
     (name "gnome-shell-extension-v-shell")
-    (version "49.6.1")
+    (version "51.3")
     (source
      (origin
        (method git-fetch)
@@ -858,7 +858,7 @@ Ubuntu Unity Shell.")
              (commit (string-append "v" version))))
        (sha256
         (base32
-         "1mlmk4k3mwaa1xjbnzchasxw7s8ll2vp2zv68lgjgfdc0mim9q87"))
+         "12v1zs7np7gxjf9h1abhpgkxkzj709kr0wq62ka8p0fzbcrhxyv8"))
        (file-name (git-file-name name version))))
     (build-system copy-build-system)
     (arguments
