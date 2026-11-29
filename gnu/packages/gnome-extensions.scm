@@ -78,7 +78,7 @@ GNOME Shell.")
 (define-public gnome-shell-extension-blur-my-shell
   (package
     (name "gnome-shell-extension-blur-my-shell")
-    (version "72")
+    (version "78")
     (source
      (origin
        (method git-fetch)
@@ -88,7 +88,7 @@ GNOME Shell.")
        (file-name (git-file-name name version))
        (sha256
         (base32
-         "0nvqcx45xxil6jkq3bcwhlysjnkw6jaa6q9rknsfdj7nhwxjh403"))))
+         "01c3zqxqf82ws6bpvbj8ffa2jif2sfkf4a2i6iv708yw6hich3hs"))))
     (build-system copy-build-system)
     (arguments
      '(#:install-plan
