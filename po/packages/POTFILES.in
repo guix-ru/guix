@@ -479,7 +479,6 @@ gnu/packages/radio.scm
 gnu/packages/ragel.scm
 gnu/packages/raspberry-pi.scm
 gnu/packages/rdf.scm
-gnu/packages/re2c.scm
 gnu/packages/rsync.scm
 gnu/packages/ruby-check.scm
 gnu/packages/ruby.scm
