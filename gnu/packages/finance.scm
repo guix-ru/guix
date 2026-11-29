@@ -2064,8 +2064,6 @@ define financial transaction records in a text file, read them in memory,
 generate a variety of reports from them, and provides a web interface.")
     (license license:gpl2)))
 
-(define-deprecated/public-alias beancount-3 beancount)
-
 (define-public beanquery
   (package
     (name "beanquery")
