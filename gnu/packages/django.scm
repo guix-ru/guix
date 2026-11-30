@@ -1739,7 +1739,7 @@ Django projects, which allows association of a number of tags with any
 (define-public python-django-rest-framework
   (package
     (name "python-django-rest-framework")
-    (version "3.18.0")
+    (version "3.18.3")
     (source
      (origin
        (method git-fetch)
@@ -1749,7 +1749,7 @@ Django projects, which allows association of a number of tags with any
        (file-name (git-file-name name version))
        (sha256
         (base32
-         "0l4p9hjvyn4yiakzgh4pv24vf9j9786p48xl195jcp33fq4ldsmr"))))
+         "0gm0s46v0bkdvlqiq9xmjra7y23xl90ch1hg01j0iwaw81yksw0g"))))
     (build-system pyproject-build-system)
     (arguments
      '(#:phases
