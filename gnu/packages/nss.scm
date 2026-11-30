@@ -119,7 +119,8 @@ in the Mozilla clients.")
               (patches (search-patches "nss-3.56-pkgconfig.patch"
                                        "nss-getcwd-nonnull.patch"
                                        "nss-increase-test-timeout.patch"
-                                       "nss-3.115-disable-pkix-ocsp-tests.patch"))
+                                       "nss-3.115-disable-pkix-ocsp-tests.patch"
+                                       "nss-hurd-path-max.patch"))
               (modules '((guix build utils)))
               (snippet
                '(begin
@@ -136,6 +137,12 @@ in the Mozilla clients.")
                 (string-append "PREFIX=" #$output)
                 "NSDISTMODE=copy"
                 "NSS_USE_SYSTEM_SQLITE=1"
+                ;; On the Hurd, coreconf sets OS_ARCH to Linux but does not
+                ;; define LINUX, so lib/sysinit fails to build; skip it, as
+                ;; Debian does.
+                #$@(if (target-hurd?)
+                       #~("MOZILLA_CLIENT=1")
+                       #~())
                 ;; The gtests fail to compile on riscv64.
                 ;; Skipping them doesn't affect the test suite.
                 #$@(if (target-riscv64?)
@@ -201,6 +208,21 @@ in the Mozilla clients.")
                     (setenv "DOMSUF" "localdomain")
                     (setenv "USE_IP" "TRUE")
                     (setenv "IP_ADDRESS" "127.0.0.1")
+
+                    #$@(if (target-hurd?)
+                           #~(;; sdbthreadtst fails with several threads:
+                              ;; <https://codeberg.org/guix/guix/issues/12784>.
+                              (setenv "NSS_SDB_THREAD_THREADS" "1")
+                              ;; These DTLS tests hang intermittently.
+                              (setenv "GTESTFILTER"
+                                      (string-append
+                                       "-ExtensionTls13/TlsExtensionTest13."
+                                       "HrrThenRemoveKeyShare/1:"
+                                       "ExtensionTls13/TlsExtensionTest13."
+                                       "HrrThenRemoveSignatureAlgorithms/1:"
+                                       "Version13Only/TlsConnectTls13."
+                                       "RetryStatefulDropCookie/1")))
+                           #~())
 
                     ;; This specific test is looking at performance "now
                     ;; verify that we can quickly dump a database", and
@@ -291,7 +313,8 @@ This package tracks the Extended Support Release (ESR) channel.")
        (search-patches "nss-3.56-pkgconfig.patch"
                        "nss-getcwd-nonnull.patch"
                        "nss-increase-test-timeout.patch"
-                       "nss-3.115-disable-pkix-ocsp-tests.patch"))))
+                       "nss-3.115-disable-pkix-ocsp-tests.patch"
+                       "nss-hurd-path-max.patch"))))
     (arguments
      (substitute-keyword-arguments (package-arguments nss)
        ((#:phases phases)
