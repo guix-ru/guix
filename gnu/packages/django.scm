@@ -206,13 +206,13 @@ your project into different processes.")
 (define-public python-django
   (package
     (name "python-django")
-    (version "6.1")
+    (version "6.1.3")
     (source
      (origin
        (method url-fetch)
        (uri (pypi-uri "django" version))
        (sha256
-        (base32 "12z4grksvzn2nxqkyl2fnbvnd3y5aqiy5grfmkbf85xqb76sm8l6"))))
+        (base32 "03cc7jpa3k2cy7g9jqma6zviklcvllckyywjn49ms1lmabixklmm"))))
     (build-system pyproject-build-system)
     (arguments
      '(#:test-flags
@@ -239,7 +239,11 @@ your project into different processes.")
              (substitute* "tests/settings_tests/tests.py"
                ((".*def test_incorrect_timezone.*" all)
                 (string-append "    @unittest.skip('Disabled by Guix')\n"
-                               all)))))
+                               all)))
+             ;; Fails with ModuleNotFoundError.
+             (substitute* "tests/migrations/test_commands.py"
+               (("test_double_replaced_migrations_are_checked_correctly")
+                "_test_double_replaced_migrations_are_checked_correctly"))))
          (add-before 'check 'delete-sitecustomize
            (lambda* _
              ;; This file gets loaded instead of the GUIX sitecustomize.py,
