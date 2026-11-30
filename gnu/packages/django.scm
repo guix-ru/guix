@@ -1047,26 +1047,29 @@ example, explicit calls to callables from templates and better performance.")
 (define-public python-dj-database-url
   (package
     (name "python-dj-database-url")
-    (version "3.0.1")
-    (source (origin
-              (method url-fetch)
-              (uri (pypi-uri "dj_database_url" version))
-              (sha256
-               (base32
-                "1y7ghizjni3imbmqh63mra8pcvqzr5q0hma1ijzwd3w8zcg9d549"))))
+    (version "3.1.2")
+    (source
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+              (url "https://github.com/jazzband/dj-database-url")
+              (commit (string-append "v" version))))
+       (file-name (git-file-name name version))
+       (sha256
+        (base32 "0xlj2sb6p3was3r8w5wqdrlw1lvspy2np2ydgpp289gixv2j9p3p"))))
     (build-system pyproject-build-system)
-    (native-inputs (list python-pytest python-setuptools python-wheel))
+    (native-inputs (list python-pytest python-uv-build))
     (propagated-inputs
      (list python-django))
     (home-page "https://github.com/jazzband/dj-database-url")
     (synopsis "Use Database URLs in your Django Application")
     (description
-      "This simple Django utility allows you to utilize the 12factor inspired
+     "This simple Django utility allows you to utilize the 12factor inspired
 DATABASE_URL environment variable to configure your Django application.
 
 The dj_database_url.config method returns a Django database connection
-dictionary, populated with all the data specified in your URL.  There is also a
-conn_max_age argument to easily enable Django’s connection pool.")
+dictionary, populated with all the data specified in your URL.  There is also
+a conn_max_age argument to easily enable Django’s connection pool.")
     (license license:bsd-3)))
 
 (define-public python-dj-email-url
