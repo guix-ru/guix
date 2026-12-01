@@ -4539,7 +4539,7 @@ through Python's socket interface")
 (define-public python-pytest-split
   (package
     (name "python-pytest-split")
-    (version "0.10.0")
+    (version "0.11.0")
     (source
      (origin
        (method git-fetch)
@@ -4548,18 +4548,10 @@ through Python's socket interface")
               (commit version)))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1w42zkw22h0ydfhbjdjp93frbrzi1rlkr17ifb9kavcbv7kfqxfl"))))
+        (base32 "1c077lmqbzfc7a4hb91k13crgrizwk6xbw310qk76braig9zw65j"))))
     (build-system pyproject-build-system)
-    (arguments
-     (list
-      #:test-flags
-      ;; XXX: Unclear why this test fails.
-      #~(list "--deselect=tests/test_plugin.py::TestRaisesUsageErrors::\
-test_returns_nonzero_when_invalid_algorithm_name")))
     (native-inputs
-     (list python-packaging
-           python-poetry-core
-           python-pytest-8))
+     (list python-packaging python-poetry-core python-pytest-bootstrap))
     (home-page "https://jerry-git.github.io/pytest-split/")
     (synopsis "Pytest plugin to split the test suite to equally sized sub sutes")
     (description
