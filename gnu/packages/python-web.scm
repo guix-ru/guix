@@ -2964,7 +2964,7 @@ extracting, creating, and converting between formats.")
 (define-public python-cross-web
   (package
     (name "python-cross-web")
-    (version "0.7.0")
+    (version "0.9.0")
     (source
      (origin
        (method git-fetch)
@@ -2973,7 +2973,7 @@ extracting, creating, and converting between formats.")
               (commit version)))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1yx0ii08cjnp311dq7336v02g501ap39kbfh2h62933v9m6k6717"))))
+        (base32 "0rras7lz9dd8md1yqga62f9ynpwq4yjb2da0lnbfl745m1x5m0yc"))))
     (build-system pyproject-build-system)
     (arguments
      (list
@@ -2989,7 +2989,7 @@ extracting, creating, and converting between formats.")
                "test_http_clients.py"
                "::test_request_adapter_form_data[http_client_config6]"))))
     (native-inputs
-     (list python-django
+     (list python-django-minimal
            python-hatchling
            python-pytest
            python-pytest-asyncio
