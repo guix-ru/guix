@@ -1651,13 +1651,16 @@ the order of added relations.")
 (define-public python-django-appconf
   (package
     (name "python-django-appconf")
-    (version "1.1.0")
-    (source (origin
-              (method url-fetch)
-              (uri (pypi-uri "django-appconf" version))
-              (sha256
-               (base32
-                "1r23cb8g680p4lc8q4gikarcn1y0x5x4whw9w4gg58425wvsvklz"))))
+    (version "1.2.0")
+    (source
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+              (url "https://github.com/django-compressor/django-appconf")
+              (commit (string-append "v" version))))
+       (file-name (git-file-name name version))
+       (sha256
+        (base32 "040jibz4cxgys4h8vwhi3m4b6h83r881r7q1j6k7nvp2kc9av74j"))))
     (build-system pyproject-build-system)
     (arguments
      (list
@@ -1667,13 +1670,13 @@ the order of added relations.")
                        (when tests?
                          (setenv "DJANGO_SETTINGS_MODULE" "tests.test_settings")
                          (invoke "django-admin" "test" "--pythonpath=.")))))))
-    (native-inputs (list python-setuptools python-wheel))
+    (native-inputs (list python-setuptools))
     (propagated-inputs
      (list python-django))
     (home-page "https://github.com/django-compressor/django-appconf")
     (synopsis "Handle configuration defaults of packaged Django apps")
     (description
-      "This app precedes Django's own AppConfig classes that act as \"objects
+     "This app precedes Django's own AppConfig classes that act as \"objects
 [to] store metadata for an application\" inside Django's app loading mechanism.
 In other words, they solve a related but different use case than
 django-appconf and can't easily be used as a replacement.  The similarity in
