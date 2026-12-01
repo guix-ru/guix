@@ -25333,20 +25333,20 @@ the network.")
 (define-public python-rjsmin
   (package
     (name "python-rjsmin")
-    (version "1.2.3")
+    (version "1.3.0")
     (source
       (origin
         (method url-fetch)
         (uri (pypi-uri "rjsmin" version))
         (sha256
          (base32
-          "1ihcff58vz4xrv1180v46wy5m80z61y7ab8ajyy4zh54jcjbb20k"))
+          "0zm0jjgh357v62x91cbpqsaykzaydjf3kxyhq2q6vmz2amyzabkw"))
         (modules '((guix build utils)))
         (snippet
          '(for-each delete-file (find-files "bench" "\\.js$")))))
     (build-system pyproject-build-system)
     (native-inputs
-     (list python-pytest python-setuptools python-wheel))
+     (list python-pytest python-setuptools))
     (home-page "http://opensource.perlig.de/rjsmin/")
     (synopsis "Javascript Minifier")
     (description "@code{rJSmin} is a javascript minifier written in Python.
