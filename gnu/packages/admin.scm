@@ -6645,7 +6645,7 @@ text mode.")
 (define-public mactelnet
   (package
     (name "mactelnet")
-    (version "0.4.4")
+    (version "0.6.3")
     (source (origin
               (method git-fetch)
               (uri (git-reference
@@ -6654,20 +6654,21 @@ text mode.")
               (file-name (git-file-name name version))
               (sha256
                (base32
-                "1z63dz22crrvrm0sh2cwpyqb7wqd9m45m6f2641mwmyp6hcpf4k4"))
-              (patches (search-patches "mactelnet-remove-init.patch"))
-              (modules '((guix build utils)))
-              (snippet
-               #~(begin
-                   (delete-file "src/utlist.h")
-                   (substitute* (find-files "src/" "\\.c$")
-                     (("\"utlist\\.h\"") "<utlist.h>"))))))
+                "1scz3x1z4nyv6afgk1di93q11kvjvygpw8lrl7xcmblw1iyb7w6s"))
+              (patches (search-patches "mactelnet-remove-init.patch"))))
     (build-system gnu-build-system)
     (arguments
      (list
-      #:tests? #f))  ; no tests
-    (native-inputs (list autoconf automake gettext-minimal))
-    (inputs (list uthash))
+      #:tests? #f  ; no tests
+      #:phases #~(modify-phases %standard-phases
+                   (add-after 'unpack 'remove-autogen
+                     (lambda _
+                       ;; "autogen.sh" tries to find "configure" script which
+                       ;; is missing in the repository; remove "autogen.sh" to
+                       ;; trigger project re-configuration with Autoconf.
+                       (delete-file "autogen.sh"))))))
+    (native-inputs (list autoconf-2.73 automake gettext-minimal))
+    (inputs (list openssl uthash))
     (synopsis "MAC-Telnet utilities for communicating with RouterOS devices")
     (description "This package provides an implementation of the MAC-Telnet protocol
 used by RouterOS devices.  It provides the following commands:
@@ -6682,11 +6683,8 @@ MAC-Telnet client.
 Discover other RouterOS devices or @command{mactelnetd} hosts.
 @end table")
     (home-page "https://lunatic.no/2010/10/routeros-mac-telnet-application-for-linux-users/")
-    (license
-     (list license:gpl2+
-           ;; Note: applies to src/md5.{c,h}
-           ;; This file is likely to be gone in the next release.
-           license:zlib))))
+    (license license:gpl2+)))
+
 
 (define-public bfs
   (package
