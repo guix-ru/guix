@@ -527,7 +527,7 @@ replace a file or symbolic link.")
 (define-public go-github-com-magefile-mage
   (package
     (name "go-github-com-magefile-mage")
-    (version "1.15.0")
+    (version "1.17.2")
     (source
      (origin
        (method git-fetch)
@@ -536,7 +536,7 @@ replace a file or symbolic link.")
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0zjglw9ra0mc77d6i3yavhihp94qzr9rqx1lhs9whm3qw7gyz4v9"))))
+        (base32 "1xqhdcla22ry0pvrk8r87zzwzwqwa1mi80mi1nl83yf8mqmf12s1"))))
     (build-system go-build-system)
     (arguments
      (list
@@ -553,7 +553,9 @@ replace a file or symbolic link.")
                              "TestMagefilesFolderMixedWithMagefiles"
                              "TestNoArgNoDefaultList"
                              "TestTimeout"
-                             "TestWrongDependency")
+                             "TestWrongDependency"
+                             ;; Depends on GO111MODULE=on
+                             "TestRelease")
                        "|"))
       #:phases
       #~(modify-phases %standard-phases
