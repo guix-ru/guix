@@ -911,22 +911,23 @@ to Django.")
 (define-public python-django-template-partials
   (package
     (name "python-django-template-partials")
-    (version "25.2")
+    (version "25.3")
     (source
      (origin
        (method url-fetch)
        (uri (pypi-uri "django_template_partials" version))
        (sha256
-        (base32 "1xmfjqb4alwqky0jmq03292y7m7w13mmh1yz0ayavlym2954w12m"))))
+        (base32 "0dpgy9y6d6vaxxaqrw8srqwl5qvinwvi2cz3dwp07qww0jxzf4bd"))))
     (build-system pyproject-build-system)
     (arguments
      (list
-      #:phases #~(modify-phases %standard-phases
-                   (replace 'check
-                     (lambda* (#:key tests? #:allow-other-keys)
-                       (when tests?
-                         (setenv "DJANGO_SETTINGS_MODULE" "tests.settings")
-                         (invoke "django-admin" "test" "--pythonpath=.")))))))
+      #:test-backend #~'custom
+      #:test-flags #~(list "-m" "django" "test" "--pythonpath=.")
+      #:phases
+      #~(modify-phases %standard-phases
+          (add-before 'check 'pre-check
+            (lambda _
+              (setenv "DJANGO_SETTINGS_MODULE" "tests.settings"))))))
     (propagated-inputs (list python-django))
     (native-inputs (list python-flit-core))
     (home-page "https://github.com/carltongibson/django-template-partials")
