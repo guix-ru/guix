@@ -940,31 +940,28 @@ reuse, integration with the template loader and inline output.")
 (define-public python-django-debug-toolbar
   (package
     (name "python-django-debug-toolbar")
-    (version "7.1.0")
+    (version "8.0.0")
     (source
      (origin
        (method git-fetch)
        (uri (git-reference
-             (url "https://github.com/jazzband/django-debug-toolbar")
-             (commit version)))
+              (url "https://github.com/jazzband/django-debug-toolbar")
+              (commit version)))
        (file-name (git-file-name name version))
        (sha256
-        (base32
-         "1lkh0i06grss41k5vz8cbyhl95c1mp95ddy4qjqrxvvj965hscwb"))))
+        (base32 "096y0h7lm29ms57yrgchy2knb7apd8mv16qc5wyvaa06xjbjw0rv"))))
     (build-system pyproject-build-system)
     (arguments
      (list
+      #:test-backend #~'custom
+      #:test-flags #~(list "-m" "django" "test" "tests")
       #:phases
-      '(modify-phases %standard-phases
-         (add-after 'unpack 'disable-bad-tests
-           (lambda _
-             (substitute* "tests/test_integration.py"
-               (("def test_cache_page")
-                "def _test_cache_page"))))
-         (replace 'check
-           (lambda* (#:key tests? #:allow-other-keys)
-             (when tests?
-               (invoke "make" "test")))))))
+      #~(modify-phases %standard-phases
+          (add-before 'check 'pre-check
+            (lambda _
+              (setenv "DB_BACKEND" "sqlite3")
+              (setenv "DB_NAME" ":memory:")
+              (setenv "DJANGO_SETTINGS_MODULE" "tests.settings"))))))
     (propagated-inputs
      (list python-sqlparse python-django))
     (native-inputs
