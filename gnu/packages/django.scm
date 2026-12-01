@@ -1127,27 +1127,27 @@ applications with a @var{SEARCH_URL} variable.")
 (define-public python-django-picklefield
   (package
     (name "python-django-picklefield")
-    (version "3.3.0")
+    (version "3.4.0")
     (source
-      (origin
-        (method git-fetch) ; no tests in PyPI
-        (uri (git-reference
+     (origin
+       (method git-fetch)
+       (uri (git-reference
               (url "https://github.com/gintas/django-picklefield")
               (commit (string-append "v" version))))
-        (file-name (git-file-name name version))
-        (sha256
-         (base32
-          "19qiyb3i9s72qanxzrgy1a10707138zq8sclhdfn4zpnqykaqzpw"))))
+       (file-name (git-file-name name version))
+       (sha256
+        (base32 "01z8jxj0h5mn6y2ncpkdqa6l9k9g4pmkn1lrc109hkdcwhc8kwja"))))
     (build-system pyproject-build-system)
     (arguments
      (list
-      #:phases #~(modify-phases %standard-phases
-                   (replace 'check
-                     (lambda* (#:key tests? #:allow-other-keys)
-                       (when tests?
-                         (invoke "python" "-m" "django" "test" "-v2"
-                                 "--settings=tests.settings")))))))
-    (native-inputs (list python-setuptools python-wheel))
+      #:test-backend #~'custom
+      #:test-flags #~(list "-m" "django" "test" "--pythonpath=.")
+      #:phases
+      #~(modify-phases %standard-phases
+          (add-before 'check 'pre-check
+            (lambda _
+              (setenv "DJANGO_SETTINGS_MODULE" "tests.settings"))))))
+    (native-inputs (list python-setuptools))
     (propagated-inputs (list python-django))
     (home-page "https://github.com/gintas/django-picklefield")
     (synopsis "Pickled object field for Django")
