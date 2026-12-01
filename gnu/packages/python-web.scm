@@ -1474,7 +1474,7 @@ ASGI server.")
 (define-public python-asgiref
   (package
     (name "python-asgiref")
-    (version "3.11.1")
+    (version "3.13.0")
     (source
      (origin
        (method git-fetch)
@@ -1483,7 +1483,7 @@ ASGI server.")
               (commit version)))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "19l03mx81dqhnnqa98073x1q243ndlknax0kva7azr9g12ixl69j"))))
+        (base32 "0pnkp1p5l3vkr4897pz859ybcbrw4c0ry70jf1j8cpgs00zk9j22"))))
     (build-system pyproject-build-system)
     (native-inputs
      (list python-pytest
