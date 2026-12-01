@@ -9752,42 +9752,8 @@ you choose to use, ensuring that you can communicate via WebSockets, as
 defined in RFC6455, regardless of your programming paradigm.")
     (license license:expat)))
 
-(define-public hypercorn
-  (package
-    (name "hypercorn")
-    (version "0.18.0")
-    (source
-     (origin
-       (method git-fetch) ;PyPI does not have tests
-       (uri (git-reference
-             (url "https://github.com/pgjones/hypercorn")
-             (commit version)))
-       (file-name (git-file-name name version))
-       (sha256
-        (base32 "0jdi05n5isxn0rysq242p198lz03gbwsnizzb9yp6rxr7ajapns4"))))
-    (build-system pyproject-build-system)
-    ;; Propagate because Hypercorn also exposes functionality over a module.
-    (propagated-inputs (list python-h11
-                             python-h2
-                             python-priority
-                             python-tomli
-                             python-wsproto))
-    (native-inputs (list nss-certs-for-test
-                         python-httpx
-                         python-pdm-backend
-                         python-poetry-core
-                         python-pytest
-                         python-pytest-asyncio
-                         python-pytest-trio
-                         python-trio))
-    (home-page "https://gitlab.com/pgjones/hypercorn/")
-    (synopsis "ASGI Server based on Hyper libraries")
-    (description
-     "Hypercorn is an ASGI web server based on the sans-io hyper, h11, h2, and
-wsproto libraries and inspired by Gunicorn.  It supports HTTP/1, HTTP/2,
-WebSockets (over HTTP/1 and HTTP/2), ASGI/2, and ASGI/3 specifications.  It
-can utilise asyncio, uvloop, or trio worker types.")
-    (license license:expat)))
+;;; Deprecated on <2026-12-01>.
+(define-deprecated-package hypercorn python-hypercorn)
 
 (define-public python-querystring-parser
   (package
