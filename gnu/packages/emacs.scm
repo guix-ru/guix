@@ -285,6 +285,7 @@
                 "11j59ybvzbkxfsm9zmhj6ixxls2424rhcw5znlr1kj40jl6pk98x"))
               (patches (search-patches "emacs-disable-jit-compilation.patch"
                                        "emacs-fix-scheme-indent-function.patch"
+                                       "emacs-improve-eshell-unloading.patch"
                                        "emacs-native-comp-driver-options.patch"
                                        "emacs-native-comp-fix-filenames.patch"
                                        "emacs-native-comp-pin-packages.patch"))
