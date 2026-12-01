@@ -25314,16 +25314,16 @@ the network.")
 (define-public python-rcssmin
   (package
     (name "python-rcssmin")
-    (version "1.2.0")
+    (version "1.3.0")
     (source
       (origin
         (method url-fetch)
         (uri (pypi-uri "rcssmin" version))
         (sha256
          (base32
-          "0k68sw163vc36nb3nck0kwwal4vb4hi6634rzx7z19ng28j8fdpl"))))
+          "1kxdh615f1z84my6yja9z49zpqn42kwrhjf3ksmg2l5k1s4s65gz"))))
     (build-system pyproject-build-system)
-    (native-inputs (list python-pytest python-setuptools python-wheel))
+    (native-inputs (list python-pytest python-setuptools))
     (home-page "http://opensource.perlig.de/rcssmin/")
     (synopsis "CSS Minifier")
     (description "The minifier is based on the semantics of the YUI compressor,
