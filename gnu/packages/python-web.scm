@@ -14573,26 +14573,21 @@ as Flask.")
     (version "0.12.0")
     (source
      (origin
-       (method url-fetch)
-       (uri (pypi-uri "quart_trio" version))
+       (method git-fetch)
+       (uri (git-reference
+              (url "https://github.com/pgjones/quart-trio")
+              (commit version)))
+       (file-name (git-file-name name version))
        (sha256
-        (base32 "130r8hdk7xxjp380z1r3m28lw86q2a6g9rf0mgp9gs6hk04q9v02"))))
+        (base32 "16n46s64qxgzk04h8kddbvw72dviz7gvjccnvnq4inxi6w0mg3cz"))))
     (build-system pyproject-build-system)
-    (arguments
-     (list
-      #:phases
-      #~(modify-phases %standard-phases
-          (add-after 'unpack 'remove-coverage-pytest-options
-            (lambda _
-              (substitute* "pyproject.toml"
-                (("--no-cov-on-fail") "")))))))
     (native-inputs
      (list python-pdm-backend
            python-pytest
            python-pytest-sugar
            python-pytest-trio))
     (propagated-inputs
-     (list hypercorn
+     (list python-hypercorn
            python-quart
            python-trio))
     (home-page "https://github.com/pgjones/quart-trio")
