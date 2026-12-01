@@ -8222,31 +8222,29 @@ follow links and submit forms.  It doesn’t do JavaScript.")
      (origin
        (method git-fetch)
        (uri (git-reference
-             (url "https://github.com/pgjones/hypercorn")
-             (commit version)))
+              (url "https://github.com/pgjones/hypercorn")
+              (commit version)))
        (file-name (git-file-name name version))
        (sha256
         (base32 "0jdi05n5isxn0rysq242p198lz03gbwsnizzb9yp6rxr7ajapns4"))))
     (build-system pyproject-build-system)
+    (arguments
+     (list
+      #:test-flags
+      ;;  Ordinary CONNECT MUST NOT include :scheme or :path
+      #~(list "--deselect=tests/asyncio/test_sanity.py::test_http2_websocket"
+              "--deselect=tests/trio/test_sanity.py::test_http2_websocket")))
     (propagated-inputs
-     (list python-aioquic
-           python-h11
+     (list python-h11
            python-h2
            python-priority
-           python-pydata-sphinx-theme
-           python-sphinxcontrib-mermaid
-           python-tomli
-           python-trio
-           python-typing-extensions
-           python-uvloop
            python-wsproto))
     (native-inputs
      (list nss-certs-for-test
-           python-httpx
+           python-httpx-minimal
            python-pdm-backend
            python-pytest
            python-pytest-asyncio
-           python-pytest-cov
            python-pytest-trio))
     (home-page "https://github.com/pgjones/hypercorn")
     (synopsis "ASGI Server based on Hyper libraries")
