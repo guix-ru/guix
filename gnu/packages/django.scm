@@ -538,30 +538,31 @@ when coding custom template tags.")
 (define-public python-django-taggit
   (package
     (name "python-django-taggit")
-    (version "6.1.0")
+    (version "7.0.0")
     (source
      (origin
        (method git-fetch)
        (uri (git-reference
-             (url "https://github.com/jazzband/django-taggit")
-             (commit version)))
+              (url "https://github.com/jazzband/django-taggit")
+              (commit version)))
        (file-name (git-file-name name version))
        (sha256
-        (base32
-         "1i8an3wcl7nygl5f565jcpyhyws9gabawazggxpf6m3vklxn3cj0"))))
+        (base32 "0v9nfs5hqi9g4cjipcq8pasajq24wwxxq5pwm2xad8ybq7cj266i"))))
     (build-system pyproject-build-system)
     (arguments
-     '(#:phases
-       (modify-phases %standard-phases
-         (replace 'check
-           (lambda _
-             (invoke "python3" "-m" "django" "test" "--settings=tests.settings"))))))
+     (list
+      #:test-backend #~'custom
+      #:test-flags #~(list "-m" "django" "test")
+      #:phases
+      #~(modify-phases %standard-phases
+          (add-before 'check 'pre-check
+            (lambda _
+              (setenv "DJANGO_SETTINGS_MODULE" "tests.settings"))))))
     (propagated-inputs
      (list python-django))
     (native-inputs
      (list python-django-rest-framework
            python-setuptools
-           python-wheel
            tzdata-for-tests))
     (home-page "https://github.com/jazzband/django-taggit")
     (synopsis "Reusable Django application for simple tagging")
