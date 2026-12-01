@@ -62,7 +62,7 @@
 (define-public python-backports-zstd
   (package
     (name "python-backports-zstd")
-    (version "1.2.0")
+    (version "1.8.1")
     (source
      (origin
        (method git-fetch)
@@ -71,7 +71,7 @@
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "08dlr3zfk6fsn9g99msy2ap43c740hmc1l1c4xccigkrkjn9p0sp"))))
+        (base32 "1lp5w9hvvyrxwiqmfkqsxqksq905g5g5lh9z9zj6hs2nq4l9hkvy"))))
     (build-system pyproject-build-system)
     (arguments
      (list
