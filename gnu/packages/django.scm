@@ -1459,7 +1459,7 @@ server headers required for Cross-Origin Resource Sharing (CORS).")
 (define-public python-django-rq
   (package
     (name "python-django-rq")
-    (version "3.2.2")
+    (version "4.2")
     (source
      (origin
        (method git-fetch)
@@ -1468,7 +1468,7 @@ server headers required for Cross-Origin Resource Sharing (CORS).")
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0zdzbg7ld7325x5c8rl9n08w5n1srxfrwn54gfm8b04k4hbw9axw"))))
+        (base32 "1nf0zz4xf9ycsnxm0b2phlj4099lkxcj43myzy9ckq7bz0y6mpdi"))))
     (build-system pyproject-build-system)
     (arguments
      (list
@@ -1479,10 +1479,8 @@ server headers required for Cross-Origin Resource Sharing (CORS).")
               (when tests?
                 (invoke "redis-server" "--daemonize" "yes")))))))
     (native-inputs
-     (list python-django-redis
-           python-pytest
+     (list python-pytest
            python-pytest-django
-           python-rq-scheduler
            python-hatchling
            redis
            tzdata-for-tests))
