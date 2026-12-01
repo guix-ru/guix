@@ -978,7 +978,7 @@ in the style of communicating sequential processes (@dfn{CSP}).")
   (package
     (inherit go-1.24)
     (name "go")
-    (version "1.26.10")
+    (version "1.26.11")
     (source
      (origin
        (method git-fetch)
@@ -987,7 +987,7 @@ in the style of communicating sequential processes (@dfn{CSP}).")
              (commit (string-append "go" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "071wrqk4g4hsjln92pwv1q2q5znkzc51ifgxjpm7w3mfcykkw44d"))))
+        (base32 "1fasqx86f4p51930qf75v208yq0c3wlpr6fs61nphyh19if3ihpg"))))
     (arguments
      (substitute-keyword-arguments arguments
        ((#:phases phases)
