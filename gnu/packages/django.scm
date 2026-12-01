@@ -1878,54 +1878,64 @@ forms using your favorite CSS framework, without writing template code.")
 (define-public python-django-compressor
   (package
     (name "python-django-compressor")
-    (version "4.5.1")
+    (version "4.7")
     (source
      (origin
-       (method url-fetch)
-       (uri (pypi-uri "django_compressor" version))
+       (method git-fetch)
+       (uri (git-reference
+              (url "https://github.com/django-compressor/django-compressor")
+              (commit version)))
+       (file-name (git-file-name name version))
        (sha256
-        (base32 "08m8cs1mnpwd2zlck8cbl4cdp21dgv4vj7j17krbgn745s5a9n61"))
-       (patches
-        (search-patches "django-compressor-build-with-beautifulsoup-4.14+.patch"))))
+        (base32 "04z9wdp7k14q0cna1q4jrd71jgmn1kzq3rs7m8zi3kalzhckihy7"))))
     (build-system pyproject-build-system)
     (arguments
      (list
+      ;; tests: 509 passed, 39 skipped, 9 deselected, 1 warning
+      #:test-flags
+      #~(list "-k" (string-append
+                    ;; AssertionError: None is not true : mtimes is returning
+                    ;; something that doesn't look like a date: 315619200.0
+                    "not test_css_mtimes"
+                    ;; django.core.exceptions.ImproperlyConfigured: The module
+                    ;; calmjs.parse couldn't be imported. Make sure it is
+                    ;; correctly installed.
+                    " and not test_calmjs_filter"))
       #:phases
-      '(modify-phases %standard-phases
-        (add-after 'unpack 'relax-requirements
-          (lambda _
-            (substitute* "setup.py"
-              (("==") ">="))))
-        ;; This needs calmjs.
-        (add-after 'unpack 'skip-bad-test
-          (lambda _
-            (substitute* "compressor/tests/test_filters.py"
-              (("test_calmjs_filter") "_test_calmjs_filter"))))
-        ;; XXX: Reported upstream
-        ;; <https://github.com/django-compressor/django-compressor/pull/1294>.
-        (add-after 'unpack 'fix-setup.py
-          (lambda _
-            (substitute* "setup.py"
-              (("package_data=.*,") "include_package_data=True,"))))
-        (replace 'check
-          (lambda* (#:key tests? inputs outputs #:allow-other-keys)
-            (when tests?
-              (with-directory-excursion (site-packages inputs outputs)
-                (setenv "DJANGO_SETTINGS_MODULE" "compressor.test_settings")
-                (invoke "django-admin" "test"
-                        "--pythonpath=."))))))))
+      #~(modify-phases %standard-phases
+          (add-after 'unpack 'patch-manifest.in
+            ;; See: <https://codeberg.org/guix/guix/issues/4393>.
+            (lambda* (#:key name source inputs #:allow-other-keys)
+              (let ((port (open-file "MANIFEST.in" "w")))
+                (for-each
+                 (lambda (file)
+                   (display "include " port)
+                   (display file port)
+                   (display "\n" port))
+                 (find-files "."))
+                (close port))))
+          (add-after 'unpack 'relax-requirements
+            (lambda _
+              (substitute* "pyproject.toml"
+                (("==") ">="))))
+          (add-before 'check 'pre-check
+            (lambda _
+              (setenv "DJANGO_SETTINGS_MODULE" "compressor.test_settings")
+              (setenv "PYTHONPATH" "."))))))
     (propagated-inputs
      (list python-django
            python-django-appconf
-           python-django-sekizai
            python-rcssmin
            python-rjsmin))
     (native-inputs
      (list python-beautifulsoup4
            python-brotli
            python-csscompressor
-           python-setuptools
-           python-wheel))
+           python-django-sekizai
+           python-jinja2
+           python-pytest
+           python-pytest-django
+           python-setuptools))
     (home-page "https://django-compressor.readthedocs.io/en/latest/")
     (synopsis
      "Compress linked and inline JavaScript or CSS into single cached files")
