@@ -31581,7 +31581,7 @@ library.")
 (define-public python-boltons
   (package
     (name "python-boltons")
-    (version "25.0.0")
+    (version "26.2.0")
     (source
      (origin
        (method git-fetch)
@@ -31590,9 +31590,9 @@ library.")
              (commit version)))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0j061hd1iwcyz1rvasprjwwgb39x6h36n1l3dw310ig3pzbr84wh"))))
+        (base32 "0clkrswc0n2x2c02b6w9209z2kwcm8qax1n2p6ip677nd5m9v8jp"))))
     (build-system pyproject-build-system)
-    (native-inputs (list python-flit-core python-pytest-8 python-setuptools))
+    (native-inputs (list python-flit-core python-pytest python-setuptools))
     (home-page "https://github.com/mahmoud/boltons")
     (synopsis "Extensions to the Python standard library")
     (description
