@@ -2236,7 +2236,7 @@ image files already supported by it.")
 (define-public python-django-environ
   (package
     (name "python-django-environ")
-    (version "0.12.1")
+    (version "0.14.0")
     (source
      (origin
        (method git-fetch)
@@ -2245,7 +2245,7 @@ image files already supported by it.")
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0alm1ir5fsiq26dnm0pam1rdyiwnpqmnqy537xx3jicjdz2ajy7y"))))
+        (base32 "1mfsx9bdr138a3x9j5j6mx0f2p4ssikvgxpl08g09wxdr9pb0mvz"))))
     (build-system pyproject-build-system)
     (native-inputs (list python-pytest
                          python-setuptools))
