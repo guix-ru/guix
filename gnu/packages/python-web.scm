@@ -1146,16 +1146,16 @@ for adding, removing and dropping callbacks.")
 (define-public python-aiostream
   (package
     (name "python-aiostream")
-    (version "0.7.0")
+    (version "0.7.2")
     (source
      (origin
-       (method git-fetch)        ;no tests in PyPI archive
+       (method git-fetch)
        (uri (git-reference
               (url "https://github.com/vxgmichel/aiostream")
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1wf89l9f0ivlv796pklpgykx6j6ksfqrmvzikd8w5j6ldln7bv50"))))
+        (base32 "13jggf080j59pmc7j0mhjh778sczmp6qiaba3797hwabh43h6hk1"))))
     (build-system pyproject-build-system)
     (native-inputs
      (list python-pytest python-pytest-asyncio python-setuptools))
