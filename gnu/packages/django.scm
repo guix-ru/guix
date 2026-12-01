@@ -776,21 +776,23 @@ your code.")
 (define-public python-django-filter
   (package
     (name "python-django-filter")
-    (version "25.2")
+    (version "26.2")
     (source (origin
               (method url-fetch)
               (uri (pypi-uri "django_filter" version))
               (sha256
                (base32
-                "08wgzqirabxzcdhh0wvv45hqr6dqxy3ifm7mjv86hi0zjd59h3kn"))))
+                "1bsinwhwj3kcidi85vzqxkhlvw70zlbdmp5mgzqgbsgvjlwwhp7x"))))
     (build-system pyproject-build-system)
     (arguments
-     '(#:phases
-       (modify-phases %standard-phases
-         (replace 'check
-           (lambda* (#:key tests? #:allow-other-keys)
-             (when tests?
-               (invoke "python" "runtests.py")))))))
+     (list
+      #:test-backend #~'custom
+      #:test-flags #~(list "-m" "django" "test")
+      #:phases
+      #~(modify-phases %standard-phases
+          (add-before 'check 'pre-check
+            (lambda _
+              (setenv "DJANGO_SETTINGS_MODULE" "tests.settings"))))))
     (native-inputs
      (list python-django
            python-django-rest-framework
