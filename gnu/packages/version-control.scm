@@ -704,6 +704,15 @@ everything from small to very large projects with speed and efficiency.")
 (define-public git-minimal
   (package
     (inherit git-minimal/pinned)
+    (version "2.56.1")
+    (source (origin
+              (method url-fetch)
+              (uri (string-append "mirror://kernel.org/software/scm/git/git-"
+                                  version ".tar.xz"))
+              (sha256
+               (base32
+                "0zv09b9mqx2h7i3h05i8fvd8jfb455skwdj0qvhx56sb4s4vzc7h"))
+              (patches (search-patches "git-quote-t1017.patch"))))
     (properties (alist-delete 'hidden?
                               (package-properties git-minimal/pinned)))))
 
