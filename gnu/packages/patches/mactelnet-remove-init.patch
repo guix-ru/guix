@@ -1,23 +1,25 @@
-From ca2dff0b97df0ceb8f6357de3a4375ebc09646dd Mon Sep 17 00:00:00 2001
-Message-Id: <ca2dff0b97df0ceb8f6357de3a4375ebc09646dd.1688572750.git.mirai@makinata.eu>
-From: Bruno Victal <mirai@makinata.eu>
-Date: Wed, 5 Jul 2023 16:43:31 +0100
-Subject: [PATCH] Skip installing init file.
+From 34ca491b442c0f39c1fdac69680d1a9724f8d204 Mon Sep 17 00:00:00 2001
+From: "Artyom V. Poptsov" <poptsov.artyom@gmail.com>
+Date: Tue, 1 Dec 2026 04:09:55 +0300
+Subject: [PATCH] Skip installing init file
 
-The file refers to hardcoded paths.
+The init file referes to hardcoded paths, don't install it.
+
+Based on a patch by Bruno Victal <mirai@makinata.eu> -- see
+<https://lists.gnu.org/archive/html/guix-commits/2023-07/msg01874.html>
 ---
  Makefile.am             |  2 +-
- config/Makefile.am      |  5 -----
+ config/Makefile.am      |  9 ---------
  config/mactelnetd.init  | 21 ---------------------
  config/mactelnetd.users | 12 ------------
  configure.ac            |  2 +-
- 5 files changed, 2 insertions(+), 40 deletions(-)
+ 5 files changed, 2 insertions(+), 44 deletions(-)
  delete mode 100644 config/Makefile.am
  delete mode 100644 config/mactelnetd.init
  delete mode 100644 config/mactelnetd.users
 
 diff --git a/Makefile.am b/Makefile.am
-index 4e67178..264d8ea 100644
+index 38fbc7f..48cc9a0 100644
 --- a/Makefile.am
 +++ b/Makefile.am
 @@ -1,5 +1,5 @@
@@ -29,15 +31,20 @@ index 4e67178..264d8ea 100644
  LDFLAGS =
 diff --git a/config/Makefile.am b/config/Makefile.am
 deleted file mode 100644
-index 574a2e0..0000000
+index 5cb9eeb..0000000
 --- a/config/Makefile.am
 +++ /dev/null
-@@ -1,5 +0,0 @@
+@@ -1,9 +0,0 @@
+-if INSTALL_CONFIG
 -dist_sysconf_DATA = mactelnetd.users
 -
 -install-exec-hook:
--	       chmod 600 $(DESTDIR)$(sysconfdir)/mactelnetd.users
--				 chown root $(DESTDIR)$(sysconfdir)/mactelnetd.users
+-	chmod 600 $(DESTDIR)$(sysconfdir)/mactelnetd.users
+-		chown root $(DESTDIR)$(sysconfdir)/mactelnetd.users
+-else
+-dist_sysconf_DATA =
+-endif
+\ No newline at end of file
 diff --git a/config/mactelnetd.init b/config/mactelnetd.init
 deleted file mode 100644
 index b7ddddf..0000000
@@ -67,32 +74,33 @@ index b7ddddf..0000000
 -exec /usr/sbin/mactelnetd -f
 diff --git a/config/mactelnetd.users b/config/mactelnetd.users
 deleted file mode 100644
-index c140e36..0000000
+index 73f01b6..0000000
 --- a/config/mactelnetd.users
 +++ /dev/null
 @@ -1,12 +0,0 @@
 -# Users file for MAC-Telnetd
 -#
 -####################################################################
--# WARNING: This file has passwords written in plain-text.          #
+-# WARNING: This file may have passwords written in plain-text.     #
 -#          Make sure this file is owned and only readable by root. #
 -####################################################################
 -#
--# Each line consists of a username and a password seperated by :.
--# Usernames must be existing users from passwd.
+-# Each line consists username, hash, and salt seperated by :.
+-# If you need to add a new user, use the -a option in mactelnetd.
 -#
 -# Format:
--#username:password
+-#username:hash:salt or username:password
 diff --git a/configure.ac b/configure.ac
-index c0fdda4..9d2f7d7 100644
+index 524cce2..1a7a475 100644
 --- a/configure.ac
 +++ b/configure.ac
-@@ -34,4 +34,4 @@ AC_FUNC_MALLOC
+@@ -111,5 +111,5 @@ AC_FUNC_MALLOC
  AC_FUNC_STRNLEN
- AC_CHECK_FUNCS([alarm bzero clock_gettime getpass gettimeofday inet_ntoa memset select setenv setlocale socket strcasecmp strerror strncasecmp sysinfo uname])
+ AC_CHECK_FUNCS([getrandom arc4random alarm bzero clock_gettime getpass gettimeofday inet_ntoa memset select setenv setlocale socket strcasecmp strerror strncasecmp sysinfo uname updwtmp updwtmpx])
  
--AC_OUTPUT(Makefile src/Makefile doc/Makefile config/Makefile po/Makefile.in)
-+AC_OUTPUT(Makefile src/Makefile doc/Makefile po/Makefile.in)
+-AC_CONFIG_FILES([Makefile src/Makefile doc/Makefile config/Makefile po/Makefile.in])
++AC_CONFIG_FILES([Makefile src/Makefile doc/Makefile po/Makefile.in])
+ AC_OUTPUT
 -- 
-2.40.1
+2.55.0
 
