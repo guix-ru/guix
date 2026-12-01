@@ -1259,15 +1259,17 @@ entries, photos, book chapters, or anything else.")
 (define-public python-django-ninja
   (package
     (name "python-django-ninja")
-    (version "1.5.1")
-    (source (origin
-              (method url-fetch)
-              (uri (pypi-uri "django_ninja" version))
-              (sha256
-               (base32
-                "1iqp3c4gxvskw1xdi9bqzpz2rw6779ydkd6czp3382fncj5adkba"))))
+    (version "1.8.0")
+    (source
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+              (url "https://github.com/vitalik/django-ninja")
+              (commit (string-append "v" version))))
+       (file-name (git-file-name name version))
+       (sha256
+        (base32 "0mb0d42ijzcg3nvcn24ch23qmy2skaryks3f38ribaxfjyhhyblb"))))
     (build-system pyproject-build-system)
-    ;; tests: 670 passed, 1 skipped, 53 warnings
     (propagated-inputs
      (list python-django python-pydantic))
     (native-inputs
