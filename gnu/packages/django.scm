@@ -1296,29 +1296,28 @@ to asyncio and Pydantic.")
 (define-public python-django-htmx
   (package
     (name "python-django-htmx")
-    (version "1.23.2")
-    (source (origin
-              (method git-fetch) ; PyPI does not include settings.py for tests
-              (uri (git-reference
-                    (url "https://github.com/adamchainz/django-htmx")
-                    (commit version)))
-              (file-name (git-file-name name version))
-              (sha256
-               (base32
-                "0gr6zahrqvx8sjsy7wr1k7rgavz7bjx32kky4900gff70wrqbmvy"))))
+    (version "1.29.0")
+    (source
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+              (url "https://github.com/adamchainz/django-htmx")
+              (commit version)))
+       (file-name (git-file-name name version))
+       (sha256
+        (base32 "1pkf8aqk80a1zxy6gv99d9gc2zzd3w7yx3h5cxsq26p1f75za9kk"))))
     (build-system pyproject-build-system)
     (arguments
      (list
+      #:test-backend #~'custom
+      #:test-flags #~(list "-m" "django" "test" "tests")
       #:phases
       #~(modify-phases %standard-phases
-          (replace 'check
-            (lambda* (#:key tests? #:allow-other-keys)
-              (when tests?
-                (setenv "DJANGO_SETTINGS_MODULE" "tests.settings")
-                (invoke "django-admin" "test" "tests"
-                        "--pythonpath=.")))))))
+          (add-before 'check 'pre-check
+            (lambda _
+              (setenv "DJANGO_SETTINGS_MODULE" "tests.settings"))))))
     (propagated-inputs (list python-asgiref python-django))
-    (native-inputs (list python-pytest python-setuptools python-wheel))
+    (native-inputs (list python-pytest python-uv-build))
     (home-page "https://django-htmx.readthedocs.io/en/latest/")
     (synopsis "Extensions for using Django with htmx")
     (description "This package provides a Django extension to work with
