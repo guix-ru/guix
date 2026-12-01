@@ -310,16 +310,16 @@ to the @dfn{don't repeat yourself} (DRY) principle.")
 (define-public python-django-cache-url
   (package
     (name "python-django-cache-url")
-    (version "3.4.5")
+    (version "3.4.6")
     (source
      (origin
        (method git-fetch)
        (uri (git-reference
-             (url "https://github.com/epicserve/django-cache-url")
-             (commit (string-append "v" version))))
+              (url "https://github.com/epicserve/django-cache-url")
+              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1a5vd07wrnfbclvf6pz9p8ag9kdd1453lsl9q0bkyc45hq2xqd2a"))))
+        (base32 "1ngqi9b304yy9n5bav85l0psj44p0jxdrzdbic7sx5fc6ilgyycx"))))
     (build-system pyproject-build-system)
     (native-inputs
      (list python-django python-pytest python-setuptools))
