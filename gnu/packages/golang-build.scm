@@ -455,7 +455,7 @@ replace a file or symbolic link.")
 (define-public go-github-com-google-renameio-v2
   (package/inherit go-github-com-google-renameio
     (name "go-github-com-google-renameio-v2")
-    (version "2.0.0")
+    (version "2.0.2")
     (source
      (origin
        (method git-fetch)
@@ -464,7 +464,7 @@ replace a file or symbolic link.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "13vc7p43zz5pmgli4k18b15khxpca1zd8v1ga0ryq7ddyz55fg7i"))))
+        (base32 "1ch3cj1h2zzzxv9glmv2f6mrq3ji2yrjxjfrkf6d1xjk5x8qxzk7"))))
     (arguments
      (list
       #:import-path "github.com/google/renameio/v2"))))
