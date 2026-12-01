@@ -14529,16 +14529,16 @@ accessing the Twitter API.")
 (define-public python-quart
   (package
     (name "python-quart")
-    (version "0.20.0")
+    (version "0.22.0")     ;XXX: higher versions need Python 3.13+
     (source
      (origin
        (method git-fetch)
        (uri (git-reference
-             (url "https://github.com/pallets/quart")
-             (commit version)))
+              (url "https://github.com/pallets/quart")
+              (commit version)))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1gk6vg2cwpn70aald3m50xibjqjamgpz7an11h82w1fig6zmw2il"))))
+        (base32 "12slpxy65w83gdma87vq5gp7f56ssgdmq7h9y80x3vv43jpj9g6n"))))
     (build-system pyproject-build-system)
     (arguments
      (list
@@ -14550,18 +14550,17 @@ accessing the Twitter API.")
            python-pytest
            python-pytest-asyncio))
     (propagated-inputs
-     (list hypercorn
-           python-aiofiles
+     (list python-aiofiles
            python-blinker
            python-click
-           python-dotenv
            python-flask
+           python-hypercorn
            python-itsdangerous
            python-jinja2
            python-markupsafe
-           python-toml
+           python-markupsafe
            python-werkzeug))
-    (home-page "https://gitlab.com/pgjones/quart/")
+    (home-page "https://quart.palletsprojects.com/")
     (synopsis "Python ASGI web microframework with the same API as Flask")
     (description
      "This package provides a Python ASGI web microframework with the same API
