@@ -752,7 +752,7 @@ library.")
   (package
     (inherit go-github-com-yuin-goldmark)
     (name "go-github-com-yuin-goldmark-v2")
-    (version "2.0.1")
+    (version "2.1.16")
     (source
      (origin
        (method git-fetch)
@@ -761,7 +761,7 @@ library.")
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0pz5k0890hjfwr2zl5rlj05hxyqbbz1zff6ldgdq4m2803xx7hqi"))))
+        (base32 "1csji689dizkh4rvg3q72rfb46qvd7ki61cnar477hpsw81p6j2w"))))
     (build-system go-build-system)
     (arguments
      (list
