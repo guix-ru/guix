@@ -5353,20 +5353,19 @@ formats (PDF/XML/CSV).")
 (define-public python-genshi
   (package
     (name "python-genshi")
-    (version "0.7.10")
+    (version "0.7.12")
     (source
      (origin
        (method git-fetch)
        (uri (git-reference
-             (url "https://github.com/edgewall/genshi")
-             (commit version)))
+              (url "https://github.com/edgewall/genshi")
+              (commit version)))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1dmf0ggp0s3371jv483kjriw9jscawxcik6q70a0wqjdfh5383i6"))))
+        (base32 "0ch3msd04vp6n1lg400d3bkmaf34fw6b2qzm1h0l2gj9f37vpldk"))))
     (build-system pyproject-build-system)
     (arguments (list #:test-backend #~'unittest))
     (native-inputs (list python-setuptools))
-    (propagated-inputs (list python-six))
     (home-page "https://genshi.edgewall.org/")
     (synopsis "Toolkit for generation of output for the web")
     (description "Genshi is a Python library that provides an integrated set
