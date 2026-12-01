@@ -115,23 +115,28 @@ generation of protoc-gen-validate.")
 (define-public go-cel-dev-expr
   (package
     (name "go-cel-dev-expr")
-    (version "0.24.0")
+    (version "0.26.0")
     (source
      (origin
        (method git-fetch)
        (uri (git-reference
-              (url "https://github.com/google/cel-spec")
+              (url "https://github.com/cel-expr/cel-spec")
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0fzy5njwzg48h1mqbfhczyq6hxmbq3yzdivkjh1x8ipj19v4hvfl"))))
+        (base32 "1c4swrivcwfmnvwbqwhjhpishb59akyfk585vwpk6505wk7m42r6"))))
     (build-system go-build-system)
     (arguments
      (list
-      #:import-path "cel.dev/expr"))
-    (propagated-inputs
-     (list go-google-golang-org-genproto-googleapis-rpc
-           go-google-golang-org-protobuf))
+      #:import-path "cel.dev/expr"
+      #:phases
+      #~(modify-phases %standard-phases
+          (add-before 'build 'go-generate
+            (lambda* (#:key import-path #:allow-other-keys)
+              (with-directory-excursion (string-append "src/" import-path)
+                (invoke "go" "generate" "-v" "-n")))))))
+    (native-inputs
+     (list go-google-golang-org-protobuf))
     (home-page "https://cel.dev/")
     (synopsis "Common Expression Language")
     (description
