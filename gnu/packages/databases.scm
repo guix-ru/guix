@@ -5398,7 +5398,7 @@ test_xgroup_create_entriesread")
 (define-public python-rq
   (package
     (name "python-rq")
-    (version "2.6.1")
+    (version "2.12")
     (source
      (origin
        (method git-fetch)
@@ -5407,11 +5407,10 @@ test_xgroup_create_entriesread")
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0n2bn9awd3sbl9bkz0h7y8c356w0n7fdhifzfvzylrx2jggczv73"))))
+        (base32 "1dkhz1akkimlxljx30r1h69jvbw0mcd81nqp7y6i7ffz0iw0ws0h"))))
     (build-system pyproject-build-system)
     (arguments
      (list
-      ;; tests: 520 passed, 16 skipped, 76 warnings
       #:phases #~(modify-phases %standard-phases
                    (add-before 'check 'start-redis
                      (lambda _
