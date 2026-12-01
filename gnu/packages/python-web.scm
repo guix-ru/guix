@@ -2357,16 +2357,16 @@ and JSON.
 (define-public python-branca
   (package
     (name "python-branca")
-    (version "0.7.2")
+    (version "0.8.2")
     (source
      (origin
-       (method git-fetch) ; no tests in PyPI
+       (method git-fetch)
        (uri (git-reference
-             (url "https://github.com/python-visualization/branca")
-             (commit (string-append "v" version))))
+              (url "https://github.com/python-visualization/branca")
+              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1vs94nqa7r6iwm8mj3m29hg090gmgz4ywnayxh8qiz9ij8jv96wa"))))
+        (base32 "0386czxl11w17azxjixrns79r7qj813cq684raphdl9bir04g60z"))))
     (build-system pyproject-build-system)
     (arguments
      ;; This file requires Selenium.
@@ -2378,8 +2378,7 @@ and JSON.
      (list python-numpy
            python-pytest
            python-setuptools
-           python-setuptools-scm
-           python-wheel))
+           python-setuptools-scm))
     (home-page "https://github.com/python-visualization/branca")
     (synopsis "Generate complex HTML+JS pages with Python")
     (description "This library is a spinoff from @code{folium} that would host
