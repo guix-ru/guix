@@ -2908,7 +2908,7 @@ challenges.")
 (define-public python-conda-package-handling
   (package
     (name "python-conda-package-handling")
-    (version "2.4.0")
+    (version "2.6.0")
     (source
      (origin
        (method git-fetch)
@@ -2917,16 +2917,17 @@ challenges.")
               (commit version)))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1l2zbbwlxp9azpshixvxnb9354xajxkn88934grpwl70blgb3yq2"))))
+        (base32 "1mc2p085dhyf0s3w093wkh3fwpsliinam1xqzid65s54g0dyc6ap"))))
     (build-system pyproject-build-system)
     (native-inputs
      (list python-bottle
-           python-mock
-           python-pytest-8
-           python-pytest-mock
-           python-setuptools))
+           python-flit-core
+           python-pytest
+           python-pytest-mock))
     (propagated-inputs
-     (list python-conda-package-streaming))
+     (list python-conda-package-streaming
+           python-requests
+           python-backports-zstd))      ;Python version < 3.14
     (home-page "https://conda.io")
     (synopsis "Create and extract conda packages of various formats")
     (description
