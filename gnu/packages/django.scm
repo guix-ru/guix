@@ -1832,16 +1832,16 @@ a single block.")
 (define-public python-django-crispy-forms
   (package
     (name "python-django-crispy-forms")
-    (version "2.5")
+    (version "2.7")
     (source
      (origin
        (method git-fetch)
        (uri (git-reference
-             (url "https://github.com/django-crispy-forms/django-crispy-forms")
-             (commit version)))
+              (url "https://github.com/django-crispy-forms/django-crispy-forms")
+              (commit version)))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0nx3b5p8flwirfpwiq528z9dxqz49s99z3y33n0076af8zmkr72i"))))
+        (base32 "10jvgvpd6sl2wbir104ark7hlwpjwwplvdhxnvvr6l8c63b20bhn"))))
     (build-system pyproject-build-system)
     (arguments
      (list
