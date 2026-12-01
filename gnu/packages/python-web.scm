@@ -3632,43 +3632,25 @@ basic TCP/IP protocols.")
 (define-public python-dropbox
   (package
     (name "python-dropbox")
-    (version "12.0.2")
+    (version "12.2.5")
     (source
      (origin
-       (method git-fetch)               ; no tests in PyPI release
+       (method git-fetch)
        (uri (git-reference
              (url "https://github.com/dropbox/dropbox-sdk-python")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0pyvi2mbibah42kq8804d98ghypm46wr8swqr34apnvnlp9j2nzl"))))
+        (base32 "13jjy3pav5c1fwh1zn9flb24b5gdbdgxg63mjr2m7rzk5vzdr674"))))
     (build-system pyproject-build-system)
     (arguments
      (list
+      ;; tests: 180 passed, 14 warnings
       #:test-flags
-      #~(list "-k" (string-join
-                    ;; Network access is required.
-                    (list "not test_bad_auth"
-                          "test_app_auth"
-                          "test_bad_pins"
-                          "test_bad_pins_session"
-                          "test_downscope"
-                          "test_multi_auth"
-                          "test_path_root"
-                          "test_path_root_err"
-                          "test_refresh"
-                          "test_rpc"
-                          "test_team"
-                          "test_upload_download"
-                          "test_versioned_route")
-                    " and not "))
+      ;; Network access is required.
+      #~(list "--ignore=test/integration/test_dropbox.py")
       #:phases
       #~(modify-phases %standard-phases
-          (add-after 'unpack 'relax-requirements
-            (lambda _
-              (substitute* "setup.py"
-                ;; 'stone>=2,<3.3.3',
-                ((">=2,<3.3.3") ">=2,<3.4.0"))))
           (add-before 'check 'pre-check
             (lambda _
               ;; Otherwise tests setup erroring.
@@ -3687,13 +3669,12 @@ basic TCP/IP protocols.")
               (setenv "DROPBOX_SHARED_LINK" "guix"))))))
     (native-inputs
      (list nss-certs-for-test
-           python-mock
            python-pytest
            python-pytest-mock
            python-setuptools
-           python-wheel))
+           python-setuptools-scm))
     (propagated-inputs
-     (list python-requests python-six python-stone))
+     (list python-requests python-stone))
     (home-page "https://www.dropbox.com/developers")
     (synopsis "Official Dropbox API Client")
     (description "This package provides a Python SDK for integrating with the
