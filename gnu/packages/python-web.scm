@@ -2937,13 +2937,13 @@ extracting, creating, and converting between formats.")
 (define-public python-conda-package-streaming
   (package
     (name "python-conda-package-streaming")
-    (version "0.12.0")
+    (version "0.13.0")
     (source
      (origin
        (method url-fetch)
        (uri (pypi-uri "conda_package_streaming" version))
        (sha256
-        (base32 "1fcyx83swx1wfndrl0vdk8c2pixshn54gkjy7xchkra13kw2yas2"))))
+        (base32 "0wlz6v6znfq1kzsrszqa5a2gzr9alaq5y3d4dbz1pa74vqk98ndj"))))
     (build-system pyproject-build-system)
     (arguments
      ;; TODO: Cycles with python-conda-package-handling, implement bootstrap.
