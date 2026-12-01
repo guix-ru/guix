@@ -17221,21 +17221,32 @@ language, in Python.")
 (define-public python-py-tes
   (package
     (name "python-py-tes")
-    (version "0.4.2")
+    (version "1.1.4")
     (source
      (origin
        (method git-fetch)
        (uri (git-reference
-             (url "https://github.com/ohsu-comp-bio/py-tes")
-             (commit version)))
+              (url "https://github.com/ohsu-comp-bio/py-tes")
+              (commit version)))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0nacmw7whmbfqa6y728l6f646wpgaanfa0v4p5mggag2044v55qx"))))
+        (base32 "0s8xr9gvnzqckr1zngcqllhfpsvvz0kj1fih7zmmx9y541qk467z"))))
     (build-system pyproject-build-system)
+    (arguments
+     (list
+      #:test-flags
+      ;; Network aaccess is required.
+      #~(list "--deselect=tests/integration/test_funnel.py::test_service_info"
+              "--deselect=tests/integration/test_funnel.py::test_task_creation"
+              "--deselect=tests/integration/test_funnel.py::test_task_status"
+              "--deselect=tests/integration/test_funnel.py::test_task_logs")))
     (native-inputs
      (list python-pytest python-requests-mock python-setuptools))
     (propagated-inputs
-     (list python-attrs python-dateutil python-future python-requests))
+     (list python-attrs
+           python-dateutil
+           python-requests
+           python-sphinx-rtd-theme))
     (home-page "https://github.com/ohsu-comp-bio/py-tes")
     (synopsis "Library for communicating with the GA4GH Task Execution API")
     (description "This package provides a library for communicating with the
