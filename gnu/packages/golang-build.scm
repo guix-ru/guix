@@ -208,7 +208,7 @@ collections like from @code{container/tree}.
 (define-public go-github-com-ebitengine-purego
   (package
     (name "go-github-com-ebitengine-purego")
-    (version "0.9.0")
+    (version "0.11.3")
     (source
      (origin
        (method git-fetch)
@@ -217,18 +217,11 @@ collections like from @code{container/tree}.
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0qkjn7xswbfrly8bwryww0jwfdasig9bfx24dnwryz8iakkyww6f"))))
+        (base32 "05pg7yfffq5xmk6lv360rlvcli9z04x7dca8x9ny0n0aszdmqayp"))))
     (build-system go-build-system)
     (arguments
      (list
-      #:import-path "github.com/ebitengine/purego"
-      ;; TODO: This failed test should be proper checked.
-      ;; ld:
-      ;; /tmp/guix-build-go-github-com-ebitengine-purego-0.9.0.drv-0/ccguQKNs.o:
-      ;; relocation R_X86_64_32 against `.bss' can not be used when making a
-      ;; shared object; recompile with -fPIC ld: failed to set dynamic section
-      ;; sizes: bad value collect2: error: ld returned 1 exit status
-      #:test-flags #~(list "-skip" "TestNestedDlopenCall")))
+      #:import-path "github.com/ebitengine/purego"))
     (home-page "https://github.com/ebitengine/purego")
     (synopsis "Library for calling C functions from Go without Cgo")
     (description
