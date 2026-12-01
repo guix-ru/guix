@@ -4099,56 +4099,51 @@ metadata from HTML markup.  Currently, extruct supports:
 (define-public python-falcon
   (package
     (name "python-falcon")
-    (version "4.0.2")
+    (version "4.4.0")
     (source
      (origin
-       ;; Use git, as there are some test files missing from the PyPI release,
-       ;; such as 'examples' directory.
        (method git-fetch)
        (uri (git-reference
-             (url "https://github.com/falconry/falcon")
-             (commit version)))
+              (url "https://github.com/falconry/falcon")
+              (commit version)))
        (file-name (git-file-name name version))
        (sha256
         (base32
-         "1zhyvfbz4c1bxd4vbsgk19dzih6kkzgin10lmsr32x3b4qgnwqxs"))))
+         "0djz26h2px6crd47mi6i48m0lwyl8fc8nw5fcznd8v15pg14hkjk"))))
     (build-system pyproject-build-system)
     (arguments
      (list
+      ;; tests: 4178 passed, 477 skipped
       #:test-flags
-      '(list "-k" "not slow"
-             "--ignore-glob=examples/*" "--ignore-glob=bench/*" "tests")
+      #~(list "--ignore=examples/"
+              "--ignore=e2e-tests/")
       #:phases
       '(modify-phases %standard-phases
-         (add-before 'check 'pre-check
-           (lambda _
-             (setenv "FALCON_ASGI_WRAP_NON_COROUTINES" "Y")
-             (setenv "FALCON_TESTING_SESSION" "Y")
-             (setenv "PYTHONASYNCIODEBUG" "1")
-             (setenv "HOME" "/tmp"))))))
-    (propagated-inputs
-     (list python-mimeparse))
+        (add-before 'check 'pre-check
+          (lambda _
+            (setenv "FALCON_ASGI_WRAP_NON_COROUTINES" "Y")
+            (setenv "FALCON_TESTING_SESSION" "Y")
+            (setenv "PYTHONASYNCIODEBUG" "1")
+            (setenv "HOME" "/tmp"))))))
     (native-inputs
-     (list python-aiofiles
+     (list nss-certs-for-test
+           python-aiofiles
            python-cbor2
-           python-cython                ;for faster binaries
-           python-fakeredis
-           python-httpx
-           python-mujson
+           python-cython
            python-msgpack
+           python-msgspec
+           python-mujson
            python-orjson
-           python-pecan
-           python-pillow
            python-pytest
-           python-pytest-asyncio
            python-pyyaml
            python-rapidjson
            python-requests
            python-setuptools
-           python-testtools
            python-ujson
            python-websockets
-           python-wheel))
+           ;; Test with minimal variants of Web frameworks.
+           python-uvicorn-minimal
+           python-httpx-minimal))
     (home-page "https://falconframework.org")
     (synopsis "Web framework for building APIs and application backends")
     (description "Falcon is a web API framework for building microservices,
@@ -4211,11 +4206,7 @@ origin than that of the web application.")
     (arguments
      (substitute-keyword-arguments arguments
        ((#:tests? _ #t) #f)))
-    (native-inputs
-     (list python-cython
-           python-setuptools))
-    (propagated-inputs
-     (list python-mimeparse))))
+    (native-inputs (list python-cython python-setuptools))))
 
 (define-public python-fastapi
   (package
