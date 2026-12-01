@@ -1018,7 +1018,7 @@ in the style of communicating sequential processes (@dfn{CSP}).")
   (package
     (inherit go-1.26)
     (name "go")
-    (version "1.27.3")
+    (version "1.27.4")
     (source
      (origin
        (method git-fetch)
@@ -1027,7 +1027,7 @@ in the style of communicating sequential processes (@dfn{CSP}).")
               (commit (string-append "go" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "13lbf60l6iadf09452z39j2k68ksa2mxphmjc72k5067471hzipn"))))))
+        (base32 "0s2r7j6fa4nwkrsqarbp5jwb0p87zh6cihidr46476my1989wy78"))))))
 
 ;; This is a placeholder for the next RC version when it's tagged.
 (define-public go-next
