@@ -230,13 +230,13 @@ efficient syncing
 (define-public vdirsyncer
   (package
     (name "vdirsyncer")
-    (version "0.20.0")
+    (version "0.21.0")
     (source (origin
              (method url-fetch)
              (uri (pypi-uri name version))
              (sha256
               (base32
-               "0bdi83ycnkx0ddyc10ixan992dgyaq83lwsms57w358aa0rsbcgy"))))
+               "0wqk3d6i7yi61hrws8cdpqip6bpnfaakcyn1cn7pb9hdi05h9b5n"))))
     (build-system pyproject-build-system)
     (arguments
      (list
@@ -261,13 +261,11 @@ efficient syncing
            python-trustme))
     (inputs
      (list python-aiohttp
-           python-aiohttp-oauthlib
            python-aiostream
-           python-atomicwrites
            python-click
            python-click-log
            python-requests
-           python-requests-toolbelt))
+           python-tenacity))
     (synopsis "Synchronize calendars and contacts")
     (description "Vdirsyncer synchronizes your calendars and addressbooks
 between two storage locations.  The most popular purpose is to
