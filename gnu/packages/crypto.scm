@@ -1596,7 +1596,7 @@ API.")
               (setenv "CPP" "gcc -E"))))))
     (inputs (list olm))
     (propagated-inputs
-     (list python-cffi python-future))
+     (list python-cffi))
     (native-inputs
      (list python-aspectlib
            python-pytest
