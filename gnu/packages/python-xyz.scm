@@ -38296,7 +38296,7 @@ files.  It supports both the text and binary forms of STL.")
 (define-public python-stone
   (package
     (name "python-stone")
-    (version "3.3.9")
+    (version "3.5.4")
     (source
      (origin
        (method git-fetch)
@@ -38305,16 +38305,12 @@ files.  It supports both the text and binary forms of STL.")
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1x0kj4jygssjn66lbkln95chhf85vzy1wnpziy9jvpf4kbc1bmfy"))))
+        (base32 "1wxnmwrwyrccw21m1dqrr1ybfpih8l8mgrcrlyq1y976haw1miz4"))))
     (build-system pyproject-build-system)
     (native-inputs
-     (list python-pytest
-           python-setuptools))
+     (list python-pytest python-setuptools python-setuptools-scm))
     (propagated-inputs
-     (list python-jinja2
-           python-packaging
-           python-ply
-           python-six))         ;hard requirement, still
+     (list python-jinja2 python-packaging))
     (home-page "https://github.com/dropbox/stone")
     (synopsis "Official Api Spec Language for Dropbox")
     (description
