@@ -1,0 +1,127 @@
+From e92daaf3f56e1793b2f0d9d1c0468cd43307036c Mon Sep 17 00:00:00 2001
+From: Jim Porter <jporterbugs@gmail.com>
+Date: Sun, 8 Nov 2026 18:30:12 -0800
+Subject: [PATCH] Improve Eshell unloading
+
+Avoid calling code in esh-module.el when unloading so that we can unload
+esh-module.el itself (bug#82183).
+
+* lisp/eshell/esh-module.el (eshell-module-feature-name): Rename from
+'eshell-module--feature-name'.  Update callers.
+(eshell-unload-modules): Obsolete KIND argument.
+
+* lisp/eshell/eshell.el (eshell-unload-function): Unload core modules
+using 'unload-feature' directly.
+
+Upstream-Status: fixed on ‘master’ (probably Emacs 32)
+---
+ lisp/eshell/esh-module.el               | 17 ++++++++---------
+ lisp/eshell/eshell.el                   |  5 +++--
+ test/lisp/eshell/eshell-tests-unload.el |  6 +++---
+ 3 files changed, 14 insertions(+), 14 deletions(-)
+
+diff --git a/lisp/eshell/esh-module.el b/lisp/eshell/esh-module.el
+index 0b675bffac9..37917313820 100644
+--- a/lisp/eshell/esh-module.el
++++ b/lisp/eshell/esh-module.el
+@@ -92,7 +92,7 @@ eshell-modules-list
+ 
+ ;;; Code:
+ 
+-(defsubst eshell-module--feature-name (module &optional kind)
++(defun eshell-module-feature-name (module &optional kind)
+   "Get the feature name for the specified Eshell MODULE.
+ KIND can be either `core' for a core module or `extension' for an
+ extension module; if nil, KIND defaults to `extension'."
+@@ -101,7 +101,7 @@ eshell-module--feature-name
+                       ((memq kind '(extension nil)) "em-")
+                       (t (error "Unknown module kind %s" kind)))))
+     (if (string-match "^eshell-\\(.*\\)" module-name)
+-	(concat prefix (match-string 1 module-name))
++	(intern (concat prefix (match-string 1 module-name)))
+       (error "Invalid Eshell module name: %s" module))))
+ 
+ (defsubst eshell-using-module (module)
+@@ -117,12 +117,12 @@ eshell-load-modules
+ desired."
+   (let ((verbose eshell-module-loading-messages))
+     (dolist (module modules)
+-      (let ((module-feature-name (eshell-module--feature-name module)))
+-        (unless (featurep (intern module-feature-name))
++      (let ((module-feature-name (eshell-module-feature-name module)))
++        (unless (featurep module-feature-name)
+           (when verbose (message "Loading %s..." module))
+           (condition-case-unless-debug nil
+               (progn
+-                (load module-feature-name nil t)
++                (load (symbol-name module-feature-name) nil t)
+                 (when verbose (message "Loading %s...done" module)))
+             (error (when verbose (message "Loading %s...failed" module))
+                    (lwarn 'eshell :error
+@@ -143,14 +143,13 @@ eshell-initialize-modules
+       (and initfunc (fboundp initfunc) (funcall initfunc)))))
+ 
+ (defun eshell-unload-modules (modules &optional kind)
+-  "Try to unload the specified Eshell MODULES.
+-KIND can be either `core' for core modules or `extension' for
+-extension modules; if nil, KIND defaults to `extension'."
++  "Try to unload the specified Eshell extension MODULES."
++  (declare (advertised-calling-convention (modules) "32.1"))
+   ;; We're about to unload this module, but we need to remember whether
+   ;; to print messages.
+   (let ((verbose eshell-module-loading-messages))
+     (dolist (module modules)
+-      (let ((module-feature (intern (eshell-module--feature-name module kind))))
++      (let ((module-feature (eshell-module-feature-name module kind)))
+         (when (featurep module-feature)
+           (when verbose (message "Unloading %s..." module))
+           (condition-case-unless-debug nil
+diff --git a/lisp/eshell/eshell.el b/lisp/eshell/eshell.el
+index 1b4999fdc47..9dbc3f2c3d7 100644
+--- a/lisp/eshell/eshell.el
++++ b/lisp/eshell/eshell.el
+@@ -454,8 +454,9 @@ eshell-unload-function
+   ;; Wait to unload core modules until after `eshell' has finished
+   ;; unloading.  `eshell' depends on several of them, so they can't be
+   ;; unloaded immediately.
+-  (run-at-time 0 nil #'eshell-unload-modules
+-               (reverse (eshell-subgroups 'eshell)) 'core)
++  (let ((features (mapcar (lambda (i) (eshell-module-feature-name i 'core))
++                          (reverse (eshell-subgroups 'eshell)))))
++    (run-at-time 0 nil #'mapcar #'unload-feature features))
+   nil)
+ 
+ (run-hooks 'eshell-load-hook)
+diff --git a/test/lisp/eshell/eshell-tests-unload.el b/test/lisp/eshell/eshell-tests-unload.el
+index 6f56c5d1080..79f83c9d642 100644
+--- a/test/lisp/eshell/eshell-tests-unload.el
++++ b/test/lisp/eshell/eshell-tests-unload.el
+@@ -35,7 +35,7 @@ eshell-last-dir-ring-file-name
+ (defvar eshell-modules-list)
+ (defvar eshell-module-loading-messages)
+ 
+-(declare-function eshell-module--feature-name "esh-module"
++(declare-function eshell-module-feature-name "esh-module"
+                   (module &optional kind))
+ (declare-function eshell-subgroups "esh-util" (groupsym))
+ 
+@@ -85,7 +85,7 @@ eshell-test-unload/no-modules
+   (let (eshell-modules-list)
+     (load-eshell))
+   (dolist (module (eshell-subgroups 'eshell-module))
+-    (should-not (featurep (intern (eshell-module--feature-name module)))))
++    (should-not (featurep (eshell-module-feature-name module))))
+   (unload-eshell))
+ 
+ (ert-deftest eshell-test-unload/all-modules ()
+@@ -94,7 +94,7 @@ eshell-test-unload/all-modules
+   (let ((eshell-modules-list (eshell-subgroups 'eshell-module)))
+     (load-eshell))
+   (dolist (module (eshell-subgroups 'eshell-module))
+-    (should (featurep (intern (eshell-module--feature-name module)))))
++    (should (featurep (eshell-module-feature-name module))))
+   (unload-eshell))
+ 
+ (provide 'eshell-tests-unload)
+-- 
+2.25.1
