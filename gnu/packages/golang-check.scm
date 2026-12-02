@@ -6047,7 +6047,7 @@ used to skip the test
 (define-public go-honnef-co-go-tools
   (package
     (name "go-honnef-co-go-tools")
-    (version "0.8.1")
+    (version "0.8.2")
     (source
      (origin
        (method git-fetch)
@@ -6056,49 +6056,24 @@ used to skip the test
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "19mm7mc5z0xkjhjz2rzb4wlfpyr5hl653g1f8cjnwbfzz6hnbsf1"))))
+        (base32 "1blwvpmql0wvhykh90my95icp0ai9l6jj0y410w0nczx0whifrwy"))))
     (build-system go-build-system)
     (arguments
      (list
       #:skip-build? #t
       #:import-path "honnef.co/go/tools"
       #:unpack-path "honnef.co/go/tools"
-      #:test-subdirs
-      ;; XXX: To bypass build faileur in
-      ;; internal/xtools-internal/typesinternal: relocation target
-      ;; golang.org/x/tools/go/types/typeutil.usedIdent not defined.
-      #~(list "analysis/..."
-              "go/..."
-              "internal/passes/buildir"
-              "internal/renameio"
-              "internal/xtools-internal/aliases"
-              "internal/xtools-internal/astutil"
-              "internal/xtools-internal/astutil/free"
-              "internal/xtools-internal/expect"
-              "internal/xtools-internal/gocommand"
-              "internal/xtools-internal/graph"
-              "internal/xtools-internal/packagestest"
-              "internal/xtools-internal/proxydir"
-              "internal/xtools-internal/testfiles"
-              "internal/xtools-internal/typeparams"
-              "internal/xtools-internal/typesinternal/typeindex"
-              "internal/xtools-internal/versions"
-              "lintcmd/..."
-              "pattern"
-              "printf"
-              "quickfix/..."
-              "simple/..."
-              "staticcheck/..."
-              "unused")
       #:test-flags
       #~(list "-skip" (string-join
-                       (list "TestCalls"
-                             "TestFree124"
-                             "TestOrigin/alias"
-                             "TestOrigin/localalias"
-                             "TestRmdirAfterGoList_Direct/0s"
-                             "TestRmdirAfterGoList_Direct/30s")
-                       "|"))))
+                       (list "TestRmdirAfterGoList_Direct/0s"
+                             "TestRmdirAfterGoList_Direct/30s"
+                             "TestCalls")
+                       "|"))
+      #:phases
+      #~(modify-phases %standard-phases
+          (add-before 'check 'pre-check
+            (lambda _
+              (setenv "GODEBUG" "gotypesalias=1"))))))
     (native-inputs
      (list go-github-com-google-go-cmp
            go-golang-org-x-tools-go-expect))
