@@ -1093,7 +1093,7 @@ compile does not support generics.")
 (define-public go-golang-org-x-image
   (package
     (name "go-golang-org-x-image")
-    (version "0.45.0")
+    (version "0.48.0")
     (source
      (origin
        (method git-fetch)
@@ -1102,7 +1102,7 @@ compile does not support generics.")
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0fyaf0hgqzgav1y5zqwvldkwwszi1wgwwv3ibhlw20d0bxb993m0"))))
+        (base32 "1p0svqx89mxzjxsn14jaad5yy1r629wsmly10px1yfpaa7pfa8fa"))))
     (build-system go-build-system)
     (arguments
      (list
