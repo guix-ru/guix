@@ -9087,7 +9087,10 @@ during idle time, while Emacs is doing nothing else.")
       #~(modify-phases %standard-phases
           (add-after 'install 'install-emacs-module
             (lambda _
-              (invoke "make" "module" "USE_PKGCONFIG=NO")
+              (invoke "make"
+                      #$(string-append "CC=" (cc-for-target))
+                      "module"
+                      "USE_PKGCONFIG=NO")
               (install-file "emureader-dyn.so"
                             (elpa-directory #$output)))))))
     (inputs (list mupdf))
