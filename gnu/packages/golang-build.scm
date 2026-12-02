@@ -1556,7 +1556,7 @@ terminals, as commonly found on Unix systems.")
 (define-public go-golang-org-x-text
   (package
     (name "go-golang-org-x-text")
-    (version "0.41.0")
+    (version "0.44.0")
     (source
      (origin
        (method git-fetch)
@@ -1565,7 +1565,7 @@ terminals, as commonly found on Unix systems.")
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1mk0nhgh5g8x39vx9dg0556901y8s8186z4vk0xk5873769jcidg"))))
+        (base32 "01n66qrdcbgql86k09vrcr596q8piri069f92f9zr32wq3pjswm5"))))
     (build-system go-build-system)
     (arguments
      (list
