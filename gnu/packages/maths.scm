@@ -1057,14 +1057,14 @@ precision floating point numbers.")
 (define-public gsl
   (package
     (name "gsl")
-    (version "2.8")
+    (version "2.9")
     (source (origin
               (method url-fetch)
               (uri (string-append "mirror://gnu/gsl/gsl-"
                                   version ".tar.gz"))
               (sha256
                (base32
-                "141i8ag2qazyqqk17bfr2l7mr1asxm1da7avi5a66b332pnyx6ba"))))
+                "07mks5nvlafb2yqy0mjzccpqyh3fqnv15awvxcv2zs6xybclrxws"))))
     (outputs '("out" "static" "debug"))
     (build-system gnu-build-system)
     (arguments
