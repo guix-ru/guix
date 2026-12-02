@@ -1291,7 +1291,7 @@ loading algorithms.")
 (define-public go-golang-org-x-sync
   (package
     (name "go-golang-org-x-sync")
-    (version "0.22.0")
+    (version "0.25.0")
     (source
      (origin
        (method git-fetch)
@@ -1300,7 +1300,7 @@ loading algorithms.")
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1fabk6ys8hbhc454glbix8bg2g06bpm8fwyd4gkrzlhcy38yb62m"))))
+        (base32 "08iiri9rlygg6nk5ml6bxl14lic1n1vybjllaxz154vx0vn0s6vv"))))
     (build-system go-build-system)
     (arguments
      (list
