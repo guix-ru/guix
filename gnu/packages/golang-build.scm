@@ -1047,20 +1047,26 @@ directory) packages.")
 
 (define-public go-golang-org-x-exp-typeparams
   (package
+    (inherit go-golang-org-x-exp)
     (name "go-golang-org-x-exp-typeparams")
-    ;; Note: Beware, the updater gets this wrong.  Take the latest version
-    ;; string from
-    ;; <https://pkg.go.dev/golang.org/x/exp/typeparams?tab=versions>.
-    (version "0.0.0-20251009144603-d2f985daa21b")
+    (properties '((commit . "7693177507220774710124697e09b9e8310b9c09")
+                  (revision . "1")
+                  (go-pseudo-version . "0.0.0-20261201173642-769317750722")))
+    (version (git-version "0.0.0"
+                          (assoc-ref properties 'revision)
+                          (assoc-ref properties 'commit)))
     (source
      (origin
        (method git-fetch)
        (uri (git-reference
-             (url "https://go.googlesource.com/exp")
-             (commit (go-version->git-ref version))))
+              (url "https://go.googlesource.com/exp")
+              (commit (assoc-ref properties 'commit))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0kn9bcbrkdvg4f8kvc0cdahyyy72w2jf9v9c95k67k0b46fwh3i6"))))
+        (base32 "0yii504rg269biwyx32a17752rx3awnhj2684lc1w505f91zldv5"))
+       (snippet
+        #~(begin (use-modules (guix build utils))
+                 (delete-all-but "." "typeparams")))))
     (build-system go-build-system)
     (arguments
      (list
