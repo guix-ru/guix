@@ -4166,43 +4166,6 @@ your PC, with many additional features and benefits.")
            ;;ffx_a.h, bcdec.hpp, LUrlParser.h, khrplatform.h
            license:expat))))
 
-(define-public gens-gs
-  (package
-    (name "gens-gs")
-    (version "7")
-    (source
-     (origin
-       (method url-fetch)
-       (uri (string-append "https://retrocdn.net/images/6/6d/Gens-gs-r"
-                           version ".tar.gz"))
-       (sha256
-        (base32
-         "1ha5s6d3y7s9aq9f4zmn9p88109c3mrj36z2w68jhiw5xrxws833"))))
-    (build-system glib-or-gtk-build-system)
-    (arguments
-     `(#:system "i686-linux"
-       #:phases
-       (modify-phases %standard-phases
-         (add-after 'unpack 'fix-CFLAGS
-           (lambda* _
-             ;; Remove GTK API deprecation flags that cause build errors.
-             (substitute* "configure"
-               (("GTK_CFLAGS=\"\\$GTK_CFLAGS .*\"") ""))
-             #t)))))
-    (native-inputs
-     (list pkg-config nasm))
-    (inputs
-     `(("sdl" ,sdl)
-       ("gtk" ,gtk+-2)))
-    (home-page "https://segaretro.org/Gens/GS")
-    (synopsis "Emulator for Sega Genesis/Mega Drive systems")
-    (description
-     "Gens/GS is an emulator for the Mega Drive (also known as Sega Genesis),
-derived from Gens.  Project goals include clean source code, combined features
-from various forks of Gens, and improved platform portability.")
-    (supported-systems '("i686-linux" "x86_64-linux"))
-    (license license:gpl2+)))
-
 (define-public bsnes
   ;; Use a snapshot of the latest master branch, as it includes unreleased
   ;; build fixes.
