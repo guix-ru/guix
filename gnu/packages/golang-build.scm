@@ -854,7 +854,7 @@ toolchain.  The parts needed in the main Go repository are copied in.")
 (define-public go-golang-org-x-crypto
   (package
     (name "go-golang-org-x-crypto")
-    (version "0.56.0")
+    (version "0.59.0")
     (source
      (origin
        (method git-fetch)
@@ -863,7 +863,7 @@ toolchain.  The parts needed in the main Go repository are copied in.")
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1g8ih6bkhwwbfgcyrnsn564cx1531hv7927bz0r1vh9qhsnwi0z4"))
+        (base32 "0pj34q2xpj9w1m38q7aa1nx8h1x94yab5jn5lyxp9ckdc4z6ap3z"))
        (modules '((guix build utils)))
        (snippet
         #~(begin
@@ -882,8 +882,16 @@ toolchain.  The parts needed in the main Go repository are copied in.")
      (list
       #:skip-build? #t
       #:import-path "golang.org/x/crypto"
-      ;; panic: testing: test using t.Setenv or t.Chdir can not use t.Parallel
-      #:test-flags #~(list "-skip" "TestWithPebble")
+      #:test-flags
+      #~(list "-skip" (string-join
+                       ;; panic: testing: test using t.Setenv or t.Chdir can
+                       ;; not use t.Parallel
+                       (list "TestWithPebble"
+                             ;; panic: testing: test using t.Setenv, t.Chdir,
+                             ;; or cryptotest.SetGlobalRandom can not use
+                             ;; t.Parallel [recovered, repanicked]
+                             "TestUnsupportedProfileWithPebble")
+                       "|"))
       #:phases
       #~(modify-phases %standard-phases
           ;; Network access required: go mod download -json
