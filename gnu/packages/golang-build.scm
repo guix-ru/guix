@@ -974,9 +974,9 @@ does not provide a verifier or system roots pool.")
 (define-public go-golang-org-x-exp
   (package
     (name "go-golang-org-x-exp")
-    (properties '((commit . "e88cd73687aa969fbec16261e6c467ab22a053f2")
-                  (revision . "0")
-                  (go-pseudo-version . "0.0.0-20260824195058-e88cd73687aa")))
+    (properties '((commit . "7693177507220774710124697e09b9e8310b9c09")
+                  (revision . "1")
+                  (go-pseudo-version . "0.0.0-20261201173642-769317750722")))
     (version (git-version "0.0.0"
                           (assoc-ref properties 'revision)
                           (assoc-ref properties 'commit)))
@@ -984,17 +984,17 @@ does not provide a verifier or system roots pool.")
      (origin
        (method git-fetch)
        (uri (git-reference
-             (url "https://go.googlesource.com/exp")
+              (url "https://go.googlesource.com/exp")
               (commit (assoc-ref properties 'commit))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0krgskxx4c6q7kmpcik2pd1a1nkafabllnz3wx5f23qfrqrmcvpa"))
+        (base32 "0yii504rg269biwyx32a17752rx3awnhj2684lc1w505f91zldv5"))
        (modules '((guix build utils)))
        (snippet
-        #~(begin
-            ;; Submodules with their own go.mod files and packaged separately.
-            (for-each delete-file-recursively
-                      (list "event" "jsonrpc2" "shiny" "sumdb" "typeparams"))))))
+        ;; Submodules with their own go.mod files and packaged separately.
+        #~(for-each delete-file-recursively
+                    (list "collection" "event" "jsonrpc2" "shiny"
+                          "typeparams")))))
     (build-system go-build-system)
     (arguments
      (list
@@ -1011,7 +1011,9 @@ does not provide a verifier or system roots pool.")
                 ;; /gnu/store/<hash>-go-1.24.3/lib/go/bin/go
                 ;; mod tidy: exit status 1 go: modules disabled by
                 ;; GO111MODULE=off; see 'go help modules'
-                "TestFailure")
+                "TestFailure"
+                ;; could not import example.com/m/b (invalid package name: "")
+                "TestModuleExportDataRoundTrip")
                "|"))
       #:phases
       #~(modify-phases %standard-phases
