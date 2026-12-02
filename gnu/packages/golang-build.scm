@@ -1625,7 +1625,7 @@ terminals, as commonly found on Unix systems.")
 (define-public go-golang-org-x-time
   (package
     (name "go-golang-org-x-time")
-    (version "0.14.0")
+    (version "0.16.0")
     (source
      (origin
        (method git-fetch)
@@ -1634,7 +1634,7 @@ terminals, as commonly found on Unix systems.")
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0xinpch5wm57hrf3d8iasxyszibqclsr911l7527al4y92myjn3x"))))
+        (base32 "1mkyx9rlm6ykz99b1jd60i3938v14s0q69kjkwwwn74kqrcs9xrs"))))
     (build-system go-build-system)
     (arguments
      (list
