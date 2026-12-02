@@ -1060,7 +1060,7 @@ to aid in debugging.")
 (define-public delve
   (package
     (name "delve")
-    (version "1.27.0")
+    (version "1.27.2")
     (source
      (origin
        (method git-fetch)
@@ -1069,7 +1069,7 @@ to aid in debugging.")
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0xdawy3vlr74zna1dhqkrdil5dyrfn13d24clxycsrsrx65z5cl3"))
+        (base32 "1v389x0q5ny5h9ybc8cskia95bni9j3wv8jyzv9n0gm8li513bxy"))
        (snippet
         #~(begin (use-modules (guix build utils))
                  (delete-file-recursively "vendor")))))
