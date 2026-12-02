@@ -1835,7 +1835,7 @@ tools on.")
     (name "go-golang-org-x-vuln")
     ;; XXX: Newer version of govulncheck requires golang.org/x/telemetry,
     ;; which needs to be discussed if it may be included in Guix.
-    (version "1.4.0")
+    (version "1.10.0")
     (source
      (origin
        (method git-fetch)
@@ -1844,7 +1844,7 @@ tools on.")
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0lx5c97x2yxx5jmj1skyqdkxp7k3df8qjfchgyaxccs3y1xicb2y"))))
+        (base32 "1d23i98x1kjayk84cirs663mrx7x2hm948kwnwg77xj3zrnzv5vf"))))
     (build-system go-build-system)
     (arguments
      (list
