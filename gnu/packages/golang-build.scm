@@ -1642,7 +1642,7 @@ time.")
 (define-public go-golang-org-x-tools
   (package
     (name "go-golang-org-x-tools")
-    (version "0.49.0")
+    (version "0.53.0")
     (source
      (origin
        (method git-fetch)
@@ -1651,7 +1651,7 @@ time.")
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1d6i9yrbsv517gi2ylpmx9cbxb3caafgl9rfzvr6hdcp1pbq7ppr"))
+        (base32 "13pms739q8sxppb9lkr2xr18as2d4b513lh6vakzjy5aw0m7jb13"))
        (modules '((guix build utils)))
        (snippet
         '(begin
