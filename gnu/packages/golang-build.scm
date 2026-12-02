@@ -820,7 +820,7 @@ library.")
 (define-public go-golang-org-x-arch
   (package
     (name "go-golang-org-x-arch")
-    (version "0.30.0")
+    (version "0.33.0")
     (source
      (origin
        (method git-fetch)
@@ -829,7 +829,7 @@ library.")
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0fy4zd7a7n7fm4ikypdd35yr041hanhmaddv7difn87yccx2bpx1"))))
+        (base32 "0b3d3n5081hplrjy7cinbpg828dig7ss3c30dl7z50l3j3a57wps"))))
     (build-system go-build-system)
     (arguments
      (list
@@ -843,7 +843,7 @@ library.")
                              "s390x/..."
                              "x86/...")))
     (native-inputs
-     (list go-rsc-io-pdf))
+     (list go-github-com-ledongthuc-pdf go-rsc-io-pdf))
     (home-page "https://go.googlesource.com/arch")
     (synopsis "Machine architecture information used by the Go toolchain")
     (description
