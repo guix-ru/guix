@@ -1464,14 +1464,14 @@ be built as a stand-alone REPL interpreter.")
 (define-public sbcl
   (package
     (name "sbcl")
-    (version "2.6.10")
+    (version "2.6.11")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "mirror://sourceforge/sbcl/sbcl/" version "/sbcl-"
                            version "-source.tar.bz2"))
        (sha256
-        (base32 "0z5ic598wmx1knwkfzql2vi5qvw13g4z6hdpgvfhmbm918fsqgn2"))
+        (base32 "0kv3pvmhgm09hyq533yrx724kxahgnap6gqdb155x92ab3yhk00r"))
        (modules '((guix build utils)))
        (snippet
         '(begin
@@ -1622,11 +1622,7 @@ be built as a stand-alone REPL interpreter.")
                            `("--dynamic-space-size=2048")
                            `("--dynamic-space-size=3072"))
                      "--with-sb-core-compression"
-                     "--with-sb-xref-for-internals"
-                     ;; SB-SIMD will only be built on x86_64 CPUs supporting
-                     ;; AVX2 instructions. Some x86_64 CPUs don't, so for reproducibility
-                     ;; we disable it.
-                     "--without-sb-simd")))
+                     "--with-sb-xref-for-internals")))
          (add-after 'build 'build-shared-library
            (lambda* (#:key outputs #:allow-other-keys)
              (setenv "CC" "gcc")
