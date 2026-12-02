@@ -1243,7 +1243,7 @@ loading algorithms.")
 (define-public go-golang-org-x-net
   (package
     (name "go-golang-org-x-net")
-    (version "0.58.0")
+    (version "0.63.0")
     (source
      (origin
        (method git-fetch)
@@ -1252,7 +1252,7 @@ loading algorithms.")
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "06hrivsa2j32pgmqv5lrf291fjq9bgfnninhv7mbcinljm0a8cvw"))))
+        (base32 "0hjkd3mi4kidldc9w1qy5cidgrh6c077dz6f21891r2f3r8halq9"))))
     (build-system go-build-system)
     (arguments
      (list
