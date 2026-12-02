@@ -941,17 +941,21 @@ language.")
 (define-public go-golang-org-x-crypto-x509roots-fallback
   (package
     (name "go-golang-org-x-crypto-x509roots-fallback")
-    (version "0.0.0-20260921070245-7a4a4d6beae2")
+    (properties '((commit . "4dc4fb521066771bf29f551e6bc3912493c58b7c")
+                  (revision . "0")
+                  (go-pseudo-version . "0.0.0-20261123192653-4dc4fb521066")))
+    (version (git-version "0.0.0"
+                          (assoc-ref properties 'revision)
+                          (assoc-ref properties 'commit)))
     (source
      (origin
        (method git-fetch)
        (uri (git-reference
              (url "https://go.googlesource.com/crypto")
-             (commit (go-version->git-ref version
-                                          #:subdir "x509roots/fallback"))))
+             (commit (assoc-ref properties 'commit))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1bs3pnbi6vbs3xn9qf7j1fmwrybrkx7yr8ghdpzr5v0dg5bj6052"))))
+        (base32 "1vikgwkvlc368ras604n4dx6i01sy1c6a0xm93gmi2kh8lwgb96r"))))
     (build-system go-build-system)
     (arguments
      (list
