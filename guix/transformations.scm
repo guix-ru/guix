@@ -667,7 +667,7 @@ micro-architectures:
      ;; The machine building this package may or may not be able to run code
      ;; for MICRO-ARCHITECTURE.  Because of that, skip tests; they are run for
      ;; the "baseline" variant anyway.
-     (substitute-keyword-arguments (package-arguments p)
+     (substitute-keyword-arguments arguments
        ((#:tests? _ #f) #f)))
 
     (properties
@@ -813,7 +813,7 @@ to the same package but with #:strip-binaries? #f in its 'arguments' field."
     (package
       (inherit p)
       (arguments
-       (substitute-keyword-arguments (package-arguments p)
+       (substitute-keyword-arguments arguments
          ((#:strip-binaries? _ #f) #f)))))
 
   (define (package-with-debug-info p)
@@ -846,7 +846,7 @@ to the same package but with #:strip-binaries? #f in its 'arguments' field."
   (define (package-without-tests p)
     (package/inherit p
       (arguments
-       (substitute-keyword-arguments (package-arguments p)
+       (substitute-keyword-arguments arguments
          ((#:tests? _ #f) #f)))))
 
   (define rewrite
@@ -865,7 +865,7 @@ to the same package but with #:strip-binaries? #f in its 'arguments' field."
   (define (package-with-configure-flag p extra-flag)
     (package/inherit p
       (arguments
-       (substitute-keyword-arguments (package-arguments p)
+       (substitute-keyword-arguments arguments
          ((#:configure-flags flags #~'())
           ;; Add EXTRA-FLAG to the end so it can potentially override FLAGS.
           #~(append #$flags '(#$extra-flag)))))))
