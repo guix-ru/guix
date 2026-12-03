@@ -225,7 +225,7 @@ of TYPE matches the expansion-time ABI."
            ;; other Guix modules.
            (when (eq? 'lexical (syntax-local-binding identifier))
              (format (current-warning-port)
-                     "~a: inherited field binding '~a' of \
+                     "~a: warning: inherited field binding '~a' of \
 record type '~a' shadows local variable~%"
                      (match (syntax-source identifier)
                        (#f "<unknown-location>")
