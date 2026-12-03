@@ -75,6 +75,7 @@
 
             tunable-package?
             tuned-package
+            current-tuning-micro-architecture
 
             package-with-upstream-version
 
@@ -656,6 +657,10 @@ micro-architectures:
     (inherit bs)
     (lower lower*)))
 
+(define current-tuning-micro-architecture
+  ;; Micro-architecture currently tuning for, a string like "zen3".
+  (make-parameter #f))
+
 (define (tuned-package p micro-architecture)
   "Return package P tuned for MICRO-ARCHITECTURE."
   (package
@@ -664,11 +669,14 @@ micro-architectures:
       (build-system-with-tuning-compiler (package-build-system p)
                                          micro-architecture))
     (arguments
-     ;; The machine building this package may or may not be able to run code
-     ;; for MICRO-ARCHITECTURE.  Because of that, skip tests; they are run for
-     ;; the "baseline" variant anyway.
-     (substitute-keyword-arguments arguments
-       ((#:tests? _ #f) #f)))
+     ;; Set 'current-tuning-micro-architecture' in case it can influence, say,
+     ;; the value of #:configure-flags.
+     (parameterize ((current-tuning-micro-architecture micro-architecture))
+       ;; The machine building this package may or may not be able to run code
+       ;; for MICRO-ARCHITECTURE.  Because of that, skip tests; they are run for
+       ;; the "baseline" variant anyway.
+       (substitute-keyword-arguments arguments
+         ((#:tests? _ #f) #f))))
 
     (properties
      `((cpu-tuning . ,micro-architecture)
