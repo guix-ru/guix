@@ -77,6 +77,7 @@
 ;;; Copyright © 2026 Luca Alloatti <luca-guix@f-si.org>
 ;;; Copyright © 2026 Akiyoshi Suda <code@akiyoshisuda.com>
 ;;; Copyright © 2026 Orahcio Felício de Sousa <orahcio@gmail.com>
+;;; Copyright © 2024 Advanced Micro Devices, Inc.
 ;;;
 ;;; This file is part of GNU Guix.
 ;;;
@@ -103,6 +104,7 @@
   #:use-module (guix git-download)
   #:use-module (guix gexp)
   #:use-module (guix utils)
+  #:autoload   (guix transformations) (current-tuning-micro-architecture)
   #:use-module (guix build-system ant)
   #:use-module (guix build-system cmake)
   #:use-module (guix build-system copy)
@@ -6540,6 +6542,81 @@ access to BLIS implementations via traditional BLAS routine calls.")
     (license license:bsd-3)))
 
 (define ignorance blis)
+
+(define-public aocl-blis
+  ;; This is a fork of BLIS optimized for AMD GPUs.
+  (package
+    (name "aocl-blis")
+    (version "5.3.2")
+    (source
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+              (url "https://github.com/amd/blis.git")
+              (commit version)))
+       (file-name (git-file-name name version))
+       (sha256
+        (base32 "0cq4xj2ka0nc7lxihhm6yl9fdfwd70d0ic52l0114fq9wl8dibhm"))))
+    (build-system gnu-build-system)
+    (arguments
+     (list #:phases
+           #~(modify-phases %standard-phases
+               (replace 'configure
+                 (lambda* (#:key configure-flags #:allow-other-keys)
+                   ;; The 'configure' script does not recognize all the
+                   ;; standard options, hence this custom phase.
+                   (format #t "running 'configure' with flags ~s~%"
+                           configure-flags)
+                   (apply invoke "./configure"
+                          (string-append "--prefix=" #$output)
+                          configure-flags))))
+
+           #:configure-flags
+           #~'("--enable-debug=opt"
+               "--enable-cblas"
+               "--disable-static"
+
+               ;; Convert known '--tune' values to what the 'configure' script
+               ;; expects.
+               #$(match (current-tuning-micro-architecture)
+                   ("znver3" "zen3")
+                   ("znver4" "zen4")
+                   ("haswell" "haswell")
+                   (_ "generic")))))
+    (native-inputs (list python-wrapper perl))
+    (synopsis
+     "Basic linear algebra subprograms (BLAS) libraries (single-threaded)")
+    (description
+     "BLIS is a portable framework for instantiating high-performance
+BLAS-like dense linear algebra libraries. The framework was designed to
+isolate essential kernels of computation that enable optimized implementations
+of most of its commonly used and computationally intensive operations.  The
+optimizations are done for single and double precision routines.  AMD has
+optimized the implementation of BLIS for AMD processors.")
+    (home-page "https://developer.amd.com/amd-aocl/blas-library")
+    (properties '((tunable? . #t)))
+    (supported-systems '("x86_64-linux"))         ;optimized for AMD CPUs
+    (license license:bsd-3)))
+
+(define-public aocl-blis-mt
+  (package/inherit aocl-blis
+    (name "aocl-blis-mt")
+    (arguments
+     (substitute-keyword-arguments arguments
+       ((#:configure-flags flags #~'())
+        #~(cons "--enable-threading=openmp" #$flags))
+
+       ;; Run tests sequentially and put an upper bound on the number of
+       ;; OpenMP threads to avoid issues on machines with many CPU cores.
+       ((#:parallel-tests? _ #t)
+        #f)
+       ((#:phases phases #~%standard-phases)
+        #~(modify-phases #$phases
+            (add-before 'check 'limit-openmp-threads
+              (lambda _
+                (setenv "OMP_NUM_THREADS"
+                        (number->string
+                         (min (parallel-job-count) 8)))))))))))
 
 (define-public openlibm
   (package
