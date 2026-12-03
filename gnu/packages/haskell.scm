@@ -1171,7 +1171,12 @@ interactive environment for the functional language Haskell.")
                        "testsuite/timeout/timeout.hs"
                        "testsuite/tests/programs/life_space_leak/life.test")
                  (("/bin/sh") (which "sh"))
-                 (("/bin/rm") "rm")))))))
+                 (("/bin/rm") "rm"))))
+           (add-after 'install 'remove-unnecessary-program-references
+             (lambda* (#:key outputs #:allow-other-keys)
+               (substitute* (find-files (string-append #$output "/lib/")
+                                        "settings")
+                 (("/gnu/store/.*/bin/(.*)" m program) program)))))))
     (native-search-paths (list (search-path-specification
                                 (variable "GHC_PACKAGE_PATH")
                                 (files (list
@@ -1307,11 +1312,6 @@ interactive environment for the functional language Haskell.")
                   #$make-flags))
          ((#:phases phases '%standard-phases)
           #~(modify-phases #$phases
-              (add-after 'install 'remove-unnecessary-program-references
-                (lambda* (#:key outputs #:allow-other-keys)
-                  (substitute* (find-files (string-append #$output "/lib/")
-                                           "settings")
-                    (("/gnu/store/.*/bin/(.*)" m program) program))))
               (add-after 'unpack-testsuite 'skip-tests
                 (lambda _
                   ;; These two tests refer to the root user, which doesn't exist
