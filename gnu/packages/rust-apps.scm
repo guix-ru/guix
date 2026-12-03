@@ -197,14 +197,14 @@ low-end hardware and serving many concurrent requests.")
 (define-public age-plugin-yubikey
   (package
     (name "age-plugin-yubikey")
-    (version "0.5.1")
+    (version "0.6.0")
     (source
      (origin
        (method url-fetch)
        (uri (crate-uri "age-plugin-yubikey" version))
        (file-name (string-append name "-" version ".tar.gz"))
        (sha256
-        (base32 "02cjphgj6c355yixd2ickzpb6jal95iyzp65yfry1kq1nbqcwams"))))
+        (base32 "170vc06w78y1ad8wq8q12phwg30kc4x6l8j6191nhv90kyvfz52a"))))
     (build-system cargo-build-system)
     (arguments
      `(#:install-source? #f
