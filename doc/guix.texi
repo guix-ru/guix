@@ -14599,6 +14599,14 @@ Other packages are not considered tunable.  This allows Guix to use
 generic binaries in the cases where tuning for a specific CPU is
 unlikely to provide any gain.
 
+@vindex current-tuning-micro-architecture
+A tunable package may check the value of the
+@code{current-tuning-micro-architecture} SRFI-39 parameter in its
+@code{arguments} field in case the target micro-architecture should
+influence, say, its configure flags.  The value of this parameter is
+@code{#f} when @option{--tune} is omitted; otherwise it is the name of
+the target micro-architecture, as a string.
+
 Tuned packages are built with @code{-march=@var{CPU}}; under the hood,
 the @option{-march} option is passed to the actual wrapper by a compiler
 wrapper.  Since the build machine may not be able to run code for the
