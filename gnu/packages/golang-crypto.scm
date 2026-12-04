@@ -1239,7 +1239,7 @@ through a distributed trust graph.  It's maintained fork of
 (define-public go-github-com-containers-ocicrypt
   (package
     (name "go-github-com-containers-ocicrypt")
-    (version "1.2.1")
+    (version "1.3.2")
     (source
      (origin
        (method git-fetch)
@@ -1248,7 +1248,7 @@ through a distributed trust graph.  It's maintained fork of
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1hy08qfb68hggw343axaj2k262zv40a7gb464kvp5j0f4qi43p74"))))
+        (base32 "061qzrpqqqi4jrydj566bv0mai3q8d4adm0hms7yqrqank9qsd3s"))))
     (build-system go-build-system)
     (arguments
      (list
@@ -1269,17 +1269,17 @@ through a distributed trust graph.  It's maintained fork of
      (list go-github-com-stretchr-testify))
     (propagated-inputs
      (list go-github-com-go-jose-go-jose-v4
-           go-github-com-golang-protobuf
            go-github-com-miekg-pkcs11
            go-github-com-opencontainers-go-digest
            go-github-com-opencontainers-image-spec
+           go-github-com-protonmail-go-crypto
            go-github-com-sirupsen-logrus
            go-github-com-smallstep-pkcs7
            go-github-com-stefanberger-go-pkcs11uri
-           go-golang-org-x-crypto
+           go-go-yaml-in-yaml-v3
            go-golang-org-x-term
            go-google-golang-org-grpc
-           go-gopkg-in-yaml-v3))
+           go-google-golang-org-protobuf))
     (home-page "https://github.com/containers/ocicrypt")
     (synopsis "Encryption libraries for Encrypted OCI Container images")
     (description
