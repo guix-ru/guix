@@ -467,19 +467,6 @@ and workspaces that can be used in the compiler environment of your choice.")
        (append python-sphinx
                texinfo)))))
 
-(define-public cmake-3.25
-  (hidden-package
-   (package/inherit cmake
-     (version "3.25.3")
-     (source (origin
-               (method url-fetch)
-               (uri (string-append "https://cmake.org/files/v"
-                                   (version-major+minor version)
-                                   "/cmake-" version ".tar.gz"))
-               (sha256
-                (base32
-                 "074hw6pr7w4j6mfnpm3xh99cm6chjf4rjpi4qkmnvjlhsl0mg6fc")))))))
-
 (define-public cmake-minimal-cross
   (package
     (inherit cmake-minimal)
