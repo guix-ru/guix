@@ -1744,7 +1744,7 @@ The supported features are:
   (package
     (inherit go-github-com-eclipse-keypont-crypto11)
     (name "go-github-com-eclipse-keypont-crypto11-v2")
-    (version "2.0.0-rc5")
+    (version "2.0.0")
     (source
      (origin
        (method git-fetch)
@@ -1753,7 +1753,7 @@ The supported features are:
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1zzms2fxcsvl0b0z1yj8c327lmhq8wjk7wcr3fbl00wzag69fay6"))))
+        (base32 "1mfz4ykbach1hz2mmvc6l7flrmfl1760iyjq3l9y96m2b91n1nra"))))
     (build-system go-build-system)
     (arguments
      (list
