@@ -4419,24 +4419,20 @@ Syntax (@url{https://www.rfc-editor.org/rfc/rfc2315, RFC 2315},
 (define-public go-github-com-smallstep-scep
   (package
     (name "go-github-com-smallstep-scep")
-    (version "0.0.0-20260331191114-261f960a40d1")
+    (version "0.1.0")
     (source
      (origin
        (method git-fetch)
        (uri (git-reference
               (url "https://github.com/smallstep/scep")
-              (commit (go-version->git-ref version))))
+              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "137qdg5frnf9zcrrccvwfnwgyslhdjl6fbpx3l3wrg8y1m9r5jyb"))))
+        (base32 "0nyds3915psb148zsl61xfqb4d4a4bs5z8j7lx6wiqm3mg8f9x97"))))
     (build-system go-build-system)
     (arguments
      (list
-      #:import-path "github.com/smallstep/scep"
-      ;; scep_test.go:247: pkcs7: signing time "2026-09-26T08:59:16Z" is
-      ;; outside of certificate validity "2016-05-29T13:47:05Z" to
-      ;; "2026-05-29T13:47:08Z"
-      #:test-flags #~(list "-skip" "TestSignCSR")))
+      #:import-path "github.com/smallstep/scep"))
     (propagated-inputs (list go-github-com-smallstep-pkcs7))
     (home-page "https://github.com/smallstep/scep")
     (synopsis "Go Simple Certificate Enrollment Protocol (SCEP) server")
