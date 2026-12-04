@@ -658,7 +658,7 @@ needing to use secp256k1 elliptic curve cryptography.")
 (define-public go-github-com-btcsuite-btcd-btcec-v2
   (package
     (name "go-github-com-btcsuite-btcd-btcec-v2")
-    (version "2.5.0")
+    (version "2.5.1")
     (source
      (origin
        (method git-fetch)
@@ -667,7 +667,7 @@ needing to use secp256k1 elliptic curve cryptography.")
               (commit (go-version->git-ref version #:subdir "btcec"))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "04apnqisk42zzi6s2hnv53cqwxv7s7wqsvffd5l00bf1raql1dq2"))
+        (base32 "0mm56a737f81zdwbic6c7awl9xi1wm5b77qlvvjafyckvyydjbj2"))
        (modules '((guix build utils)))
        (snippet
         #~(begin
