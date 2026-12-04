@@ -4232,16 +4232,21 @@ attestation extension.")
 (define-public go-github-com-smallstep-certificates
   (package
     (name "go-github-com-smallstep-certificates")
-    (version "0.30.2")
+    ;; 0.30.2 (2026-03-23); to drop github.com/go-jose/go-jose/v3.
+    (properties '((commit . "0626075584ac8cd560bcbe542fa46135ccc18b7e")
+                  (revision . "0")))
+    (version (git-version "0.30.2"
+                          (assoc-ref properties 'revision)
+                          (assoc-ref properties 'commit)))
     (source
      (origin
        (method git-fetch)
        (uri (git-reference
               (url "https://github.com/smallstep/certificates")
-              (commit (string-append "v" version))))
+              (commit (assoc-ref properties 'commit))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "09gjswrhddm9s3qp66n9j9gnz9lpw2vragqn6vjk2c3g0n6fpjz1"))))
+        (base32 "08p3z3n5qz79slw1k3xf44bm5y0y7gh6lg42bzbz23dnz24z7hm6"))))
     (build-system go-build-system)
     (arguments
      (list
@@ -4289,6 +4294,7 @@ attestation extension.")
     (propagated-inputs
      (list go-cloud-google-com-go-longrunning
            go-cloud-google-com-go-security
+           go-github-com-masterminds-sprig-v3
            go-github-com-ccoveille-go-safecast-v2
            go-github-com-coreos-go-oidc-v3
            go-github-com-coreos-go-systemd-v22
@@ -4296,7 +4302,6 @@ attestation extension.")
            go-github-com-dgraph-io-badger-v2
            go-github-com-fxamacker-cbor-v2
            go-github-com-go-chi-chi-v5
-           go-github-com-go-jose-go-jose-v3
            go-github-com-google-go-tpm
            go-github-com-google-uuid
            go-github-com-googleapis-gax-go-v2
@@ -4304,13 +4309,13 @@ attestation extension.")
            go-github-com-hashicorp-vault-api-auth-approle
            go-github-com-hashicorp-vault-api-auth-aws
            go-github-com-hashicorp-vault-api-auth-kubernetes
-           go-github-com-masterminds-sprig-v3
            go-github-com-newrelic-go-agent-v3
            go-github-com-pkg-errors
            go-github-com-prometheus-client-golang
            go-github-com-rs-xid
            go-github-com-sirupsen-logrus
            go-github-com-slackhq-nebula
+           go-github-com-smallstep-android-attestation
            go-github-com-smallstep-cli-utils
            go-github-com-smallstep-go-attestation
            go-github-com-smallstep-linkedca
