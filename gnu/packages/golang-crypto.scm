@@ -4254,7 +4254,7 @@ attestation extension.")
 (define-public go-github-com-smallstep-certificates
   (package
     (name "go-github-com-smallstep-certificates")
-    (version "0.30.2")
+    (version "0.31.0")
     (source
      (origin
        (method git-fetch)
@@ -4263,11 +4263,12 @@ attestation extension.")
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "09gjswrhddm9s3qp66n9j9gnz9lpw2vragqn6vjk2c3g0n6fpjz1"))))
+        (base32 "16kcfzp3rlfdg46vdbi1m7fjrzir56x0lk00famh3psnik436c3w"))))
     (build-system go-build-system)
     (arguments
      (list
       #:skip-build? #t
+      #:parallel-tests? #f                     ;tests are flaky in parallel
       #:import-path "github.com/smallstep/certificates"
       #:unpack-path "github.com/smallstep/certificates"        ;for the CLI
       #:build-flags
@@ -4276,12 +4277,12 @@ attestation extension.")
       ;; For go-github-com-go-piv-piv-go-v2
       #~(list "yubico-ca-1.pem" "yubico-intermediate.pem")
       #:test-flags
-      #~(list "-short"
-              "-shuffle=on"
-              ;; Network access is reqruied.
-              "-skip" (string-join
-                       (list "Test_newHTTPClient/SystemCertPool"
-                             "TestIssuesCertificateUsingRegularSCEPConfiguration")
+      ;; Network access is reqruied to access <https://smallstep.com>.
+      #~(list "-skip" (string-join
+                       (list "TestCustomTemplateOptions/okBase64"
+                             "TestCustomTemplateOptions/okFile"
+                             "TestCustomTemplateOptions/okTemplate"
+                             "Test_newHTTPClient/SystemCertPool")
                        "|")
               "-vet=off")
       #:phases
@@ -4318,7 +4319,6 @@ attestation extension.")
            go-github-com-dgraph-io-badger-v2
            go-github-com-fxamacker-cbor-v2
            go-github-com-go-chi-chi-v5
-           go-github-com-go-jose-go-jose-v3
            go-github-com-google-go-tpm
            go-github-com-google-uuid
            go-github-com-googleapis-gax-go-v2
@@ -4333,6 +4333,7 @@ attestation extension.")
            go-github-com-rs-xid
            go-github-com-sirupsen-logrus
            go-github-com-slackhq-nebula
+           go-github-com-smallstep-android-attestation
            go-github-com-smallstep-cli-utils
            go-github-com-smallstep-go-attestation
            go-github-com-smallstep-linkedca
