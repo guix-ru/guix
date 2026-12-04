@@ -1617,7 +1617,7 @@ for Go applications.  It's an alternative fork of deprecated
 (define-public go-github-com-dromara-dongle
   (package
     (name "go-github-com-dromara-dongle")
-    (version "1.2.3")
+    (version "1.3.0")
     (source
      (origin
        (method git-fetch)
@@ -1626,7 +1626,7 @@ for Go applications.  It's an alternative fork of deprecated
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0c4kiv2xk0s6lb2svdy2y38rklx4qj95asniwv3s24h69frabb6x"))))
+        (base32 "00xsaivjprz0p5rmw6nv88fprp98nr4ddif4p6lcqj3vda84gpm4"))))
     (build-system go-build-system)
     (arguments
      (list
