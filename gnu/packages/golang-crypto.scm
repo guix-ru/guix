@@ -595,7 +595,7 @@ https://github.com/zentures/cityhash projects.")
 (define-public go-github-com-bramvdbogaerde-go-scp
   (package
     (name "go-github-com-bramvdbogaerde-go-scp")
-    (version "1.6.0")
+    (version "1.6.1")
     (source
      (origin
        (method git-fetch)
@@ -604,7 +604,7 @@ https://github.com/zentures/cityhash projects.")
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "16rf7fzrfhqadlzcxfqi3q7dv73hjmnr4fgad33psrjan1kq5w78"))))
+        (base32 "0v8hrcfykz99jlzkn0x2cim9r33ni7cgcym6axn4mh0qndvvxly9"))))
     (build-system go-build-system)
     (arguments
      (list
