@@ -1296,27 +1296,30 @@ trivial to build for local use.  Portability is emphasized over performance.")
               (sha256
                (base32
                 "0n3sflwzrb0yjf4fsip4qm3yq5pg2qj88hakam7vd98r1fqk13zg"))))
-    (build-system gnu-build-system)
+    (build-system cmake-build-system)
     (arguments
      (list #:configure-flags
-           #~(list
-              "--enable-module-recovery"
-              "--enable-experimental"
-              "--enable-shared"
-              "--disable-static"
-              "--disable-benchmark")
+           #~(list "-DSECP256K1_ENABLE_MODULE_RECOVERY=ON"
+                   "-DSECP256K1_EXPERIMENTAL=ON"
+                   "-DSECP256K1_BUILD_BENCHMARK=OFF")
            #:phases
-           (if (%current-target-system)
-               #~%standard-phases
-               #~(modify-phases %standard-phases
-                   ;; These files are pre-generated, the build system is able to
-                   ;; re-generate those if not cross-compiling,
-                   (add-after 'unpack 'delete-precomputed-files
-                     (lambda _
-                       (for-each delete-file '("src/precomputed_ecmult.c"
-                                               "src/precomputed_ecmult_gen.c"))))))))
-    (native-inputs
-     (list autoconf automake libtool))
+           #~(modify-phases %standard-phases
+               ;; These files are pre-generated.  The CMake build system
+               ;; cannot re-generate them, so build and run the generators
+               ;; with the native compiler, as the Autotools build would.
+               (add-after 'unpack 'regenerate-precomputed-files
+                 (lambda _
+                   (for-each
+                    (lambda (name)
+                      (let ((generator (string-append "precompute_" name))
+                            (output (string-append "src/precomputed_" name
+                                                   ".c")))
+                        (delete-file output)
+                        (invoke "gcc" "-DVERIFY" "-o" generator
+                                (string-append "src/" generator ".c"))
+                        (invoke (string-append "./" generator))
+                        (delete-file generator)))
+                    '("ecmult" "ecmult_gen")))))))
     (synopsis "C library for EC operations on curve secp256k1")
     (description
      "Optimized C library for EC operations on curve secp256k1.
