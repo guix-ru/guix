@@ -1766,7 +1766,7 @@ The supported features are:
 (define-public go-github-com-eclipse-keypont-pkcs11-go
   (package
     (name "go-github-com-eclipse-keypont-pkcs11-go")
-    (version "1.1.1")
+    (version "1.4.0")
     (source
      (origin
        (method git-fetch)
@@ -1775,7 +1775,7 @@ The supported features are:
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1ydvxdi8k3v4ncaimk7vm8bgzgjz5cr6a0jpgwx6ngaz9j2d5zrk"))))
+        (base32 "1m0c05360lmqk3dani13v8gnar42pc0pjqb72yjshr06382f3jhy"))))
     (build-system go-build-system)
     (arguments
      (list
