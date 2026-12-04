@@ -457,33 +457,36 @@ non-cryptographic hash functions.")
     (license license:expat)))
 
 (define-public go-github-com-aperturerobotics-jacobsa-crypto
-  (let ((commit "b1eb679742a8deed015a4406384eea6bd985d08a")
+  (let ((commit "a5e9d04eebeecdaba7ef6df05da251db5ed432c7")
         (revision "0"))
     (package
       (name "go-github-com-aperturerobotics-jacobsa-crypto")
-      (version (git-version "1.0.1" revision commit))
+      (version (git-version "1.1.0" revision commit))
       (source
        (origin
          (method git-fetch)
          (uri (git-reference
-               (url "https://github.com/aperturerobotics/jacobsa-crypto")
-               (commit commit)))
+                (url "https://github.com/aperturerobotics/jacobsa-crypto")
+                (commit commit)))
          (file-name (git-file-name name version))
          (sha256
-          (base32 "16dxigj8m6q18xqsy72iq287rh4fw0y0b9yqlw0qkclb8379n1z2"))))
+          (base32 "17xp3rlyxwvari8f2dbg9cf2l10b9ksqsr6jzf02zg8lfzvnx6fr"))))
       (build-system go-build-system)
       (arguments
-       (list #:import-path "github.com/aperturerobotics/jacobsa-crypto"
-             ;; Source-only package.
-             #:tests? #f
-             #:phases
-             #~(modify-phases %standard-phases
-                 ;; Source-only package.
-                 (delete 'build))))
+       (list
+        #:skip-build? #t
+        #:import-path "github.com/aperturerobotics/jacobsa-crypto"))
+      (native-inputs
+       (list go-github-com-jacobsa-oglematchers
+             go-github-com-jacobsa-ogletest
+             openssl))
       (home-page "https://github.com/aperturerobotics/jacobsa-crypto")
       (synopsis "Cryptography missing from the Go standard library")
-      (description "This repository contains Go packages related to
-cryptographic standards that are not included in the Go standard library.")
+      (description
+       "This repository contains Go packages related to cryptographic
+standards that are not included in the Go standard library.  It's an
+alternative fork of @url{https://github.com/piggynl/jacobsa-crypto} ->
+@url{https://github.com/jacobsa/crypto}.")
       (license license:asl2.0))))
 
 ;; XXX: Deprecated in upstream: This repository has been archived by the owner
