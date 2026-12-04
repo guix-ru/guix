@@ -19911,7 +19911,7 @@ client IP from HTTP requests.")
 (define-public go-github-com-restic-chunker
   (package
     (name "go-github-com-restic-chunker")
-    (version "0.4.0")
+    (version "0.5.0")
     (source
      (origin
        (method git-fetch)
@@ -19920,7 +19920,7 @@ client IP from HTTP requests.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1bp6471lsjzjg17r3q359sz7cybjxpf5xrpndf9xhqc0v9vfx7f5"))))
+        (base32 "149jsbgwsxjncx2s8ijdc73n8cq2ldh8dq88ngqzfg2qwfxpz4fm"))))
     (build-system go-build-system)
     (arguments
      (list
