@@ -30249,7 +30249,7 @@ GNU/Linux, this is a proxy for the @command{xdg-open} command.")
 (define-public go-github-com-smallstep-cli-utils
   (package
     (name "go-github-com-smallstep-cli-utils")
-    (version "0.12.2")
+    (version "0.13.0")
     (source
      (origin
        (method git-fetch)
@@ -30258,7 +30258,7 @@ GNU/Linux, this is a proxy for the @command{xdg-open} command.")
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1kfwmps4ckzbpkv1qysagr0jiiv06igc6airhk6wi3h8yxa88kln"))))
+        (base32 "0l32bmkfn3i7nndzlk5kgknyvsm4ld9kwbdnfi924f7myj6ic7nn"))))
     (build-system go-build-system)
     (arguments
      (list
