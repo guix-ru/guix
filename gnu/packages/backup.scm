@@ -936,7 +936,7 @@ using existing libraries.")
 (define-public restic
   (package
     (name "restic")
-    (version "0.19.1")
+    (version "0.20.0")
     (source
      (origin
        (method git-fetch)
@@ -945,7 +945,7 @@ using existing libraries.")
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1a5jxsfln5mm4n3mfc6d40xiaiihk6y5f6iff3b5yrkgj54vwgcn"))))
+        (base32 "07918l4s373fk0jpyys7s2g2101b260ssblm3b57s3xfnz2aa3l3"))))
     (build-system go-build-system)
     (arguments
      (list
@@ -953,7 +953,6 @@ using existing libraries.")
       #:import-path "github.com/restic/restic/cmd/restic"
       #:unpack-path "github.com/restic/restic"
       #:embed-files #~(list "children" "nodes" "text")
-      #:test-flags #~(list "-vet=off")
       #:test-subdirs #~(list "../../...")
       #:phases
       #~(modify-phases %standard-phases
@@ -977,6 +976,7 @@ using existing libraries.")
                    (find-files "doc/man" "\\.[1-9]"))))))
           (add-before 'check 'pre-check
             (lambda _
+              (setenv "GODEBUG" "asynctimerchan=0")
               (setenv "RESTIC_TEST_FUSE" "0"))))))
     (native-inputs
      (list go-cloud-google-com-go-storage
@@ -1000,12 +1000,12 @@ using existing libraries.")
            go-github-com-pkg-profile
            go-github-com-pkg-sftp
            go-github-com-pkg-xattr
+           go-github-com-protonmail-go-crypto
            go-github-com-restic-chunker
            go-github-com-spf13-cobra
            go-github-com-spf13-pflag
            go-go-uber-org-automaxprocs
            go-golang-org-x-crypto
-           go-golang-org-x-net
            go-golang-org-x-oauth2
            go-golang-org-x-sync
            go-golang-org-x-sys
