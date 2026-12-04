@@ -1420,42 +1420,30 @@ and AVX acceleration and zero allocations.")
 (define-public go-github-com-decred-dcrd-dcrec-secp256k1-v4
   (package
     (name "go-github-com-decred-dcrd-dcrec-secp256k1-v4")
-    (version "4.4.0")
+    (version "4.4.1")
     (source
      (origin
        (method git-fetch)
        (uri (git-reference
-             (url "https://github.com/decred/dcrd")
-             (commit (go-version->git-ref version #:subdir "dcrec/secp256k1"))))
+              (url "https://github.com/decred/dcrd")
+              (commit (go-version->git-ref version #:subdir "dcrec/secp256k1"))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "069v37xz9wxyjj79ag462kafhzdjq7jahp20kilx4435h8vhxxyg"))
-       (modules '((guix build utils)))
+        (base32 "07fy726acykw2a7m1lqv9zfl7ml9xals9yv57xjva87sskl3fg7h"))
        (snippet
-        #~(begin
-            ;; Submodules with their own go.mod files and packed as separated
-            ;; packages.  Delete any intersecting ones to prevent "Permission
-            ;; denied" when they are in use as inputs.
-            (for-each delete-file-recursively (list "crypto/blake256"))))))
+        #~(begin (use-modules (guix build utils))
+                 (delete-all-but "dcrec" "secp256k1")
+                 (delete-all-but "." "dcrec")
+                 ;; This is a workaround to provide a correct import-path.
+                 (rename-file "dcrec/secp256k1" "tmp")
+                 (mkdir-p "dcrec/secp256k1/v4")
+                 (copy-recursively "tmp" "dcrec/secp256k1/v4")
+                 (delete-file-recursively "tmp")))))
     (build-system go-build-system)
     (arguments
      (list
-      ;; It needs to be github.com/decred/dcrd/dcrec/secp256k1/v4
-      #:import-path "github.com/decred/dcrd/dcrec/secp256k1"
-      #:unpack-path "github.com/decred/dcrd"
-      #:phases
-      #~(modify-phases %standard-phases
-          (add-after 'install 'adjust-import-path
-            (lambda* (#:key import-path #:allow-other-keys)
-              (let* ((origin (string-append #$output "/src/" import-path) )
-                     (tmp (string-append #$output "/src/" "_tmp"))
-                     (import-path (string-append origin "/v4")))
-                (format #t "Adjusting paths: ~a~%~a~%~a~%" origin tmp import-path)
-                (mkdir tmp)
-                (copy-recursively origin tmp)
-                (delete-file-recursively origin)
-                (mkdir-p import-path)
-                (rename-file tmp import-path)))))))
+      #:import-path "github.com/decred/dcrd/dcrec/secp256k1/v4"
+      #:unpack-path "github.com/decred/dcrd"))
     (propagated-inputs
      (list go-github-com-decred-dcrd-crypto-blake256))
     (home-page "https://github.com/decred/dcrd")
