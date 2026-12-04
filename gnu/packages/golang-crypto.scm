@@ -4371,7 +4371,7 @@ validation of machine identity and state.  It's an alternative fork of
 (define-public go-github-com-smallstep-pkcs7
   (package
     (name "go-github-com-smallstep-pkcs7")
-    (version "0.2.1")
+    (version "0.2.3")
     (source
      (origin
        (method git-fetch)
@@ -4380,7 +4380,7 @@ validation of machine identity and state.  It's an alternative fork of
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0h8l7aabaxmgzixz4wn0k9f0v4hld86kzis6dpjz2zgf61czk7ri"))))
+        (base32 "0a9z265kys40xg7kjaz5syx0gwx15v58h7yma6b3s9rbjmmnxxpd"))))
     (build-system go-build-system)
     (arguments
      (list
