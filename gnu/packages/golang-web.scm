@@ -8725,7 +8725,7 @@ Signature headers are to be set (but not both).")
 (define-public go-github-com-go-jose-go-jose-v3
   (package
     (name "go-github-com-go-jose-go-jose-v3")
-    (version "3.0.3")
+    (version "3.0.5")
     (source
      (origin
        (method git-fetch)
@@ -8734,7 +8734,7 @@ Signature headers are to be set (but not both).")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0kbkplhzqv9ai28r4smhdsxxwh20d96srr3am37pwwnh48ivwch8"))
+        (base32 "1wqpsab3cigwrm8wzv3h5sw7rfa50l0iz8g2l93hb8ppyiqvqqvk"))
        (modules '((guix build utils)))
        (snippet
         #~(begin
