@@ -727,7 +727,6 @@
        "python-nibabel"
        "python-scikit-fuzzy"
        "python-numba-stats"
-       "python-modin"
        "python-pynsee"
        "python-pynrrd"
        "python-pyjanitor"

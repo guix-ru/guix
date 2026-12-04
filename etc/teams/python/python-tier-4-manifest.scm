@@ -1050,7 +1050,6 @@
        "python-vaex-core"
        "trytond-sale-stock-quantity"
        "python-nibabel"
-       "python-modin"
        "python-pynsee"
        "python-pyjanitor"
        "python-uproot"
