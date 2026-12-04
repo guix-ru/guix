@@ -5493,7 +5493,7 @@ Protocol.")
 (define-public go-go-step-sm-crypto
   (package
     (name "go-go-step-sm-crypto")
-    (version "0.91.0")
+    (version "0.92.1")
     (source
      (origin
        (method git-fetch)
@@ -5502,7 +5502,7 @@ Protocol.")
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "12fq0zqhkp5wlmj762mq1afq6q9d6bp5v0j1rs32n0ywcda16fpd"))))
+        (base32 "1iznqk49b802x9ywl13sbd2wf7dqcm735if5pkwc76m088qcss8g"))))
     (build-system go-build-system)
     (arguments
      (list
@@ -5516,7 +5516,9 @@ Protocol.")
                        ;; Test tries to access <https://www.marvell.com>.
                        (list "TestValidateCaviumRoot"
                              ;; XXX: Generated JOSE files are not equal.
-                             "TestGenerateDefaultKeyPair/ok")
+                             "TestGenerateDefaultKeyPair/ok"
+                             ;; ssh: unsupported key type *dsa.PrivateKey
+                             "TestFormatFingerprint")
                        "|"))))
     (native-inputs
      (list go-github-com-stretchr-testify
@@ -5532,7 +5534,7 @@ Protocol.")
            go-github-com-azure-azure-sdk-for-go-sdk-azcore
            go-github-com-azure-azure-sdk-for-go-sdk-azidentity
            go-github-com-azure-azure-sdk-for-go-sdk-security-keyvault-azkeys
-           go-github-com-go-jose-go-jose-v3
+           go-github-com-go-jose-go-jose-v4
            go-github-com-go-piv-piv-go-v2
            go-github-com-google-go-tpm
            go-github-com-google-go-tpm-tools
