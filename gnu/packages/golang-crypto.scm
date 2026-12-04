@@ -952,32 +952,31 @@ described at @url{https://xxhash.com/}.")
     (propagated-inputs '())))
 
 (define-public go-github-com-chmduquesne-rollinghash
-  (let ((commit "9a5199be7309f50c496efc87d29bd08788605ae7")
-        (revision "1"))
-    (package
-      (name "go-github-com-chmduquesne-rollinghash")
-      (version (git-version "4.0.0" revision commit))
-      (source
-       (origin
-         (method git-fetch)
-         (uri (git-reference
-               (url "https://github.com/chmduquesne/rollinghash")
-               (commit commit)))
-         (file-name (git-file-name name version))
-         (sha256
-          (base32 "1gkdgsgrmwagwyp4lmd4k11mbwi8f1yw9c9rhnkmav87gy1k84jr"))))
-      (build-system go-build-system)
-      (arguments
-       (list
-        #:import-path "github.com/chmduquesne/rollinghash/"
-        #:test-flags #~(list "-vet=off")))
-      (propagated-inputs
-       (list go-code-cloudfoundry-org-bytefmt))
-      (home-page "https://github.com/chmduquesne/rollinghash")
-      (synopsis "Rolling hashes in Go")
-      (description
-       "This package provides a Go implementation of several rolling hashes.")
-      (license license:expat))))
+  (package
+    (name "go-github-com-chmduquesne-rollinghash")
+    (version "4.3.4")
+    (source
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+              (url "https://github.com/chmduquesne/rollinghash")
+              (commit (string-append "v" version))))
+       (file-name (git-file-name name version))
+       (sha256
+        (base32 "1m4p0kd5z8yypp8nsh19w7rfvflvy8gp6dkxj8nb2633jw3ib735"))
+       (snippet
+        ;; Submodules with their own go.mod files and packaged separately.
+        #~(begin (use-modules (guix build utils))
+                 (delete-file-recursively "rollstat")))))
+    (build-system go-build-system)
+    (arguments
+     (list
+      #:import-path "github.com/chmduquesne/rollinghash"))
+    (home-page "https://github.com/chmduquesne/rollinghash")
+    (synopsis "Rolling hashes in Go")
+    (description
+     "This package provides a Go implementation of several rolling hashes.")
+    (license license:expat)))
 
 (define-public go-github-com-cloudflare-circl
   (package
