@@ -1793,7 +1793,7 @@ post-quantum (ML-KEM / ML-DSA) and other v3.2 additions.")
 (define-public go-github-com-elithrar-simple-scrypt
   (package
     (name "go-github-com-elithrar-simple-scrypt")
-    (version "1.3.0")
+    (version "1.4.1")
     (source
      (origin
        (method git-fetch)
@@ -1802,7 +1802,7 @@ post-quantum (ML-KEM / ML-DSA) and other v3.2 additions.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1xkyw6gdy9cxj7l20cmd97axcsbf0jmcfw94c4gyy1hnd4drszzf"))))
+        (base32 "0ny3lfbswqc3xgvvjsxy06kkc13nn5ylw0vazksmc8a6inc7d2sd"))))
     (build-system go-build-system)
     (arguments
      (list
