@@ -8764,7 +8764,7 @@ Encryption, JSON Web Signature, and JSON Web Token standards.")
   (package
     (inherit go-github-com-go-jose-go-jose-v3)
     (name "go-github-com-go-jose-go-jose-v4")
-    (version "4.1.5")
+    (version "4.1.9")
     (source
      (origin
        (method git-fetch)
@@ -8773,7 +8773,7 @@ Encryption, JSON Web Signature, and JSON Web Token standards.")
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "18yvlalh1cy9wspiypa35zwcvv29b4ml8xr2yykqmbr5qgb6sx0s"))))
+        (base32 "0yqagp5hjzrs0yjvhzphs6a34bbg8rzgjsm4cdx7lypr8r9li6bm"))))
     (arguments
      (list
       #:import-path "github.com/go-jose/go-jose/v4"))))
