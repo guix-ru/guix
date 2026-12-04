@@ -1667,7 +1667,7 @@ crypto package.")
 (define-public go-github-com-dvsekhvalnov-jose2go
   (package
     (name "go-github-com-dvsekhvalnov-jose2go")
-    (version "1.8.0")
+    (version "1.13.0")
     (source
      (origin
        (method git-fetch)
@@ -1676,7 +1676,7 @@ crypto package.")
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1i43sg8anga22vv2gd40y8nmns10xzmsb3nlvb1p7ikal7h6d9fh"))))
+        (base32 "0icnb9jcfn09a2zba7s706w0zhj5r8pc2714bp9r36hns9db5n7g"))))
     (build-system go-build-system)
     (arguments
      (list
