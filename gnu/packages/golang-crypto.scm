@@ -857,22 +857,30 @@ credential storage engines.  It's a maintained fork of
 (define-public go-github-com-c2sp-wycheproof
   (package
     (name "go-github-com-c2sp-wycheproof")
-    (version "0.0.0-20260902155932-3fa63dd0344a")
+    (properties '((commit . "fca0d3ba9f1286c3af57801ace39c633e29a88f1")
+                  (revision . "0")
+                  (go-pseudo-version . "0.0.0-20260105152342-fca0d3ba9f12")))
+    (version (git-version "0.0.0"
+                          (assoc-ref properties 'revision)
+                          (assoc-ref properties 'commit)))
     (source
      (origin
        (method git-fetch)
        (uri (git-reference
               (url "https://github.com/C2SP/wycheproof")
-              (commit (go-version->git-ref version))))
+              (commit (assoc-ref properties 'commit))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0bv92fsr0k9cllvy0hasillqj8x33wi8xsii6p9nwwvhgx8z48qf"))))
+        (base32 "1bdrzgkqy6g59ixwf851wr5m3g3lzcggipx52xy00lls1ph6dl06"))))
     (build-system go-build-system)
     (arguments
      (list
-      ;; XXX: Build constraints exclude all Go files.
-      #:tests? #f
-      #:import-path "github.com/c2sp/wycheproof"))
+      #:import-path "github.com/c2sp/wycheproof"
+      #:embed-files
+      ;; For go-github-com-santhosh-tekuri-jsonschema-v6:
+      #~(list "applicator" "content" "core" "format" "format-annotation"
+              "format-assertion" "meta-data" "schema" "unevaluated"
+              "validation")))
     (propagated-inputs
      (list go-filippo-io-edwards25519
            go-github-com-atombender-go-jsonschema
