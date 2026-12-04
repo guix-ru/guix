@@ -4587,7 +4587,7 @@ runtime.")
 (define-public go-github-com-tink-crypto-tink-go-v2
   (package
     (name "go-github-com-tink-crypto-tink-go-v2")
-    (version "2.8.0")
+    (version "2.9.0")
     (source
      (origin
        (method git-fetch)
@@ -4596,25 +4596,26 @@ runtime.")
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0b6l1cl61h35m7rm41697070l4sid2j2d8qf3k7qdjj2isg73flv"))))
+        (base32 "0s0lg4anv1naszzx4icm3s66xb5x4id088wfwcvkpjx1zkr0bifx"))))
     (build-system go-build-system)
     (arguments
      (list
       #:skip-build? #t
       #:import-path "github.com/tink-crypto/tink-go/v2"
       #:embed-files #~(list ".*\\.json")
-      #:test-flags
-      #~(list "-short" "-vet=off"
-               ;; Test group panics: runtime error: cannot convert slice with
-               ;; length 0 to array or pointer to array with length 32
-               ;; [recovered, repanicked].
-              "-skip" "TestWycheproofSign")))
+      #:test-flags #~(list "-vet=off")
+      #:phases
+      #~(modify-phases %standard-phases
+          (add-before 'build 'go-generate
+            (lambda* (#:key import-path #:allow-other-keys)
+              (with-directory-excursion (string-append "src/" import-path)
+                (invoke "go" "generate" "-v" "-n" "./...")))))))
     (native-inputs
      (list go-github-com-c2sp-wycheproof
-           go-github-com-google-go-cmp))
-    (propagated-inputs
-     (list go-golang-org-x-crypto
+           go-github-com-google-go-cmp
            go-google-golang-org-protobuf))
+    (propagated-inputs
+     (list go-golang-org-x-crypto))
     (home-page "https://github.com/tink-crypto/tink-go")
     (synopsis "Go implementation of Tink")
     (description
