@@ -951,9 +951,9 @@ described at @url{https://xxhash.com/}.")
                 (apply (assoc-ref %standard-phases 'check) args)))))))
     (propagated-inputs '())))
 
-(define-public go-github-com-chmduquesne-rollinghash
+(define-public go-github-com-chmduquesne-rollinghash-v4
   (package
-    (name "go-github-com-chmduquesne-rollinghash")
+    (name "go-github-com-chmduquesne-rollinghash-v4")
     (version "4.3.4")
     (source
      (origin
@@ -971,12 +971,16 @@ described at @url{https://xxhash.com/}.")
     (build-system go-build-system)
     (arguments
      (list
-      #:import-path "github.com/chmduquesne/rollinghash"))
+      #:import-path "github.com/chmduquesne/rollinghash/v4"))
     (home-page "https://github.com/chmduquesne/rollinghash")
     (synopsis "Rolling hashes in Go")
     (description
      "This package provides a Go implementation of several rolling hashes.")
     (license license:expat)))
+
+;; XXX: Deprecated on <2026-12-04>.
+(define-deprecated-package go-github-com-chmduquesne-rollinghash
+  go-github-com-chmduquesne-rollinghash-v4)
 
 (define-public go-github-com-cloudflare-circl
   (package
