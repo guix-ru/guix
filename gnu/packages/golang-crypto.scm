@@ -1396,24 +1396,15 @@ for speed on short messages.")
      (origin
        (method git-fetch)
        (uri (git-reference
-             (url "https://github.com/decred/dcrd")
-             (commit (go-version->git-ref version #:subdir "crypto/blake256"))))
+              (url "https://github.com/decred/dcrd")
+              (commit (go-version->git-ref version #:subdir "crypto/blake256"))))
        (file-name (git-file-name name version))
        (sha256
         (base32 "1mjzlyz2a3516g46kv421nacjd7p4g9l8ih4i7xijvsi480s5pja"))
-       (modules '((guix build utils)))
        (snippet
-        #~(begin
-            ;; Submodules with their own go.mod files and packed as separated
-            ;; packages.
-            (for-each
-             delete-file-recursively
-             (list "addrmgr" "bech32" "blockchain/standalone" "certgen"
-                   "chaincfg/chainhash" "chaincfg" "connmgr" "container/lru"
-                   "crypto/blake256/internal/_asm" "crypto/rand"
-                   "crypto/ripemd160" "database" "dcrec/edwards" "dcrec" "dcrjson"
-                   "dcrutil" "gcs" "hdkeychain" "math/uint256" "mixing" "peer"
-                   "rpc/jsonrpc/types" "rpcclient" "txscript" "wire"))))))
+        #~(begin (use-modules (guix build utils))
+                 (delete-all-but "crypto" "blake256")
+                 (delete-all-but "." "crypto")))))
     (build-system go-build-system)
     (arguments
      (list
