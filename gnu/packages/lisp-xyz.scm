@@ -30340,8 +30340,8 @@ editor.")
 
 (define-public sbcl-slynk
   ;; Update together with emacs-sly.
-  (let ((commit "9c43bf65b967e12cef1996f1af5f0671d8aecbf4")
-        (revision "9"))
+  (let ((commit "70350623eecd1f41837c9e57cbb6d5c06678a60d")
+        (revision "10"))
     (package
       (name "sbcl-slynk")
       (version (git-version "1.0.43" revision commit))
@@ -30353,7 +30353,7 @@ editor.")
            (url "https://github.com/joaotavora/sly")
            (commit commit)))
          (sha256
-          (base32 "15nyr02ykkws4q79jcmxcawddg8sgq9v5l8k7jv7gg3hnpzxjlb2"))
+          (base32 "145w8n0vg0szqfa0rdl3a8w837ip58hdbckss89lixcag33lp591"))
          (file-name (git-file-name "cl-slynk" version))))
       (build-system asdf-build-system/sbcl)
       (outputs '("out" "image"))

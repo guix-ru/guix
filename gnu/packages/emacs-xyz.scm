@@ -21943,8 +21943,8 @@ e.g., the expression you've just evaluated would briefly flash and so on.")
 
 (define-public emacs-sly
   ;; Update together with sbcl-slynk.
-  (let ((commit "9c43bf65b967e12cef1996f1af5f0671d8aecbf4")
-        (revision "9"))
+  (let ((commit "70350623eecd1f41837c9e57cbb6d5c06678a60d")
+        (revision "10"))
     ;; Versions are not always tagged.  Besides, latest master contains
     ;; important fixes.
     (package
@@ -21959,7 +21959,7 @@ e.g., the expression you've just evaluated would briefly flash and so on.")
          (file-name (git-file-name name version))
          (sha256
           (base32
-           "15nyr02ykkws4q79jcmxcawddg8sgq9v5l8k7jv7gg3hnpzxjlb2"))))
+           "145w8n0vg0szqfa0rdl3a8w837ip58hdbckss89lixcag33lp591"))))
       (build-system emacs-build-system)
       (native-inputs
        (list sbcl texinfo))
