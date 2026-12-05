@@ -2356,6 +2356,31 @@ Interface}.")
 JSON viewer and jq filter editor.")
     (license license:expat)))
 
+(define-public joule-profiler-cli
+  (package
+    (name "joule-profiler-cli")
+    (version "3.0.1")
+    (source
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+              (url "https://github.com/joule-profiler/joule-profiler")
+              (commit (string-append name "-v" version))))
+       (file-name (git-file-name name version))
+       (sha256
+        (base32
+         "04yp5yln009xs8rmlfq9vp7v26xqy0ac2l5yw8y6flqkk3wdcyi3"))))
+    (build-system cargo-build-system)
+    (arguments
+      (list #:install-source? #f
+            #:cargo-install-paths ''("cli")))
+    (inputs (cargo-inputs 'joule-profiler-cli))
+    (home-page "https://joule-profiler.github.io")
+    (synopsis "Tool for measuring energy consumption and performance metrics")
+    (description
+     "Joule cli provides the @acronym{CLI, command line interface} to joule.")
+    (license license:expat)))
+
 (define-public jujutsu
   (package
     (name "jujutsu")
