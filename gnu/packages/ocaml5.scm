@@ -1622,10 +1622,14 @@ config.h files for instance.  Among other things, dune-configurator allows one t
     (build-system gnu-build-system)
     (native-inputs (list m4 ocaml))
     (arguments
-     `(#:tests? #f ;no test suite
-       #:parallel-build? #f
-       #:make-flags (list "all" "opt")
-       #:phases (modify-phases %standard-phases
+     (list
+      #:tests? #f ;no test suite
+      #:parallel-build? #f
+      #:make-flags #~(let ((ocaml #$(this-package-native-input "ocaml")))
+                       (if (file-exists? (string-append ocaml "/bin/ocamlopt"))
+                           (list "all" "opt")
+                           (list "all")))
+      #:phases `(modify-phases %standard-phases
                   (replace 'configure
                     (lambda* (#:key inputs outputs #:allow-other-keys)
                       (let ((out (assoc-ref outputs "out")))
