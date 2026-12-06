@@ -2081,16 +2081,16 @@ net/http, so the API is very similar.")
 (define-public go-github-com-go-asn1-ber-asn1-ber
   (package
     (name "go-github-com-go-asn1-ber-asn1-ber")
-    (version "1.5.7")
+    (version "1.5.8")
     (source
      (origin
        (method git-fetch)
        (uri (git-reference
-             (url "https://github.com/go-asn1-ber/asn1-ber")
-             (commit (string-append "v" version))))
+              (url "https://github.com/go-asn1-ber/asn1-ber")
+              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0xa1s1q2is9fr02pvrc9sq8zfq9ba6gk64yg1ncglppp30f50q52"))))
+        (base32 "1iigbiayib85gz15w535c521g5hfxw1dj1q6xmkz618zcy1z0pyr"))))
     (build-system go-build-system)
     (arguments
      (list
