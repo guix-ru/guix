@@ -2592,7 +2592,7 @@ contexts.")
 (define-public go-github-com-hiddeco-sshsig
   (package
     (name "go-github-com-hiddeco-sshsig")
-    (version "0.2.0")
+    (version "0.6.0")
     (source
      (origin
        (method git-fetch)
@@ -2601,7 +2601,7 @@ contexts.")
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1raq5j1hr693lcj7nrj3wnsyfp30w96apjxyjmlvxb7ihnkhikv1"))))
+        (base32 "073nzrmdvi59zgbbry9n7qvzvnzqv91h6r3zh8002j79s8rb11lx"))))
     (build-system go-build-system)
     (arguments
      (list
