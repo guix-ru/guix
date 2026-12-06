@@ -54,11 +54,13 @@
       #:phases
       #~(modify-phases %standard-phases
           (add-after 'unpack 'delete-thp-test
-            ;; This test does not check if transparent huge pages are supported
-            ;; on the system before running the test.
             (lambda _
               (substitute* "Makefile.in"
-                (("\\$\\(srcroot\\)test/unit/pages.c \\\\") "\\")))))
+                ;; This test does not check if transparent huge pages are supported
+                ;; on the system before running the test.
+                (("\\$\\(srcroot\\)test/unit/pages.c \\\\") "\\")
+                ;; This test segfaults after being skipped (in the test framework?).
+                (("\\$\\(srcroot\\)test/unit/hpa_vectorized_madvise_large_batch.c \\\\") "\\")))))
       #:configure-flags
       ;; Disable the thread local storage model in jemalloc 5 to prevent
       ;; shared libraries linked to libjemalloc from crashing on dlopen()
