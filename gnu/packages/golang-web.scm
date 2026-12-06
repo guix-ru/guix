@@ -15876,7 +15876,7 @@ creating and managing tunnels with SSH-based connections.")
 (define-public go-github-com-miekg-dns
   (package
     (name "go-github-com-miekg-dns")
-    (version "1.1.73")
+    (version "1.1.74")
     (source
      (origin
        (method git-fetch)
@@ -15885,19 +15885,24 @@ creating and managing tunnels with SSH-based connections.")
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "19wklnrd6b706gjbla706djikwayxxbdn6w62kndf4a3vscbads6"))))
+        (base32 "1ibkmh276y5cmxy7mjv0bpml4kal3hsbqjjqfrbhvvb2nbd2r067"))))
     (build-system go-build-system)
     (arguments
      (list
       #:import-path "github.com/miekg/dns"
       #:test-flags
       ;; client_test.go:102: unable to run test server: listen unix
-      #~(list "-skip" "TestIsPacketConn")))
+      #~(list "-skip" "TestIsPacketConn")
+      #:phases
+      #~(modify-phases %standard-phases
+          (add-before 'build 'go-generate
+            (lambda* (#:key import-path #:allow-other-keys)
+              (with-directory-excursion (string-append "src/" import-path)
+                (invoke "go" "generate" "-v" "-n" "./...")))))))
+    (native-inputs
+     (list go-golang-org-x-tools))
     (propagated-inputs
-     (list go-golang-org-x-tools
-           go-golang-org-x-sys
-           go-golang-org-x-sync
-           go-golang-org-x-net))
+     (list go-golang-org-x-sys go-golang-org-x-sync go-golang-org-x-net))
     (home-page "https://github.com/miekg/dns")
     (synopsis "Domain Name Service library in Go")
     (description
