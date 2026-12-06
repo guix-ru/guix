@@ -16467,17 +16467,17 @@ standardized approach for introspecting on error values.")
 (define-public go-github-com-hashicorp-go-syslog
   (package
     (name "go-github-com-hashicorp-go-syslog")
-    (version "1.0.0")
+    (version "1.0.1")
     (source
      (origin
        (method git-fetch)
        (uri (git-reference
-             (url "https://github.com/hashicorp/go-syslog")
-             (commit (string-append "v" version))))
+              (url "https://github.com/hashicorp/go-syslog")
+              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
         (base32
-         "09vccqggz212cg0jir6vv708d6mx0f9w5bxrcdah3h6chgmal6v1"))))
+         "0pnn55974ca1jfb9axhwg56lvq8bviidp895lhavrbnrbrksh0xy"))))
     (build-system go-build-system)
     (arguments
      (list
