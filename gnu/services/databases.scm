@@ -12,6 +12,7 @@
 ;;; Copyright © 2025, 2026 Giacomo Leidi <therewasa@fishinthecalculator.me>
 ;;; Copyright © 2025, 2026 Ashvith Shetty <ashvith@disroot.org>
 ;;; Copyright © 2026 Mattia Bunel <mattia.bunel@ehess.fr>
+;;; Copyright © 2026 Fabio Natali <me@fabionatali.com>
 ;;;
 ;;; This file is part of GNU Guix.
 ;;;
@@ -299,6 +300,17 @@ host	all	all	::1/128 	scram-sha-256"))
                    (lambda ()
                      (setgid (passwd:gid user))
                      (setuid (passwd:uid user))
+                     ;; Redirect initdb output to protect the remote REPL reply
+                     ;; during 'guix deploy'.
+                     (call-with-port
+                         (open-file
+                          #$(if (string? log-directory)
+                                (in-vicinity log-directory "initdb.log")
+                                "/dev/null")
+                          "a")
+                       (lambda (port)
+                         (dup2 (fileno port) 1)
+                         (dup2 1 2)))
                      (apply execl initdb
                             initdb "-D" #$data-directory
                             initdb-args))
