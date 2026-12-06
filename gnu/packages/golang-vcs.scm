@@ -856,7 +856,7 @@ signals like whether the match is on a symbol.")
 (define-public git-sync
   (package
     (name "git-sync")
-    (version "4.4.3")
+    (version "4.8.1")
     (source
      (origin
        (method git-fetch)
@@ -865,7 +865,7 @@ signals like whether the match is on a symbol.")
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1faif57081yajmh0lfi2l8j9imkq1zv2nlccg84izi520rwjd6f6"))
+        (base32 "1mpnvbdw3grhjd1q3nnyv6hp2ali6kw1854w72gbxayxixjp637a"))
        (modules '((guix build utils)))
        (snippet
         '(begin
