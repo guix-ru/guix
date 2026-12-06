@@ -5331,7 +5331,7 @@ remote SMTP server.")
 (define-public aerc
   (package
     (name "aerc")
-    (version "0.21.0")
+    (version "0.22.1")
     (source (origin
               (method git-fetch)
               (uri (git-reference
@@ -5340,11 +5340,10 @@ remote SMTP server.")
               (file-name (git-file-name name version))
               (sha256
                (base32
-                "10pkgh8rk1michv0qva4l4mi0pnxgx0s8r273gh5xl41ic0cq5ah"))))
+                "0sik0424ff73wnw1y5xrawv0l95svrds0x5s4r68c8xyrh79if7x"))))
     (build-system go-build-system)
     (arguments
      (list #:import-path "git.sr.ht/~rjarry/aerc"
-           ;; Installing the source is only necessary for Go libraries.
            #:install-source? #f
            #:build-flags
            #~(list (string-append
@@ -5375,8 +5374,7 @@ remote SMTP server.")
                                         "lib/crypto/gpg/gpgbin/gpgbin.go")
                        (("\"gpg\"")
                         (format #f "~s"
-                                (string-append #$(this-package-input "gnupg")
-                                               "/bin/gpg")))
+                                (search-input-file inputs "/bin/gpg")))
                        (("strings\\.Contains\\(stderr\\.String\\(\\), .*\\)")
                         "strings.Contains(stderr.String(), \"gpg\")")))))
                (add-after 'build 'doc
@@ -5405,7 +5403,6 @@ remote SMTP server.")
     (native-inputs
      (list go-git-sr-ht-rjarry-go-opt-v2
            go-git-sr-ht-rockorager-go-jmap
-           go-git-sr-ht-rockorager-vaxis
            go-github-com-arran4-golang-ical
            go-github-com-danwakefield-fnmatch
            go-github-com-emersion-go-imap
@@ -5419,7 +5416,6 @@ remote SMTP server.")
            go-github-com-emersion-go-smtp
            ;; go-github-com-fsnotify-fsevents ;macOS FS notifications for Go
            go-github-com-fsnotify-fsnotify
-           go-github-com-go-ini-ini
            go-github-com-lithammer-fuzzysearch
            go-github-com-mattn-go-isatty
            go-github-com-mattn-go-runewidth
@@ -5428,10 +5424,12 @@ remote SMTP server.")
            go-github-com-riywo-loginshell
            go-github-com-stretchr-testify
            go-github-com-syndtr-goleveldb
+           go-go-rockorager-dev-vaxis
            go-golang-org-x-image
+           go-golang-org-x-net
            go-golang-org-x-oauth2
            go-golang-org-x-sys
-           go-golang-org-x-tools
+           go-gopkg-in-ini-v1
            scdoc))
     (home-page "https://git.sr.ht/~rjarry/aerc")
     (synopsis "Email client for the terminal")
