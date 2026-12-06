@@ -1848,7 +1848,7 @@ derived keys.")
 (define-public go-github-com-emersion-go-pgpmail
   (package
     (name "go-github-com-emersion-go-pgpmail")
-    (version "0.2.1")
+    (version "0.2.2")
     (source
      (origin
        (method git-fetch)
@@ -1857,7 +1857,7 @@ derived keys.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1fiqpdwxnfba2cgij7j83dfqc0zz4mq95x15wicgm5f3vjr1xg5h"))))
+        (base32 "13bf8df749xa5wa66b5asdny5xk5dip4gs6ly1wsixn4l6gpvifw"))))
     (build-system go-build-system)
     (arguments
      (list
