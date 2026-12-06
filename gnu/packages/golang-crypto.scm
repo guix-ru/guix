@@ -1875,7 +1875,7 @@ messages.")
 (define-public go-github-com-emmansun-base64
   (package
     (name "go-github-com-emmansun-base64")
-    (version "0.10.0")
+    (version "0.11.0")
     (source
      (origin
        (method git-fetch)
@@ -1884,7 +1884,7 @@ messages.")
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0mkkk9xhc55jfq1nbavb8vivv2xb8sp0l807ci0ak3aimxxjqj9c"))))
+        (base32 "03l3cczxazl6lcc4pajz5dfpxc10hjii5i9f25mn2pjxkfmjm7lz"))))
     (build-system go-build-system)
     (arguments
      (list
