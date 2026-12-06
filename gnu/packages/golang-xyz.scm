@@ -36477,6 +36477,33 @@ written in YAML or JSON.")
            go-golang-org-x-crypto
            go-golang-org-x-sync))))
 
+(define-public go-go-rockorager-dev-vaxis
+  (package
+    (name "go-go-rockorager-dev-vaxis")
+    (version "0.17.1")
+    (source
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+              (url "https://git.sr.ht/~rockorager/vaxis")
+              (commit (string-append "v" version))))
+       (file-name (git-file-name name version))
+       (sha256
+        (base32 "0380hrhxk473wna8rka4mxa71nkspfkp5645gcyvy7rw7lim1gjf"))))
+    (build-system go-build-system)
+    (arguments
+     (list
+      #:import-path "go.rockorager.dev/vaxis"))
+    (propagated-inputs
+     (list go-github-com-rockorager-go-uucode
+           go-golang-org-x-sys
+           go-golang-org-x-term))
+    (home-page "https://go.rockorager.dev/vaxis")
+    (synopsis "TUI library for Go")
+    (description
+     "Package vaxis is a terminal user interface for modern terminals.")
+    (license license:asl2.0)))
+
 (define-public go-go-senan-xyz-flagconf
   (package
     (name "go-go-senan-xyz-flagconf")
