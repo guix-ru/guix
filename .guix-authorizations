@@ -100,6 +100,9 @@
    (name "podiki"))
   ("BCA6 89B6 3655 3801 C3C6  2150 197A 5888 235F ACAC"
    (name "rekado"))
+  (;; primary: "3A7C 42A0 A10C 7C80 F64A  273D 8C9A DD57 6A30 A866"
+   "86DB 86D2 8C11 A994 037A 1BC9 B972 A9BB EC77 ADB9"
+   (name "rodion-goritskov"))
   (;; From commit cc51c03ff867d4633505354819c6d88af88bf919 (March 2020).
    ;; See <https://lists.gnu.org/archive/html/guix-devel/2020-03/msg00070.html>.
    "F556 FD94 FB8F 8B87 79E3  6832 CBD0 CD51 38C1 9AFC"
