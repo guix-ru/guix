@@ -2200,16 +2200,16 @@ RSA, RSA-PSS, and ECDSA, though hooks are present for adding your own.")
   (package
     (inherit go-github-com-golang-jwt-jwt)
     (name "go-github-com-golang-jwt-jwt-v4")
-    (version "4.5.0")
+    (version "4.5.2")
     (source
      (origin
        (method git-fetch)
        (uri (git-reference
-             (url "https://github.com/golang-jwt/jwt")
-             (commit (string-append "v" version))))
+              (url "https://github.com/golang-jwt/jwt")
+              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1m7c9lwlmd0lnn0hyby1rb3f4nwn4xcjgca218frj0hi0krqn8kp"))))
+        (base32 "1spf21qip6srrp388iclbwwsgp7mlip335w6pca2z8p88dhald5d"))))
     (arguments
      (list
       #:import-path "github.com/golang-jwt/jwt/v4"))))
