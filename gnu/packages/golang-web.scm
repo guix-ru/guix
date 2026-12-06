@@ -11962,7 +11962,7 @@ machines.")
 (define-public go-github-com-hashicorp-serf
   (package
     (name "go-github-com-hashicorp-serf")
-    (version "0.10.2")
+    (version "0.11.0")
     (source
      (origin
        (method git-fetch)
@@ -11971,11 +11971,12 @@ machines.")
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0q9rismcpd5ci5zg6aq5b3y53x4j90fpdsvfc5jjh6hqfnxi0hzj"))))
+        (base32 "1hpysfsfps6l8w5cf0brsickq0r0vfg3f9csi45hchhwk5j0q1yf"))))
     (build-system go-build-system)
     (arguments
      (list
       #:skip-build? #t
+      #:import-path "github.com/hashicorp/serf"
       #:test-flags
       #~(list "-skip"
               (string-join
@@ -11990,8 +11991,10 @@ machines.")
                      "TestSnapshotter_forceCompact"
                      ;; err: Unix syslog delivery error
                      "TestSyslogFilter")
-               "|"))
-      #:import-path "github.com/hashicorp/serf"))
+               "|"))))
+    (native-inputs
+     (list go-github-com-go-viper-mapstructure-v2
+           go-github-com-hashicorp-cli))
     (propagated-inputs
      (list go-github-com-armon-circbuf
            go-github-com-hashicorp-go-metrics
@@ -12000,8 +12003,6 @@ machines.")
            go-github-com-hashicorp-logutils
            go-github-com-hashicorp-mdns
            go-github-com-hashicorp-memberlist
-           go-github-com-mitchellh-cli
-           go-github-com-mitchellh-mapstructure
            go-github-com-ryanuber-columnize))
     (home-page "https://github.com/hashicorp/serf")
     (synopsis "Service discovery and orchestration for Golang")
