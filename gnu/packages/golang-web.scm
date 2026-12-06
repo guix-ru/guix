@@ -11887,7 +11887,7 @@ enables peer-to-peer discovery.")
 (define-public go-github-com-hashicorp-memberlist
   (package
     (name "go-github-com-hashicorp-memberlist")
-    (version "0.5.3")
+    (version "0.7.0")
     (source
      (origin
        (method git-fetch)
@@ -11896,7 +11896,7 @@ enables peer-to-peer discovery.")
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "09vb2zny0scsr65rp8ibj51diqiv818cwnfbn2xxyzssi5jcpgjv"))))
+        (base32 "0m7415jnmvmi0bk19w8flyflkdifixgprrdmh7scl58d81cf8687"))))
     (build-system go-build-system)
     (arguments
      (list
