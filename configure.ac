@@ -131,7 +131,9 @@ fi
 
 dnl (guix ui), notably, requires 'default-optimization-level' added in 3.0.3.
 dnl (guix serialization) requires 'bytevector-slice' added in 3.0.9.
-PKG_CHECK_MODULES([GUILE], [guile-3.0 >= 3.0.9])
+dnl build-aux/test-driver.scm applies SRFI-64 'test-match-all' as a procedure,
+dnl which requires the SRFI-64 implementation in 3.0.11.
+PKG_CHECK_MODULES([GUILE], [guile-3.0 >= 3.0.11])
 
 dnl Get CFLAGS and LDFLAGS for libguile.
 GUILE_FLAGS
