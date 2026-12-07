@@ -9270,6 +9270,12 @@ logo='~a'~%" icon))))))
                          '("at-spi2-core"
                            "dconf"
                            "gnome-control-center")))))))))
+    ;; These need to be propagated as they are used by GDM at runtime from
+    ;; search paths.
+    (propagated-inputs
+     (list gsettings-desktop-schemas
+           gnome-session-shepherd
+           gnome-settings-daemon))
     (native-inputs
      (list `(,glib "bin")               ;for glib-compile-schemas, etc.
            dconf
@@ -9287,9 +9293,7 @@ logo='~a'~%" icon))))))
            egl-wayland
            elogind
            eudev
-           gnome-session-shepherd
            gnome-control-center
-           gnome-settings-daemon
            gtk+
            iso-codes/pinned
            json-glib
