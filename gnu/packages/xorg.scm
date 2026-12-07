@@ -884,7 +884,7 @@ synchronization between the X server and direct-rendering clients.")
 (define-public libfontenc
   (package
     (name "libfontenc")
-    (version "1.1.8")
+    (version "1.1.10")
     (source
       (origin
         (method url-fetch)
@@ -894,14 +894,14 @@ synchronization between the X server and direct-rendering clients.")
                ".tar.xz"))
         (sha256
           (base32
-            "1ihlznj4m49jn1887cr86qqhrrlghvbfj7bbh230svi30pac60kv"))))
+            "1mm498pf90ns9qb6mg4ac47h2vqy6mqrk82wb3ybdhiwksj8d8fs"))))
     (build-system gnu-build-system)
     (arguments
      '(#:configure-flags '("--disable-static")))
-    (inputs
-      (list zlib xorgproto))
+    (inputs (list xorgproto))
     (native-inputs
       (list pkg-config))
+    (propagated-inputs (list zlib))
     (home-page "https://gitlab.freedesktop.org/xorg/lib/libfontenc")
     (synopsis "Xorg font encoding library")
     (description "Xorg font encoding library.")
