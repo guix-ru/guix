@@ -4268,14 +4268,14 @@ new API's in libXft, or the legacy API's in libX11.")
 (define-public libxfont2
   (package
     (inherit libxfont)
-    (version "2.0.9")
+    (version "2.0.10")
     (source (origin
               (method url-fetch)
               (uri (string-append "mirror://xorg/individual/lib/libXfont2-"
                                   version ".tar.xz"))
               (sha256
                (base32
-                "1qlr2wjpiwssa7xgnjlmqb3d2nvm4j803dz986wyf5b8crqa6hph"))))))
+                "172z7r8k2vmrhv5di4jv45q8wzwxizf4nj5cn6dl77ynkjnz9wff"))))))
 
 (define-public libxi
   (package
