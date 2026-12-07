@@ -2449,12 +2449,12 @@ Main features:
     (propagated-inputs
      (list python-asdf-standard
            python-attrs                 ;for vendorized jsonschema
-           python-importlib-metadata
            python-jmespath
            python-numpy
            python-packaging
            python-pyyaml
            python-semantic-version
+           python-typing-extensions
            ;; [optional]
            python-fsspec
            python-lz4))
