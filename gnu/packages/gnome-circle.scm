@@ -447,9 +447,9 @@ either on a local, or remote machine via a number of methods.")
     (source (origin
               (method git-fetch)
               (uri (git-reference
-                    (url "https://github.com/dialect-app/dialect")
-                    (commit version)
-                    (recursive? #t))) ;po module
+                     (url "https://github.com/dialect-app/dialect")
+                     (commit version)
+                     (recursive? #t))) ;po module
               (file-name (git-file-name name version))
               (sha256
                (base32
@@ -464,13 +464,13 @@ either on a local, or remote machine via a number of methods.")
                          gobject-introspection
                          `(,gtk "bin")
                          pkg-config))
-    (propagated-inputs (list gstreamer
-                             libadwaita
-                             libsoup
-                             python
-                             python-gtts
-                             python-pygobject
-                             python-requests))
+    (inputs (list gstreamer
+                  libadwaita
+                  libsoup
+                  python
+                  python-gtts
+                  python-pygobject
+                  python-requests))
     (home-page "https://apps.gnome.org/app/app.drey.Dialect")
     (synopsis "Translation application for GNOME")
     (description
