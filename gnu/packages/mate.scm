@@ -1146,7 +1146,7 @@ hypertext navigation, and table-of-contents bookmarks.")
 (define-public caja
   (package
     (name "caja")
-    (version "1.28.0")
+    (version "1.28.1")
     (source
      (origin
        (method git-fetch)
@@ -1156,7 +1156,7 @@ hypertext navigation, and table-of-contents bookmarks.")
              (recursive? #t)))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0z1ihbbg88kl4fwxix2grq6v37qiq8bvvywlkfmj3sgxh7w0hvda"))))
+        (base32 "1svkc22ym0nn2aqkah4j04mmsgyybfcs1hvrlilw2032zlybilpi"))))
     (build-system glib-or-gtk-build-system)
     (arguments
      (list
