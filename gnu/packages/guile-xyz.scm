@@ -1108,7 +1108,7 @@ tables.")
 (define-public guile-fibers-2.0
   (package
     (name "guile-fibers")
-    (version "2.0.0")
+    (version "2.0.2")
     (source
      (origin
        (method git-fetch)
@@ -1117,7 +1117,7 @@ tables.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1d8xg3w54s8rzfr9b8jrali8w78b46sxap8rwc18k2ks887dfa7i"))))
+        (base32 "0xg6zw406lh4lpvryy89x10yqgc5sdd852wf6h5k76d6zgl58p7v"))))
     (build-system gnu-build-system)
     (arguments
      (cond ((target-aarch64?)
