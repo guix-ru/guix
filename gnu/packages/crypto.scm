@@ -33,6 +33,7 @@
 ;;; Copyright © 2026 Hennadii Stepanov <hebasto@gmail.com>
 ;;; Copyright © 2026 Noé Lopez <noelopez@free.fr>
 ;;; Copyright © 2026 bdunahu <bdunahu@operationnull.com>
+;;; Copyright © 2026 Laura Kirsch <laurakirsch240406@gmail.com>
 ;;;
 ;;; This file is part of GNU Guix.
 ;;;
@@ -1461,7 +1462,7 @@ quickly by using all your CPU cores and hardware acceleration.")
 (define-public minisign
   (package
     (name "minisign")
-    (version "0.12")
+    (version "2.0.0")
     (source
      (origin
        (method git-fetch)
@@ -1470,7 +1471,7 @@ quickly by using all your CPU cores and hardware acceleration.")
              (commit version)))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1b7iagx8jdyhvni24qhq13qydsinbh42gvb9dgn8d9vx3f33645a"))))
+        (base32 "0j9i1hjhz9y43iwqcqkdahx5kwycdpjm6wv4l861i4w9wqx300c9"))))
     (build-system cmake-build-system)
     (arguments
      `(#:tests? #f))                    ; no test suite
