@@ -360,7 +360,7 @@
 (define-opt audio-buffer double (>= val 0) (<= val 10))
 (define-opt audio-channels audio-channels-or-channel-map)
 (define-opt audio-client-name string)
-(define-opt audio-delay float)
+(define-opt audio-delay double)
 (define-opt audio-demuxer string)
 (define-opt audio-device string)
 (define-opt
@@ -387,6 +387,7 @@
   (>= val 0)
   (<= val 4.6116860184274e18))
 (define-opt audio-samplerate integer (>= val 0) (<= val 768000))
+(define-opt audio-set-media-role? boolean)
 (define-opt audio-spdif string)
 (define-opt audio-stream-silence? boolean)
 (define-opt audio-swresample-o list-of-key-value)
@@ -402,11 +403,23 @@
   enumeration
   (or (memq val '(no)) (and (integer? val) (>= val 0) (<= val 10000))))
 (define-opt background enumeration (memq val '(none color tiles)))
+(define-opt background-blur-radius float)
 (define-opt background-color color)
+(define-opt background-tile-color-0 color)
+(define-opt background-tile-color-1 color)
+(define-opt background-tile-size integer (>= val 1) (<= val 4096))
 (define-opt blend-subtitles enumeration (memq val '(no yes video)))
+(define-opt bluray-angle integer (>= val 1) (<= val 999))
 (define-opt bluray-device file)
+(define-opt bluray-key-file file)
+(define-opt bluray-min-title-length integer (>= val 0) (<= val 86400))
+(define-opt bluray-region enumeration (memq val '(auto a b c)))
+(define-opt
+  bluray-uo-restriction
+  enumeration
+  (memq val '(auto disabled relaxed safe compliant)))
 (define-opt border? boolean)
-(define-opt border-background enumeration (memq val '(none color tiles)))
+(define-opt border-background enumeration (memq val '(none color tiles blur)))
 (define-opt brightness float (>= val -100) (<= val 100))
 (define-opt cache enumeration (memq val '(no auto yes)))
 (define-opt cache-on-disk? boolean)
@@ -429,6 +442,7 @@
 (define-opt chapters-file file)
 (define-opt clipboard-backends list-of-object-setting)
 (define-opt clipboard-monitor? boolean)
+(define-opt clipboard-xwayland? boolean)
 (define-opt config? boolean)
 (define-opt container-fps-override double (>= val 0))
 (define-opt contrast float (>= val -100) (<= val 100))
@@ -528,10 +542,15 @@
   (memq val '(immediate whendone no)))
 (define-opt demuxer-cache-wait? boolean)
 (define-opt demuxer-donate-buffer? boolean)
+(define-opt
+  demuxer-hysteresis-bytes
+  byte-size
+  (>= val 0)
+  (<= val 4.6116860184274e18))
 (define-opt demuxer-hysteresis-secs double (>= val 0))
 (define-opt demuxer-lavf-allow-mimetype? boolean)
 (define-opt demuxer-lavf-analyzeduration float (>= val 0) (<= val 3600))
-(define-opt demuxer-lavf-buffersize integer (>= val 1) (<= val 10485760))
+(define-opt demuxer-lavf-buffersize byte-size (>= val 1) (<= val 10485760))
 (define-opt demuxer-lavf-format string)
 (define-opt demuxer-lavf-hacks? boolean)
 (define-opt
@@ -544,7 +563,11 @@
   enumeration
   (memq val '(no yes auto nostreams)))
 (define-opt demuxer-lavf-probescore integer (>= val 1) (<= val 100))
-(define-opt demuxer-lavf-probesize integer (>= val 32) (<= val 2147483647))
+(define-opt
+  demuxer-lavf-probesize
+  byte-size
+  (>= val 32)
+  (<= val 4.6116860184274e18))
 (define-opt demuxer-lavf-propagate-opts? boolean)
 (define-opt
   demuxer-max-back-bytes
@@ -615,6 +638,7 @@
   directory-mode
   enumeration
   (memq val '(auto lazy recursive ignore)))
+(define-opt disc-menu? boolean)
 (define-opt display-fps-override double (>= val 0))
 (define-opt display-tags list-of-string)
 (define-opt dither enumeration (memq val '(fruit ordered error-diffusion no)))
@@ -627,6 +651,25 @@
   drag-and-drop
   enumeration
   (memq val '(no auto replace append insert-next)))
+(define-opt drm-connector string)
+(define-opt drm-device file)
+(define-opt
+  drm-draw-plane
+  enumeration
+  (or (memq val '(primary overlay))
+      (and (integer? val) (>= val 0) (<= val 2147483647))))
+(define-opt drm-draw-surface-size window-size)
+(define-opt
+  drm-drmprime-video-plane
+  enumeration
+  (or (memq val '(primary overlay))
+      (and (integer? val) (>= val 0) (<= val 2147483647))))
+(define-opt
+  drm-format
+  enumeration
+  (memq val '(xrgb8888 xrgb2101010 xbgr8888 xbgr2101010 rgb565 yuyv)))
+(define-opt drm-mode string)
+(define-opt drm-vrr-enabled enumeration (memq val '(no yes auto)))
 (define-opt
   dscale
   enumeration
@@ -703,6 +746,10 @@
 (define-opt dvbin-timeout float (>= val 0) (<= val 3.4028234663853e38))
 (define-opt dvd-angle integer (>= val 1) (<= val 99))
 (define-opt dvd-device file)
+(define-opt
+  dvd-region
+  enumeration
+  (or (memq val '(auto)) (and (integer? val) (>= val 1) (<= val 8))))
 (define-opt dvd-speed integer)
 (define-opt
   edition
@@ -728,6 +775,7 @@
 (define-opt error-diffusion string)
 (define-opt external-files list-of-file)
 (define-opt fbo-format string)
+(define-opt flatten-editions? boolean)
 (define-opt focus-on enumeration (memq val '(never open all)))
 (define-opt force-media-title string)
 (define-opt force-render? boolean)
@@ -779,8 +827,14 @@
 (define-opt hdr-compute-peak enumeration (memq val '(auto yes no)))
 (define-opt hdr-contrast-recovery float (>= val 0) (<= val 2))
 (define-opt hdr-contrast-smoothness float (>= val 1) (<= val 100))
+(define-opt hdr-film-strength float (>= val 0) (<= val 2))
+(define-opt hdr-mastering-clip float (>= val 0) (<= val 1))
 (define-opt hdr-peak-decay-rate float (>= val 0) (<= val 1000))
 (define-opt hdr-peak-percentile float (>= val 0) (<= val 100))
+(define-opt
+  hdr-reference-white
+  enumeration
+  (or (memq val '(auto)) (and (integer? val) (>= val 10) (<= val 10000))))
 (define-opt hdr-scene-threshold-high float (>= val 0) (<= val 20))
 (define-opt hdr-scene-threshold-low float (>= val 0) (<= val 20))
 (define-opt hidpi-window-scale? boolean)
@@ -797,12 +851,16 @@
 (define-opt hue float (>= val -100) (<= val 100))
 (define-opt hwdec list-of-string)
 (define-opt hwdec-codecs string)
-(define-opt hwdec-extra-frames integer (>= val 0) (<= val 256))
+(define-opt
+  hwdec-extra-frames
+  enumeration
+  (or (memq val '(auto)) (and (integer? val) (>= val 0) (<= val 256))))
 (define-opt hwdec-image-format image-format)
 (define-opt
   hwdec-software-fallback
   enumeration
   (or (memq val '(no yes)) (and (integer? val) (>= val 1) (<= val 2147483647))))
+(define-opt hwdec-threads integer (>= val 0))
 (define-opt icc-3dlut-size string)
 (define-opt icc-cache? boolean)
 (define-opt icc-cache-dir file)
@@ -823,6 +881,11 @@
   image-lut-type
   enumeration
   (memq val '(auto native normalized conversion)))
+(define-opt
+  image-subs-hdr-peak
+  enumeration
+  (or (memq val '(sdr video video-static video-dynamic))
+      (and (integer? val) (>= val 10) (<= val 10000))))
 (define-opt image-subs-video-resolution? boolean)
 (define-opt include file)
 (define-opt index enumeration (memq val '(default recreate)))
@@ -830,6 +893,7 @@
 (define-opt input-ar-delay integer)
 (define-opt input-ar-rate integer)
 (define-opt input-builtin-bindings? boolean)
+(define-opt input-builtin-drag-and-drop? boolean)
 (define-opt input-builtin-dragging? boolean)
 (define-opt input-commands list-of-string)
 (define-opt input-conf file)
@@ -845,6 +909,7 @@
 (define-opt input-media-keys? boolean)
 (define-opt input-preprocess-wheel? boolean)
 (define-opt input-right-alt-gr? boolean)
+(define-opt input-tablet-emulate-mouse? boolean)
 (define-opt input-terminal? boolean)
 (define-opt input-test? boolean)
 (define-opt input-touch-emulate-mouse? boolean)
@@ -870,6 +935,7 @@
 (define-opt load-auto-profiles enumeration (memq val '(no yes auto)))
 (define-opt load-commands? boolean)
 (define-opt load-console? boolean)
+(define-opt load-context-menu? boolean)
 (define-opt load-positioning? boolean)
 (define-opt load-scripts? boolean)
 (define-opt load-select? boolean)
@@ -945,6 +1011,7 @@
 (define-opt osd-bar-marker-style enumeration (memq val '(none triangle line)))
 (define-opt osd-bar-outline-size float (>= val 0) (<= val 1000))
 (define-opt osd-bar-w float (>= val 1) (<= val 100))
+(define-opt osd-bitmap-max-size integer)
 (define-opt osd-blur float (>= val 0) (<= val 20))
 (define-opt osd-bold? boolean)
 (define-opt
@@ -958,11 +1025,13 @@
 (define-opt osd-font-size float (>= val 1) (<= val 9000))
 (define-opt osd-fonts-dir file)
 (define-opt osd-fractions? boolean)
+(define-opt osd-glyph-limit integer)
 (define-opt osd-italic? boolean)
 (define-opt osd-justify enumeration (memq val '(auto left center right)))
 (define-opt osd-level enumeration (memq val '(#{0}# #{1}# #{2}# #{3}#)))
-(define-opt osd-margin-x integer (>= val 0) (<= val 300))
-(define-opt osd-margin-y integer (>= val 0) (<= val 600))
+(define-opt osd-margin-x integer (>= val 0) (<= val 2147483647))
+(define-opt osd-margin-y integer (>= val 0) (<= val 2147483647))
+(define-opt osd-margin-y-offset integer)
 (define-opt osd-msg1 string)
 (define-opt osd-msg2 string)
 (define-opt osd-msg3 string)
@@ -972,11 +1041,13 @@
 (define-opt osd-playing-msg string)
 (define-opt osd-playing-msg-duration integer (>= val 0) (<= val 3600000))
 (define-opt osd-playlist-entry enumeration (memq val '(title filename both)))
+(define-opt osd-prune-delay double (>= val -1) (<= val 10000))
 (define-opt osd-scale float (>= val 0) (<= val 100))
 (define-opt osd-scale-by-window? boolean)
 (define-opt osd-selected-color color)
 (define-opt osd-selected-outline-color color)
 (define-opt osd-shadow-offset float)
+(define-opt osd-shaper enumeration (memq val '(simple complex)))
 (define-opt osd-spacing float (>= val -10) (<= val 10))
 (define-opt osd-status-msg string)
 (define-opt oset-metadata list-of-key-value)
@@ -997,6 +1068,7 @@
   enumeration
   (memq val '(cplayer pseudo-gui)))
 (define-opt playlist-exts list-of-string)
+(define-opt playlist-inherit-options enumeration (memq val '(no yes current)))
 (define-opt
   playlist-start
   enumeration
@@ -1125,6 +1197,7 @@
 (define-opt screenshot-webp-quality integer (>= val 0) (<= val 100))
 (define-opt script-opts list-of-key-value)
 (define-opt scripts list-of-file)
+(define-opt sdr-adjust-gamma enumeration (memq val '(auto yes no)))
 (define-opt
   secondary-sid
   enumeration
@@ -1133,10 +1206,12 @@
   secondary-sub-ass-override
   enumeration
   (memq val '(no yes scale force strip)))
-(define-opt secondary-sub-delay float)
+(define-opt secondary-sub-delay double)
 (define-opt secondary-sub-pos float (>= val 0) (<= val 150))
+(define-opt secondary-sub-scale float (>= val 0) (<= val 100))
 (define-opt secondary-sub-visibility? boolean)
 (define-opt sharpen float)
+(define-opt show-dependent-tracks? boolean)
 (define-opt show-in-taskbar? boolean)
 (define-opt shuffle? boolean)
 (define-opt
@@ -1169,7 +1244,7 @@
   sub-ass-override
   enumeration
   (memq val '(no yes scale force strip)))
-(define-opt sub-ass-prune-delay double (>= val -1))
+(define-opt sub-ass-prune-delay double (>= val -1) (<= val 10000))
 (define-opt sub-ass-scale-with-window? boolean)
 (define-opt sub-ass-style-overrides list-of-string)
 (define-opt sub-ass-styles file)
@@ -1185,6 +1260,7 @@
 (define-opt sub-auto enumeration (memq val '(no exact fuzzy all)))
 (define-opt sub-auto-exts list-of-string)
 (define-opt sub-back-color color)
+(define-opt sub-bitmap-max-size integer)
 (define-opt sub-blur float (>= val 0) (<= val 20))
 (define-opt sub-bold? boolean)
 (define-opt
@@ -1195,7 +1271,7 @@
 (define-opt sub-codepage string)
 (define-opt sub-color color)
 (define-opt sub-create-cc-track? boolean)
-(define-opt sub-delay float)
+(define-opt sub-delay double)
 (define-opt sub-demuxer string)
 (define-opt sub-file-paths list-of-file)
 (define-opt sub-files list-of-file)
@@ -1205,9 +1281,11 @@
 (define-opt sub-filter-regex-plain? boolean)
 (define-opt sub-filter-regex-warn? boolean)
 (define-opt sub-filter-sdh? boolean)
-(define-opt sub-filter-sdh-enclosures string)
+(define-opt sub-filter-sdh-enclosures list-of-string)
 (define-opt sub-filter-sdh-harder? boolean)
 (define-opt sub-fix-timing? boolean)
+(define-opt sub-fix-timing-keep integer)
+(define-opt sub-fix-timing-threshold integer)
 (define-opt sub-font string)
 (define-opt sub-font-provider enumeration (memq val '(auto none fontconfig)))
 (define-opt sub-font-size float (>= val 1) (<= val 9000))
@@ -1215,14 +1293,20 @@
 (define-opt sub-forced-events-only? boolean)
 (define-opt sub-fps float)
 (define-opt sub-gauss float (>= val 0) (<= val 3))
+(define-opt sub-glyph-limit integer)
 (define-opt sub-gray? boolean)
+(define-opt
+  sub-hdr-peak
+  enumeration
+  (or (memq val '(auto sdr)) (and (integer? val) (>= val 10) (<= val 10000))))
 (define-opt sub-hinting enumeration (memq val '(none light normal native)))
 (define-opt sub-italic? boolean)
 (define-opt sub-justify enumeration (memq val '(auto left center right)))
 (define-opt sub-lavc-o list-of-key-value)
 (define-opt sub-line-spacing float (>= val -1000) (<= val 1000))
-(define-opt sub-margin-x integer (>= val 0) (<= val 300))
-(define-opt sub-margin-y integer (>= val 0) (<= val 600))
+(define-opt sub-margin-x integer (>= val 0) (<= val 2147483647))
+(define-opt sub-margin-y integer (>= val 0) (<= val 2147483647))
+(define-opt sub-margin-y-offset integer)
 (define-opt sub-outline-color color)
 (define-opt sub-outline-size float)
 (define-opt sub-past-video-end? boolean)
@@ -1247,9 +1331,9 @@
 (define-opt sws-allow-zimg? boolean)
 (define-opt sws-bitexact? boolean)
 (define-opt sws-cgb float (>= val 0) (<= val 100))
-(define-opt sws-chs integer)
+(define-opt sws-chs integer (>= val -100) (<= val 100))
 (define-opt sws-cs float (>= val -100) (<= val 100))
-(define-opt sws-cvs integer)
+(define-opt sws-cvs integer (>= val -100) (<= val 100))
 (define-opt sws-fast? boolean)
 (define-opt sws-lgb float (>= val 0) (<= val 100))
 (define-opt sws-ls float (>= val -100) (<= val 100))
@@ -1270,30 +1354,16 @@
           spline)))
 (define-opt target-colorspace-hint enumeration (memq val '(auto no yes)))
 (define-opt
+  target-colorspace-hint-mode
+  enumeration
+  (memq val '(target source source-dynamic)))
+(define-opt target-colorspace-hint-strict? boolean)
+(define-opt
   target-contrast
   enumeration
-  (or (memq val '(auto inf)) (and (integer? val) (>= val 10) (<= val 1000000))))
-(define-opt
-  target-gamut
-  enumeration
-  (memq val
-        '(auto bt.601-525
-               bt.601-625
-               bt.709
-               bt.2020
-               bt.470m
-               apple
-               adobe
-               prophoto
-               cie1931
-               dci-p3
-               display-p3
-               v-gamut
-               s-gamut
-               ebu3213
-               film-c
-               aces-ap0
-               aces-ap1)))
+  (or (memq val '(auto inf))
+      (and (integer? val) (>= val 10) (<= val 10000000))))
+(define-opt target-gamut string)
 (define-opt target-lut file)
 (define-opt
   target-peak
@@ -1339,7 +1409,8 @@
                v-log
                s-log1
                s-log2
-               st428)))
+               st428
+               scrgb)))
 (define-opt taskbar-progress? boolean)
 (define-opt teletext-page integer (>= val -1) (<= val 999))
 (define-opt temporal-dither? boolean)
@@ -1372,10 +1443,25 @@
                bt.2446a
                st2094-40
                st2094-10)))
+(define-opt tone-mapping-exposure float (>= val 0) (<= val 10))
+(define-opt tone-mapping-knee-adaptation float (>= val 0) (<= val 1))
+(define-opt tone-mapping-knee-default float (>= val 0) (<= val 1))
+(define-opt tone-mapping-knee-maximum float (>= val 0.5) (<= val 1))
+(define-opt tone-mapping-knee-minimum float (>= val 0) (<= val 0.5))
+(define-opt tone-mapping-knee-offset float (>= val 0.5) (<= val 2))
+(define-opt tone-mapping-linear-knee float (>= val 0) (<= val 1))
 (define-opt tone-mapping-max-boost float (>= val 1) (<= val 10))
 (define-opt tone-mapping-param float)
+(define-opt tone-mapping-reinhard-contrast float (>= val 0) (<= val 1))
+(define-opt tone-mapping-slope-offset float (>= val 0) (<= val 1))
+(define-opt tone-mapping-slope-tuning float (>= val 0) (<= val 10))
+(define-opt tone-mapping-spline-contrast float (>= val 0) (<= val 1.5))
 (define-opt tone-mapping-visualize? boolean)
 (define-opt track-auto-selection? boolean)
+(define-opt
+  treat-srgb-as-power22
+  enumeration
+  (memq val '(no input output both auto)))
 (define-opt
   tscale
   enumeration
@@ -1553,6 +1639,7 @@
 (define-opt vo-image-webp-lossless? boolean)
 (define-opt vo-image-webp-quality integer (>= val 0) (<= val 100))
 (define-opt vo-kitty-alt-screen? boolean)
+(define-opt vo-kitty-auto-multiplexer-passthrough? boolean)
 (define-opt vo-kitty-cols integer)
 (define-opt vo-kitty-config-clear? boolean)
 (define-opt vo-kitty-height integer)
@@ -1633,6 +1720,7 @@
 (define-opt wayland-edge-pixels-touch integer (>= val 0) (<= val 2147483647))
 (define-opt wayland-internal-vsync enumeration (memq val '(no auto yes)))
 (define-opt wayland-present? boolean)
+(define-opt wayland-session string)
 (define-opt wid integer64)
 (define-opt window-dragging? boolean)
 (define-opt window-maximized? boolean)
