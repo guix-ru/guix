@@ -26057,7 +26057,7 @@ fine-grained log control, extensibility, and scalability.")
 (define-public go-github-com-olekukonko-tablewriter
   (package
     (name "go-github-com-olekukonko-tablewriter")
-    (version "1.1.4")
+    (version "1.1.5")
     (source
      (origin
        (method git-fetch)
@@ -26066,7 +26066,7 @@ fine-grained log control, extensibility, and scalability.")
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0cn9aprhr8wnwz68w75sghbh6xzgpma72kqqbmq0zjfmx3syv0br"))))
+        (base32 "0ywi5a69z2cknmwy65k8fnb53disrlq839ka4v70n31vidxqbc9c"))))
     (build-system go-build-system)
     (arguments
      (list
