@@ -14722,6 +14722,27 @@ readable, and easier to fix issues on than the original.")
      "This package provides a Go implementation of globs.")
     (license license:expat)))
 
+;; Breaking changes; remove when no longer required.
+(define-public go-github-com-gobwas-glob-0.2.3
+  (hidden-package
+   (package
+     (inherit go-github-com-gobwas-glob)
+     (name "go-github-com-gobwas-glob")
+     (version "0.2.3")
+     (source
+      (origin
+        (method git-fetch)
+        (uri (git-reference
+               (url "https://github.com/gobwas/glob")
+               (commit (string-append "v" version))))
+        (file-name (git-file-name name version))
+        (sha256
+         (base32 "0jxk1x806zn5x86342s72dq2qy64ksb3zrvrlgir2avjhwb18n6z"))))
+     (arguments
+      (list
+       #:import-path "github.com/gobwas/glob"
+       #:test-flags #~(list "-vet=off"))))))
+
 (define-public go-github-com-gobwas-pool
   (package
     (name "go-github-com-gobwas-pool")
