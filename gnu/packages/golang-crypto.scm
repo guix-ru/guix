@@ -3109,6 +3109,34 @@ the Go standard library's TLS 1.3 implementation.")
      "This package provide pure Go implementation of SSH client.")
     (license license:expat)))
 
+(define-public go-github-com-melbahja-goph-v2
+  (package
+    (name "go-github-com-melbahja-goph-v2")
+    (version "2.0.3")
+    (source
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+              (url "https://github.com/melbahja/goph")
+              (commit (string-append "v" version))))
+       (file-name (git-file-name name version))
+       (sha256
+        (base32 "0qh33pcf51jpf1h6xkhb1qdbvg9q4s32z51b2q4a95f9kl4s0ykw"))))
+    (build-system go-build-system)
+    (arguments
+     (list
+      #:import-path "github.com/melbahja/goph/v2"))
+    (propagated-inputs
+     (list go-github-com-pkg-sftp
+           go-golang-org-x-crypto
+           go-golang-org-x-net
+           go-golang-org-x-sync))
+    (home-page "https://github.com/melbahja/goph")
+    (synopsis "Native Golang SSH client")
+    (description
+     "This package provide pure Go implementation of SSH client.")
+    (license license:expat)))
+
 (define-public go-github-com-miekg-pkcs11
   (package
     (name "go-github-com-miekg-pkcs11")
