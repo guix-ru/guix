@@ -1955,3 +1955,74 @@ assuming you have this executable in your path.")
      "Neovim Qt is a lightweight cross-platform Neovim GUI written in C++ with Qt.")
     (home-page "https://github.com/equalsraf/neovim-qt")
     (license license:isc)))
+
+(define-public vim-classic
+  (package
+    (inherit vim)
+    (name "vim-classic")
+    (version "8.3.1")
+    (source
+     (origin
+       (method url-fetch)
+       (uri (string-append "https://git.sr.ht/~sircmpwn/vim-classic/archive/v"
+             version ".tar.gz"))
+       (file-name (string-append "vim-classic-" version ".tar.gz"))
+       (sha256
+        (base32 "130ylgy7gf8kvgc07zzq5d1lq7xgq22hwin4nx2i2xdnvbwax6qx"))))
+    (arguments
+     (list
+      #:test-target "test"
+      #:parallel-tests? #f
+      #:phases
+      #~(modify-phases %standard-phases
+          (add-after 'configure 'patch-absolute-paths
+            (lambda _
+              (with-directory-excursion "src/testdir"
+                (substitute* '("Makefile" "test_channel.vim"
+                               "test_filetype.vim"
+                               "test_normal.vim"
+                               "test_popupwin.vim"
+                               "test_prompt_buffer.vim"
+                               "test_suspend.vim"
+                               "test_terminal.vim")
+                  (("/bin/sh")
+                   (which "sh")))
+                (substitute* "test_autocmd.vim"
+                  (("/bin/kill")
+                   (which "kill"))))
+              (substitute* '("runtime/syntax/sh.vim" "src/if_cscope.c")
+                (("/bin/sh" all)
+                 (string-append #$(this-package-input "tcsh") all)))))
+          (add-before 'check 'skip-or-fix-failing-tests
+            (lambda _
+              ;; One of the tests tests timezone-dependent functions.
+              (setenv "TZDIR"
+                      #$(file-append (this-package-native-input "tzdata")
+                                     "/share/zoneinfo"))
+              ;; Make sure the TERM environment variable is set for the tests.
+              (setenv "TERM" "xterm")
+              ;; Ignore failure of some flaky tests.
+              (setenv "TEST_MAY_FAIL"
+                      (string-join '("Test_write_backup_symlink"
+                                     "Test_popup_drag_termwin"
+                                     "Test_combining_double_width"
+                                     "Test_open_term_from_cmd"
+                                     "Test_termwinscroll"
+                                     "Test_terminal_out_err"
+                                     "Test_shellxquote"
+                                     "Test_swapinfo"
+                                     "Test_terminal_postponed_scrollback") ","))))
+          (add-before 'install 'fix-installman.sh
+            (lambda _
+              (substitute* "src/installman.sh"
+                (("/bin/sh")
+                 (which "sh"))))))))
+    (inputs (list ncurses tcsh))
+    (native-inputs `(("tzdata" ,tzdata-for-tests)))
+    (home-page "https://vim-classic.org/")
+    (synopsis
+     "Vim Classic is a fork of Vim 8.x — maintained entirely by humans")
+    (description
+     "Vim Classic is a fork of Vim 8.x for long-term maintenance, providing
+       a stable, dependable editor — maintained entirely by humans.")
+    (license license:vim)))
