@@ -2673,16 +2673,16 @@ Hybrid Public Key Encryption} (HPKE) draft.")
 (define-public go-github-com-jedisct1-go-minisign
   (package
     (name "go-github-com-jedisct1-go-minisign")
-    (version "0.2.5")
+    (version "0.3.2")
     (source
      (origin
        (method git-fetch)
        (uri (git-reference
-             (url "https://github.com/jedisct1/go-minisign")
-             (commit version)))
+              (url "https://github.com/jedisct1/go-minisign")
+              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "15wxg55q95kfany1zmzaazm6dzmd9k4jzigmmscwyavdbkb8ng5b"))))
+        (base32 "0vxjwfbp7f719a0irsxbqn2q4nqrwm8sqpfkj7haahgbwa8w67qj"))))
     (build-system go-build-system)
     (arguments
      (list
