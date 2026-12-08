@@ -5029,7 +5029,7 @@ execution when a test fails.")
 (define-public go-github-com-tomarrell-wrapcheck-v2
   (package
     (name "go-github-com-tomarrell-wrapcheck-v2")
-    (version "2.12.0")
+    (version "2.13.0")
     (source
      (origin
        (method git-fetch)
@@ -5038,7 +5038,7 @@ execution when a test fails.")
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0g4s58sawxig3anv5mjh98nw80zj2gjcylkfxihbaxz0n35ba6cx"))))
+        (base32 "1s941i65c30lr0sibdy259rvrcm0a5f35ryvd9lx56pimci820ks"))))
     (build-system go-build-system)
     (arguments
      (list
