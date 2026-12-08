@@ -1476,7 +1476,7 @@ tools in a live programming environment.")
 (define-public noctalia-shell
   (package
     (name "noctalia-shell")
-    (version "5.6.0")
+    (version "5.8.0")
     (source
      (origin
        (method git-fetch)
@@ -1485,7 +1485,7 @@ tools in a live programming environment.")
               (commit (string-append "v" version))))
        (file-name (git-file-name "noctalia" version))
        (sha256
-        (base32 "0phqv5i0xxx4w1jz8dm6hzi3p2cdq4h6sl3c80hvncykzmsph6yw"))
+        (base32 "09xkksygyp3av2isq04yfl6vdl94zdflhzxxxf09rpw5xjmimsyl"))
        (modules '((guix build utils)))
        (snippet
         #~(begin
@@ -1523,13 +1523,7 @@ tools in a live programming environment.")
           (add-before 'check 'set-test-assets-directory
             (lambda _
               (setenv "NOCTALIA_APP_ASSETS_DIR" "../source/assets")
-              ;; Copy /lib/assets over to /assets so that they come under
-              ;; NOCATALIA_APP_ASSETS_DIR and be available to tests. Otherwise
-              ;; quite a few tests will fail. The next update will add a new
-              ;; env var that will allow setting the path to /lib/assets
-              ;; separately, and this will be removed
-              (copy-recursively "../source/lib/assets"
-                                "../source/assets")))
+              (setenv "NOCTALIA_LIBRARY_ASSETS_DIR" "../source/lib/assets")))
           (add-after 'install 'install-documentation
             (lambda _
               (let ((documentation (string-append #$output
