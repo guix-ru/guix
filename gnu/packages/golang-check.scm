@@ -1637,7 +1637,7 @@ tests.")
 (define-public go-github-com-ghostiam-protogetter
   (package
     (name "go-github-com-ghostiam-protogetter")
-    (version "0.3.20")
+    (version "1.0.2")
     (source
      (origin
        (method git-fetch)
@@ -1646,7 +1646,7 @@ tests.")
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1hap2ykmlnan5vz8sczdpiv93iidbgl13mlcdx468nhfprg2hbbm"))))
+        (base32 "0csm4x2px98skcnl7knal0kgni9sxakmamk4zrc6w4r465znzr2v"))))
     (build-system go-build-system)
     (arguments
      (list
