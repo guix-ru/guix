@@ -3134,7 +3134,7 @@ is---to the @code{PATH} environment variable.  You can paste these two
 lines in your shell so they take effect right away, but more importantly
 you should add them to @file{~/.bash_profile} (or equivalent file if you
 do not use Bash) so that environment variables are set next time you
-spawn a shell.  You only need to do this once and other search paths
+log in.  You only need to do this once and other search paths
 environment variables will be taken care of similarly---e.g., if you
 eventually install @code{python} and Python libraries,
 @env{GUIX_PYTHONPATH} will be defined.
