@@ -1290,7 +1290,7 @@ other XUnit testing frameworks.")
                   (delete 'configure))
        #:install-target "install-findlib"
        #:make-flags
-       ,#~(list "all" "allopt"
+       ,#~(list "all"
                 (string-append "INSTALLDIR=" #$output "/lib/ocaml"))))
     (home-page "https://github.com/xavierleroy/camlzip")
     (synopsis "Provides easy access to compressed files")
