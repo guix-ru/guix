@@ -213,18 +213,27 @@ functional, imperative and object-oriented styles of programming.")
         (base32 "148r0imzsalr7c3zqncrl4ji29wpb5ls5zkqxy6xnh9q99gxb4a6"))))
     (build-system ocaml-build-system)
     (arguments
-     `(#:make-flags ,#~(list (string-append "OCAMLBUILD_PREFIX="
-                                            #$output)
-                             (string-append "OCAMLBUILD_BINDIR="
-                                            #$output "/bin")
-                             (string-append "OCAMLBUILD_LIBDIR="
-                                            #$output "/lib/ocaml/site-lib")
-                             (string-append "OCAMLBUILD_MANDIR="
-                                            #$output "/share/man"))
-       #:phases (modify-phases %standard-phases
-                  (delete 'configure))
-       ;; some failures because of changes in OCaml's error message formatting
-       #:tests? #f))
+     (list
+      #:configure-flags
+      #~(list (string-append "OCAMLBUILD_PREFIX="
+                             #$output)
+              (string-append "OCAMLBUILD_BINDIR="
+                             #$output "/bin")
+              (string-append "OCAMLBUILD_LIBDIR="
+                             #$output "/lib/ocaml/site-lib")
+              (string-append "OCAMLBUILD_MANDIR="
+                             #$output "/share/man")
+              (string-append "OCAML_NATIVE="
+                             (if #$(ocaml-native-compiler-available?) "true"
+                                 "false")))
+      #:phases
+      #~(modify-phases %standard-phases
+          (replace 'configure
+            (lambda* (#:key configure-flags #:allow-other-keys)
+              (apply invoke "make" "configure" configure-flags))))
+      ;; some failures because of changes in OCaml's error message formatting
+      #:tests? #f))
+    (native-inputs (list ocaml))
     (home-page "https://github.com/ocaml/ocamlbuild")
     (synopsis "OCaml build tool")
     (description "OCamlbuild is a generic build tool, that has built-in rules
