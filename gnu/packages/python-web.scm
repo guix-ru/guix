@@ -45,6 +45,7 @@
 ;;; Copyright © 2020 Konrad Hinsen <konrad.hinsen@fastmail.net>
 ;;; Copyright © 2020, 2022, 2024 Giacomo Leidi <therewasa@fishinthecalculator.me>
 ;;; Copyright © 2020 Raghav Gururajan <raghavgururajan@disroot.org>
+;;; Copyright © 2021 Adam Kandur <rndd@tuta.io>
 ;;; Copyright © 2021 Ekaitz Zarraga <ekaitz@elenq.tech>
 ;;; Copyright © 2021 Greg Hogan <code@greghogan.com>
 ;;; Copyright © 2021 Maxime Devos <maximedevos@telenet.be>
@@ -3458,6 +3459,41 @@ caching server.")
      "@code{dicomweb_client} provides client interfaces for DICOMweb RESTful
 services QIDO-RS, WADO-RS and STOW-RS to search, retrieve and store
 DICOM objects over the web, respectively.")
+    (license license:expat)))
+
+(define-public python-discord-py
+  (package
+    (name "python-discord-py")
+    (version "2.7.1")
+    (source
+     (origin
+       (method url-fetch)
+       (uri (pypi-uri "discord_py" version))
+       (sha256
+        (base32 "1nj929j1351if3bbchgvr715vljhnpb9v2hlk15jw59manjfdm94"))))
+    (build-system pyproject-build-system)
+    (arguments
+     (list
+      #:phases
+      #~(modify-phases %standard-phases
+          (add-before 'check 'pre-check
+            ;; 16 tests check for .gitignore file.
+            (lambda _
+              (with-output-to-file ".gitignore"
+                (lambda _ (display ""))))))))
+    (native-inputs
+     (list python-pytest
+           python-pytest-asyncio
+           python-pytest-mock
+           python-setuptools
+           python-typing-extensions
+           python-typing-extensions
+           python-tzdata))
+    (propagated-inputs (list python-aiohttp))
+    (home-page "http://discordpy.rtfd.org/en/latest")
+    (synopsis "Python wrapper for the Discord API")
+    (description
+     "This package provides a Python wrapper for the Discord API.")
     (license license:expat)))
 
 (define-public python-dnslib
