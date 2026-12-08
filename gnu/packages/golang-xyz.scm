@@ -8467,6 +8467,31 @@ objects can be cached in memory without increased latency or degraded
 throughput.")
     (license license:expat)))
 
+(define-public go-github-com-coregx-ahocorasick
+  (package
+    (name "go-github-com-coregx-ahocorasick")
+    (version "0.3.1")
+    (source
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+              (url "https://github.com/coregx/ahocorasick")
+              (commit (string-append "v" version))))
+       (file-name (git-file-name name version))
+       (sha256
+        (base32 "03vsxxkd2v7avj9rvbm2833k156jsjglbxzhgk8pk9irscmvkzkz"))))
+    (build-system go-build-system)
+    (arguments
+     (list
+      #:import-path "github.com/coregx/ahocorasick"))
+    (home-page "https://github.com/coregx/ahocorasick")
+    (synopsis "Aho-Corasick multi-pattern string matching for Go")
+    (description
+     "Package ahocorasick implements the
+@url{https://en.wikipedia.org/wiki/Aho%E2%80%93Corasick_algorithm,
+Aho-Corasick algorithm} for efficient multi-pattern string matching.")
+    (license license:expat)))
+
 (define-public go-github-com-coreos-go-semver
   (package
     (name "go-github-com-coreos-go-semver")
