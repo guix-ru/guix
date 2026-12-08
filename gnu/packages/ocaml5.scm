@@ -4594,7 +4594,7 @@ OCaml.")
 (define-public ocaml-afl-persistent
   (package
     (name "ocaml5-afl-persistent")
-    (version "1.3")
+    (version "1.4")
     (source
      (origin
        (method git-fetch)
@@ -4603,17 +4603,8 @@ OCaml.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "06yyds2vcwlfr2nd3gvyrazlijjcrd1abnvkfpkaadgwdw3qam1i"))))
-    (build-system ocaml-build-system)
-    (arguments
-     '(#:phases (modify-phases %standard-phases
-                  (delete 'configure)
-                  (replace 'build
-                    (lambda _
-                      (invoke "./build.sh")))
-                  ;; The tests are already run in the build.sh script.
-                  (delete 'check))))
-    (native-inputs (list opam-installer))
+        (base32 "0f41ppjrmvh2c70n6c1s74k59l6zj3ihrawg7id5ivhfm9fhcjwj"))))
+    (build-system dune-build-system)
     (home-page "https://github.com/stedolan/ocaml-afl-persistent")
     (synopsis "Allows use of afl-fuzz in 'persistent mode' for performance")
     (description
