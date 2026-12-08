@@ -10822,16 +10822,16 @@ mtime,ctime and btime for files.")
 (define-public go-github-com-dlclark-regexp2
   (package
     (name "go-github-com-dlclark-regexp2")
-    (version "1.11.5")
+    (version "1.12.0")
     (source
      (origin
        (method git-fetch)
        (uri (git-reference
-             (url "https://github.com/dlclark/regexp2")
-             (commit (string-append "v" version))))
+              (url "https://github.com/dlclark/regexp2")
+              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0i5c7ak8r4wwlyrx5f1mdipqk6p6ms1jgclb7hlb4qgy83c7xplc"))))
+        (base32 "1hnc0s6fanbspy4wm1gwcikxwckgnww6qhhdr0pnv25462ngcm9x"))))
     (build-system go-build-system)
     (arguments
      (list
