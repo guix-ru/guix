@@ -10845,6 +10845,22 @@ mtime,ctime and btime for files.")
      "Regexp2 is a feature-rich RegExp engine for Go.")
     (license license:expat)))
 
+(define-public go-github-com-dlclark-regexp2-v2
+  (package
+    (inherit go-github-com-dlclark-regexp2)
+    (name "go-github-com-dlclark-regexp2-v2")
+    (version "2.14.0")
+    (source
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+              (url "https://github.com/dlclark/regexp2")
+              (commit (string-append "v" version))))
+       (file-name (git-file-name name version))
+       (sha256
+        (base32 "1a135g3imw8929b350dk9l3s3n8npw28i01i8mfs1wq2hf39hlfl"))))
+    (arguments (list #:import-path "github.com/dlclark/regexp2/v2"))))
+
 (define-public go-github-com-dmarkham-enumer
   (package
     (name "go-github-com-dmarkham-enumer")
