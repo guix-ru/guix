@@ -1702,7 +1702,7 @@ similarity as well as other string utility functions.")
 (define-public go-github-com-adrg-xdg
   (package
     (name "go-github-com-adrg-xdg")
-    (version "0.4.0")
+    (version "0.5.3")
     (source
      (origin
        (method git-fetch)
@@ -1711,7 +1711,7 @@ similarity as well as other string utility functions.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1xbkb8wmr6phj2ppr75akc58jdzrv20gc3mkxa1mmb968isy8s6c"))))
+        (base32 "0jr03dnlkb2w0bqzs0wybryn7dhnkncmla7yx4jppyyj043av3kf"))))
     (build-system go-build-system)
     (arguments
      (list
