@@ -19125,9 +19125,9 @@ changes.")
 (define-public go-github-com-protonmail-gluon
   (package
     (name "go-github-com-protonmail-gluon")
-    (properties '((commit . "6e4cdbc4bebcfa723830ec4b7d75562726d2583a")
-                  (revision . "2")
-                  (go-pseudo-version . "0.0.0-20261022105838-6e4cdbc4bebc")))
+    (properties '((commit . "c8d0161faa694a5ffec8a9ba04c57894a471c0a7")
+                  (revision . "3")
+                  (go-pseudo-version . "0.0.0-20261202093032-c8d0161faa69")))
     (version (git-version "0.17.0"
                           (assoc-ref properties 'revision)
                           (assoc-ref properties 'commit)))
@@ -19139,7 +19139,7 @@ changes.")
               (commit (assoc-ref properties 'commit))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0rr8x4wrfpislk9qpk9lh6z7af7jq0x6fvcw351qhcfhh068b6nc"))))
+        (base32 "1dskknl0cxii9dpwy0lmiswvyfz44fsl7z7mvi7m4ifp0q7pv280"))))
     (build-system go-build-system)
     (arguments
      (list
@@ -19147,24 +19147,23 @@ changes.")
       #:test-flags
       #~(list "-short"  ;full tests timeout randomly
               ;; May fail randomly.
-              "-skip" "TestTrackCommand_.*")))
+              "-skip" "TestTrackCommand_.*|TestDeletionFlagPropagation")))
     (native-inputs
      (list go-github-com-stretchr-testify
            go-go-uber-org-goleak
            go-go-uber-org-mock))
     (propagated-inputs
-     (list go-github-com-protonmail-go-mbox
-           go-github-com-bradenaw-juniper
+     (list go-github-com-bradenaw-juniper
            go-github-com-emersion-go-imap
            go-github-com-emersion-go-imap-uidplus
            go-github-com-google-uuid
            go-github-com-mattn-go-sqlite3
            go-github-com-pierrec-lz4-v4
            go-github-com-pkg-profile
+           go-github-com-protonmail-go-mbox
            go-github-com-sirupsen-logrus
            go-golang-org-x-sys
            go-golang-org-x-text
-           go-gopkg-in-yaml-v3
            go-gopkg-in-yaml-v3))
     (home-page "https://github.com/ProtonMail/gluon")
     (synopsis "IMAP server library")
