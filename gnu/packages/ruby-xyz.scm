@@ -77,6 +77,7 @@
   #:use-module (gnu packages curl)
   #:use-module (gnu packages databases)
   #:use-module (gnu packages dbm)
+  #:use-module (gnu packages dns)
   #:use-module (gnu packages freedesktop)
   #:use-module (gnu packages jupyter)
   #:use-module (gnu packages rails)
@@ -13407,13 +13408,16 @@ programs running in the background, in Ruby.")
 (define-public ruby-public-suffix
   (package
     (name "ruby-public-suffix")
-    (version "4.0.5")
+    (version "7.1.0")
     (source (origin
-              (method url-fetch)
-              (uri (rubygems-uri "public_suffix" version))
+              (method git-fetch) ;for tests
+              (uri (git-reference
+                     (url "https://github.com/weppos/publicsuffix-ruby")
+                     (commit (string-append "v" version))))
+              (file-name (git-file-name name version))
               (sha256
                (base32
-                "0vywld400fzi17cszwrchrzcqys4qm6sshbv73wy5mwcixmrgg7g"))))
+                "17rzrqc6qi4b64rdy9gbwgbqzlbw0qbssb37dv16pizyak1x1xm5"))))
     (build-system ruby-build-system)
     (arguments
      (list
@@ -13427,9 +13431,23 @@ programs running in the background, in Ruby.")
                 (("require \"rubocop/rake\\_task\"")
                  "")
                 (("RuboCop::RakeTask\\.new")
-                 "")))))))
+                 ""))))
+          (add-after 'build 'replace-list-path
+            (lambda* (#:key inputs #:allow-other-keys)
+              (delete-file "data/list.txt")
+              (substitute* "lib/public_suffix/list.rb"
+                (("(DEFAULT_LIST_PATH = ).*" _ path)
+                 (string-append path "\""
+                                (search-input-file inputs
+                                                   (string-append
+                                                    "/share/public-suffix-list-"
+                                                    #$(package-version
+                                                       public-suffix-list)
+                                                    "/public_suffix_list.dat"))
+                                "\"\n"))))))))
     (native-inputs
      (list bundler ruby-yard/minimal ruby-mocha ruby-minitest-reporters))
+    (inputs (list public-suffix-list))
     (home-page "https://simonecarletti.com/code/publicsuffix-ruby/")
     (synopsis "Domain name parser")
     (description "The gem @code{public_suffix} is a domain name parser,
