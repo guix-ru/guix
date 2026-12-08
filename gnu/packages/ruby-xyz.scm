@@ -13416,15 +13416,18 @@ programs running in the background, in Ruby.")
                 "0vywld400fzi17cszwrchrzcqys4qm6sshbv73wy5mwcixmrgg7g"))))
     (build-system ruby-build-system)
     (arguments
-     '(#:phases
-       (modify-phases %standard-phases
-         ;; Remove the requirement on Rubocop, as it isn't useful to run, and
-         ;; including it as an input can lead to circular dependencies.
-         (add-after 'unpack 'remove-rubocop-from-Rakefile
-           (lambda _
-             (substitute* "Rakefile"
-               (("require \"rubocop/rake\\_task\"") "")
-               (("RuboCop::RakeTask\\.new") "")))))))
+     (list
+      #:phases
+      #~(modify-phases %standard-phases
+          ;; Remove the requirement on Rubocop, as it isn't useful to run, and
+          ;; including it as an input can lead to circular dependencies.
+          (add-after 'unpack 'remove-rubocop-from-Rakefile
+            (lambda _
+              (substitute* "Rakefile"
+                (("require \"rubocop/rake\\_task\"")
+                 "")
+                (("RuboCop::RakeTask\\.new")
+                 "")))))))
     (native-inputs
      (list bundler ruby-yard/minimal ruby-mocha ruby-minitest-reporters))
     (home-page "https://simonecarletti.com/code/publicsuffix-ruby/")
