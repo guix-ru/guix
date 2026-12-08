@@ -8492,7 +8492,41 @@ throughput.")
 Aho-Corasick algorithm} for efficient multi-pattern string matching.")
     (license license:expat)))
 
+(define-public go-github-com-coregx-coregex
+  (package
+    (name "go-github-com-coregx-coregex")
+    (version "0.12.30")
+    (source
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+              (url "https://github.com/coregx/coregex")
+              (commit (string-append "v" version))))
+       (file-name (git-file-name name version))
+       (sha256
+        (base32 "18gw0v3gxfi4chx0zvi0k7ic36198wnb8z1ifnq13h1y0jkglaak"))))
+    (build-system go-build-system)
+    (arguments
+     (list
+      #:import-path "github.com/coregx/coregex"))
+    (propagated-inputs
+     (list go-github-com-coregx-ahocorasick go-golang-org-x-sys))
+    (home-page "https://github.com/coregx/coregex")
+    (synopsis "Go regex engine with SIMD optimizations")
+    (description
+     "This package provides a drop-in replacement for std @code{regexp} with
+optimize performance.
+Feature:
+@itemize
+@item 16 strategies — Lazy DFA, PikeVM, OnePass, and BoundedBacktracker
+@item AVX2/SSSE3 for fast candidate rejection based on @acronym{Single
+instruction multiple data, SIMD} prefilters
+@item No backtracking, no ReDoS vulnerabilities
+@end itemize")
+    (license license:expat)))
+
 (define-public go-github-com-coreos-go-semver
+
   (package
     (name "go-github-com-coreos-go-semver")
     (version "0.3.1")
