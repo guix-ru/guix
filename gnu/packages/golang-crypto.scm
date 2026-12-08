@@ -2918,7 +2918,7 @@ ECDSA curve used in Bitcoin.")
 (define-public go-github-com-letsencrypt-pkcs11key-v4
   (package
     (name "go-github-com-letsencrypt-pkcs11key-v4")
-    (version "4.0.0")
+    (version "4.0.1")
     (source
      (origin
        (method git-fetch)
@@ -2927,10 +2927,11 @@ ECDSA curve used in Bitcoin.")
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1ynmw2zhsr1m880clc2hgmc53cx6b69wdcjddw9pz0sysddnpb81"))))
+        (base32 "0sgwaapqwg112l6sc5bjv22n7nqbpp1qv02jn3wvxkfnxv7qijl1"))))
     (build-system go-build-system)
     (arguments
      (list
+      #:skip-build? #t
       #:tests? #f ;they require local cert setup, see test.sh.
       #:import-path "github.com/letsencrypt/pkcs11key/v4"))
     (propagated-inputs
