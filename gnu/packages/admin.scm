@@ -2898,7 +2898,7 @@ system is under heavy load.")
 (define-public stress-ng
   (package
     (name "stress-ng")
-    (version "0.22.02")
+    (version "0.22.03")
     (source
      (origin
        (method git-fetch)
@@ -2907,7 +2907,7 @@ system is under heavy load.")
              (commit (string-append "V" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1h4093jc0jlnn7gls3q0ygnrrwc6lcc49ykv5vf9ix0lw9k6fx86"))))
+        (base32 "1w0asrwc7gnai6gj6m6lxffyp2ldn9ylc9q3ilxbnhv158qqjw9w"))))
     (build-system gnu-build-system)
     (arguments
      ;; XXX The test suite seems to cause instability on the VisionFive 2
