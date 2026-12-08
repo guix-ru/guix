@@ -2698,16 +2698,16 @@ Hybrid Public Key Encryption} (HPKE) draft.")
 (define-public go-github-com-jedisct1-xsecretbox
   (package
     (name "go-github-com-jedisct1-xsecretbox")
-    (version "0.0.0-20241212092125-3afc4917ac41")
+    (version "1.0.6")
     (source
      (origin
        (method git-fetch)
        (uri (git-reference
               (url "https://github.com/jedisct1/xsecretbox")
-              (commit (go-version->git-ref version))))
+              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0h6l1gpvbwbg5spq3a731snh6sv6698h5d5sy0ydh17fiqanhmjm"))))
+        (base32 "08045dbddh1yisvnmk7g9yvjznmbfaadbk3ca8i8wd89sa0zf4hy"))))
     (build-system go-build-system)
     (arguments
      (list
