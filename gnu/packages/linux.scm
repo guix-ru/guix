@@ -11165,7 +11165,7 @@ of Linux application development.")
 (define-public wireplumber
   (package
     (name "wireplumber")
-    (version "0.5.19")
+    (version "0.5.20")
     (source
      (origin
        (method git-fetch)
@@ -11175,7 +11175,7 @@ of Linux application development.")
              (commit version)))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1xg2nsj0d3dhcfb1nf5d1gq5pcfdzz536flhrdqkz4d83ddj1rrk"))))
+        (base32 "0b9ypa5rcxl7rk7j9f50jar8zr5680nqpgcg66jlrp0x7w25j9r0"))))
     (build-system meson-build-system)
     (arguments
      `(#:configure-flags '("-Dsystemd=disabled"
