@@ -2253,7 +2253,7 @@ considered the same provided it exceeds the minimal token sequence size).")
     (arguments
      (list
       #:import-path "github.com/golangci/misspell"))
-    (propagated-inputs (list go-github-com-gobwas-glob))
+    (propagated-inputs (list go-github-com-gobwas-glob-0.2.3))
     (home-page "https://github.com/golangci/misspell")
     (synopsis "Correct commonly-misspelled words in Go")
     (description
