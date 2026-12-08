@@ -37507,6 +37507,21 @@ very simple API following standard Go idioms.")
      "Lumberjack is a Go package for writing logs to rolling files.")
     (license license:expat)))
 
+(define-public go-gopkg-in-neurosnap-sentences-v1
+  (package
+    (inherit go-github-com-neurosnap-sentences)
+    (name "go-gopkg-in-neurosnap-sentences-v1")
+    (source
+     (origin (inherit (package-source go-github-com-neurosnap-sentences))
+             (snippet
+              #~(begin (use-modules (guix build utils))
+                       (substitute* (find-files "." "\\.go$")
+                         (("github.com/neurosnap/sentences")
+                          "gopkg.in/neurosnap/sentences.v1"))))))
+    (arguments
+     (substitute-keyword-arguments arguments
+       ((#:import-path _) "gopkg.in/neurosnap/sentences.v1")))))
+
 (define-public go-gopkg-in-op-go-logging-v1
   (package
     (inherit go-github-com-op-go-logging)
