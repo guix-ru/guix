@@ -36,6 +36,7 @@
             strip-ocaml5.0-variant
             package-with-ocaml5.4
             strip-ocaml5.4-variant
+            ocaml-native-compiler-available?
             default-findlib
             default-ocaml
             default-dune
@@ -263,6 +264,15 @@ pre-defined variants."
   (package
     (inherit p)
     (properties (alist-delete 'ocaml5.4-variant (package-properties p)))))
+
+;; Generates a gexp to test whether the build environment contains an OCaml
+;; compiler for native code (as opposed to bytecode).
+(define-syntax ocaml-native-compiler-available?
+  (syntax-rules ()
+    ((_) #~(let ((ocaml #$(this-package-native-input "ocaml")))
+             (unless ocaml (throw 'ocaml-not-in-package-deps))
+             (file-exists? (string-append ocaml "/bin/ocamlopt"))))))
+
 
 (define (make-lower default-ocaml default-findlib)
   (lambda* (name
