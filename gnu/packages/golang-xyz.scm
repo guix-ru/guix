@@ -18606,6 +18606,43 @@ Golang.")
     ;; provide license.
     (license license:unlicense)))
 
+(define-public go-github-com-jdkato-prose-v3
+  (package
+    (name "go-github-com-jdkato-prose-v3")
+    (version "3.3.7")
+    (source
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+              (url "https://github.com/jdkato/prose")
+              (commit (string-append "v" version))))
+       (file-name (git-file-name name version))
+       (sha256
+        (base32 "10nc6rlqlplmj15af81zgzwfbfdf6dr5abs1klly8y7cbxbr0xrq"))))
+    (build-system go-build-system)
+    (arguments
+     (list
+      #:import-path "github.com/jdkato/prose/v3"))
+    (propagated-inputs
+     (list go-github-com-jdkato-regexp2-v2
+           go-gopkg-in-neurosnap-sentences-v1))
+    (home-page "https://github.com/jdkato/prose")
+    (synopsis "Golang library for text processing")
+    (description
+     "Package @code{prose} is a natural language processing library for Go -
+pure Go, no cgo, no external services.
+
+Features:
+@itemize
+@item Tokenization: words and punctuation, with byte offsets, in any language
+@item Segmentation: sentences, via the Punkt algorithm, in 12 languages
+@item Tagging: part of speech, in 12 languages
+@item Entities: people, places and organizations (English)
+@item Readability: Flesch–Kincaid, Gunning fog, SMOG, Coleman–Liau and more
+@item Case conversion: title and sentence case, AP and Chicago styles
+@end itemize")
+    (license license:expat)))
+
 (define-public go-github-com-jdkato-regexp2-v2
   (package
     (name "go-github-com-jdkato-regexp2-v2")
