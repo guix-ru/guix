@@ -12136,7 +12136,7 @@ cases (e.g. snake_case, camelCase, kebab-case, etc).")
 (define-public go-github-com-expr-lang-expr
   (package
     (name "go-github-com-expr-lang-expr")
-    (version "1.17.5")
+    (version "1.18.1")
     (source
      (origin
        (method git-fetch)
@@ -12145,16 +12145,11 @@ cases (e.g. snake_case, camelCase, kebab-case, etc).")
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0kcpgycdy9fm4g2i4mhp6hprzkg75r0lfrvc0gbwd2wiir460222"))
-       (modules '((guix build utils)))
+        (base32 "1fkxqmbmcamdv1vryqgyfw4s5g2hxacsd6ycch000f186k2js0wz"))
        (snippet
-        #~(begin
-            ;; Submodules with their own go.mod files and packaged separately:
-            ;;
-            ;; - github.com/expr-lang/expr/repl
-            ;; - github.com/expr-lang/expr/debug
-            (for-each delete-file-recursively
-                      (list "repl" "debug"))))))
+        ;; Submodules with their own go.mod files and packaged separately.
+        #~(begin (use-modules (guix build utils))
+                 (for-each delete-file-recursively (list "repl" "debug"))))))
     (build-system go-build-system)
     (arguments
      (list
