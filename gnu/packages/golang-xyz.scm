@@ -18590,6 +18590,31 @@ Golang.")
     ;; provide license.
     (license license:unlicense)))
 
+(define-public go-github-com-jdkato-regexp2-v2
+  (package
+    (name "go-github-com-jdkato-regexp2-v2")
+    (version "2.5.7")
+    (source
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+              (url "https://github.com/jdkato/regexp2")
+              (commit (string-append "v" version))))
+       (file-name (git-file-name name version))
+       (sha256
+        (base32 "0fy33jq0x5a09is422dybxdnbf7vffg9861vsm2zdgmavcwdlhbs"))))
+    (build-system go-build-system)
+    (arguments
+     (list
+      #:import-path "github.com/jdkato/regexp2/v2"))
+    (home-page "https://github.com/jdkato/regexp2")
+    (synopsis "Full-featured regex engine in pure Go")
+    (description
+     "Package regexp2 is a regexp package that has an interface similar to
+Go's framework regexp engine but uses a more feature full regex engine behind
+the scenes.  It's a fork of @url{https://github.com/dlclark/regexp2}.")
+    (license license:expat)))
+
 (define-public go-github-com-jdkato-twine
   (package
     (name "go-github-com-jdkato-twine")
