@@ -15746,16 +15746,16 @@ retain (insignificant) whitespaces.")
 (define-public go-github-com-goreleaser-fileglob
   (package
     (name "go-github-com-goreleaser-fileglob")
-    (version "1.3.0")
+    (version "1.4.1")
     (source
      (origin
        (method git-fetch)
        (uri (git-reference
-             (url "https://github.com/goreleaser/fileglob")
-             (commit (string-append "v" version))))
+              (url "https://github.com/goreleaser/fileglob")
+              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1c4p98prb0gf8a8789lxp1qw0v6anlqk5b1ff2r861gv2nclp8dx"))))
+        (base32 "0dx6r66sfwpsl5h9xmm7cchk23qpjgfgpdj61brdgp21xy01jz9a"))))
     (build-system go-build-system)
     (arguments
      (list
@@ -15764,7 +15764,7 @@ retain (insignificant) whitespaces.")
      (list go-github-com-caarlos0-testfs
            go-github-com-matryer-is))
     (propagated-inputs
-     (list go-github-com-gobwas-glob))
+     (list go-github-com-gobwas-glob-0.2.3))
     (home-page "https://github.com/goreleaser/fileglob")
     (synopsis "Golang file globbing library")
     (description
