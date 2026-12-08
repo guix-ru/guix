@@ -14700,7 +14700,7 @@ readable, and easier to fix issues on than the original.")
 (define-public go-github-com-gobwas-glob
   (package
     (name "go-github-com-gobwas-glob")
-    (version "0.2.3")
+    (version "1.1.0")
     (source
      (origin
        (method git-fetch)
@@ -14710,13 +14710,11 @@ readable, and easier to fix issues on than the original.")
        (file-name (git-file-name name version))
        (sha256
         (base32
-         "0jxk1x806zn5x86342s72dq2qy64ksb3zrvrlgir2avjhwb18n6z"))))
+         "1m39vckkf0a171pvsabgygp69as6q63jjas3jjx5ipkqwcn0w00x"))))
     (build-system go-build-system)
     (arguments
      (list
-      #:import-path "github.com/gobwas/glob"
-      #:test-flags
-      #~(list "-vet=off"))) ;Go@1.24 forces vet, but tests are not ready yet.
+      #:import-path "github.com/gobwas/glob"))
     (home-page "https://github.com/gobwas/glob")
     (synopsis "Go globbing library")
     (description
