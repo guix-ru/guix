@@ -2644,23 +2644,24 @@ Stealing encryption and decryption methods.")
 (define-public go-github-com-jedisct1-go-hpke-compact
   (package
     (name "go-github-com-jedisct1-go-hpke-compact")
-    (version "0.0.0-20241212093903-5caa4621366f")
+    (version "0.9.4")
     (source
      (origin
        (method git-fetch)
        (uri (git-reference
               (url "https://github.com/jedisct1/go-hpke-compact")
-              (commit (go-version->git-ref version))))
+              (commit version)))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "05zdmyfynv6i079d7dgavw5njlw8h01wcjq80ykpxa2yhg073p3p"))))
+        (base32 "035bwzxmbm5wgcabljg84va7lhhf5w7fmx0qdjkg8a4fsz99cc70"))))
     (build-system go-build-system)
     (arguments
      (list
       #:import-path "github.com/jedisct1/go-hpke-compact"))
+    (native-inputs
+     (list go-github-com-powerman-check))
     (propagated-inputs
-     (list go-github-com-powerman-check
-           go-golang-org-x-crypto))
+     (list go-golang-org-x-crypto))
     (home-page "https://github.com/jedisct1/go-hpke-compact")
     (synopsis "Compact HPKE implemention for Go")
     (description
