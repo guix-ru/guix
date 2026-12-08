@@ -16763,39 +16763,33 @@ expressing configuration which is easy for both humans and machines to read.")
 (define-public go-github-com-hashicorp-hcl-v2
   (package
     (name "go-github-com-hashicorp-hcl-v2")
-    (version "2.24.0")
+    (version "2.25.0")
     (source
      (origin
        (method git-fetch)
        (uri (git-reference
-             (url "https://github.com/hashicorp/hcl")
-             (commit (string-append "v" version))))
+              (url "https://github.com/hashicorp/hcl")
+              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "05j6fgf9x47jqslx1bc7jwy7bvx7bn2cjhbqy8bq09qpnkd9sqb1"))))
+        (base32 "1sjdh9p0xv8rb1jxc12a9criy7i0gz7sk1r9i54kmmmxhcypnpsr"))))
     (build-system go-build-system)
     (arguments
      (list
-      #:import-path "github.com/hashicorp/hcl/v2"
-      #:test-flags
-      #~(list "-skip"
-              (string-join
-               (list "TestExpressionParseAndValue/.*unk.*"
-                     "TestGetTypeDefaults"
-                     "TestFunctionCallExprValue/valid_call_with_unknown_arg.*"
-                     "TestFunctionCallExprValue/valid_call_with_dynamic_arg")
-               "|"))))
+      #:import-path "github.com/hashicorp/hcl/v2"))
     (native-inputs
      (list go-github-com-davecgh-go-spew
            go-github-com-go-test-deep
            go-github-com-spf13-pflag
+           go-github-com-google-go-cmp
            go-github-com-zclconf-go-cty-debug))
     (propagated-inputs
      (list go-github-com-agext-levenshtein
-           go-github-com-apparentlymart-go-textseg-v13
-           go-github-com-google-go-cmp
+           go-github-com-apparentlymart-go-textseg-v15
+           go-github-com-apparentlymart-go-textseg-v17
            go-github-com-mitchellh-go-wordwrap
            go-github-com-zclconf-go-cty
+           go-golang-org-x-term
            go-golang-org-x-tools))
     (synopsis "Go implementation of HashiCorp Configuration Language V2")
     (description
