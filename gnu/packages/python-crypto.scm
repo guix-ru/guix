@@ -700,6 +700,29 @@ ciphers, message digests and key derivation functions.")
 library for Python.")
     (license license:expat)))
 
+(define-public python-py-minisign
+  (package
+    (name "python-py-minisign")
+    (version "0.21.1")
+    (source
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+              (url "https://github.com/x13a/py-minisign")
+              (commit (string-append "v" version))))
+       (file-name (git-file-name name version))
+       (sha256
+        (base32 "0vcbm8lbd6jpjg8715faxsfh48cgkli4x5chqq3flascwriqr7xj"))))
+    (build-system pyproject-build-system)
+    (native-inputs (list python-pytest python-uv-build))
+    (propagated-inputs (list python-cryptography python-typing-extensions))
+    (home-page "https://github.com/x13a/py-minisign")
+    (synopsis "Missing python minisign library")
+    (description
+     "This package provides a Python implementation of the
+@url{https://jedisct1.github.io/minisign/, Minisign} signature system.")
+    (license license:isc)))
+
 (define-public python-pyopenssl
   (package
     (name "python-pyopenssl")
