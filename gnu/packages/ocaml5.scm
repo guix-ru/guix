@@ -82,7 +82,8 @@
                 #:select ((ocaml5-dune-build-system . dune-build-system)
                           %dune-build-system-modules))
   #:use-module ((guix build-system ocaml)
-                #:select ((ocaml5-build-system . ocaml-build-system)))
+                #:select ((ocaml5-build-system . ocaml-build-system)
+                          ocaml-native-compiler-available?))
   #:use-module (guix build-system gnu)
   #:use-module (guix download)
   #:use-module (guix gexp)
@@ -1625,10 +1626,10 @@ config.h files for instance.  Among other things, dune-configurator allows one t
      (list
       #:tests? #f ;no test suite
       #:parallel-build? #f
-      #:make-flags #~(let ((ocaml #$(this-package-native-input "ocaml")))
-                       (if (file-exists? (string-append ocaml "/bin/ocamlopt"))
-                           (list "all" "opt")
-                           (list "all")))
+      #:make-flags
+      #~(if #$(ocaml-native-compiler-available?)
+            (list "all" "opt")
+            (list "all"))
       #:phases `(modify-phases %standard-phases
                   (replace 'configure
                     (lambda* (#:key inputs outputs #:allow-other-keys)
