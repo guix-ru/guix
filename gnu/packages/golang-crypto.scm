@@ -3085,7 +3085,7 @@ the Go standard library's TLS 1.3 implementation.")
 (define-public go-github-com-melbahja-goph
   (package
     (name "go-github-com-melbahja-goph")
-    (version "1.5.0")
+    (version "1.5.2")
     (source
      (origin
        (method git-fetch)
@@ -3094,7 +3094,7 @@ the Go standard library's TLS 1.3 implementation.")
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1ncvs9pbjg7m8yp3h8wbhxvzvks1g06a5qcjrkw2k515m2yqhg8k"))))
+        (base32 "1l77nd9ggyjxi0nmhrx1ilhwbzbvk1v0jxdm2fcqpsfics0fwly4"))))
     (build-system go-build-system)
     (arguments
      (list
