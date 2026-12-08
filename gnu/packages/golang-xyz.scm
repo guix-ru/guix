@@ -7271,6 +7271,7 @@ maps by key or key-path, including wildcards.")
 @code{exec.LookPath()}.")
     (license license:bsd-2)))
 
+;; XXX: This project was archived by the owner on Mar 26, 2025.
 (define-public go-github-com-client9-misspell
   (package
     (name "go-github-com-client9-misspell")
@@ -7279,8 +7280,8 @@ maps by key or key-path, including wildcards.")
      (origin
        (method git-fetch)
        (uri (git-reference
-             (url "https://github.com/client9/misspell")
-             (commit (string-append "v" version))))
+              (url "https://github.com/client9/misspell")
+              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
         (base32 "1vwf33wsc4la25zk9nylpbp9px3svlmldkm0bha4hp56jws4q9cs"))))
@@ -7289,7 +7290,7 @@ maps by key or key-path, including wildcards.")
      (list
       #:import-path "github.com/client9/misspell"
       #:test-subdirs #~(list "ignore" ".")))
-    (propagated-inputs (list go-github-com-gobwas-glob))
+    (propagated-inputs (list go-github-com-gobwas-glob-0.2.3))
     (home-page "https://github.com/client9/misspell")
     (synopsis "Correct commonly misspelled English words in source files")
     (description
