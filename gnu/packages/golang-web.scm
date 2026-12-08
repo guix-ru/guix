@@ -24187,7 +24187,7 @@ for the Go programming language.")
 (define-public go-github-com-zitadel-oidc-v3
   (package
     (name "go-github-com-zitadel-oidc-v3")
-    (version "3.51.14")
+    (version "3.55.0")
     (source
      (origin
        (method git-fetch)
@@ -24196,20 +24196,22 @@ for the Go programming language.")
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1nwli0rkwwzgi1n1xn3lww58ydqpqka7cjrpjmsqm1y8434klzwl"))))
+        (base32 "1igqzkdgbpl8nvsk290qc3536s3dy4lkbfdlp06f4mhk2jf799qw"))))
     (build-system go-build-system)
     (arguments
      (list
       #:import-path "github.com/zitadel/oidc/v3"
-      #:test-flags
-      #~(list "-skip" (string-join
-                       ;; Tests requiring Internet access.
-                       (list "TestDiscover/spotify"
-                             "TestIntrospect"
-                             "TestNewResourceServer/spotify-full-discovery"
-                             "TestNewResourceServer/spotify-with-static-introspecturl"
-                             "TestNewResourceServer/spotify-with-static-tokenurl")
-                       "|"))))
+      ;; Example tests depends on go-github-com-google-go-github-v31,
+      ;; depending golang.org/x/crypto/openpgp module which was dropped
+      ;; from gogolang-org-x-crypto due to security flow.
+      #:test-subdirs
+      #~(list "pkg/http" "pkg/oidc" "pkg/crypto" "pkg/strings" "pkg/client/rp"
+              "pkg/client/rp/cli")
+      #:phases
+      #~(modify-phases %standard-phases
+          (add-before 'check 'pre-check
+            (lambda _
+              (setenv "GODEBUG" "asynctimerchan=0"))))))
     (native-inputs
      (list go-github-com-golang-mock
            go-github-com-stretchr-testify))
@@ -24217,7 +24219,6 @@ for the Go programming language.")
      (list go-github-com-bmatcuk-doublestar-v4
            go-github-com-go-chi-chi-v5
            go-github-com-go-jose-go-jose-v4
-           go-github-com-google-go-github-v31
            go-github-com-google-uuid
            go-github-com-gorilla-securecookie
            go-github-com-jeremija-gosubmit
@@ -24226,7 +24227,6 @@ for the Go programming language.")
            go-github-com-rs-cors
            go-github-com-zitadel-schema
            go-go-opentelemetry-io-otel
-           go-go-opentelemetry-io-otel-trace
            go-golang-org-x-oauth2
            go-golang-org-x-text))
     (home-page "https://github.com/zitadel/oidc")
