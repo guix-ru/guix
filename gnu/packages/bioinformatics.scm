@@ -805,6 +805,33 @@ sequencing data, each a faithful, independent port of the standard reference
 tool, with the performance-critical inner loops accelerated in Cython.")
     (license license:expat)))
 
+(define-public python-fcswrite
+  (package
+    (name "python-fcswrite")
+    (version "0.6.4")
+    (source
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+              (url "https://github.com/DC-analysis/fcswrite")
+              (commit version)))
+       (file-name (git-file-name name version))
+       (sha256
+        (base32 "1bm994rn88dv70pd5yhf2arkm9j3wmhq70ymb5v85bhxs81860wx"))))
+    (build-system pyproject-build-system)
+    (native-inputs
+     (list python-pytest python-setuptools python-setuptools-scm))
+    (propagated-inputs
+     (list python-numpy))
+    (home-page "https://github.com/DC-analysis/fcswrite")
+    (synopsis "Python package for writing flow cytometry standard")
+    (description
+     "fcswrite allows you to write .fcs files, a file format used in flow
+cytometry. Currently, fcswrite partially supports the
+@url{https://doi.org/10.1002/(SICI)1097-0320(19970601)28:2<118::AID-CYTO3>,
+FCS3.0} file format")
+    (license license:bsd-3)))
+
 (define-public python-pygad
   (package
     (name "python-pygad")
