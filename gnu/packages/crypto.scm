@@ -1461,7 +1461,7 @@ quickly by using all your CPU cores and hardware acceleration.")
 (define-public minisign
   (package
     (name "minisign")
-    (version "0.12")
+    (version "2.0.1")
     (source
      (origin
        (method git-fetch)
@@ -1470,7 +1470,7 @@ quickly by using all your CPU cores and hardware acceleration.")
              (commit version)))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1b7iagx8jdyhvni24qhq13qydsinbh42gvb9dgn8d9vx3f33645a"))))
+        (base32 "1wskagr6h9d8f9dk7klgdiz1z0c7din9rkkpbba8xcpil56zg5vd"))))
     (build-system cmake-build-system)
     (arguments
      `(#:tests? #f))                    ; no test suite
