@@ -133,7 +133,8 @@
   ;; 'GUIX_EXTENSIONS_PATH' is used by Guix to locate extension commands.
   (search-path-specification
    (variable "GUIX_EXTENSIONS_PATH")
-   (files '("share/guix/extensions"))))
+   (files '("share/guix/extensions/1.5"
+            "share/guix/extensions"))))
 
 (define $PKG_CONFIG_PATH
   ;; 'PKG_CONFIG_PATH' is used by pkg-config to locate available header files
