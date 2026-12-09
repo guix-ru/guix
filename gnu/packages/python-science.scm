@@ -6919,7 +6919,7 @@ tabular datasets.  This package provides the core modules of Vaex.")
 (define-public python-vector
   (package
     (name "python-vector")
-    (version "1.9.0")
+    (version "1.9.1")
     (source
      (origin
        (method git-fetch)
@@ -6928,7 +6928,7 @@ tabular datasets.  This package provides the core modules of Vaex.")
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1ja2kra9xsykamrav8h0hg562ixlvix5bg94cz6kazj9b0624ysj"))))
+        (base32 "06bp2lr0i029l3vji096x7y1dql5pkm8d022h66564l98zaqc3bj"))))
     (build-system pyproject-build-system)
     (native-inputs
      (list ;; python-dask-awkward   ;not packaged yet in Guix
