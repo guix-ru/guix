@@ -8467,6 +8467,44 @@ provide a safe, high-level interface for token manipulation, avoiding common
 pitfalls of using the underling libraries directly.")
     (license license:asl2.0)))
 
+(define-public python-simple-salesforce
+  (package
+    (name "python-simple-salesforce")
+    (version "1.12.11")
+    (source
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+              (url "https://github.com/simple-salesforce/simple-salesforce")
+              (commit (string-append "v" version))))
+       (file-name (git-file-name name version))
+       (sha256
+        (base32 "1f6z9pr3f5kvd4bxymjq1nkfikzzf455pwa756akkg9mrap4kxah"))))
+    (build-system pyproject-build-system)
+    (native-inputs
+     (list python-cryptography
+           python-pytest
+           python-pytz
+           python-responses
+           python-setuptools))
+    (propagated-inputs
+     (list python-more-itertools
+           python-pyjwt
+           python-requests
+           python-typing-extensions
+           python-zeep))
+    (home-page "https://github.com/simple-salesforce/simple-salesforce")
+    (synopsis "Salesforce.com REST API client for Python")
+    (description
+     "Simple Salesforce is a basic Salesforce.com REST API client built for
+Python.  The goal is to provide a very low-level interface to the REST
+Resource and APEX API, returning a dictionary of the API JSON response.
+Refere to the
+@url{https://developer.salesforce.com/docs/atlas.en-us.api_rest.meta/api_rest/intro_rest.htm,
+Official Salesforce.com REST API Documentation} for the format of the
+results.")
+    (license license:asl2.0)))
+
 (define-public python-slixmpp
   (package
     (name "python-slixmpp")
