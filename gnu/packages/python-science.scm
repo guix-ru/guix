@@ -3463,7 +3463,7 @@ production-critical data pipelines or reproducible research settings.  With
 (define-public python-particle
   (package
     (name "python-particle")
-    (version "1.1.0")
+    (version "1.1.1")
     (source
      (origin
        (method git-fetch)
@@ -3472,7 +3472,7 @@ production-critical data pipelines or reproducible research settings.  With
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1fqgipy55qnm78a9brg6vkr552yylfpkmvi48jj5f1hy6zlwgjzk"))))
+        (base32 "1vlqigis91931a7fvrn5i3hp49hc4c11yk2cxpv44xdd8w7g638r"))))
     (build-system pyproject-build-system)
     (native-inputs
      (list python-hatch-vcs
