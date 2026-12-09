@@ -49395,9 +49395,9 @@ the OCI image.
 A string representing the OCI image tag.  Defaults to @code{latest}.
 
 @item @code{value} (type: oci-lowerable-image)
-A @code{manifest} or @code{operating-system} record that will be lowered
-into an OCI compatible tarball.  Otherwise this field's value can be a
-file-like object that evaluates to an OCI compatible tarball.
+A @code{manifest}, @code{origin} or @code{operating-system} record that will
+be lowered into an OCI compatible tarball.  Otherwise this field's value can be
+a file-like object that evaluates to an OCI compatible tarball.
 
 @item @code{pack-options} (default: @code{'()}) (type: list)
 An optional set of keyword arguments that will be passed to the
@@ -49414,8 +49414,8 @@ be used to replicate @command{guix pack} behavior:
                   #:max-layers 2)))
 @end lisp
 
-If the @code{value} field is an @code{operating-system} record, this field's
-value will be ignored.
+This field will be considered only when the @code{value} field is a
+@code{manifest} record.
 
 @item @code{system} (default: @code{""}) (type: string)
 Attempt to build for a given system, e.g.@: "i686-linux"
