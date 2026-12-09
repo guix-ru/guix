@@ -323,50 +323,6 @@ from PDF.  In this way, you can obtain embedded PDF files that have kept this
 information.")
     (license license:gpl3)))
 
-(define-public flyer-composer
-  (package
-    (name "flyer-composer")
-    (version "1.0")
-    (source
-     (origin
-       (method url-fetch)
-       (uri (pypi-uri "flyer_composer" version))
-       (sha256
-        (base32 "1874vmz606155w9xm3r4q9xziva1mai1kyqhjg5hnndpwl09xgv5"))))
-    (build-system pyproject-build-system)
-    (arguments
-     `(#:tests? #f ;; TODO
-       #:phases
-       (modify-phases %standard-phases
-         (add-after 'wrap 'wrap-gui
-           (lambda* (#:key inputs outputs #:allow-other-keys)
-             (let* ((out (assoc-ref outputs "out"))
-                    (qtbase (assoc-ref inputs "qtbase"))
-                    (qtwayland (assoc-ref inputs "qtwayland"))
-                    (qml "/lib/qt5/qml"))
-               (wrap-program (string-append out "/bin/flyer-composer-gui")
-                 `("QT_PLUGIN_PATH" ":" =
-                   (,(string-append qtbase "/lib/qt5/plugins")
-                    ,(string-append qtwayland "/lib/qt5/plugins")))
-                 `("QT_QPA_PLATFORM_PLUGIN_PATH" ":" =
-                   (,(string-append qtbase "/lib/qt5/plugins/platforms"))))))))))
-    (native-inputs (list python-setuptools python-wheel))
-    (propagated-inputs (list python-pypdf))
-    (inputs (list bash-minimal python-poppler-qt5 python-pyqt qtbase-5 qtwayland-5))
-    (home-page "http://crazy-compilers.com/flyer-composer")
-    (synopsis "Rearrange PDF pages to print as flyers on one sheet")
-    (description "@command{flyer-composer} can be used to prepare one- or
-two-sided flyers for printing on one sheet of paper.
-
-Imagine you have designed a flyer in A6 format and want to print it using your
-A4 printer.  Of course, you want to print four flyers on each sheet.  This is
-where Flyer Composer steps in, creating a PDF which holds your flyer four
-times.  If you have a second page, Flyer Composer can arrange it the same way
-- even if the second page is in a separate PDF file.
-
-This package contains both the command line tool and the gui too.")
-    (license license:agpl3+)))
-
 (define-public poppler
   (package
    (name "poppler")
