@@ -3388,7 +3388,7 @@ generated discrete signed distance field using the cubic spline kernel.
 (define-public mmg
   (package
     (name "mmg")
-    (version "5.7.2")
+    (version "5.8.0")
     (source
      (origin
        (method git-fetch)
@@ -3397,7 +3397,7 @@ generated discrete signed distance field using the cubic spline kernel.
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "007d0mvqhnxxj6dbcip9s615asrbpgrbkpm5xn6m8k3n9sljr153"))))
+        (base32 "1k4a8vdid4bjmm69jmnn8i50pfc4jq4p2c06vg6ycfzjzir948wf"))))
     (build-system cmake-build-system)
     (outputs '("out" "lib" "doc"))
     (arguments
