@@ -125,14 +125,14 @@
   ;; tar xf /gnu/store/...-firefox-123.4.source.tar.xz --wildcards -O \
   ;;     firefox-*/browser/locales/l10n-changesets.json \
   ;;     | grep revision | sort | uniq
-  (let ((commit "7098ff573b1c7bd1983e7fbb8ac33f18717a923f"))
+  (let ((commit "4e2b4346c9a73901a291c3ed1b9b85172e7d0f17"))
    (origin
       (method git-fetch)
       (uri (git-reference
             (url "https://github.com/mozilla-l10n/firefox-l10n.git")
             (commit commit)))
       (file-name (git-file-name "firefox-l10n" commit))
-      (sha256 (base32 "16lw6bswspw71a40arf87k9iill19cw9kf9s7gv19zn795nnvcm3")))))
+      (sha256 (base32 "1ica3wq9rcngx9aqj47p8zyjl5f0m8jvj97m9b8wm36rrkp498q1")))))
 
 (define* (make-librewolf-source #:key version firefox-hash librewolf-hash l10n)
   (let* ((ff-src (firefox-source-origin
@@ -202,8 +202,7 @@
       (modules '((guix build utils)))
       (snippet
        #~(for-each delete-file-recursively
-                   '("testing/web-platform"
-                     "js/src/ctypes/libffi"
+                   '("js/src/ctypes/libffi"
                      "ipc/chromium/src/third_party/libevent"
                      "media/libvpx"
                      "docs/nspr"
@@ -233,17 +232,17 @@
 ;; It's used for cache validation and therefore can lead to strange bugs.
 ;; ex: date '+%Y%m%d%H%M%S'
 ;; or: (format-time-string "%Y%m%d%H%M%S")
-(define %librewolf-build-id "20261203072247")
+(define %librewolf-build-id "20261210072247")
 
 (define-public librewolf
   (package
     (name "librewolf")
-    (version "161.0.1-1")
+    (version "162.0-1")
     (source
      (make-librewolf-source
       #:version version
-      #:firefox-hash "0rvrjj4pd7bax435xzp7r078q5s15d1gshw9pa3rhpaaqd8x91vb"
-      #:librewolf-hash "0mwifmwyz5n5xp0c2v4fb0lxrhl91zpzmyw6y39ymsp52f3qym1g"
+      #:firefox-hash "0dfnfhq6r4ndws3k6q1rgw50zlci5d5cgwmdlwsxy5wm404sllx1"
+      #:librewolf-hash "16dqvv8hqaf3ads0g56knd3l58y9msb6rkj5cvqwvsw4lxwx6fj5"
       #:l10n firefox-l10n))
     (build-system gnu-build-system)
     (arguments
@@ -634,7 +633,7 @@
                   mesa
                   mit-krb5
                   nspr
-                  nss-rapid
+                  nss-next
                   pango
                   pciutils
                   pipewire
