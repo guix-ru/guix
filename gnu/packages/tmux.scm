@@ -442,7 +442,7 @@ For @code{git worktrees}, this tool opens all checked out worktrees as new windo
 (define-public opentmux
   (package
     (name "opentmux")
-    (version "0.1")
+    (version "0.2")
     (home-page "https://codeberg.org/opentmux/opentmux")
     (source (origin
               (method git-fetch)
@@ -452,7 +452,7 @@ For @code{git worktrees}, this tool opens all checked out worktrees as new windo
               (file-name (git-file-name name version))
               (sha256
                (base32
-                "0b8gy3acysw0vi28g4327iq5cj3zsv9cvvx21iqnkcvk6hqvyrnc"))))
+                "0aw9jqnds6nz43j3jmx0w5yxq4859i3w95jykcc6xxddr7fi5yfa"))))
     (build-system gnu-build-system)
     (inputs
      (list libevent ncurses))
