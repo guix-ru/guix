@@ -771,6 +771,59 @@ databases to perform alignment and is more robust.  Because it is
 alignment-free, it runs much faster and also easier to use.")
     (license license:gpl2+)))
 
+(define-public python-anndata2ri
+  (package
+    (name "python-anndata2ri")
+    (version "3.1.0")
+    (source
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+              (url "https://github.com/theislab/anndata2ri")
+              (commit (string-append "v" version))))
+       (file-name (git-file-name name version))
+       (sha256
+        (base32 "1f49kawdpfnpjrwkwsgx7v4dd7rvani4yh68cl7d4ah7f2c0rcm8"))))
+    (build-system pyproject-build-system)
+    (arguments
+     (list
+      #:test-flags
+      ;; Network access is required.
+      #~(list "--deselect=tests/test_py2rpy.py::test_numpy_pbmc68k"
+              "--deselect=tests/test_rpy2py.py::test_manual[manual-allen]"
+              "--deselect=tests/test_rpy2py.py::test_manual[manual-example]"
+              "--deselect=tests/test_rpy2py.py::test_manual[local-allen]"
+              "--deselect=tests/test_rpy2py.py::test_manual[local-example]")
+      #:phases
+      #~(modify-phases %standard-phases
+          (add-before 'check 'pre-check
+            (lambda _
+              (setenv "HOME" "/tmp")
+              (setenv "NUMBA_CACHE_DIR" "/tmp"))))))
+    (native-inputs
+     (list python-hatch-vcs
+           python-hatchling
+           python-pytest
+           python-scanpy))
+    (propagated-inputs
+     (list python-anndata
+           python-rpy2
+           python-tzlocal
+           r-biocsingular
+           r-experimenthub
+           r-hdf5array
+           r-matrix
+           r-minimal
+           r-scrnaseq
+           r-singlecellexperiment
+           r-summarizedexperiment))
+    (home-page "https://anndata2ri.readthedocs.io/")
+    (synopsis "Convert between AnnData and SingleCellExperiment")
+    (description
+     "This package provdes a RPy2 converter from AnnData to
+SingleCellExperiment and back.")
+    (license license:gpl3+)))
+
 (define-public python-bam-dedup
   (package
     (name "python-bam-dedup")
