@@ -5737,7 +5737,7 @@ implemented in ANSI C, and MPI for communications.")
 (define-public scotch
   (package
     (name "scotch")
-    (version "7.0.15")
+    (version "7.0.18")
     (source
      (origin
        (method git-fetch)
@@ -5746,7 +5746,7 @@ implemented in ANSI C, and MPI for communications.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1d2v481zgi0b42qny3d97ysm1f5y89qkjhlzpnh8xx2abljssnqi"))
+        (base32 "15mmwgnk0ds0px3lslvw3vpi9jlxwy1y7jz7fp7xdkyjnrwivmmf"))
        (patches (search-patches "scotch-cmake-remove-metis.patch"))))
     (build-system cmake-build-system)
     (inputs
