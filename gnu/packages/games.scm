@@ -12598,15 +12598,16 @@ across many levels and collect all the coaches to win.")
                 (substitute* "UI/ClientUI.cpp"
                   (("\\(GetRootDataDir.*?Roboto-(Bold|Regular)\\.ttf\"\\)\\.string\\(\\)\\);"
                     all type)
-                   (format #f "\"~a/Roboto-~a.ttf\");" roboto-dir type)))))))))
+                   ;; Do not change the type, const char[] is not std::string
+                   ;; and they usually do not deduce to the same template
+                   ;; instantiations when passed as parameter.
+                   (format #f "std::string{\"~a/Roboto-~a.ttf\"});" roboto-dir
+                           type)))))))))
     (inputs
      (list boost
-           boost-signals2
-           font-dejavu
            font-google-roboto
            freetype
            glew
-           glu
            libogg
            libpng
            libvorbis
