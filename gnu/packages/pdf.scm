@@ -465,32 +465,6 @@ When present, Poppler is able to correctly render CJK and Cyrillic text.")
               (append qtbase)))
     (synopsis "Qt6 frontend for the Poppler PDF rendering library")))
 
-(define-public python-poppler-qt5
-  (package
-    (name "python-poppler-qt5")
-    (version "21.3.0")
-    (source
-     (origin
-       (method git-fetch)
-       (uri (git-reference
-             (url "https://github.com/frescobaldi/python-poppler-qt5")
-             (commit (string-append "v" version))))
-       (file-name (git-file-name name version))
-       (sha256
-        (base32 "0rxjljxsiwvgbn576f0fc9jbj750yc474rzh9kyp371p7rvijxhv"))))
-    (build-system pyproject-build-system)
-    (arguments
-     (list #:tests? #f)) ;No tests upstream.
-    (native-inputs (list pkg-config))
-    (inputs (list python-sip python-pyqt-builder python-pyqt poppler-qt5
-                  qtbase-5))
-    (home-page "https://github.com/frescobaldi/python-poppler-qt5")
-    (synopsis "Python binding to Poppler-Qt5")
-    (description
-     "This package provides Python bindings for the Qt5 interface of the
-Poppler PDF rendering library.")
-    (license license:lgpl2.1+)))
-
 (define-public libharu
   (package
     (name "libharu")
