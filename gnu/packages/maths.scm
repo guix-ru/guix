@@ -541,9 +541,10 @@ problems.  It processes input in the standard SMT-LIB format.")
     (license (list license:expat license:bsd-3))))
 
 (define-public go-github-com-cpmech-gosl
+  ;; TODO: Move to (gnu packages golang-maths).
   (package
     (name "go-github-com-cpmech-gosl")
-    (version "1.2.12")
+    (version "1.2.15")
     (source
      (origin
        (method git-fetch)
@@ -552,7 +553,7 @@ problems.  It processes input in the standard SMT-LIB format.")
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1gfx8wqfrxsssprdf3ccgm60nv65dgsygwrx0a1ajga3lzp6iw2d"))))
+        (base32 "1mnxqgq7mjhmi150kq5wqjxdj6j5hpbadzpqk965vwrhy4pp6crr"))))
     (build-system go-build-system)
     (arguments
      (list
