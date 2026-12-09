@@ -1688,7 +1688,7 @@ necessary for reproducing the experiments in the paper.")
 (define-public python-hepunits
   (package
     (name "python-hepunits")
-    (version "2.4.7")
+    (version "2.5.0")
     (source
      (origin
        (method git-fetch)
@@ -1697,7 +1697,7 @@ necessary for reproducing the experiments in the paper.")
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1p86cdwl5krl3wav9gi4zv5kay22gh0w4x0ghsfgrnmm5258750y"))))
+        (base32 "0h946201i9cilmm28hrv761kjmmi7dvhjn72w5wshb5rmysx1asd"))))
     (build-system pyproject-build-system)
     (native-inputs
      (list python-hatch-vcs
