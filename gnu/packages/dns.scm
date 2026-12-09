@@ -997,14 +997,14 @@ to result in system-wide compromise.")
 (define-public unbound
   (package
     (name "unbound")
-    (version "1.26.2")
+    (version "1.26.3")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "https://www.unbound.net/downloads/unbound-"
                            version ".tar.gz"))
        (sha256
-        (base32 "1xwnif2nbip2myhg3zwf78kihbzcs383fxp5v7kipzxkpfk7mvnq"))))
+        (base32 "016zlnfm75f8fln1ankw0dnr0xixdwlaskz1m5hsbzgvkc6r4pcs"))))
     (build-system gnu-build-system)
     (outputs '("out" "python"))
     (native-inputs
