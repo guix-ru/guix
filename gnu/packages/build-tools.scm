@@ -1559,7 +1559,7 @@ It is an alternative to e.g. @command{make(1)} and @command{redo(1)}.  Features:
 (define-public xmake
   (package
    (name "xmake")
-   (version "3.0.8")
+   (version "3.1.3")
    (source (origin
        (method git-fetch)
        (uri (git-reference
@@ -1569,7 +1569,7 @@ It is an alternative to e.g. @command{make(1)} and @command{redo(1)}.  Features:
              (recursive? #t)))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1pdjz52w9lzfbcpx9wmzy0bsjg7i19xz43f63czk7jz9v0xba6gi"))))
+        (base32 "05yn15nib9arc5b4cv36sc7mafnbn9ddgz4xzs1c21mk7nq80ai9"))))
    (build-system gnu-build-system)
    (arguments
     (list
