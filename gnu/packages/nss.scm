@@ -324,6 +324,25 @@ security standards.
 
 This package tracks the Rapid Release channel, which updates frequently.")))
 
+;; Needed for Librewolf 162+.
+;; Deduplicate once Torbrowser, Mullbad Browser & co have caught up.
+(define-public nss-next
+  (package
+   (inherit nss-rapid)
+   (name "nss-rapid")
+   (version "3.134")
+   (source
+    (origin
+     (inherit (package-source nss-rapid))
+     (uri (let ((version-with-underscores
+                 (string-join (string-split version #\.) "_")))
+            (string-append
+             "https://ftp.mozilla.org/pub/security/nss/"
+             "releases/NSS_" version-with-underscores "_RTM/src/"
+             "nss-" version ".tar.gz")))
+     (sha256
+      (base32 "0l4w8f4hi256b6khmxndwdd97idv6cxpr4c6jjddli3z8l5k0fxv"))))))
+
 (define-public nss-certs
   (package
     (inherit nss)
