@@ -68,6 +68,7 @@
             openpgp-public-key-subkey?
             openpgp-public-key-value
             openpgp-public-key-fingerprint openpgp-format-fingerprint
+            openpgp-format-key-id
             openpgp-public-key-id
 
             openpgp-fingerprint->bytevector
@@ -270,6 +271,12 @@ hexadecimal format for fingerprints."
   (string-append (h 0) " " (h 1) " " (h 2) " " (h 3) " " (h 4)
                  "  "
                  (h 5) " " (h 6) " " (h 7) " " (h 8) " " (h 9)))
+
+(define (openpgp-format-key-id id)
+  "Return a string representing ID, an OpenPGP key ID (an integer), in the
+conventional hexadecimal format.  Key IDs are only 64 bits long, unlike
+fingerprints."
+  (string-pad (string-upcase (number->string id 16)) 16 #\0))
 
 ;;; Constants
 
@@ -550,8 +557,9 @@ signature."
   "Verify that the data read from DATAPORT matches SIG, an
 <openpgp-signature>.  Fetch the public key of the issuer of SIG from KEYRING,
 a keyring as returned by 'get-openpgp-keyring'.  Return two values: a status
-symbol, such as 'bad-signature or 'missing-key, and additional info, such as
-the issuer's OpenPGP public key extracted from KEYRING."
+symbol, such as 'bad-signature or 'missing-key, and additional info.  For
+'missing-key, the additional info is the issuer's fingerprint as a bytevector
+if the signature includes it, or its key ID as an integer otherwise."
   (define (check key sig)
     (let*-values (((hash-algorithm) (lookup-hash-algorithm
                                      (openpgp-signature-hash-algorithm sig)))

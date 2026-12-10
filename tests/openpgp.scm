@@ -197,6 +197,14 @@ CMNP2EAK9ADwt+637LJ7W2tILiBnaYLncs9n6D7qoXWHMgyWzZsE
                    "Ludovic Courtès <ludo@gnu.org>")
          (eq? primary (lookup-key-by-fingerprint keyring fingerprint)))))
 
+(test-equal "openpgp-format-key-id"
+  "B5690EEEBB952194"
+  (openpgp-format-key-id #xB5690EEEBB952194))
+
+(test-equal "openpgp-format-key-id, zero-padded"
+  "0000000000000010"
+  (openpgp-format-key-id #x10))
+
 (test-equal "get-openpgp-detached-signature/ascii"
   (list `(,%dsa-key-id ,%dsa-key-fingerprint dsa sha256)
         `(,%rsa-key-id ,%rsa-key-fingerprint rsa sha256)
