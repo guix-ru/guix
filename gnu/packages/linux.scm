@@ -6789,7 +6789,7 @@ arrays when needed.")
 (define-public multipath-tools
   (package
     (name "multipath-tools")
-    (version "0.11.0")
+    (version "0.11.6")
     (home-page "https://github.com/opensvc/multipath-tools")
     (source (origin
               (method git-fetch)
@@ -6797,7 +6797,7 @@ arrays when needed.")
               (file-name (git-file-name name version))
               (sha256
                (base32
-                "1yl2cd4xgw2l5xzx5dbdf7awhrvfbjsrspli9i6bmxc5j4jkvazr"))
+                "0hwsmp7w9rlz69nz44h3a64y344735w3wdfb8f087vv16rwr6knd"))
               (modules '((guix build utils)))
               (snippet
                '(begin
