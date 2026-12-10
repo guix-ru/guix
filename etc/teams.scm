@@ -1705,7 +1705,7 @@ the \"texlive\" importer."
 (define-member (person "Sergio Pastor Pérez"
                        "sergio.pastorperez@gmail.com"
                        "pastor")
-  guile hpc kde)
+  core guile hpc kde)
 
 (define-member (person "Carlo Zancanaro"
                        "carlo@zancanaro.id.au"
