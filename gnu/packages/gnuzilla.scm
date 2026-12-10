@@ -1108,8 +1108,8 @@ preferences/advanced-scripts.dtd"
 ;;; Please keep these version numbers in sync with icecat.
 ;;; Please also update thunderbird-comm-source and thunderbird-comm-l10n to
 ;;; the icedove version.
-(define %icedove-version "153.8.0")
-(define %icedove-build-id "20261120000000") ;must be of the form YYYYMMDDhhmmss
+(define %icedove-version "153.9.0")
+(define %icedove-build-id "20261207000000") ;must be of the form YYYYMMDDhhmmss
 
 ;; Provides the "comm" folder which is inserted into the icecat source.
 ;; Avoids the duplication of Icecat's source tarball.  Pick the changeset that
@@ -1121,11 +1121,11 @@ preferences/advanced-scripts.dtd"
     (method hg-fetch)
     (uri (hg-reference
           (url "https://hg.mozilla.org/releases/comm-esr153")
-          (changeset "da019ff9a3695066decd0d729757354461f2aee7")))
+          (changeset "4ece9c6f78bcb06ca1215873994a5cae37b7685b")))
     (file-name (string-append "thunderbird-" %icedove-version "-checkout"))
     (sha256
      (base32
-      "0jm6lbgqb8d40prhwsaq9fiz7rjnd2qp5c3q0wl663068k571ajw"))))
+      "1gd5qry43w2vq2c2nxnyg93vjifhhm3sqbi1mwwmfh0dyayms4xq"))))
 
 ;;; To regenerate, see the `format-locales' helper defined above.
 (define %icedove-locales
@@ -1202,8 +1202,8 @@ preferences/advanced-scripts.dtd"
   ;; file in Thunderbird's source (e.g.:
   ;; <https://hg-edge.mozilla.org/releases/comm-esr153/file/9d5971ae648b0d17ab57509dcdcb0a06d3fdbe14/mail/locales/l10n-changesets.json>)
   ;; where the hash in the URL is the changeset from thunderbird-comm-source.
-  (let* ((commit "00a49c69aa155481487f35846e1ea63610be5faa")
-         (revision "2")
+  (let* ((commit "87e7925839e5b4c497359cc1614a825d27c24289")
+         (revision "0")
          (version (git-version %icedove-version revision commit)))
     (origin
       (method git-fetch)
@@ -1213,7 +1213,7 @@ preferences/advanced-scripts.dtd"
       (file-name (git-file-name "thunderbird-l10n" version))
       (sha256
        (base32
-        "1r590kmhbvqxxjjwg2n05hvn8p8b3f5wvxbdshahj0p1jck5q9wk")))))
+        "1sgxv6vg4khjiqf1q2zn7g8ydk41bhf4wiy555ma14dgzm2whc0v")))))
 
 (define icedove-source
   (let ((name (string-append "icedove-" %icedove-version)))
