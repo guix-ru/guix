@@ -2510,18 +2510,16 @@ files.")
 (define-public python-qrbill
   (package
     (name "python-qrbill")
-    ;; Version 1.2.0 is broken.
-    ;; See: <https://github.com/claudep/swiss-qr-bill/issues/108>.
-    (version "1.1.0")
+    (version "1.3.1")
     (source
      (origin
        (method git-fetch)
        (uri (git-reference
-              (url "https://github.com/claudep/swiss-qr-bill")
+              (url "https://codeberg.org/claudep/swiss-qr-bill")
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1zsb90bvw62q4miv9wzarfkm4f6p2aivx4nnwxplpyjg73kylqqs"))))
+        (base32 "0s7z68i5qg4wg4vmzjrn9wpl2am9808p3gcp2nqzga60ccx2hvl9"))))
     (build-system pyproject-build-system)
     (native-inputs
      (list python-pytest
@@ -2531,7 +2529,7 @@ files.")
            python-stdnum
            python-qrcode
            python-svgwrite))
-    (home-page "https://github.com/claudep/swiss-qr-bill")
+    (home-page "https://codeberg.org/claudep/swiss-qr-bill")
     (synopsis "Python library and application for generating Swiss QR-bills")
     (description
      "@code{qrbill} generates Swiss QR-bill payment slips.
