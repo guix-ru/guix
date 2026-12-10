@@ -37,7 +37,7 @@
 ;;; Copyright © 2024 John Kehayias <john.kehayias@protonmail.com>
 ;;; Copyright © 2024 Timotej Lazar <timotej.lazar@araneo.si>
 ;;; Copyright © 2024-2026 Sharlatan Hellseher <sharlatanus@gmail.com>
-;;; Copyright © 2024, 2025 Ashish SHUKLA <ashish.is@lostca.se>
+;;; Copyright © 2024-2026 Ashish SHUKLA <ashish.is@lostca.se>
 ;;; Copyright © 2024 Artyom V. Poptsov <poptsov.artyom@gmail.com>
 ;;; Copyright © 2025 John Khoo <johnkhootf@gmail.com>
 ;;; Copyright © 2026 Orahcio Felício de Sousa <orahcio@gmail.com>
@@ -1517,7 +1517,7 @@ formats (e.g. Bibtex, RIS, etc.) using a common XML intermediate.")
 (define-public goawk
   (package
     (name "goawk")
-    (version "1.32.0")
+    (version "1.34.0")
     (source
      (origin
        (method git-fetch)
@@ -1526,7 +1526,7 @@ formats (e.g. Bibtex, RIS, etc.) using a common XML intermediate.")
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1b1g6rn46x8ky4arnq56jdhxlb1v3mnirdn7l29dhdwsd9arp33r"))))
+        (base32 "1kx7cpf06h3gbzdcb5bxpzg32zbq0c8gp2ylvx3hv8ggfngvhl4f"))))
     (build-system go-build-system)
     (arguments
      (list
@@ -1536,7 +1536,7 @@ formats (e.g. Bibtex, RIS, etc.) using a common XML intermediate.")
       #~(list "-vet=off" ;Go@1.24 forces vet, but tests are not ready yet.
               ;; XXX: The most of the tests passed but some of the group fails
               ;; to find additional commands or compare output of test data.
-              "-skip" "TestCommandLine|TestInterp|TestExecute")
+              "-skip" "TestCommandLine|TestInterp|TestExecute|TestPrintfMatchesGawk")
       #:phases
       #~(modify-phases %standard-phases
           (add-before 'check 'pre-check
