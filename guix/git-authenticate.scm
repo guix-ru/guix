@@ -160,7 +160,15 @@ for commit ~a")
                      (formatted-message (G_ "could not authenticate \
 commit ~a: key ~a is missing")
                                         (oid->string commit-id)
-                                        (openpgp-format-fingerprint data)))))
+                                        ;; DATA is a fingerprint if the
+                                        ;; signature carries one, and a key
+                                        ;; ID otherwise.
+                                        (match data
+                                          ((? bytevector?)
+                                           (openpgp-format-fingerprint data))
+                                          ((? integer?)
+                                           (openpgp-format-key-id data))
+                                          (_ "unknown"))))))
             ('good-signature data)))))))
 
 (define (read-authorizations port)
