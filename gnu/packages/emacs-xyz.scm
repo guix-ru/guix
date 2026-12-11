@@ -7457,14 +7457,14 @@ as a library for other Emacs packages.")
 (define-public emacs-auctex
   (package
     (name "emacs-auctex")
-    (version "14.1.2")
+    (version "14.2.0")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "https://elpa.gnu.org/packages/"
                            "auctex-" version ".tar"))
        (sha256
-        (base32 "0dp95siam576ji9ccznd7abclrxv14xbcmbkqaawf73q2rmfjwip"))))
+        (base32 "1x2l096r6bhminldqn68yzvm793vcaj68d8y5injzg4m3d6jpqyp"))))
     (build-system emacs-build-system)
     ;; We use 'emacs' because AUCTeX requires dbus at compile time
     ;; ('emacs-minimal' does not provide dbus).
