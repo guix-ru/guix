@@ -37199,7 +37199,7 @@ comments and stories
      (origin
        (method git-fetch)
        (uri (git-reference
-              (url "https://github.com/tanrax/lobsters.el")
+              (url "https://git.andros.dev/andros/lobsters.el")
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
@@ -37209,7 +37209,7 @@ comments and stories
      (list
       #:tests? #f))                   ; no tests
     (propagated-inputs (list emacs-request emacs-visual-fill-column))
-    (home-page "https://github.com/tanrax/lobsters.el/")
+    (home-page "https://git.andros.dev/andros/lobsters.el")
     (synopsis "Lobsters client for Emacs")
     (description
      "This package provides a lobsters client for Emacs to browse stories
