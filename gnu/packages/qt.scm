@@ -882,13 +882,13 @@ developers using C++ or QML, a CSS & JavaScript like language.")
   (package
     (inherit qtbase-5)
     (name "qtbase")
-    (version "6.12.0")
+    (version "6.12.1")
     (source (origin
               (inherit (package-source qtbase-5))
               (uri (qt-url name version))
               (sha256
                (base32
-                "01qk2cw34xk60v0i6gipab0r3gvann7ndmw8iimzr03v7hbbsld9"))
+                "0lrdmcpvq3wx488dynnz5zcrmwajyb1a1sh4k91j07k3znwpp0yd"))
               (modules '((guix build utils)))
               (snippet
                ;; corelib uses bundled harfbuzz, md4, md5, sha3
