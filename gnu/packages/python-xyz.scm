@@ -30494,7 +30494,7 @@ register custom encoders and decoders.")
     (arguments
      (list
       ;; tests:
-      ;;   - x86_64-linux:   3094 passed, 118 skipped, 2 deselected, 5 xfailed
+      ;;   - x86_64-linux:   3091 passed, 118 skipped, 5 deselected, 5 xfailed
       ;;   - aarch64-linux:  3074 passed, 118 skipped, 22 deselected, 5 xfailed
       #:test-flags
       #~(list "-m" "not network"
@@ -30506,7 +30506,9 @@ register custom encoders and decoders.")
                   (append
                    ;; _pytest.pytester.Pytester.TimeoutExpired: 3 second
                    ;; timeout expired running: <...>
-                   '(("tests/test_pytest_plugin.py"
+                   '(("test_pytest_plugin.py"
+                      "test_dynamic_async_fixture_access_does_not_hang")
+                     ("test_pytest_plugin.py"
                       "test_keyboardinterrupt_during_test")
                      ;; assert <ExitCode.OK: 0> == 2
                      ("test_pytest_plugin.py"
@@ -30524,13 +30526,7 @@ register custom encoders and decoders.")
                           "test_single_thread")
                          ("test_functools.py"
                           "TestAsyncLRUCache"
-                          "test_ttl_sequential[asyncio+uvloop-True]")
-                         ("test_pytest_plugin.py"
-                          "test_keyboardinterrupt_during_test[asyncio]")
-                         ("test_pytest_plugin.py"
-                          "test_dynamic_async_fixture_access_does_not_hang")
-                         ("test_pytest_plugin.py"
-                          "test_keyboardinterrupt_during_test[trio]"))
+                          "test_ttl_sequential[asyncio+uvloop-True]"))
                        '()))))))
     (propagated-inputs
      (list python-idna
