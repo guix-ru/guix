@@ -1058,7 +1058,7 @@ clone.")
 (define-public trizbort-qt
   (package
     (name "trizbort-qt")
-    (version "1.0.1")
+    (version "1.1")
     (source
      (origin
        (method git-fetch)
@@ -1066,7 +1066,7 @@ clone.")
              (url "https://jxself.org/git/trizbort-qt.git")
              (commit (string-append "v" version))))
        (sha256
-        (base32 "0qmzcvyjridlb2f1an9dckl24vg3h90njwlkfsv5qfhv5ai124n2"))
+        (base32 "1bszkfz6fh1wwhqgf0g8rcvhgcss2cbbqj1wz8ibryhjym9b525l"))
        (file-name (git-file-name name version))))
     (build-system qt-build-system)
     (inputs (list qtsvg))
