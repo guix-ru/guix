@@ -1036,6 +1036,26 @@ It comes with the following flavors:
 @end itemize")
     (license license:gpl3+)))
 
+(define-public emacs-tokyo-night-theme
+  (package
+   (name "emacs-tokyo-night-theme")
+   (version "1.1.0")
+   (source
+    (origin
+     (method git-fetch)
+     (uri (git-reference
+           (url "https://github.com/bbatsov/tokyo-night-emacs.git")
+           (commit (string-append "v" version))))
+     (file-name (git-file-name name version))
+     (sha256 (base32 "0iwxk8fmj23cxpzfb5nqkkqb02s5iilf8ixi8xpj37vja85dyvvd"))))
+   (build-system emacs-build-system)
+   (native-inputs (list emacs-buttercup))
+   (home-page "https://github.com/bbatsov/tokyo-night-emacs")
+   (synopsis "Tokyo Night color themes for Emacs")
+   (description "This package provides a faithful Emacs port of folke's Tokyo
+Night color theme.")
+   (license license:gpl3+)))
+
 (define-public emacs-ben
   (package
     (name "emacs-ben")
