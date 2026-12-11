@@ -5578,3 +5578,68 @@ forward kinematics solvers.")
                         "../python_orocos_kdl/tests/PyKDLtest.py")))))))
     (synopsis "Python bindings for orocos-kinematics-dynamics")
     (description "Python bindings for orocos-kinematics-dynamics.")))
+
+(define-public vcglib
+  (package
+    (name "vcglib")
+    (version "2026.12")
+    (source
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+              (url "https://github.com/cnr-isti-vclab/vcglib")
+              (commit version)))
+       (file-name (git-file-name name version))
+       (sha256
+        (base32 "0nr9bc22gimx24fkfkyazybyhyswigjy1xn1v291yf75jyjfca15"))))
+    (build-system cmake-build-system)
+    (arguments
+     (list
+      #:tests? #f           ;no tests
+      #:configure-flags
+      ;; XXX: Build examples as check probe.
+      #~(list (string-append "-DVCG_BUILD_EXAMPLES=ON")
+              (string-append "-DEIGEN3_INCLUDE_DIR="
+                             #$(this-package-input "eigen")
+                             "/include/eigen3"))
+      #:phases
+      #~(modify-phases %standard-phases
+          (replace 'install
+            (lambda _
+              (let* ((bin (string-append #$output "/bin"))
+                     (include (string-append #$output "/include/vcglib"))
+                     (wrap (string-append include "/wrap/"))
+                     (vcg (string-append include "/vcg")))
+                (for-each (lambda (dir)
+                            (mkdir-p dir))
+                          (list bin include wrap vcg))
+                (install-file "apps/metro/metro" bin)
+                (install-file "../source/CMakeLists.txt" include)
+                (copy-recursively "../source/wrap/" wrap)
+                (copy-recursively "../source/vcg/" vcg)))))))
+    (propagated-inputs (list eigen))
+    (synopsis "C++ library to work with triangle meshes")
+    (home-page "http://vcglib.net/")
+    (description
+     "This package provides @acronym{VCGlib, Visualization and Computer
+Graphics Library} The VCG library is tailored to mostly manage triangular
+meshes: offers many capabilities for processing meshes, such as:
+
+@itemize
+
+@item high quality quadric-error edge-collapse based simplfication
+@item efficient spatial query structures (uniform grids, hashed grids, kdtree,
+etc)
+@item advanced smoothing and fairing algorithms
+@item computation of curvature
+@item optimization of texture coordinates
+@item Hausdorff distance computation
+@item geodesic paths
+@item mesh repairing capabilities
+@item isosurface extraction and advancing front meshing algorithms
+@item Poisson Disk sampling and other tools to sample point distributions over
+meshes
+@item subdivision surfaces
+@end itemize")
+    ;; See: <https://github.com/cnr-isti-vclab/vcglib/issues/206>.
+    (license license:gpl3+)))
