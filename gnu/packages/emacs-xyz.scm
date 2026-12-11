@@ -43682,16 +43682,16 @@ federated microblogging social network.")
 (define-public emacs-org-social
   (package
     (name "emacs-org-social")
-    (version "2.13")
+    (version "2.18.1")
     (source
      (origin
        (method git-fetch)
        (uri (git-reference
-             (url "https://github.com/tanrax/org-social.el")
-             (commit (string-append "v" version))))
+             (url "https://git.andros.dev/org-social/org-social.el")
+             (commit version)))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "165c50rfzqjij3cm6cxw82gzh71zk5w6zswvzb3qp37rdwjynynf"))))
+        (base32 "00v7ynnnb2n7mjw1nbhfz1a89nds9f6445wja8qs9j86kghf9rq5"))))
     (build-system emacs-build-system)
     (arguments
      (list
@@ -43707,9 +43707,8 @@ federated microblogging social network.")
     (propagated-inputs
      (list emacs-emojify
            emacs-async-http-queue
-           emacs-org                    ;requires org 9.0
            emacs-request))
-    (home-page "https://github.com/tanrax/org-social.el")
+    (home-page "https://org-social.org")
     (synopsis "Emacs client for Org-social")
     (description
      "This package provides an Emacs client for Org-social which is
