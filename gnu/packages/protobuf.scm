@@ -145,7 +145,9 @@ data in motion, or as a file format for data at rest.")
                  "src/google/protobuf/io/zero_copy_stream_unittest.cc"
                  "LargeOutput")))))))
     (native-inputs (list googletest))
-    (inputs (list abseil-cpp zlib))
+    (inputs (list zlib))
+    ;; abseil packages are Required for pkg-config
+    (propagated-inputs (list abseil-cpp))
     (home-page "https://protobuf.dev")
     (synopsis "Data encoding for remote procedure calls (RPCs)")
     (description
