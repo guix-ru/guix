@@ -720,16 +720,16 @@ require Coincurve.")
 (define-public electrum
   (package
     (name "electrum")
-    (version "4.8.2")
+    (version "4.8.4")
     (source
      (origin
        (method git-fetch)
        (uri (git-reference
-              (url "https://github.com/spesmilo/electrum.git")
+              (url "https://github.com/spesmilo/electrum")
               (commit version)))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1jnlr3w9ib7nyrs482siwyd3k8q9jv9dmpy7k7vghgc936fdhv91"))))
+        (base32 "1cgw7slny5p17dmpgy1hbkvr7v0wi8glg8fr53m3c48rhslb8pcm"))))
     (build-system pyproject-build-system)
     (arguments
      (list
@@ -742,11 +742,13 @@ require Coincurve.")
           (add-after 'unpack 'relax-deps
             (lambda _
               (substitute* "contrib/requirements/requirements.txt"
-                ;; These packages have tight version requirements because
+                ;; certifi is patched to use the system certificates,
+                ;; so any certifi version should suffice.
+                (("certifi[^\n]*") "certifi")
+                ;; dnspython has a tight version requirements because
                 ;; the developer does not want to introduce Hatchling in
-                ;; the build environment.  They do work at runtime.
-                (("attrs.*") "attrs")
-                (("dnspython.*") "dnspython"))))
+                ;; the build environment.  Any version works at runtime.
+                (("dnspython[^\n].*") "dnspython"))))
           (add-before 'check 'set-home
             (lambda _ ; 3 tests run mkdir
               (setenv "HOME" "/tmp"))))))
@@ -756,7 +758,6 @@ require Coincurve.")
            python-aiohttp
            python-aiohttp-socks
            python-aiorpcx
-           python-attrs
            python-certifi
            python-cryptography
            python-dnspython
