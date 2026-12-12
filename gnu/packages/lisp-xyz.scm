@@ -11619,6 +11619,56 @@ libyaml.")
 (define-public ecl-cl-yaml
   (sbcl-package->ecl-package sbcl-cl-yaml))
 
+(define-public sbcl-cl-z3
+  (let ((commit "3c28ac78c5b320c1b7a9fa6c7fd8257e6b2841b8")
+        (revision "0"))
+    (package
+      (name "sbcl-cl-z3")
+      (version (git-version "0.0" revision commit))
+      (source
+       (origin
+         (method git-fetch)
+         (uri (git-reference
+                (url "https://github.com/mister-walter/cl-z3")
+                (commit commit)))
+         (file-name (git-file-name name version))
+         (sha256
+          (base32 "0gmva8aa3spyg9z6klax21g8qmpfyk80h5vif5pph3b9wrnk6vs3"))))
+      (build-system asdf-build-system/sbcl)
+      (arguments
+       (list
+        #:phases
+        #~(modify-phases %standard-phases
+            (add-after 'unpack 'patch-z3-library-path
+              (lambda* (#:key inputs #:allow-other-keys)
+                (substitute* "src/ffi/z3-c.lisp"
+                  (("libz3\\.so")
+                   (search-input-file inputs "/lib/libz3.so"))))))))
+      (native-inputs
+       (list sbcl-parachute))
+      (inputs
+       (list sbcl-cffi
+             sbcl-trivia
+             sbcl-flexi-streams
+             sbcl-trivial-garbage
+             sbcl-parse-float
+             z3))
+      (synopsis "Common Lisp bindings for the Z3 SMT solver")
+      (description
+       "This library provides an interface through which one can use the Z3
+Satisfiability Modulo Theories (SMT) solver from inside of Common Lisp.  In
+short, this interface allows one to leverage Z3's ability to solve constraints
+involving variables over numbers, strings, bitvectors, uninterpreted
+functions, and more, including optimization problems.")
+      (home-page "https://github.com/mister-walter/cl-z3")
+      (license license:expat))))
+
+(define-public cl-z3
+  (sbcl-package->cl-source-package sbcl-cl-z3))
+
+(define-public ecl-cl-z3
+  (sbcl-package->ecl-package sbcl-cl-z3))
+
 (define-public sbcl-cl-z85
   (let ((commit "85b3951a9cfa2603acb6aee15567684f9a108098")
         (revision "1"))
