@@ -650,18 +650,21 @@ do so.")
 (define-public python-electrum-ecc
   (package
     (name "python-electrum-ecc")
-    (version "0.0.5")
+    (version "0.0.8")
     (source
      (origin
-       (method url-fetch)
-       (uri (pypi-uri "electrum_ecc" version))
+       (method git-fetch)
+       (uri (git-reference
+             (url "https://github.com/spesmilo/electrum-ecc")
+             (commit version)))
+       (file-name (git-file-name name version))
        (sha256
-        (base32 "1lmp5zmhabaxp6jha3xlsmqviivrxxhsy20x6z42ayqgd9cvhczp"))
+        (base32 "0qp9vwgnx7ils73l924vc8nzl5ijbbdwb1kj1g3dljqynjrhsh5d"))
        (modules '((guix build utils)))
        (snippet
-        '(begin
-           ;; Delete the vendored dependency.
-           (delete-file-recursively "libsecp256k1")))))
+        #~(begin
+            ;; Delete the vendored dependency.
+            (delete-file-recursively "libsecp256k1")))))
     (build-system pyproject-build-system)
     (arguments
      (list
@@ -677,7 +680,7 @@ do so.")
                            "library_paths = ['"
                            (search-input-file inputs "/lib/libsecp256k1.so")
                            "']"))))))))
-    (native-inputs (list python-pytest python-setuptools python-wheel))
+    (native-inputs (list python-pytest python-setuptools))
     (inputs (list libsecp256k1))
     (home-page "https://github.com/spesmilo/electrum-ecc")
     (synopsis "Pure python ctypes wrapper for libsecp256k1")
