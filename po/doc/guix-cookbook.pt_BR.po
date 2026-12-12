@@ -14,19 +14,22 @@ msgid ""
 msgstr ""
 "Project-Id-Version: guix manual checkout\n"
 "Report-Msgid-Bugs-To: bug-guix@gnu.org\n"
-"POT-Creation-Date: 2026-10-17 05:00+0000\n"
-"PO-Revision-Date: 2026-11-23 14:27+0000\n"
-"Last-Translator: rbcj <rbcj@noreply.codeberg.org>\n"
+"POT-Creation-Date: 2026-11-26 05:00+0000\n"
+"PO-Revision-Date: 2026-11-28 15:49+0000\n"
+"Last-Translator: Rômulo Jales <rbcj@noreply.codeberg.org>\n"
 "Language-Team: Portuguese (Brazil) <https://translate.codeberg.org/projects/guix/documentation-cookbook/pt_BR/>\n"
 "Language: pt_BR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 2026.10.1\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 msgid "@documentencoding UTF-8"
-msgstr "@documentencoding UTF-8"
+msgstr ""
+"@documentencoding UTF-8\n"
+"@documentlanguage pt_BR\n"
+"@frenchspacing on"
 
 msgid "GNU Guix Cookbook"
 msgstr "Livro de receitas do GNU Guix"
@@ -59,7 +62,7 @@ msgid "This document presents tutorials and detailed examples for GNU@tie{}Guix,
 msgstr "Este documento apresenta tutoriais e exemplos detalhados para o GNU@tie{}Guix, uma ferramenta funcional de gerenciamento de pacotes escrita para o sistema GNU. Por favor, acesse o @pxref{Top,,, guix.pt_BR, Manual de Referência do GNU Guix} para mais detalhes sobre o sistema, sua API, e conceitos relacionados."
 
 msgid "This manual is also available in Simplified Chinese (@pxref{Top,,, guix-cookbook.zh_CN, GNU Guix 烹饪书}), French (@pxref{Top,,, guix-cookbook.fr, Livre de recettes de GNU Guix}), German (@pxref{Top,,, guix-cookbook.de, GNU-Guix-Kochbuch}), Korean (@pxref{Top,,, guix-cookbook.ko, GNU Guix 쿡북}), Spanish (@pxref{Top,,, guix-cookbook.es, Libro de recetas de GNU Guix}), Italian (@pxref{Top,,, guix-cookbook.it, Ricettario di GNU Guix}), Brazilian Portuguese (@pxref{Top,,, guix-cookbook.pt_BR, Livro de receitas do GNU Guix}), Russian (@pxref{Top,,, guix-cookbook.ru, Книга рецептов GNU Guix}), Slovak (@pxref{Top,,, guix-cookbook.sk, Receptár GNU Guix}), and Swedish (@pxref{Top,,, guix-cookbook.sv, Kokbok för GNU Guix}).  If you would like to translate this document in your native language, consider joining @uref{https://translate.codeberg.org/projects/guix/documentation-cookbook, Weblate} (@pxref{Translating Guix,,, guix, GNU Guix Reference Manual})."
-msgstr "Esse manual também está disponível em inglês (@pxref{Top,,, guix-cookbook, GNU Guix Cookbook}), chinês simplificado (@pxref{Top,,, guix-cookbook.zh_CN, GNU Guix 烹饪书}), francês (@pxref{Top,,, guix-cookbook.fr, Livre de recettes de GNU Guix}), alemão (@pxref{Top,,, guix-cookbook.de, GNU-Guix-Kochbuch}), na língua coreana (@pxref{Top,,, guix-cookbook.ko, GNU Guix 쿡북}), em espanhol (@pxref{Top,,, guix-cookbook.es, Libro de recetas de GNU Guix}), italiano (@pxref{Top,,, guix-cookbook.it, Ricettario di GNU Guix}), russo (@pxref{Top,,, guix-cookbook.ru, Книга рецептов GNU Guix}), eslovaco (@pxref{Top,,, guix-cookbook.sk, Receptár GNU Guix}), e sueco (@pxref{Top,,, guix-cookbook.sv, Kokbok för GNU Guix}). Se você gostaria de contribuir com a tradução deste documento em sua língua nativa, considere se juntar a nós @uref{https://translate.codeberg.org/projects/guix/documentation-cookbook, Weblate} (@pxref{Traduzindo o Guix,,, guix.pt_BR, Manual de referência do GNU Guix})."
+msgstr "Esse manual também está disponível em inglês (@pxref{Top,,, guix-cookbook, GNU Guix Cookbook}), chinês simplificado (@pxref{Top,,, guix-cookbook.zh_CN, GNU Guix 烹饪书}), francês (@pxref{Top,,, guix-cookbook.fr, Livre de recettes de GNU Guix}), alemão (@pxref{Top,,, guix-cookbook.de, GNU-Guix-Kochbuch}), na língua coreana (@pxref{Top,,, guix-cookbook.ko, GNU Guix 쿡북}), em espanhol (@pxref{Top,,, guix-cookbook.es, Libro de recetas de GNU Guix}), italiano (@pxref{Top,,, guix-cookbook.it, Ricettario di GNU Guix}), russo (@pxref{Top,,, guix-cookbook.ru, Книга рецептов GNU Guix}), eslovaco (@pxref{Top,,, guix-cookbook.sk, Receptár GNU Guix}), e sueco (@pxref{Top,,, guix-cookbook.sv, Kokbok för GNU Guix}). Se você gostaria de contribuir com a tradução deste documento para sua língua nativa, considere se juntar a nós @uref{https://translate.codeberg.org/projects/guix/documentation-cookbook, Weblate} (@pxref{Traduzindo o Guix,,, guix.pt_BR, Manual de referência do GNU Guix})."
 
 msgid "Scheme tutorials"
 msgstr "Tutoriais sobre Scheme"
@@ -221,7 +224,7 @@ msgid "Common Workflow for Updating Existing Rust Packages"
 msgstr "Fluxo de trabalho comum para atualizar pacotes em Rust existentes"
 
 msgid "Common Workflow for Resolving Merge Conflicts on Existing Pull Requests"
-msgstr "Passo-a-passo comum pararesolver conflitos de merge em pull requests já abertos"
+msgstr "Passo-a-passo comum para resolver conflitos de merge em pull requests já abertos"
 
 msgid "Auto-Login to a Specific TTY"
 msgstr "Login automático em um TTY específico"
@@ -2205,6 +2208,9 @@ msgstr ""
 "$ cargo audit\n"
 "$ cargo license\n"
 
+msgid "Before running @command{cargo generate-lockfile}, make sure you have checked out the correct tag for the version you are packaging. This ensures that @code{Cargo.toml} matches the file used in the packages's @code{source} field.  To make sure, you can obtain the exact source with @command{./pre-inst-env guix build --source <package>} and only then run @command{cargo generate-lockfile} on that source tree."
+msgstr "Antes de executar @command{cargo generate-lockfile}, verifique se você conferiu a tag correta para a versão que você está empacotando. Isso garante que @code{Cargo.toml} corresponda ao arquivo usado no campo @code{source} dos pacotes.  Para ter certeza, você pode obter a fonte exata com @command{./pre-inst-env guix build --source <package>} e só então executar @command{cargo generate-lockfile} nessa árvore de origem."
+
 msgid "@command{cargo generate-lockfile} updates dependencies to compatible versions.  Applying it to all Rust applications helps reduce a great number of Rust libraries we need to check later.  Although sometimes libraries may fail to follow the @uref{https://semver.org/, semantic versioning} scheme, it's still acceptable."
 msgstr "O comando @command{cargo generate-lockfile} atualiza as dependências para versões compatíveis. Aplicá-lo a todos os aplicativos Rust ajuda a reduzir bastante o número de bibliotecas Rust que precisamos verificar posteriormente. Isso ainda é aceitável, mesmo que algumas bibliotecas possam não seguir o esquema @uref{https://semver.org/, versionamento semântico}."
 
@@ -2789,6 +2795,15 @@ msgstr "Esta mensagem TODO específica nos diz que há uma alta probabilidade de
 msgid "We then check if there are any bundled sources within the @code{rust-libdisplay-info-sys-0.3.0} crate. Since there are none (in our example), we can simply remove the TODO line, and continue to the next TODO."
 msgstr "Em seguida, verificamos se há alguma fonte agrupada dentro do crate @code{rust-libdisplay-info-sys-0.3.0}. Como não há nenhum (no nosso exemplo), podemos simplesmente remover a linha TODO e continuar para o próximo TODO."
 
+msgid "If there were any bundled sources inside the crate, we would have to patch it with a snippet, in order to unbundle it. You can see some examples on how to unbundle inside @file{gnu/packages/rust-crates.scm} (search for the @code{#:snippet} keyword)."
+msgstr "Se tivéssimos alguma fonte empacotada dentro do crate, teríamos que corrigi-la com um pedaço de código (snippet), a fim de desagregá-lo. Você pode ver alguns exemplos sobre como se desagrupa dentro de @file{gnu/packages/rust-crates.scm} (procure a palavra-chave @code{#:snippet})."
+
+msgid "If the unbundle is considered too difficult to be executed (e.g. the effort needed to unbundle is unreasonable), the @code{TODO REVIEW} line should be converted to a regular TODO comment explicitly stating the unbundle was not done (e.g. @code{TODO: Unbundle rust-libdisplay-info-sys.})."
+msgstr "Se a desagregação (unbundle) for considerada muito difícil de ser executado (por exemplo, o esforço necessário para desagregar não for razoável), a linha @code{TODO REVIEW} deve ser convertida em um comentário TODO regular declarando explicitamente que a desagregação não foi feita (por exemplo, @code{TODO: Unbundle rust-libdisplay-info-sys.})."
+
+msgid "Continuing, another TODO message we encounter in this example is the following:"
+msgstr "Continuando, outra mensagem TODO que encontramos neste exemplo é a seguinte:"
+
 msgid ""
 "(define rust-smithay-0.7.0.d743e1a\n"
 "  ;; TODO REVIEW: Define standalone package if this is a workspace.\n"
@@ -2808,12 +2823,30 @@ msgstr ""
 "    (file-name (git-file-name \"rust-smithay\" \"0.7.0.d743e1a\"))\n"
 "    (sha256 (base32 \"11327mhxxf844bs0v5bw1g9bzjssnzhidsissywy6kwng16x727v\"))))\n"
 
+msgid "This specific TODO message tells us that there is a high probability of the @code{rust-smithay-0.7.0.d743e1a} crate being a workspace."
+msgstr "Nesta mensagem TODO específica nos diz que há uma alta probabilidade do crate @code{rust-smithay-0.7.0.d743e1a} ser um ambiente de trabalho."
+
+msgid "After verifying that it is indeed a workspace, we now need to make it an actual package in @file{gnu/packages/rust-sources.scm}, referencing it in the crate-source definition (see @ref{Common Workflow for Rust Packaging} for more details)."
+msgstr "Depois de verificar se é de fato um ambiente de trabalho, agora precisamos torná-lo um pacote real em @file{gnu/packages/rust-sources.scm}, referenciando-o na definição do crate (consulte @ref{Common Workflow for Rust Packaging} para obter mais detalhes)."
+
+msgid "You can verify if a crate is a workspace by cloning the crate repository (in this case @code{https://github.com/Smithay/smithay.git}), checking out the specific revision (in this case @command{git checkout d743e1a}), and looking for @code{[workspace]} in its main @file{Cargo.toml} file. If it does not have a TOML @code{[workspace]} section, then it is not a workspace."
+msgstr "Você pode verificar se um crate é um ambiente de trabalho clonando o repositório do crate (neste caso @code{https://github.com/Smithay/smithay.git}), verificando a versão específica (neste caso @command{git checkout d743e1a}) e procurando por @code{[workspace]} em seu arquivo principal @file{Cargo.toml} Se não tiver uma seção TOML @code{[workspace]}, então não é um ambiente de trabalho."
+
+msgid "After defining the separate source package for the workspace in @file{gnu/packages/rust-sources.scm} (see @ref{Common Workflow for Rust Packaging} for more details on how to do this), the crate definition for @code{rust-smithay-0.7.0.d743e1a} would then become the following (notice we also remove the TODO line):"
+msgstr "Depois de definir o pacote fonte separado para o ambiente de trabalho em @file{gnu/packages/rust-sources.scm} (ver @ref{Common Workflow for Rust Packaging} para obter mais detalhes sobre como fazer isso), a definição do crate para @code{rust-smithay-0.7.0.d743e1a} se tornaria a seguinte (aviso que também removemos a linha TODO):"
+
 msgid "(define rust-smithay-0.7.0.d743e1a package:rust-smithay-0.7.0.d743e1a)\n"
 msgstr "(define rust-smithay-0.7.0.d743e1a package:rust-smithay-0.7.0.d743e1a)\n"
 
 msgid "If @code{rust-smithay-0.7.0.d743e1a} was not a workspace, we would simply remove the TODO line and move on."
 msgstr "Se @code{rust-smithay-0.7.0.d743e1a} não fosse um ambiente de trabalho, nós poderíamos simplesmente remover a linha com TODO e seguir em frente."
 
+msgid "We then try to build the package with @command{guix build niri}, and make sure whether it builds successfully, which it does."
+msgstr "Em seguida, tentamos compilar o pacote com @command{guix build niri}, e certifique-se se ele compila com sucesso; o que de fato ele faz."
+
+msgid "As a good practice, we can further check the output of the @code{check-for-pregenerated-files} phase to ensure there are no extraneous pregenerated files inside the crates. If there are any, it is important to snippet them out, like these:"
+msgstr "Como boa prática, podemos verificar ainda mais a saída desse estágio @code{check-for-pregenerated-files} para garantir que não haja arquivos pré-gerados estranhos dentro dos crates. Se houver algum, é importante remover-los usando a função snippet, como a seguir:"
+
 msgid ""
 "(define rust-winapi-x86-64-pc-windows-gnu-0.4.0\n"
 "  (crate-source \"winapi-x86_64-pc-windows-gnu\" \"0.4.0\"\n"
@@ -2863,9 +2896,18 @@ msgstr ""
 "  (crate-source \"interception-sys\" \"0.1.3\"\n"
 "                \"1lgwbml7gzq5a5rriy708w68gx6yiw9cdg7xy2c5vsrrck7pbs5b\"\n"
 "                #:snippet '(for-each delete-file (find-files \".\" \"\\\\.(dll|lib)$\"))))\n"
+
+msgid "Whenever a Rust package change is merged into our target branch from a different Pull Request, we often encounter many merge conflicts in @code{(gnu packages rust-crates)} when rebasing the Pull Request on top of the target branch. Since we should avoid modifying the rust-crates file manually (e.g. using the git interface to solve merge conflicts), it is recommended (and often much faster)  to drop all changes to @code{(gnu packages rust-crates)} and run the lockfile importer once again, manually adding back all the manual changes."
+msgstr "Sempre que uma alteração de pacote Rust é mergeada na nossa branch de destino de vindo de um Pull Request diferente, é possível termos conflitos do merge no @code{(gnu packages rust-crates)} quando fazemos um rebase do Pull Request em cima da branch que estamos trabalhando. Uma vez que devemos evitar modificar o arquivo rust-crates manualmente (por exemplo, usando a interface git para resolver conflitos de merge), recomenda-se (e muitas vezes muito mais rápido) para  voltar todas as alterações para @code{(gnu packages rust-crates)} e executar o importador de lockfile mais uma vez, adicionando manualmente de volta todas as alterações anteriores."
 
 msgid "This workflow describes one of many ways to do the described procedure."
 msgstr "Este passo-a-passo descreve uma de muitas maneiras de executar o procedimento descrito."
+
+msgid "In this example we'll update the @code{codeberg-cli} package, which has produced some merge conflicts in @file{gnu/packages/rust-crates.scm} when we tried a git pull rebase."
+msgstr "Neste exemplo, atualizaremos o pacote @code{codeberg-cli}, que produziu alguns conflitos de merge no @file{gnu/packages/rust-crates.scm} quando tentamos um git pull rebase."
+
+msgid "Before starting, make sure we're not in a rebase environment, by aborting the rebase we tried previously (the one which created the merge conflicts by git pulling):"
+msgstr "Antes de começar, certifique-se de que não estamos em um ambiente de rebase, abortando o rebase que tentamos anteriormente (aquele que criou os conflitos de merge por git pull):"
 
 msgid "$ git rebase --abort\n"
 msgstr "$ git rebase --abort\n"
@@ -2875,6 +2917,9 @@ msgstr "git rebase --interactive"
 
 msgid "interactive rebase"
 msgstr "rebase interativo"
+
+msgid "To begin, we interactively rebase our PR branch by marking as @code{edit} the commit we want to edit, which is the one containing the @file{gnu/packages/rust-crates.scm} changes:"
+msgstr "Para começar, iniciamo o rebase da branch do nosso PR marcando como @code{edit} o commit que queremos editar, que é o que contém as alterações @file{gnu/packages/rust-crates.scm}:"
 
 msgid ""
 "# Change 1 to the number of relevant commits\n"
@@ -2889,8 +2934,17 @@ msgstr "No nosso exemplo, nós marcariámos o commit @code{codeberg-cli} como:"
 msgid "edit 6ef4f1ad043 # gnu: codeberg-cli: Update to 0.5.4.\n"
 msgstr "mudança 6ef4f1ad043 # gnu: codeberg-cli: Atualização para 0.5.4.\n"
 
+msgid "After that, we'll be in rebase mode, where we can restore the changes made to @file{gnu/packages/rust-crates.scm}:"
+msgstr "Depois disso, estaremos no modo de rebase, onde poderemos restaurar as alterações feitas para @file{gnu/packages/rust-crates.scm}:"
+
+msgid "Notice that we will lose all manual changes we have previously made to @file{gnu/packages/rust-crates.scm} (e.g. snippets, deleting TODO comments, if there were any). We'll need to manually add them back after we run the guix lockfile importer once again, so make sure you have them saved somewhere, for example in your PR link under the @code{Files changed} tab."
+msgstr "Observe que perderemos todas as alterações manuais que fizemos anteriormente para @file{gnu/packages/rust-crates.scm} (por exemplo, snippets, exclusões do TODO, se feito anteriormente). Precisaremos adicioná-los manualmente depois de executarmos o importador do lockfile do guix mais uma vez, portanto, certifique-se de salvá-los em algum lugar, por exemplo, no seu PR na aba @code{Files changed}."
+
 msgid "$ git restore --source=HEAD~ gnu/packages/rust-crates.scm\n"
 msgstr "$ git restore --source=HEAD~ gnu/packages/rust-crates.scm\n"
+
+msgid "Having restored the file, we can stage the changes, commit, finish the rebase and pull rebase from the target branch:"
+msgstr "Tendo restaurado o arquivo, podemos adicionar as alterações, comitar, encerrar o rebase e executar git pull rebase do branch de destino:"
 
 msgid ""
 "$ git add gnu/packages/rust-crates.scm\n"
@@ -2906,12 +2960,18 @@ msgstr ""
 msgid "We then proceed to run the guix lockfile importer:"
 msgstr "Nós então prosseguimos para travar o importador do guix:"
 
+msgid "Remember to checkout the correct tag you're packaging in the package repository checkout. Don't forget to run @code{cargo generate-lockfile} before running the lockfile importer, see @ref{Common Workflow for Rust Packaging} for more detailed steps on what to do before running the guix lockfile importer."
+msgstr "Lembre-se de verificar a tag corretamenta que você está empacotando no checkout do repositório de pacote. Não se esqueça de executar @code{cargo generate-lockfile} antes de executar o importador de lockfile, consulte @ref{Common Workflow for Rust Packaging} para obter etapas mais detalhadas sobre o que fazer antes de executar o importador de lockfile do guix."
+
 msgid ""
 "$ guix import --insert=gnu/packages/rust-crates.scm \\\n"
 "      crate --lockfile=/path/to/Cargo.lock codeberg-cli\n"
 msgstr ""
 "$ guix import --insert=gnu/packages/rust-crates.scm \\\n"
 "      crate --lockfile=/path/to/Cargo.lock codeberg-cli\n"
+
+msgid "Now is the time we manually add back the snippets and remove the relevant TODOs we have already checked (if there are any)."
+msgstr "Agora é a hora de adicionarmos manualmente os snippets e removermos os TODOS relevantes que já verificamos (se houver algum)."
 
 msgid "After running the lockfile importer and checking if there are any changes to manually add back, we can finally:"
 msgstr "Após executar o importador de lockfile e verificar se há alterações que precisem ser adicionadas manualmente novamente, podemos finalmente:"

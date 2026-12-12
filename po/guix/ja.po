@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GNU guix\n"
 "Report-Msgid-Bugs-To: bug-guix@gnu.org\n"
-"POT-Creation-Date: 2026-11-22 05:00+0000\n"
+"POT-Creation-Date: 2026-12-10 05:01+0000\n"
 "PO-Revision-Date: 2025-11-06 15:10+0000\n"
 "Last-Translator: pelzflorian <pelzflorian@noreply.codeberg.org>\n"
 "Language-Team: Japanese <https://translate.codeberg.org/projects/guix/guix/ja/>\n"
@@ -95,32 +95,34 @@ msgstr "~A: 不明なパッケージ~%"
 msgid "package `~a' lacks output `~a'~%"
 msgstr "パッケージ`~a'は`~a'という出力を持っていません~%"
 
-#: gnu/services.scm:270
+#. TRANSLATORS: The first 'service' in quotes is the name of the
+#. Scheme function, so it should not be translated.
+#: gnu/services.scm:272
 #, scheme-format
 msgid "first argument to 'service' (~s) is not a service type"
 msgstr ""
 
-#: gnu/services.scm:310
+#: gnu/services.scm:312
 #, fuzzy, scheme-format
 #| msgid "~a: no value specified for service of type '~a'"
 msgid "no value specified for service of type '~a'"
 msgstr "~a: '~a'型のサービスに値が指定されていません"
 
-#: gnu/services.scm:339
+#: gnu/services.scm:341
 msgid "This is a simple service."
 msgstr "これは単純なサービスです。"
 
-#: gnu/services.scm:379
+#: gnu/services.scm:381
 #, scheme-format
 msgid "modify-services: service '~a' was deleted here: ~a"
 msgstr "modify-services: サービス '~a' は次の位置で削除されています: ~a"
 
-#: gnu/services.scm:412
+#: gnu/services.scm:414
 #, scheme-format
 msgid "modify-services: service '~a' not found in service list"
 msgstr "modify-services: サービス '~a' はサービスのリストの中には見つかりません"
 
-#: gnu/services.scm:482
+#: gnu/services.scm:484
 msgid ""
 "Build the operating system top-level directory, which in\n"
 "turn refers to everything the operating system needs: its kernel, initrd,\n"
@@ -130,7 +132,7 @@ msgstr ""
 "これは、カーネル、initrd、システムプロファイル、ブートスクリプトなど、\n"
 "オペレーティングシステムが必要とする全てのものを参照しています。"
 
-#: gnu/services.scm:513
+#: gnu/services.scm:515
 msgid ""
 "Produce the operating system's boot script, which is spawned\n"
 "by the initrd once the root file system is mounted."
@@ -138,7 +140,7 @@ msgstr ""
 "オペレーティングシステムのブートスクリプトを作成します。\n"
 "これはルートファイルシステムがマウントされるとinitrdから生成されます。"
 
-#: gnu/services.scm:626
+#: gnu/services.scm:628
 msgid ""
 "Store provenance information about the system in the system\n"
 "itself: the channels used when building the system, and its configuration\n"
@@ -147,7 +149,7 @@ msgstr ""
 "システムを構築したときに利用したチャンネルや設定ファイルといった\n"
 "システムの出自の情報があれば、それをシステム自身に保存します。"
 
-#: gnu/services.scm:715
+#: gnu/services.scm:717
 msgid ""
 "Delete files from @file{/tmp}, @file{/var/run}, and other\n"
 "temporary locations at boot time."
@@ -155,13 +157,13 @@ msgstr ""
 "@file{/tmp}、@file{/var/run}などの、ブート時における\n"
 "一時的なファイル置き場にあるファイルを削除します。"
 
-#: gnu/services.scm:786
+#: gnu/services.scm:788
 #, fuzzy, scheme-format
 #| msgid "failed to create directory ~a: ~s~%"
 msgid "failed to activate '~a'~%"
 msgstr "ディレクトリ~aの作成に失敗しました: ~s~%"
 
-#: gnu/services.scm:818
+#: gnu/services.scm:820
 msgid ""
 "Run @dfn{activation} code at boot time and upon\n"
 "@command{guix system reconfigure} completion."
@@ -169,7 +171,7 @@ msgstr ""
 "ブート時と@command{guix system reconfigure}の完了時には、\n"
 "@dfn{アクティベーション}コードを実行します。"
 
-#: gnu/services.scm:890
+#: gnu/services.scm:892
 msgid ""
 "This service creates an @file{rc} script in the\n"
 "system; that script is responsible for booting the Hurd."
@@ -177,7 +179,7 @@ msgstr ""
 "このサービスは@file{rc}スクリプトをシステムに作成します。\n"
 "このスクリプトはHurdを立ち上げる責務を負います。"
 
-#: gnu/services.scm:908
+#: gnu/services.scm:910
 msgid ""
 "Add special files to the root file system---e.g.,\n"
 "@file{/usr/bin/env}."
@@ -185,42 +187,42 @@ msgstr ""
 "特別なファイルをルートファイルシステムに追加します。\n"
 "たとえば@file{/usr/bin/env}などです。"
 
-#: gnu/services.scm:931
+#: gnu/services.scm:933
 #, scheme-format
 msgid "duplicate '~a' entry for /etc"
 msgstr ""
 
-#: gnu/services.scm:960
+#: gnu/services.scm:962
 msgid "Populate the @file{/etc} directory."
 msgstr "@file{/etc}ディレクトリを追加します。"
 
-#: gnu/services.scm:1023
+#: gnu/services.scm:1025
 msgid ""
 "A service for populating @file{/etc/profile.d/} with POSIX\n"
 "scripts having the @file{.sh} file extension, to be sourced when users\n"
 "log in."
 msgstr ""
 
-#: gnu/services.scm:1058
+#: gnu/services.scm:1060
 msgid ""
 "A service for populating @file{/etc/bashrc.d/} with Bash\n"
 "scripts having the @file{.sh} file extension, to be sourced by interactive\n"
 "Bash shells."
 msgstr ""
 
-#: gnu/services.scm:1072
+#: gnu/services.scm:1074
 msgid ""
 "A service for adding the @file{/etc/bashrc.d/vte.sh} script\n"
 "to your system, which improves the Bash and Zsh experience when using\n"
 "VTE-powered terminal emulators."
 msgstr ""
 
-#: gnu/services.scm:1089
+#: gnu/services.scm:1091
 #, scheme-format
 msgid "so-called privileged-program ~s lacks any privilege~%"
 msgstr ""
 
-#: gnu/services.scm:1121
+#: gnu/services.scm:1123
 msgid ""
 "Copy the specified executables to @file{/run/privileged/bin}\n"
 "and apply special privileges like setuid and/or setgid.\n"
@@ -230,7 +232,7 @@ msgid ""
 "removed in a future Guix release."
 msgstr ""
 
-#: gnu/services.scm:1156
+#: gnu/services.scm:1158
 msgid ""
 "This is the @dfn{system profile}, available as\n"
 "@file{/run/current-system/profile}.  It contains packages that the sysadmin\n"
@@ -240,7 +242,7 @@ msgstr ""
 "このプロファイルには、全てのシステムユーザーにグローバルに利用可能になっていて欲しいと\n"
 "sysadminが考えているパッケージが含まれています。"
 
-#: gnu/services.scm:1176
+#: gnu/services.scm:1178
 msgid ""
 "Make ``firmware'' files loadable by the operating system\n"
 "kernel.  Firmware may then be uploaded to some of the machine's devices, such\n"
@@ -249,7 +251,7 @@ msgstr ""
 "オペレーションシステムのカーネルからファームウェアをロード可能にします。\n"
 "ファームウェアはWi-Fiカードなどのデバイスへアップロードされるかもしれません。"
 
-#: gnu/services.scm:1207
+#: gnu/services.scm:1209
 msgid ""
 "Register garbage-collector roots---i.e., store items that\n"
 "will not be reclaimed by the garbage collector."
@@ -257,7 +259,7 @@ msgstr ""
 "ガベージコレクタのルートを登録します。\n"
 "つまり、ガベージコレクタによって回収されないであろうアイテムを保存します。"
 
-#: gnu/services.scm:1265
+#: gnu/services.scm:1267
 msgid ""
 "Builds the linux-libre kernel profile, containing\n"
 "the kernel itself and any linux-loadable kernel modules.  This can be extended\n"
@@ -269,7 +271,7 @@ msgstr ""
 "現在の設定を受け取って新しい設定を返す関数を使って、\n"
 "これを拡張することができます。"
 
-#: gnu/services.scm:1287
+#: gnu/services.scm:1289
 msgid ""
 "Adds packages and package outputs as modules\n"
 "included in the booted linux-libre profile.  Other services can extend this\n"
@@ -279,22 +281,22 @@ msgstr ""
 "他のサービスがlinux-loadableなモジュール群に特定のモジュールを追加するには、\n"
 "このサービス型を拡張する必要があります。"
 
-#: gnu/services.scm:1314
+#: gnu/services.scm:1316
 #, scheme-format
 msgid "no target of type '~a' for service '~a'"
 msgstr "サービス型'~a'のターゲットはサービス'~a'には存在しません"
 
-#: gnu/services.scm:1340 gnu/services.scm:1459
+#: gnu/services.scm:1342 gnu/services.scm:1461
 #, scheme-format
 msgid "more than one target service of type '~a'"
 msgstr "サービス型'~a'のサービスがターゲットに複数あります"
 
-#: gnu/services.scm:1449
+#: gnu/services.scm:1451
 #, scheme-format
 msgid "service of type '~a' not found"
 msgstr "サービス型'~a'のサービスがみつかりません"
 
-#: gnu/services.scm:1494
+#: gnu/services.scm:1496
 msgid "'services' field must contain a list of services"
 msgstr ""
 
@@ -425,7 +427,7 @@ msgid ""
 "audio to Snapcast clients."
 msgstr ""
 
-#: gnu/services/base.scm:380
+#: gnu/services/base.scm:383
 msgid ""
 "Populate the @file{/etc/fstab} based on the given file\n"
 "system objects."
@@ -433,7 +435,7 @@ msgstr ""
 "与えられたファイルシステムオブジェクトに基づき、\n"
 "@file{/etc/fstab}を追加します。"
 
-#: gnu/services/base.scm:423
+#: gnu/services/base.scm:426
 #, fuzzy
 msgid ""
 "Take care of syncing the root file\n"
@@ -442,7 +444,7 @@ msgstr ""
 "システムをシャットダウンすると、\n"
 "ルートファイルシステムの同期と読取専用の再マウントが起こることに注意してください。"
 
-#: gnu/services/base.scm:639
+#: gnu/services/base.scm:642
 #, fuzzy
 msgid ""
 "Provide Shepherd services to mount and unmount the given\n"
@@ -451,7 +453,7 @@ msgstr ""
 "@file{/etc/fstab}エントリに対応するファイルシステムに加え、\n"
 "与えられたファイルシステムのマウントとアンマウントを行うShepherdサービスを提供します。"
 
-#: gnu/services/base.scm:738
+#: gnu/services/base.scm:741
 msgid ""
 "Seed the @file{/dev/urandom} pseudo-random number\n"
 "generator (RNG) with the value recorded when the system was last shut\n"
@@ -460,7 +462,7 @@ msgstr ""
 "@file{/dev/urandom}により提供される疑似乱数生成器(RNG)のシードを、\n"
 "システムが最後にシャットダウンしたときに記録した値に設定します。"
 
-#: gnu/services/base.scm:773
+#: gnu/services/base.scm:776
 msgid ""
 "Run the @command{rngd} random number generation daemon to\n"
 "supply entropy to the kernel's pool."
@@ -468,30 +470,30 @@ msgstr ""
 "乱数生成器デーモンである@command{rngd}を実行し、\n"
 "カーネルプールにエントロピーを供給します。"
 
-#: gnu/services/base.scm:802
+#: gnu/services/base.scm:805
 #, scheme-format
 msgid "host name '~a' contains invalid characters"
 msgstr "ホスト名 '~a' に無効な文字が含まれています"
 
-#: gnu/services/base.scm:852
+#: gnu/services/base.scm:855
 msgid "Populate the @file{/etc/hosts} file."
 msgstr "@file{/etc/hosts}ファイルを追加します。"
 
-#: gnu/services/base.scm:870
+#: gnu/services/base.scm:873
 msgid "Initialize the machine's host name."
 msgstr "マシンのホスト名を初期化します。"
 
-#: gnu/services/base.scm:888
+#: gnu/services/base.scm:891
 #, fuzzy
 #| msgid "Initialize the machine's host name."
 msgid "Initialize the machine's domain name."
 msgstr "マシンのホスト名を初期化します。"
 
-#: gnu/services/base.scm:914
+#: gnu/services/base.scm:917
 msgid "Ensure the Linux virtual terminals run in UTF-8 mode."
 msgstr "Linux仮想端末がUTF-8モードで実行されていることを保証します。"
 
-#: gnu/services/base.scm:973
+#: gnu/services/base.scm:976
 msgid ""
 "Install the given fonts on the specified ttys (fonts are per\n"
 "virtual console on GNU/Linux).  The value of this service is a list of\n"
@@ -523,7 +525,7 @@ msgstr ""
 "                 \"/share/consolefonts/ter-132n\"))) ; for HDPI\n"
 "@end example\n"
 
-#: gnu/services/base.scm:1017
+#: gnu/services/base.scm:1020
 msgid ""
 "Provide a console log-in service as specified by its\n"
 "configuration value, a @code{login-configuration} object."
@@ -531,19 +533,19 @@ msgstr ""
 "設定値、すなわち@code{login-configuration}オブジェクトによって指定された通りに\n"
 "コンソールログインサービスを提供します。"
 
-#: gnu/services/base.scm:1317
+#: gnu/services/base.scm:1320
 msgid ""
 "Provide console login using the @command{agetty}\n"
 "program."
 msgstr "@command{agetty}プログラムを用いてコンソールログインを提供します。"
 
-#: gnu/services/base.scm:1427
+#: gnu/services/base.scm:1430
 msgid ""
 "Provide console login using the @command{mingetty}\n"
 "program."
 msgstr "@command{mingetty}プログラムを用いてコンソールログインを提供します。"
 
-#: gnu/services/base.scm:1678
+#: gnu/services/base.scm:1681
 msgid ""
 "Runs libc's @dfn{name service cache daemon} (nscd) with the\n"
 "given configuration---an @code{<nscd-configuration>} object.  @xref{Name\n"
@@ -553,7 +555,7 @@ msgstr ""
 "libcの@dfn{name service cache daemon} (nscd)を実行します。\n"
 "例としては@ref{Name Service Switch}ご覧ください。"
 
-#: gnu/services/base.scm:1783
+#: gnu/services/base.scm:1786
 msgid ""
 "Run the syslog daemon, @command{syslogd}, which is\n"
 "responsible for logging system messages."
@@ -561,17 +563,17 @@ msgstr ""
 "syslogデーモン、つまり@command{syslogd}を実行します。\n"
 "このデーモンの責務はシステムメッセージのログを取ることです。"
 
-#: gnu/services/base.scm:1821
+#: gnu/services/base.scm:1824
 #, scheme-format
 msgid "Using file-like value for 'pam-limits-service-type' is deprecated~%"
 msgstr ""
 
-#: gnu/services/base.scm:1830
+#: gnu/services/base.scm:1833
 #, scheme-format
 msgid "invalid input for 'pam-limits-service-type'~%"
 msgstr "'pam-limits-service-type' に無効な入力が与えられています~%"
 
-#: gnu/services/base.scm:1841
+#: gnu/services/base.scm:1844
 msgid ""
 "Use the @code{pam_limits} authentication module to set the specified\n"
 "resource usage limits."
@@ -579,11 +581,11 @@ msgstr ""
 "@code{pam_limits} 認証モジュールを使うと、\n"
 "特定のリソースの利用を制限することができます。"
 
-#: gnu/services/base.scm:2512
+#: gnu/services/base.scm:2559
 msgid "Run the build daemon of GNU@tie{}Guix, aka. @command{guix-daemon}."
 msgstr "GNU@tie{}Guixの構築デーモン、別名@command{guix-daemon}を実行します。"
 
-#: gnu/services/base.scm:2661
+#: gnu/services/base.scm:2724
 msgid ""
 "Add a Shepherd service running @command{guix publish}, a\n"
 "command that allows you to share pre-built binaries with others over HTTP."
@@ -591,7 +593,7 @@ msgstr ""
 "@command{guix publish}を実行するShepherdサービスを追加します。\n"
 "このコマンドはHTTPを通して構築済みバイナリを他の人に共有できるようにします。"
 
-#: gnu/services/base.scm:2901
+#: gnu/services/base.scm:2964
 msgid ""
 "Run @command{udev}, which populates the @file{/dev}\n"
 "directory dynamically.  Get extra rules from the packages listed in the\n"
@@ -601,21 +603,21 @@ msgstr ""
 " @code{udev-configuration}オブジェクトの@code{rules}フィールドに列挙されているパッケージから、\n"
 "追加のルールを取得します。"
 
-#: gnu/services/base.scm:2930
+#: gnu/services/base.scm:2993
 msgid "This service adds udev rules."
 msgstr "このサービスはudevルールを追加します。"
 
-#: gnu/services/base.scm:2943
+#: gnu/services/base.scm:3006
 #, fuzzy
 #| msgid "This service adds udev rules."
 msgid "This service adds udev hardware files."
 msgstr "このサービスはudevルールを追加します。"
 
-#: gnu/services/base.scm:3038
+#: gnu/services/base.scm:3105
 msgid "Turn on the virtual memory swap area."
 msgstr "仮想メモリスワップ領域を有効にします。"
 
-#: gnu/services/base.scm:3080
+#: gnu/services/base.scm:3147
 msgid ""
 "Run GPM, the general-purpose mouse daemon, with the given\n"
 "command-line options.  GPM allows users to use the mouse in the console,\n"
@@ -627,7 +629,7 @@ msgstr ""
 "行うことができるようになります。\n"
 "デフォルトのオプションでは@code{ps2} protocolを用います。これはUSBマウスとPS/2マウスの両方で動作します。"
 
-#: gnu/services/base.scm:3161
+#: gnu/services/base.scm:3228
 msgid ""
 "Start the @command{kmscon} virtual terminal emulator for the\n"
 "Linux @dfn{kernel mode setting} (KMS)."
@@ -635,44 +637,44 @@ msgstr ""
 "Linux@dfn{カーネルモード設定} (kernel mode setting; KMS)用の\n"
 "仮想端末エミュレータである@command{kmscon}を始動します。"
 
-#: gnu/services/base.scm:3178
+#: gnu/services/base.scm:3245
 #, scheme-format
 msgid "address '~a' lacks a network mask"
 msgstr "アドレス'~a'にはネットワークマスクがありません"
 
-#: gnu/services/base.scm:3184
+#: gnu/services/base.scm:3251
 #, scheme-format
 msgid "Write, say, @samp{\"~a/24\"} for a 24-bit network mask."
 msgstr "例えば24-bitのネットワークマスクならば、@samp{\"~a/24\"}と書いてください。"
 
-#: gnu/services/base.scm:3200
+#: gnu/services/base.scm:3267
 #, fuzzy, scheme-format
 #| msgid "~a: invalid locale name"
 msgid "~s: invalid MAC address"
 msgstr "~a: ロケール名が無効です"
 
-#: gnu/services/base.scm:3212
+#: gnu/services/base.scm:3279
 #, fuzzy, scheme-format
 #| msgid "~a: invalid locale name"
 msgid "~s: invalid link type"
 msgstr "~a: ロケール名が無効です"
 
-#: gnu/services/base.scm:3221
+#: gnu/services/base.scm:3288
 #, scheme-format
 msgid "~s: invalid network scope"
 msgstr ""
 
-#: gnu/services/base.scm:3311
+#: gnu/services/base.scm:3378
 #, scheme-format
 msgid "network links are currently ignored on GNU/Hurd~%"
 msgstr "ネットワークリンクは現在GNU/Hurdにおいて無視されています~%"
 
-#: gnu/services/base.scm:3336
+#: gnu/services/base.scm:3403
 #, scheme-format
 msgid "ignoring network route for '~a'~%"
 msgstr "'~a'のためのネットワークルートを無視します~%"
 
-#: gnu/services/base.scm:3634
+#: gnu/services/base.scm:3701
 msgid ""
 "Turn up the specified network interfaces upon startup,\n"
 "with the given IP address, gateway, netmask, and so on.  The value for\n"
@@ -684,7 +686,7 @@ msgstr ""
 "この型のサービスの値は@code{static-networking}オブジェクトのリストで、\n"
 "1つの要素が1つのネットワークインターフェースに対応します。"
 
-#: gnu/services/base.scm:4453
+#: gnu/services/base.scm:4550
 msgid ""
 "Provides necessary infrastructure for logging into the\n"
 "system including @code{greetd} PAM service, @code{pam-mount} module to\n"
@@ -721,7 +723,7 @@ msgstr "ドキュメントの後にシリアライザを指定するのは非推
 msgid "The GRAMMAR value must be 'infix or 'suffix, but ~a provided."
 msgstr "GRAMMAR 値は 'infix' または 'suffix' でなければなりませんが、~a が提供されました。"
 
-#: gnu/services/desktop.scm:379
+#: gnu/services/desktop.scm:387
 msgid ""
 "Run @command{upowerd}, a system-wide monitor for power\n"
 "consumption and battery levels, with the given configuration settings.  It\n"
@@ -729,7 +731,7 @@ msgid ""
 "used by GNOME."
 msgstr ""
 
-#: gnu/services/desktop.scm:489
+#: gnu/services/desktop.scm:497
 msgid ""
 "Run the @command{geoclue} location service.\n"
 "This service provides a D-Bus interface to allow applications to request\n"
@@ -737,45 +739,45 @@ msgid ""
 "online location databases."
 msgstr ""
 
-#: gnu/services/desktop.scm:566
+#: gnu/services/desktop.scm:574
 msgid ""
 "Run the @command{iio-sensor-proxy} daemon, which provides IIO sensors data\n"
 "through a D-Bus interface."
 msgstr ""
 
-#: gnu/services/desktop.scm:989
+#: gnu/services/desktop.scm:997
 msgid ""
 "Run the @command{bluetoothd} daemon, which manages all the\n"
 "Bluetooth devices and provides a number of D-Bus interfaces."
 msgstr ""
 
-#: gnu/services/desktop.scm:1046
+#: gnu/services/desktop.scm:1054
 msgid ""
 "Run @command{colord}, a system service with a D-Bus\n"
 "interface to manage the color profiles of input and output devices such as\n"
 "screens and scanners."
 msgstr ""
 
-#: gnu/services/desktop.scm:1130
+#: gnu/services/desktop.scm:1138
 msgid ""
 "Run the @command{kmonad} daemon, which allows customizing\n"
 "and extending the functionalities of different keyboards."
 msgstr ""
 
-#: gnu/services/desktop.scm:1209
+#: gnu/services/desktop.scm:1217
 msgid ""
 "Run the @command{kanata} daemon, which allows customizing and extending\n"
 "the functionalities of different keyboards."
 msgstr ""
 
-#: gnu/services/desktop.scm:1247
+#: gnu/services/desktop.scm:1255
 msgid ""
 "Install GPU Screen Recorder and grant its @command{gsr-kms-server}\n"
 "helper the @code{CAP_SYS_ADMIN} capability required for direct KMS\n"
 "capture."
 msgstr ""
 
-#: gnu/services/desktop.scm:1288
+#: gnu/services/desktop.scm:1296
 msgid ""
 "Run UDisks, a @dfn{disk management} daemon\n"
 "that provides user interfaces with notifications and ways to mount/unmount\n"
@@ -783,13 +785,13 @@ msgid ""
 "part of UDisks, and GNOME Disks."
 msgstr ""
 
-#: gnu/services/desktop.scm:1323
+#: gnu/services/desktop.scm:1331
 msgid ""
 "Make GVfs virtual file systems (Trash, SFTP, SMB, HTTP,\n"
 "and many other) available for GIO applications."
 msgstr ""
 
-#: gnu/services/desktop.scm:1871
+#: gnu/services/desktop.scm:1879
 msgid ""
 "Run the @command{elogind} login and seat\n"
 "management service.  The @command{elogind} service integrates with PAM to\n"
@@ -798,7 +800,7 @@ msgid ""
 "after users when they log out."
 msgstr ""
 
-#: gnu/services/desktop.scm:1907
+#: gnu/services/desktop.scm:1915
 msgid ""
 "This service provides gardenhostd, a partial\n"
 "implementation of the systemd-hostnamed daemon.  It provides the\n"
@@ -807,7 +809,7 @@ msgid ""
 "as well as set a pretty hostname for display."
 msgstr ""
 
-#: gnu/services/desktop.scm:1968
+#: gnu/services/desktop.scm:1976
 msgid ""
 "Run AccountsService, a system service available\n"
 "over D-Bus that can list available accounts, change their passwords, and so\n"
@@ -815,80 +817,80 @@ msgid ""
 "acquire the capability to modify their system configuration."
 msgstr ""
 
-#: gnu/services/desktop.scm:1993
+#: gnu/services/desktop.scm:2001
 msgid "PolicyKit helper to configure CUPS with fine-grained privileges."
 msgstr ""
 
-#: gnu/services/desktop.scm:2032
+#: gnu/services/desktop.scm:2040
 #, fuzzy, scheme-format
 #| msgid "'dhcp-client' service now expects a 'dhcp-client-configuration' record~%"
 msgid "'sane' service now expects a 'sane-configuration' record~%"
 msgstr "'dhcp-client'サービスは今や'dhcp-client-configuration'レコードを期待します。~%"
 
-#: gnu/services/desktop.scm:2035
+#: gnu/services/desktop.scm:2043
 #, scheme-format
 msgid ""
 "'sane-backends' does not include 'hplip' backend anymore. Add it\n"
 "explicitly when needed.~%"
 msgstr ""
 
-#: gnu/services/desktop.scm:2044
+#: gnu/services/desktop.scm:2052
 msgid ""
 "This service provides access to scanners @i{via}\n"
 "@uref{http://www.sane-project.org, SANE} by installing the necessary udev\n"
 "rules."
 msgstr ""
 
-#: gnu/services/desktop.scm:2115
+#: gnu/services/desktop.scm:2123
 msgid ""
 "Return a service, that extends PAM with entries using\n"
 "@code{pam_gnome_keyring.so}, unlocking a user's login keyring when they log in\n"
 "or setting its password with passwd."
 msgstr ""
 
-#: gnu/services/desktop.scm:2250
+#: gnu/services/desktop.scm:2258
 #, scheme-format
 msgid "Using a meta-package for gnome-desktop is discouraged.~%"
 msgstr ""
 
-#: gnu/services/desktop.scm:2302
+#: gnu/services/desktop.scm:2310
 #, fuzzy
 #| msgid "Desktop environment"
 msgid "Run the GNOME desktop environment."
 msgstr "デスクトップ環境"
 
-#: gnu/services/desktop.scm:2335
+#: gnu/services/desktop.scm:2343
 #, fuzzy
 #| msgid "Desktop environment"
 msgid "Run the MATE desktop environment."
 msgstr "デスクトップ環境"
 
-#: gnu/services/desktop.scm:2373
+#: gnu/services/desktop.scm:2381
 #, fuzzy
 #| msgid "Desktop environment"
 msgid "Run the Xfce desktop environment."
 msgstr "デスクトップ環境"
 
-#: gnu/services/desktop.scm:2403
+#: gnu/services/desktop.scm:2411
 #, fuzzy
 #| msgid "Desktop environment"
 msgid "Run LXQt desktop environment."
 msgstr "デスクトップ環境"
 
-#: gnu/services/desktop.scm:2435
+#: gnu/services/desktop.scm:2443
 #, fuzzy
 #| msgid "Desktop environment"
 msgid "Run the Sugar desktop environment."
 msgstr "デスクトップ環境"
 
-#: gnu/services/desktop.scm:2463
+#: gnu/services/desktop.scm:2471
 msgid ""
 "Create @file{/tmp/.X11-unix} for XWayland.  When using X11, libxcb\n"
 "takes care of creating that directory however, when using XWayland, we\n"
 "need to create it beforehand."
 msgstr ""
 
-#: gnu/services/desktop.scm:2519
+#: gnu/services/desktop.scm:2527
 msgid ""
 "Return a service that adds the @code{enlightenment} package to the system\n"
 "profile, and extends dbus with the ability for @code{efl} to generate\n"
@@ -896,38 +898,47 @@ msgid ""
 "as expected."
 msgstr ""
 
-#: gnu/services/desktop.scm:2577
+#: gnu/services/desktop.scm:2585
 msgid ""
 "Return a service that extends PAM with entries using\n"
 "@code{pam_kwallet5.so}, unlocking the user's login keyring when they log in or\n"
 "setting its password with @command{passwd}."
 msgstr ""
 
-#: gnu/services/desktop.scm:2649
+#: gnu/services/desktop.scm:2657
 #, fuzzy
 #| msgid "Desktop environment"
 msgid "Run the KDE Plasma desktop environment."
 msgstr "デスクトップ環境"
 
-#: gnu/services/desktop.scm:2767
+#: gnu/services/desktop.scm:2808
+msgid ""
+"This service adds the @code{noctalia-greeter} package to the system\n"
+"profile, and sets up the @file{/var/lib/noctalia-greeter} directory to allow\n"
+"for syncing theme with Noctalia.  It also adds a Polkit rule to allow for\n"
+"passwordless syncing of Noctalia theme, and manages the @file{greeter.toml}\n"
+"configuration file."
+msgstr ""
+
+#: gnu/services/desktop.scm:2926
 msgid ""
 "Run the @code{system76-power} daemon to manage graphics\n"
 "and power options as well as battery charge thresholds."
 msgstr ""
 
-#: gnu/services/desktop.scm:2824
+#: gnu/services/desktop.scm:2983
 msgid ""
 "Return a service that runs inputattach on a device and\n"
 "dispatches events from it."
 msgstr ""
 
-#: gnu/services/desktop.scm:2855
+#: gnu/services/desktop.scm:3014
 #, fuzzy, scheme-format
 #| msgid "'~a' is not a valid URI~%"
 msgid "seatd: '~a' is not a valid group~%"
 msgstr "'~a'は無効なURIです~%"
 
-#: gnu/services/desktop.scm:2897
+#: gnu/services/desktop.scm:3056
 msgid ""
 "Seat management takes care of mediating access\n"
 "to shared devices (graphics, input), without requiring the\n"
@@ -1180,7 +1191,7 @@ msgstr "@uref{https://torproject.org, Tor}匿名ネットワークデーモン�
 msgid "the 'iwd?' field is deprecated, please use 'shepherd-requirement' field instead~%"
 msgstr "'iwd?'フィールドは非推奨です。代わりに'shepherd-requirement'フィールドを使ってください~%"
 
-#: gnu/services/networking.scm:1655
+#: gnu/services/networking.scm:1716
 msgid ""
 "Run @uref{https://wiki.gnome.org/Projects/NetworkManager,\n"
 "NetworkManager}, a network management daemon that aims to simplify wired and\n"
@@ -1189,13 +1200,13 @@ msgstr ""
 "@uref{https://wiki.gnome.org/Projects/NetworkManager, NetworkManager}を実行します。\n"
 "これは有線及び無線ネットワークの構築を単純化することを目的とするネットワーク管理デーモンです。"
 
-#: gnu/services/networking.scm:1978
+#: gnu/services/networking.scm:2039
 msgid ""
 "Run @url{https://01.org/connman,Connman},\n"
 "a network connection manager."
 msgstr "ネットワーク接続マネージャである@url{https://01.org/connman,Connman}を実行します。"
 
-#: gnu/services/networking.scm:2000
+#: gnu/services/networking.scm:2061
 msgid ""
 "Run @uref{https://wiki.gnome.org/Projects/ModemManager,\n"
 "ModemManager}, a modem management daemon that aims to simplify dialup\n"
@@ -1204,7 +1215,7 @@ msgstr ""
 "@uref{https://wiki.gnome.org/Projects/ModemManager, ModemManager}を実行します。\n"
 "これはダイアルアップ接続ネットワーク構築を単純化することを目的とするモデム管理デーモンです。"
 
-#: gnu/services/networking.scm:2091
+#: gnu/services/networking.scm:2152
 msgid ""
 "Run @uref{http://www.draisberghof.de/usb_modeswitch/,\n"
 "USB_ModeSwitch}, a mode switching tool for controlling USB devices with\n"
@@ -1222,13 +1233,13 @@ msgstr ""
 "ストレージからモデムに送るであろうシーケンス（及び行われるであろうあらゆる操作）を\n"
 "再生します。"
 
-#: gnu/services/networking.scm:2108
+#: gnu/services/networking.scm:2169
 #, fuzzy, scheme-format
 #| msgid "the 'iwd?' field is deprecated, please use 'shepherd-requirement' field instead~%"
 msgid "the 'requirement' field is deprecated, please use 'shepherd-requirement' field instead~%"
 msgstr "'iwd?'フィールドは非推奨です。代わりに'shepherd-requirement'フィールドを使ってください~%"
 
-#: gnu/services/networking.scm:2175
+#: gnu/services/networking.scm:2236
 msgid ""
 "Run the WPA Supplicant daemon, a service that\n"
 "implements authentication, key negotiation and more for wireless networks."
@@ -1236,7 +1247,7 @@ msgstr ""
 "WPAのサプリカントデーモンを実行します。\n"
 "これは認証、鍵のネゴシエーションなどの無線ネットワークのための機能を有しています。"
 
-#: gnu/services/networking.scm:2407
+#: gnu/services/networking.scm:2468
 #, fuzzy
 #| msgid ""
 #| "Run @url{https://01.org/connman,Connman},\n"
@@ -1246,7 +1257,7 @@ msgid ""
 "@url{https://iwd.wiki.kernel.org/,iwd}, a network connection manager."
 msgstr "ネットワーク接続マネージャである@url{https://01.org/connman,Connman}を実行します。"
 
-#: gnu/services/networking.scm:2468
+#: gnu/services/networking.scm:2529
 msgid ""
 "Run the @uref{https://w1.fi/hostapd/, hostapd} daemon for Wi-Fi access\n"
 "points and authentication servers."
@@ -1254,11 +1265,11 @@ msgstr ""
 "Wi-Fiアクセスポイントと認証サーバのための\n"
 "@uref{https://w1.fi/hostapd/, hostapd}デーモンを実行します。"
 
-#: gnu/services/networking.scm:2502
+#: gnu/services/networking.scm:2563
 msgid "Run hostapd to simulate WiFi connectivity."
 msgstr "Wi-Fi接続性をシミュレーションするためにhostapdを実行します。"
 
-#: gnu/services/networking.scm:2560
+#: gnu/services/networking.scm:2621
 msgid ""
 "Run @uref{http://www.openvswitch.org, Open vSwitch}, a multilayer virtual\n"
 "switch designed to enable massive network automation through programmatic\n"
@@ -1268,15 +1279,15 @@ msgstr ""
 "これはプログラム可能な拡張を通して巨大なネットワークの自動化を可能にする、\n"
 "マルチレイヤな仮想スイッチです。"
 
-#: gnu/services/networking.scm:2607
+#: gnu/services/networking.scm:2668
 msgid "Run @command{iptables-restore}, setting up the specified rules."
 msgstr "@command{iptables-restore}を実行し、指定したルールを設定します。"
 
-#: gnu/services/networking.scm:2699
+#: gnu/services/networking.scm:2760
 msgid "Run @command{nft}, setting up the specified ruleset."
 msgstr "@command{nft}を実行し、指定したルールセットを設定します。"
 
-#: gnu/services/networking.scm:2806
+#: gnu/services/networking.scm:2867
 msgid ""
 "Run @url{https://pagekite.net/,PageKite}, a tunneling solution to make\n"
 "local servers publicly accessible on the web, even behind NATs and firewalls."
@@ -1285,7 +1296,7 @@ msgstr ""
 "これはNATやファイアウォールの内側にあるかどうかにかかわらず、\n"
 "ローカルサーバがウェブからパブリックにアクセスできるようにトンネルするソリューションです。"
 
-#: gnu/services/networking.scm:2910
+#: gnu/services/networking.scm:2971
 msgid ""
 "Connect to the Yggdrasil mesh network.\n"
 "See @command{yggdrasil -genconf} for config options."
@@ -1293,7 +1304,7 @@ msgstr ""
 "Yggdrasilのメッシュネットワークに接続します。\n"
 "設定項目を確認するには@command{yggdrasil -genconf}を実行してください。"
 
-#: gnu/services/networking.scm:3047
+#: gnu/services/networking.scm:3108
 msgid ""
 "Run @command{ipfs daemon}, the reference implementation\n"
 "of the IPFS peer-to-peer storage network."
@@ -1301,7 +1312,7 @@ msgstr ""
 "@command{ipfs daemon}を実行します。\n"
 "これはIPFSのピアツーピアストレージネットワークのリファレンス実装です。"
 
-#: gnu/services/networking.scm:3087
+#: gnu/services/networking.scm:3148
 msgid ""
 "Run @uref{https://www.keepalived.org/, Keepalived}\n"
 "routing software."
@@ -1347,7 +1358,7 @@ msgstr ""
 msgid "Run the fail2ban server."
 msgstr ""
 
-#: gnu/services/shepherd.scm:171
+#: gnu/services/shepherd.scm:178
 msgid ""
 "Run the GNU Shepherd as PID 1---i.e., the operating system's first\n"
 "process.  The Shepherd takes care of managing services such as daemons by\n"
@@ -1357,21 +1368,21 @@ msgstr ""
 "Shepherdはデーモンのような管理サービスを受け持っており、\n"
 "管理サービスが適切な順序で始動や停止されることを保証します。"
 
-#: gnu/services/shepherd.scm:222
+#: gnu/services/shepherd.scm:229
 msgid "'provision' must be a non-empty list of symbols"
 msgstr ""
 
-#: gnu/services/shepherd.scm:307
+#: gnu/services/shepherd.scm:325
 #, scheme-format
 msgid "service '~a' provided more than once"
 msgstr "サービス'~a'が複数回提供されています"
 
-#: gnu/services/shepherd.scm:322
+#: gnu/services/shepherd.scm:340
 #, scheme-format
 msgid "service '~a' requires '~a', which is not provided by any service"
 msgstr "サービス'~a'は'~a'を必要としますが、どのサービスもそれを提供していません"
 
-#: gnu/services/shepherd.scm:697
+#: gnu/services/shepherd.scm:775
 msgid ""
 "The @code{user-processes} service is responsible for\n"
 "terminating all the processes so that the root file system can be re-mounted\n"
@@ -1385,7 +1396,7 @@ msgstr ""
 "@code{SIGTERM}を受け取ってから数秒経ってもなお実行されているプロセスは、\n"
 "@code{SIGKILL}で終了されます。"
 
-#: gnu/services/shepherd.scm:720
+#: gnu/services/shepherd.scm:798
 msgid ""
 "The Shepherd @code{timer} service lets you schedule commands\n"
 "dynamically, similar to the @code{at} command that your grandparents would use\n"
@@ -1399,7 +1410,7 @@ msgid ""
 "It does exactly what you would expect."
 msgstr ""
 
-#: gnu/services/shepherd.scm:743
+#: gnu/services/shepherd.scm:821
 msgid ""
 "The Shepherd @code{transient} service lets you run commands\n"
 "asynchronously, in the background, similar to @command{systemd-run}, as in\n"
@@ -1414,7 +1425,7 @@ msgid ""
 "with @command{herd status} and stop with @command{herd stop}."
 msgstr ""
 
-#: gnu/services/shepherd.scm:837
+#: gnu/services/shepherd.scm:915
 msgid ""
 "The Shepherd's @code{system-log} service plays the role of traditional\n"
 "@command{syslogd} program, reading data logged by daemons to @file{/dev/log}\n"
@@ -1442,15 +1453,15 @@ msgstr ""
 msgid "`~a' lacks the required `.pa' file name extension~%"
 msgstr ""
 
-#: gnu/services/sound.scm:372
+#: gnu/services/sound.scm:374
 msgid "Configure PulseAudio sound support."
 msgstr ""
 
-#: gnu/services/sound.scm:400
+#: gnu/services/sound.scm:402
 msgid "Configure LADSPA plugins."
 msgstr ""
 
-#: gnu/services/sound.scm:482
+#: gnu/services/sound.scm:484
 msgid ""
 "Run @command{speakersafetyd}, a user space daemon that\n"
 "implements an analogue of the Texas Instruments Smart Amp speaker protection\n"
@@ -2110,7 +2121,7 @@ msgstr ""
 #: guix/scripts/upgrade.scm:48 guix/scripts/search.scm:36
 #: guix/scripts/show.scm:35 guix/scripts/gc.scm:97 guix/scripts/git.scm:34
 #: guix/scripts/git/authenticate.scm:282 guix/scripts/hash.scm:94
-#: guix/scripts/pull.scm:152 guix/scripts/substitute.scm:214
+#: guix/scripts/pull.scm:154 guix/scripts/substitute.scm:214
 #: guix/scripts/system.scm:1080 guix/scripts/system/installer.scm:52
 #: guix/scripts/lint.scm:150 guix/scripts/publish.scm:114
 #: guix/scripts/edit.scm:53 guix/scripts/size.scm:246
@@ -2120,8 +2131,8 @@ msgstr ""
 #: guix/scripts/processes.scm:301 guix/scripts/deploy.scm:58
 #: guix/scripts/container.scm:35 guix/scripts/container/exec.scm:43
 #: guix/scripts/archive.scm:104 guix/scripts/shell.scm:86
-#: guix/scripts/environment.scm:171 guix/scripts/style.scm:855
-#: guix/scripts/home.scm:161 guix/scripts/time-machine.scm:93
+#: guix/scripts/environment.scm:171 guix/scripts/style.scm:860
+#: guix/scripts/home.scm:171 guix/scripts/time-machine.scm:95
 #: guix/scripts/import.scm:81 guix/scripts/import/cpan.scm:44
 #: guix/scripts/import/cran.scm:49 guix/scripts/import/crate.scm:59
 #: guix/scripts/import/egg.scm:45 guix/scripts/import/gem.scm:50
@@ -2221,27 +2232,27 @@ msgid ""
 "session."
 msgstr ""
 
-#: gnu/system/shadow.scm:385
+#: gnu/system/shadow.scm:379
 #, scheme-format
 msgid "the following accounts appear more than once:~{ ~a~}~%"
 msgstr "以下のアカウントが複数回出現しています:~{ ~a~}~%"
 
-#: gnu/system/shadow.scm:393
+#: gnu/system/shadow.scm:387
 #, scheme-format
 msgid "the following groups appear more than once:~{ ~a~}~%"
 msgstr "以下のグループが複数回出現しています:~{ ~a~}~%"
 
-#: gnu/system/shadow.scm:404
+#: gnu/system/shadow.scm:398
 #, scheme-format
 msgid "supplementary group '~a' of user '~a' is undeclared"
 msgstr "ユーザー'~*~a'の補助グループ'~@*~a'が宣言されていません"
 
-#: gnu/system/shadow.scm:414
+#: gnu/system/shadow.scm:408
 #, scheme-format
 msgid "primary group '~a' of user '~a' is undeclared"
 msgstr "ユーザー'~*~a'のプライマリグループ'~@*~a'が宣言されていません"
 
-#: gnu/system/shadow.scm:574
+#: gnu/system/shadow.scm:568
 msgid ""
 "Ensure the specified user accounts and groups exist, as well\n"
 "as each account home directory."
@@ -2249,30 +2260,30 @@ msgstr ""
 "指定したユーザーアカウント、グループ、\n"
 "及びそれぞれのアカウントのホームディレクトリが存在することを保証します。"
 
-#: gnu/system/shadow.scm:623
+#: gnu/system/shadow.scm:617
 #, scheme-format
 msgid "The configured ranges are more than the ~a max allowed."
 msgstr ""
 
-#: gnu/system/shadow.scm:633
+#: gnu/system/shadow.scm:627
 #, scheme-format
 msgid "One subid-range starts before the minimum allowed sub id ~a."
 msgstr ""
 
-#: gnu/system/shadow.scm:643
+#: gnu/system/shadow.scm:637
 #, scheme-format
 msgid "One subid-range ends after the maximum allowed sub id ~a."
 msgstr ""
 
-#: gnu/system/shadow.scm:650
+#: gnu/system/shadow.scm:644
 msgid "One subid-range has a null name."
 msgstr ""
 
-#: gnu/system/shadow.scm:656
+#: gnu/system/shadow.scm:650
 msgid "One subid-range has a name equal to the empty string."
 msgstr ""
 
-#: gnu/system/shadow.scm:769
+#: gnu/system/shadow.scm:763
 msgid ""
 "Ensure the specified sub UIDs and sub GIDs exist in\n"
 "/etc/subuid and /etc/subgid."
@@ -3479,9 +3490,10 @@ msgid "server location '~a' not supported~%~%Available locations:~%~%~a~%~%For m
 msgstr ""
 
 #: gnu/machine/hetzner.scm:544
-#, scheme-format
-msgid "primary ip '~a' does not exist."
-msgstr ""
+#, fuzzy, scheme-format
+#| msgid "'~a' did not return a list of channels~%"
+msgid "primary IP '~a' does not exist."
+msgstr "'~a'がチャンネルのリストを返しませんでした~%"
 
 #: gnu/machine/hetzner.scm:656
 #, scheme-format
@@ -3515,7 +3527,7 @@ msgstr ""
 
 #: gnu/machine/hetzner/http.scm:642
 #, scheme-format
-msgid "expected at least one action id, but got '~a'"
+msgid "expected at least one action ID, but got '~a'"
 msgstr ""
 
 #: gnu/machine/hetzner/http.scm:656
@@ -3720,7 +3732,7 @@ msgstr ""
 #: guix/scripts/build.scm:161 guix/scripts/search.scm:41
 #: guix/scripts/show.scm:40 guix/scripts/lint.scm:144 guix/scripts/edit.scm:50
 #: guix/scripts/size.scm:243 guix/scripts/graph.scm:532
-#: guix/scripts/style.scm:840 guix/scripts/refresh.scm:203
+#: guix/scripts/style.scm:845 guix/scripts/refresh.scm:203
 #: guix/scripts/repl.scm:92
 msgid ""
 "\n"
@@ -3997,7 +4009,7 @@ msgstr ""
 #: guix/scripts/system.scm:1062 guix/scripts/copy.scm:121
 #: guix/scripts/pack.scm:1691 guix/scripts/deploy.scm:71
 #: guix/scripts/archive.scm:93 guix/scripts/environment.scm:143
-#: guix/scripts/home.scm:150
+#: guix/scripts/home.scm:156
 msgid ""
 "\n"
 "  -v, --verbosity=LEVEL  use the given verbosity LEVEL"
@@ -4022,7 +4034,7 @@ msgstr ""
 #: guix/scripts/remove.scm:43 guix/scripts/upgrade.scm:50
 #: guix/scripts/search.scm:38 guix/scripts/show.scm:37 guix/scripts/gc.scm:99
 #: guix/scripts/git.scm:36 guix/scripts/git/authenticate.scm:284
-#: guix/scripts/hash.scm:96 guix/scripts/pull.scm:154
+#: guix/scripts/hash.scm:96 guix/scripts/pull.scm:156
 #: guix/scripts/substitute.scm:216 guix/scripts/system.scm:1082
 #: guix/scripts/system/installer.scm:54 guix/scripts/lint.scm:154
 #: guix/scripts/publish.scm:116 guix/scripts/edit.scm:55
@@ -4033,8 +4045,8 @@ msgstr ""
 #: guix/scripts/deploy.scm:60 guix/scripts/container.scm:37
 #: guix/scripts/container/exec.scm:45 guix/scripts/archive.scm:106
 #: guix/scripts/shell.scm:88 guix/scripts/environment.scm:173
-#: guix/scripts/style.scm:857 guix/scripts/home.scm:163
-#: guix/scripts/time-machine.scm:95 guix/scripts/import.scm:85
+#: guix/scripts/style.scm:862 guix/scripts/home.scm:173
+#: guix/scripts/time-machine.scm:97 guix/scripts/import.scm:85
 #: guix/scripts/import/cpan.scm:48 guix/scripts/import/cran.scm:58
 #: guix/scripts/import/crate.scm:61 guix/scripts/import/egg.scm:49
 #: guix/scripts/import/gem.scm:52 guix/scripts/import/gnu.scm:52
@@ -4897,8 +4909,8 @@ msgid "download a file to the store and print its hash"
 msgstr ""
 
 #: guix/scripts/download.scm:315 guix/scripts/package.scm:1074
-#: guix/scripts/pull.scm:1057 guix/scripts/publish.scm:1269
-#: guix/scripts/discover.scm:136 guix/scripts/time-machine.scm:181
+#: guix/scripts/pull.scm:1062 guix/scripts/publish.scm:1269
+#: guix/scripts/discover.scm:136 guix/scripts/time-machine.scm:186
 #, scheme-format
 msgid "~A: extraneous argument~%"
 msgstr "~A: 不要な引数が与えられています~%"
@@ -5172,7 +5184,7 @@ msgstr ""
 msgid "~a~@[@~a~]: package not found~%"
 msgstr ""
 
-#: guix/scripts/package.scm:965 guix/scripts/pull.scm:746
+#: guix/scripts/package.scm:965 guix/scripts/pull.scm:751
 #, scheme-format
 msgid "cannot switch to generation '~a'~%"
 msgstr "世代'~a'に切り替えることができません~%"
@@ -5782,58 +5794,70 @@ msgid ""
 "      --bootstrap        use the bootstrap Guile to build the new Guix"
 msgstr ""
 
-#: guix/scripts/pull.scm:270 guix/scripts/system/reconfigure.scm:394
+#: guix/scripts/pull.scm:147 guix/scripts/time-machine.scm:90
+#, fuzzy
+#| msgid ""
+#| "\n"
+#| "      --url=URL          download \"guix\" channel from the Git repository at URL"
+msgid ""
+"\n"
+"      --full             make a full clone of the Git repositories of channels"
+msgstr ""
+"\n"
+"      --url=URL          URLで指定したGitリポジトリから\"guix\"チャンネルをダウンロードします"
+
+#: guix/scripts/pull.scm:275 guix/scripts/system/reconfigure.scm:394
 #, scheme-format
 msgid "rolling back channel '~a' from ~a to ~a~%"
 msgstr "チャンネル'~a'を~aから~aへロールバックします~%"
 
-#: guix/scripts/pull.scm:273 guix/scripts/system/reconfigure.scm:397
+#: guix/scripts/pull.scm:278 guix/scripts/system/reconfigure.scm:397
 #, fuzzy, scheme-format
 msgid "moving channel '~a' from ~a to unrelated commit ~a~%"
 msgstr "チャンネル'~a'を~aから無関係な~aへと移動します~%"
 
-#: guix/scripts/pull.scm:302
+#: guix/scripts/pull.scm:307
 msgid "New in this revision:\n"
 msgstr ""
 
 #. TRANSLATORS: This describes a "channel"; the first placeholder is
 #. the channel name (e.g., "guix") and the second placeholder is its
 #. URL.
-#: guix/scripts/pull.scm:311
+#: guix/scripts/pull.scm:316
 #, scheme-format
 msgid "    ~a at ~a~%"
 msgstr "    ~a (~a)~%"
 
-#: guix/scripts/pull.scm:350
+#: guix/scripts/pull.scm:355
 #, scheme-format
 msgid "    commit ~a~%"
 msgstr "    コミット~a~%"
 
-#: guix/scripts/pull.scm:388
+#: guix/scripts/pull.scm:393
 #, scheme-format
 msgid "News for channel '~a'~%"
 msgstr "チャンネル'~a'のニュース~%"
 
-#: guix/scripts/pull.scm:415
+#: guix/scripts/pull.scm:420
 #, scheme-format
 msgid "  ~a new channel:~%"
 msgid_plural "  ~a new channels:~%"
 msgstr[0] ""
 msgstr[1] ""
 
-#: guix/scripts/pull.scm:425
+#: guix/scripts/pull.scm:430
 #, scheme-format
 msgid "  ~a channel removed:~%"
 msgid_plural "  ~a channels removed:~%"
 msgstr[0] ""
 msgstr[1] ""
 
-#: guix/scripts/pull.scm:489
+#: guix/scripts/pull.scm:494
 #, scheme-format
 msgid "no channel news since generation ~a~%"
 msgstr "世代~aからのニュースはありません~%"
 
-#: guix/scripts/pull.scm:490
+#: guix/scripts/pull.scm:495
 msgid ""
 "Run @command{guix pull -l} to view the\n"
 "news for earlier generations."
@@ -5841,16 +5865,16 @@ msgstr ""
 "より以前の世代のニュースを閲覧するには、\n"
 "@command{guix pull -l}を実行してください。"
 
-#: guix/scripts/pull.scm:492
+#: guix/scripts/pull.scm:497
 #, scheme-format
 msgid "profile ~a does not have a previous generation~%"
 msgstr "プロファイル~aは以前の世代を含んでいません~%"
 
-#: guix/scripts/pull.scm:518
+#: guix/scripts/pull.scm:523
 msgid "Run @command{guix pull --news} to read all the news."
 msgstr "ニュースをすべて読むには、@command{guix pull --news}を実行してください。"
 
-#: guix/scripts/pull.scm:526
+#: guix/scripts/pull.scm:531
 #, scheme-format
 msgid ""
 "After setting @code{PATH}, run\n"
@@ -5859,33 +5883,33 @@ msgstr ""
 "シェルが@file{~a}を参照できるよう、\n"
 "@code{PATH}を設定した後は@command{hash guix}を実行してください。"
 
-#: guix/scripts/pull.scm:571
+#: guix/scripts/pull.scm:576
 #, scheme-format
 msgid "while creating symlink '~a': ~a~%"
 msgstr "シンボリックリンク'~a'の作成中: ~a~%"
 
-#: guix/scripts/pull.scm:660
+#: guix/scripts/pull.scm:665
 msgid "  ~h new package: ~a~%"
 msgid_plural "  ~h new packages: ~a~%"
 msgstr[0] "  新しいパッケージが~hあります: ~a~%"
 
-#: guix/scripts/pull.scm:668
+#: guix/scripts/pull.scm:673
 msgid "  ~h package upgraded: ~a~%"
 msgid_plural "  ~h packages upgraded: ~a~%"
 msgstr[0] "  ~h個のパッケージが更新されます: ~a~%"
 
-#: guix/scripts/pull.scm:808
+#: guix/scripts/pull.scm:813
 #, fuzzy, scheme-format
 #| msgid "'~a' did not return a list of channels~%"
 msgid "channel '~a' is not trusted~%"
 msgstr "'~a'がチャンネルのリストを返しませんでした~%"
 
-#: guix/scripts/pull.scm:812 guix/channels.scm:535
+#: guix/scripts/pull.scm:817 guix/channels.scm:547
 #, scheme-format
 msgid "channel '~a' lacks an introduction and cannot be authenticated~%"
 msgstr ""
 
-#: guix/scripts/pull.scm:817
+#: guix/scripts/pull.scm:822
 #, scheme-format
 msgid ""
 "You can list channels that you trust in\n"
@@ -5895,44 +5919,44 @@ msgid ""
 "file."
 msgstr ""
 
-#: guix/scripts/pull.scm:828
+#: guix/scripts/pull.scm:833
 #, fuzzy, scheme-format
 #| msgid "~a: invalid locale name"
 msgid "~a: invalid content SWHID~%"
 msgstr "~a: ロケール名が無効です"
 
-#: guix/scripts/pull.scm:868
+#: guix/scripts/pull.scm:873
 msgid "mixing incompatible '--select' and '--exclude' options"
 msgstr ""
 
-#: guix/scripts/pull.scm:876
+#: guix/scripts/pull.scm:881
 #, scheme-format
 msgid "unknown channel '~a': cannot select/exclude a channel that has never been pulled"
 msgstr ""
 
-#: guix/scripts/pull.scm:946
+#: guix/scripts/pull.scm:951
 #, scheme-format
 msgid "~a: too many channel indirections; stopping~%"
 msgstr ""
 
-#: guix/scripts/pull.scm:948
+#: guix/scripts/pull.scm:953
 #, fuzzy, scheme-format
 #| msgid "downgrading '~a' from ~a to ~a~%"
 msgid "following indirection from '~a' to '~a'~%"
 msgstr "'~a'を~aから~aへダウングレードしています~%"
 
-#: guix/scripts/pull.scm:955
+#: guix/scripts/pull.scm:960
 #, scheme-format
 msgid "'~a' did not return a list of channels~%"
 msgstr "'~a'がチャンネルのリストを返しませんでした~%"
 
-#: guix/scripts/pull.scm:986
+#: guix/scripts/pull.scm:991
 #, fuzzy, scheme-format
 #| msgid "'~a' did not return a list of channels~%"
 msgid "channel '~a' is missing from channel list~%"
 msgstr "'~a'がチャンネルのリストを返しませんでした~%"
 
-#: guix/scripts/pull.scm:996
+#: guix/scripts/pull.scm:1001
 #, scheme-format
 msgid ""
 "The 'GUIX_PULL_URL' environment variable is deprecated.\n"
@@ -5941,23 +5965,23 @@ msgstr ""
 "環境変数'GUIX_PULL_URL'は非推奨です。\n"
 "代わりに'~/.config/guix/channels.scm'を使用してください。"
 
-#: guix/scripts/pull.scm:1043
+#: guix/scripts/pull.scm:1048
 #, scheme-format
 msgid "directory '~a' is not owned by user ~a"
 msgstr "ディレクトリ'~a'はユーザー~aに所有されていません"
 
-#: guix/scripts/pull.scm:1048
+#: guix/scripts/pull.scm:1053
 #, scheme-format
 msgid "You should run this command as ~a; use @command{sudo -i} or equivalent if you really want to pull as ~a."
 msgstr ""
 "このコマンドは~aとして実行するべきです。\n"
 "本当に~aとしてpullしたいのであれば、@command{sudo -i}や等価な他のコマンドを使用してください。"
 
-#: guix/scripts/pull.scm:1054
+#: guix/scripts/pull.scm:1059
 msgid "pull the latest revision of Guix"
 msgstr "最新リビジョンのGuixをpullします"
 
-#: guix/scripts/pull.scm:1106
+#: guix/scripts/pull.scm:1113
 #, scheme-format
 msgid "Building from this channel:~%"
 msgid_plural "Building from these channels:~%"
@@ -6172,27 +6196,27 @@ msgstr ""
 msgid "the dependency graph of shepherd services"
 msgstr ""
 
-#: guix/scripts/system.scm:487 guix/scripts/home.scm:812
+#: guix/scripts/system.scm:487 guix/scripts/home.scm:835
 #, scheme-format
 msgid "      repository URL: ~a~%"
 msgstr ""
 
-#: guix/scripts/system.scm:489 guix/scripts/home.scm:814
+#: guix/scripts/system.scm:489 guix/scripts/home.scm:837
 #, scheme-format
 msgid "      branch: ~a~%"
 msgstr ""
 
-#: guix/scripts/system.scm:490 guix/scripts/home.scm:815
+#: guix/scripts/system.scm:490 guix/scripts/home.scm:838
 #, scheme-format
 msgid "      commit: ~a~%"
 msgstr ""
 
-#: guix/scripts/system.scm:510 guix/scripts/home.scm:828
+#: guix/scripts/system.scm:510 guix/scripts/home.scm:851
 #, scheme-format
 msgid "  file name: ~a~%"
 msgstr ""
 
-#: guix/scripts/system.scm:511 guix/scripts/home.scm:829
+#: guix/scripts/system.scm:511 guix/scripts/home.scm:852
 #, scheme-format
 msgid "  canonical file name: ~a~%"
 msgstr ""
@@ -6233,17 +6257,17 @@ msgstr ""
 
 #. TRANSLATORS: Here "channel" is the same terminology as used in
 #. "guix describe" and "guix pull --channels".
-#: guix/scripts/system.scm:541 guix/scripts/home.scm:835
+#: guix/scripts/system.scm:541 guix/scripts/home.scm:858
 #, scheme-format
 msgid "  channels:~%"
 msgstr ""
 
-#: guix/scripts/system.scm:544 guix/scripts/home.scm:838
+#: guix/scripts/system.scm:544 guix/scripts/home.scm:861
 #, scheme-format
 msgid "  configuration file: ~a~%"
 msgstr ""
 
-#: guix/scripts/system.scm:549 guix/scripts/home.scm:843
+#: guix/scripts/system.scm:549 guix/scripts/home.scm:866
 msgid "  packages:\n"
 msgstr ""
 
@@ -6421,14 +6445,14 @@ msgid ""
 "                         instead of reading FILE, when applicable"
 msgstr ""
 
-#: guix/scripts/system.scm:1017 guix/scripts/home.scm:137
+#: guix/scripts/system.scm:1017 guix/scripts/home.scm:139
 msgid ""
 "\n"
 "      --allow-downgrades for 'reconfigure', allow downgrades to earlier\n"
 "                         channel revisions"
 msgstr ""
 
-#: guix/scripts/system.scm:1020
+#: guix/scripts/system.scm:1020 guix/scripts/home.scm:142
 msgid ""
 "\n"
 "      --on-error=STRATEGY\n"
@@ -6542,7 +6566,7 @@ msgid ""
 "      --skip-checks      skip file system and initrd module safety checks"
 msgstr ""
 
-#: guix/scripts/system.scm:1065 guix/scripts/home.scm:152
+#: guix/scripts/system.scm:1065 guix/scripts/home.scm:158
 msgid ""
 "\n"
 "      --graph-backend=BACKEND\n"
@@ -6588,12 +6612,12 @@ msgstr ""
 msgid "'--save-provenance' has no effect~%"
 msgstr ""
 
-#: guix/scripts/system.scm:1299 guix/scripts/home.scm:541
+#: guix/scripts/system.scm:1299 guix/scripts/home.scm:562
 #, scheme-format
 msgid "both file and expression cannot be specified~%"
 msgstr ""
 
-#: guix/scripts/system.scm:1306 guix/scripts/home.scm:548
+#: guix/scripts/system.scm:1306 guix/scripts/home.scm:569
 #, scheme-format
 msgid "no configuration specified~%"
 msgstr ""
@@ -6604,9 +6628,9 @@ msgstr ""
 
 #: guix/scripts/system.scm:1425 guix/scripts/system.scm:1454
 #: guix/scripts/system.scm:1461 guix/scripts/system.scm:1467
-#: guix/scripts/home.scm:610 guix/scripts/home.scm:635
-#: guix/scripts/home.scm:640 guix/scripts/home.scm:646
-#: guix/scripts/home.scm:653 guix/scripts/import/gnu.scm:100
+#: guix/scripts/home.scm:633 guix/scripts/home.scm:658
+#: guix/scripts/home.scm:663 guix/scripts/home.scm:669
+#: guix/scripts/home.scm:676 guix/scripts/import/gnu.scm:100
 #: guix/scripts/offload.scm:850 guix/scripts/offload.scm:862
 #, scheme-format
 msgid "wrong number of arguments~%"
@@ -6621,12 +6645,12 @@ msgstr ""
 msgid "build and deploy full operating systems"
 msgstr ""
 
-#: guix/scripts/system.scm:1488 guix/scripts/home.scm:676
+#: guix/scripts/system.scm:1488 guix/scripts/home.scm:699
 #, scheme-format
 msgid "~a: unknown action~%"
 msgstr ""
 
-#: guix/scripts/system.scm:1507 guix/scripts/home.scm:692
+#: guix/scripts/system.scm:1507 guix/scripts/home.scm:715
 #, scheme-format
 msgid "wrong number of arguments for action '~a'~%"
 msgstr ""
@@ -6687,7 +6711,7 @@ msgstr ""
 msgid "aborting reconfiguration because commit ~a of channel '~a' is not a descendant of ~a"
 msgstr ""
 
-#: guix/scripts/system/reconfigure.scm:384 guix/channels.scm:580
+#: guix/scripts/system/reconfigure.scm:384 guix/channels.scm:592
 msgid ""
 "Use @option{--allow-downgrades} to force\n"
 "this downgrade."
@@ -6748,7 +6772,7 @@ msgid ""
 msgstr ""
 
 #: guix/scripts/lint.scm:138 guix/scripts/graph.scm:529
-#: guix/scripts/pack.scm:1668 guix/scripts/style.scm:842
+#: guix/scripts/pack.scm:1668 guix/scripts/style.scm:847
 #: guix/scripts/refresh.scm:161
 msgid ""
 "\n"
@@ -6776,7 +6800,7 @@ msgstr ""
 msgid "validate package definitions"
 msgstr ""
 
-#: guix/scripts/lint.scm:272 guix/scripts/style.scm:896
+#: guix/scripts/lint.scm:272 guix/scripts/style.scm:901
 #, scheme-format
 msgid "no files specified, nothing to do~%"
 msgstr ""
@@ -6786,45 +6810,45 @@ msgstr ""
 msgid "~a: database is locked by another process~%"
 msgstr ""
 
-#: guix/scripts/locate.scm:256
+#: guix/scripts/locate.scm:266
 #, scheme-format
 msgid "schema version:\t~a~%"
 msgstr ""
 
-#: guix/scripts/locate.scm:258
+#: guix/scripts/locate.scm:268
 msgid "number of packages:\t~9h~%"
 msgstr ""
 
-#: guix/scripts/locate.scm:260
+#: guix/scripts/locate.scm:270
 msgid "number of files:\t~9h~%"
 msgstr ""
 
-#: guix/scripts/locate.scm:262
+#: guix/scripts/locate.scm:272
 msgid "database size:\t~9h MiB~%"
 msgstr ""
 
-#: guix/scripts/locate.scm:389
+#: guix/scripts/locate.scm:400
 msgid "indexing ~h packages"
 msgstr ""
 
-#: guix/scripts/locate.scm:467
+#: guix/scripts/locate.scm:478
 #, scheme-format
 msgid "traversing local profile manifests...~%"
 msgstr ""
 
-#: guix/scripts/locate.scm:539
+#: guix/scripts/locate.scm:558
 msgid ""
 "Usage: guix locate [OPTIONS...] FILE...\n"
 "Locate FILE and return the list of packages that contain it.\n"
 msgstr ""
 
-#: guix/scripts/locate.scm:541
+#: guix/scripts/locate.scm:560
 msgid ""
 "\n"
 "  -g, --glob          interpret FILE as a glob pattern"
 msgstr ""
 
-#: guix/scripts/locate.scm:543
+#: guix/scripts/locate.scm:562
 #, fuzzy
 #| msgid ""
 #| "\n"
@@ -6836,32 +6860,32 @@ msgstr ""
 "\n"
 "      --details          世代の一覧を表示するときに詳細に表示します"
 
-#: guix/scripts/locate.scm:545
+#: guix/scripts/locate.scm:564
 msgid ""
 "\n"
 "  -u, --update        force a database update"
 msgstr ""
 
-#: guix/scripts/locate.scm:547
+#: guix/scripts/locate.scm:566
 msgid ""
 "\n"
 "      --clear         clear the database"
 msgstr ""
 
-#: guix/scripts/locate.scm:549
+#: guix/scripts/locate.scm:568
 msgid ""
 "\n"
 "      --database=FILE store the database in FILE"
 msgstr ""
 
-#: guix/scripts/locate.scm:552
+#: guix/scripts/locate.scm:571
 msgid ""
 "\n"
 "      --method=METHOD use METHOD to select packages to index; METHOD can\n"
 "                      be 'manifests' (fast) or 'store' (slower)"
 msgstr ""
 
-#: guix/scripts/locate.scm:556
+#: guix/scripts/locate.scm:575
 #, fuzzy
 #| msgid ""
 #| "\n"
@@ -6873,7 +6897,7 @@ msgstr ""
 "\n"
 "  -h, --help             このヘルプを表示して終了します"
 
-#: guix/scripts/locate.scm:558
+#: guix/scripts/locate.scm:577
 #, fuzzy
 #| msgid ""
 #| "\n"
@@ -6885,32 +6909,32 @@ msgstr ""
 "\n"
 "  -V, --version          バージョン情報を表示して終了します"
 
-#: guix/scripts/locate.scm:591 guix/scripts/locate.scm:646
+#: guix/scripts/locate.scm:610 guix/scripts/locate.scm:665
 #, fuzzy, scheme-format
 #| msgid "~A: unknown package~%"
 msgid "~a: unknown indexing method~%"
 msgstr "~A: 不明なパッケージ~%"
 
-#: guix/scripts/locate.scm:604
+#: guix/scripts/locate.scm:623
 msgid "search for packages providing a given file"
 msgstr ""
 
-#: guix/scripts/locate.scm:657
+#: guix/scripts/locate.scm:676
 #, scheme-format
 msgid "clearing database...~%"
 msgstr ""
 
-#: guix/scripts/locate.scm:658
+#: guix/scripts/locate.scm:677
 #, scheme-format
 msgid "indexing files from ~a...~%"
 msgstr ""
 
-#: guix/scripts/locate.scm:672
+#: guix/scripts/locate.scm:691
 #, scheme-format
 msgid "no files to search for~%"
 msgstr ""
 
-#: guix/scripts/locate.scm:673
+#: guix/scripts/locate.scm:692
 #, scheme-format
 msgid "file~{ '~a'~} not found in database '~a'~%"
 msgid_plural "files~{ '~a'~} not found in database '~a'~%"
@@ -8284,7 +8308,7 @@ msgstr ""
 
 #: guix/scripts/container/exec.scm:87
 #, scheme-format
-msgid "no pid specified~%"
+msgid "no PID specified~%"
 msgstr ""
 
 #: guix/scripts/container/exec.scm:90
@@ -8297,12 +8321,12 @@ msgstr ""
 msgid "no such process ~d~%"
 msgstr ""
 
-#: guix/scripts/container/exec.scm:108 guix/scripts/home.scm:479
+#: guix/scripts/container/exec.scm:108 guix/scripts/home.scm:500
 #, scheme-format
 msgid "process terminated with signal ~a~%"
 msgstr ""
 
-#: guix/scripts/container/exec.scm:110 guix/scripts/home.scm:481
+#: guix/scripts/container/exec.scm:110 guix/scripts/home.scm:502
 #, scheme-format
 msgid "process stopped with signal ~a~%"
 msgstr ""
@@ -9446,45 +9470,45 @@ msgstr ""
 msgid "invalid format of the signature field: ~a~%"
 msgstr ""
 
-#: guix/channels.scm:182
+#: guix/channels.scm:184
 #, fuzzy, scheme-format
 #| msgid "~a: invalid locale name"
 msgid "~s: invalid channel URL"
 msgstr "~a: ロケール名が無効です"
 
-#: guix/channels.scm:186
+#: guix/channels.scm:188
 #, scheme-format
 msgid "~s: unsupported channel URL"
 msgstr ""
 
-#: guix/channels.scm:298
+#: guix/channels.scm:300
 #, scheme-format
 msgid "channel '~a' has neither 'branch' nor 'commit' set"
 msgstr ""
 
-#: guix/channels.scm:322
+#: guix/channels.scm:324
 msgid "channel dependency has an invalid introduction field"
 msgstr ""
 
-#: guix/channels.scm:365
+#: guix/channels.scm:367
 msgid "unsupported '.guix-channel' version"
 msgstr ""
 
-#: guix/channels.scm:371
+#: guix/channels.scm:373
 msgid "invalid '.guix-channel' file"
 msgstr ""
 
-#: guix/channels.scm:455
+#: guix/channels.scm:459
 msgid "Authenticating channel '~a', commits ~a to ~a (~h new commit)...~%"
 msgid_plural "Authenticating channel '~a', commits ~a to ~a (~h new commits)...~%"
 msgstr[0] "チャンネル'~a'の、~aから~aまでのコミット(~h個の新規コミット)を認証しています…~%"
 
-#: guix/channels.scm:527
+#: guix/channels.scm:539
 #, scheme-format
 msgid "channel '~a' lacks 'introduction' field but '.guix-authorizations' found\n"
 msgstr ""
 
-#: guix/channels.scm:540
+#: guix/channels.scm:552
 msgid ""
 "Add the missing introduction to your\n"
 "channels file to address the issue.  Alternatively, you can pass\n"
@@ -9492,17 +9516,17 @@ msgid ""
 "thus potentially malicious code."
 msgstr ""
 
-#: guix/channels.scm:544
+#: guix/channels.scm:556
 #, scheme-format
 msgid "channel authentication disabled~%"
 msgstr "チャンネルの認証が無効になっています~%"
 
-#: guix/channels.scm:569
+#: guix/channels.scm:581
 #, scheme-format
 msgid "aborting update of channel '~a' to commit ~a, which is not a descendant of ~a"
 msgstr ""
 
-#: guix/channels.scm:584
+#: guix/channels.scm:596
 msgid ""
 "This could indicate that the channel has\n"
 "been tampered with and is trying to force a roll-back, preventing you from\n"
@@ -9510,35 +9534,35 @@ msgid ""
 "allow non-forward updates."
 msgstr ""
 
-#: guix/channels.scm:649
+#: guix/channels.scm:665
 #, scheme-format
 msgid "Updating channel '~a' from Git repository at '~a'...~%"
 msgstr "チャンネル'~a'を、'~a'にあるGitリポジトリに基づいて更新しています…~%"
 
-#: guix/channels.scm:672
+#: guix/channels.scm:689
 #, scheme-format
 msgid "pulled channel '~a' from a mirror of ~a, which might be stale~%"
 msgstr ""
 
-#: guix/channels.scm:964
+#: guix/channels.scm:981
 msgid "'guix' channel is lacking"
 msgstr ""
 
-#: guix/channels.scm:966
+#: guix/channels.scm:983
 msgid ""
 "Make sure your list of channels\n"
 "contains one channel named @code{guix} providing the core of Guix."
 msgstr ""
 
-#: guix/channels.scm:1285
+#: guix/channels.scm:1302
 msgid "invalid channel news entry"
 msgstr ""
 
-#: guix/channels.scm:1303
+#: guix/channels.scm:1320
 msgid "syntactically invalid channel news file"
 msgstr ""
 
-#: guix/channels.scm:1306
+#: guix/channels.scm:1323
 msgid "invalid channel news file"
 msgstr ""
 
@@ -9695,52 +9719,86 @@ msgstr ""
 msgid "exception occurred on remote host '~A': ~s"
 msgstr ""
 
-#: guix/git.scm:152
+#: guix/git.scm:175 guix/git.scm:244
 msgid "receiving objects"
 msgstr "オブジェクトの受信"
 
-#: guix/git.scm:154
+#: guix/git.scm:177
 msgid "indexing objects"
 msgstr "オブジェクトへのインデックス作成"
 
-#: guix/git.scm:190
+#: guix/git.scm:242
+#, fuzzy
+#| msgid "indexing objects"
+msgid "counting objects"
+msgstr "オブジェクトへのインデックス作成"
+
+#: guix/git.scm:243
+#, fuzzy
+#| msgid "receiving objects"
+msgid "compressing objects"
+msgstr "オブジェクトの受信"
+
+#: guix/git.scm:245
+#, fuzzy
+#| msgid "receiving objects"
+msgid "resolving deltas"
+msgstr "オブジェクトの受信"
+
+#: guix/git.scm:246
+#, fuzzy
+#| msgid "Configuration file"
+msgid "updating files"
+msgstr "設定ファイル"
+
+#: guix/git.scm:338
 #, fuzzy, scheme-format
 #| msgid "ignoring network route for '~a'~%"
 msgid "ignoring invalid certificate for '~a'~%"
 msgstr "'~a'のためのネットワークルートを無視します~%"
 
-#: guix/git.scm:372 guix/git.scm:736
+#: guix/git.scm:573 guix/git.scm:1176
 #, scheme-format
 msgid "Git error: ~a~%"
 msgstr ""
 
-#: guix/git.scm:403
+#: guix/git.scm:604
 #, scheme-format
 msgid "updating submodule '~a'...~%"
 msgstr ""
 
-#: guix/git.scm:483
+#: guix/git.scm:714
+#, scheme-format
+msgid "command~{ ~s~} failed with status ~a: ~a~%"
+msgstr ""
+
+#: guix/git.scm:719
+#, scheme-format
+msgid "command~{ ~s~} terminated due to signal ~a~%"
+msgstr ""
+
+#: guix/git.scm:739
 #, scheme-format
 msgid "revision ~a of ~a could not be fetched from Software Heritage~%"
 msgstr ""
 
-#: guix/git.scm:533
+#: guix/git.scm:790
 #, fuzzy, scheme-format
 #| msgid "Updating channel '~a' from Git repository at '~a'...~%"
 msgid "compressing cached Git repository at '~a'...~%"
 msgstr "チャンネル'~a'を、'~a'にあるGitリポジトリに基づいて更新しています…~%"
 
-#: guix/git.scm:887
+#: guix/git.scm:1327
 #, scheme-format
 msgid "cannot fetch commit ~a from ~a: ~a"
 msgstr ""
 
-#: guix/git.scm:890
+#: guix/git.scm:1330
 #, scheme-format
 msgid "cannot fetch branch '~a' from ~a: ~a"
 msgstr ""
 
-#: guix/git.scm:893
+#: guix/git.scm:1333
 #, scheme-format
 msgid "Git failure while fetching ~a: ~a"
 msgstr ""
@@ -10138,7 +10196,7 @@ msgid ""
 "  -C, --container        run command within an isolated container"
 msgstr ""
 
-#: guix/scripts/environment.scm:113 guix/scripts/home.scm:141
+#: guix/scripts/environment.scm:113 guix/scripts/home.scm:147
 msgid ""
 "\n"
 "  -N, --network          allow containers to access the network"
@@ -10187,14 +10245,14 @@ msgid ""
 "      --writable-root    make the container's root file system writable"
 msgstr ""
 
-#: guix/scripts/environment.scm:134 guix/scripts/home.scm:143
+#: guix/scripts/environment.scm:134 guix/scripts/home.scm:149
 msgid ""
 "\n"
 "      --share=SPEC       for containers, share writable host file system\n"
 "                         according to SPEC"
 msgstr ""
 
-#: guix/scripts/environment.scm:137 guix/scripts/home.scm:146
+#: guix/scripts/environment.scm:137 guix/scripts/home.scm:152
 msgid ""
 "\n"
 "      --expose=SPEC      for containers, expose read-only host file system\n"
@@ -10427,105 +10485,115 @@ msgstr ""
 msgid "'--check' is unnecessary when using '--container'; doing nothing~%"
 msgstr ""
 
-#: guix/scripts/style.scm:118
-#, scheme-format
-msgid "~a: removing ~a '~a'~%"
-msgstr ""
+#. TRANSLATORS: This message is displayed by the
+#. linter, when it removes a package from one of
+#. the input fields. The first argument is the
+#. name of the package being linted. The second
+#. argument is the name of the input being
+#. removed. The third argument is the name of
+#. the field (inputs, native-inputs or
+#. propagated-inputs). E.g. "gcc: removing
+#. 'glibc' from native-inputs".
+#: guix/scripts/style.scm:123
+#, fuzzy, scheme-format
+#| msgid "choosing ~a@~a from ~a~%"
+msgid "~a: removing '~a' from ~a~%"
+msgstr "~2@*~aの中から~@*~a@~aを選びました~%"
 
-#: guix/scripts/style.scm:155
+#: guix/scripts/style.scm:160
 #, scheme-format
 msgid "~a: unsupported format, only list, and cons* are accepted~%"
 msgstr ""
 
-#: guix/scripts/style.scm:198
+#: guix/scripts/style.scm:203
 #, scheme-format
 msgid "~a: complex expression, bailing out~%"
 msgstr ""
 
-#: guix/scripts/style.scm:216
+#: guix/scripts/style.scm:221
 #, scheme-format
 msgid "~a: input label '~a' does not match package name, bailing out~%"
 msgstr ""
 
-#: guix/scripts/style.scm:221
+#: guix/scripts/style.scm:226
 #, scheme-format
 msgid "~a: non-trivial input, bailing out~%"
 msgstr ""
 
-#: guix/scripts/style.scm:245
+#: guix/scripts/style.scm:250
 #, scheme-format
 msgid "~a: input expression is too short~%"
 msgstr ""
 
-#: guix/scripts/style.scm:337
+#: guix/scripts/style.scm:342
 #, scheme-format
 msgid "~a: unsupported input style, bailing out~%"
 msgstr ""
 
-#: guix/scripts/style.scm:349
+#: guix/scripts/style.scm:354
 #, scheme-format
 msgid "would be edited~%"
 msgstr ""
 
-#: guix/scripts/style.scm:561
+#: guix/scripts/style.scm:566
 #, scheme-format
 msgid "unsupported argument style; bailing out~%"
 msgstr ""
 
-#: guix/scripts/style.scm:567
+#: guix/scripts/style.scm:572
 #, scheme-format
 msgid "unsupported argument field; bailing out~%"
 msgstr ""
 
-#: guix/scripts/style.scm:591
+#: guix/scripts/style.scm:596
 #, scheme-format
 msgid "no definition location for package ~a~%"
 msgstr ""
 
-#: guix/scripts/style.scm:716
+#: guix/scripts/style.scm:721
 #, scheme-format
 msgid "~a: changing source to 'git-fetch'~%"
 msgstr ""
 
-#: guix/scripts/style.scm:786
+#: guix/scripts/style.scm:791
 #, scheme-format
 msgid "~a: unknown styling~%"
 msgstr ""
 
-#: guix/scripts/style.scm:797
+#: guix/scripts/style.scm:802
 #, scheme-format
 msgid "~a: invalid input simplification policy~%"
 msgstr ""
 
-#: guix/scripts/style.scm:815
+#: guix/scripts/style.scm:820
 msgid "Available styling rules:\n"
 msgstr ""
 
-#: guix/scripts/style.scm:816
+#: guix/scripts/style.scm:821
 msgid "- arguments: Rewrite package arguments to G-expressions\n"
 msgstr ""
 
-#: guix/scripts/style.scm:817
+#: guix/scripts/style.scm:822
 msgid "- format: Format the given package definition(s)\n"
 msgstr ""
 
-#: guix/scripts/style.scm:818
+#: guix/scripts/style.scm:823
 msgid "- git-source: Rewrite source fetch method to Git.\n"
 msgstr ""
 
-#: guix/scripts/style.scm:819
+#: guix/scripts/style.scm:824
 msgid "- inputs: Rewrite package inputs to the “new style”\n"
 msgstr ""
 
-#: guix/scripts/style.scm:820
+#: guix/scripts/style.scm:825
 msgid "\n"
 msgstr ""
 
-#: guix/scripts/style.scm:821
+#: guix/scripts/style.scm:826
 msgid "Rules supporting --parameter=PARAM option:\n"
 msgstr ""
 
-#: guix/scripts/style.scm:822
+#: guix/scripts/style.scm:827
 msgid ""
 "- remove-input, remove-native-input, remove-propagated-input:\n"
 "  Remove a PARAM from the given PACKAGE(s) native-inputs, inputs or\n"
@@ -10533,7 +10601,7 @@ msgid ""
 "  occurrence of PARAM across all packages.\n"
 msgstr ""
 
-#: guix/scripts/style.scm:828
+#: guix/scripts/style.scm:833
 msgid ""
 "Usage: guix style [OPTION]... [PACKAGE]...\n"
 "Update package definitions to the latest style.\n"
@@ -10541,20 +10609,20 @@ msgstr ""
 "Usage: guix style [OPTION]... [PACKAGE]...\n"
 "パッケージ定義を最新のスタイルに更新します。\n"
 
-#: guix/scripts/style.scm:830
+#: guix/scripts/style.scm:835
 msgid ""
 "\n"
 "  -S, --styling=RULE     apply RULE, a styling rule"
 msgstr ""
 
-#: guix/scripts/style.scm:832
+#: guix/scripts/style.scm:837
 msgid ""
 "\n"
-"      --parameter=PARAM  use PARAM, e.g. package name, as a parmeter for\n"
+"      --parameter=PARAM  use PARAM, e.g. package name, as a parameter for\n"
 "                         the styling RULE supporting it"
 msgstr ""
 
-#: guix/scripts/style.scm:835
+#: guix/scripts/style.scm:840
 #, fuzzy
 #| msgid ""
 #| "\n"
@@ -10566,13 +10634,13 @@ msgstr ""
 "\n"
 "      --list-systems     利用可能なシステムを列挙します"
 
-#: guix/scripts/style.scm:838
+#: guix/scripts/style.scm:843
 msgid ""
 "\n"
 "  -n, --dry-run          display files that would be edited but do nothing"
 msgstr ""
 
-#: guix/scripts/style.scm:844
+#: guix/scripts/style.scm:849
 msgid ""
 "\n"
 "      --input-simplification=POLICY\n"
@@ -10580,24 +10648,24 @@ msgid ""
 "                         of 'silent', 'safe', or 'always'"
 msgstr ""
 
-#: guix/scripts/style.scm:849
+#: guix/scripts/style.scm:854
 msgid ""
 "\n"
 "  -f, --whole-file       format the entire contents of the given file(s)"
 msgstr ""
 
-#: guix/scripts/style.scm:851
+#: guix/scripts/style.scm:856
 msgid ""
 "\n"
 "  -A, --alphabetical-sort\n"
 "                         place the contents in alphabetical order as well"
 msgstr ""
 
-#: guix/scripts/style.scm:874
+#: guix/scripts/style.scm:879
 msgid "update the style of package definitions"
 msgstr ""
 
-#: guix/scripts/style.scm:894
+#: guix/scripts/style.scm:899
 #, scheme-format
 msgid "'--styling' option has no effect in whole-file mode~%"
 msgstr ""
@@ -10691,11 +10759,17 @@ msgstr ""
 #: guix/scripts/home.scm:134
 msgid ""
 "\n"
+"  -d, --derivation       return the derivation of the given home environment"
+msgstr ""
+
+#: guix/scripts/home.scm:136
+msgid ""
+"\n"
 "  -e, --expression=EXPR  consider the home-environment EXPR evaluates to\n"
 "                         instead of reading FILE, when applicable"
 msgstr ""
 
-#: guix/scripts/home.scm:156
+#: guix/scripts/home.scm:162
 msgid ""
 "\n"
 "  -I, --list-installed[=REGEXP]\n"
@@ -10703,58 +10777,58 @@ msgid ""
 "                         packages matching REGEXP"
 msgstr ""
 
-#: guix/scripts/home.scm:515
+#: guix/scripts/home.scm:536
 #, scheme-format
 msgid "'~a' does not contain a home environment for user '~a'~%"
 msgstr ""
 
-#: guix/scripts/home.scm:518
+#: guix/scripts/home.scm:539
 #, scheme-format
 msgid "'~a' does not have a service of type 'guix-home-service-type'~%"
 msgstr ""
 
-#: guix/scripts/home.scm:521
+#: guix/scripts/home.scm:542
 #, scheme-format
 msgid "'~a' does not return a home environment~%"
 msgstr ""
 
-#: guix/scripts/home.scm:616
+#: guix/scripts/home.scm:639
 #, scheme-format
 msgid "'~a' populated with all the Home configuration files~%"
 msgstr ""
 
-#: guix/scripts/home.scm:618
+#: guix/scripts/home.scm:641
 #, scheme-format
 msgid ""
 "Run @command{guix home reconfigure ~a/home-configuration.scm} to effectively\n"
 "deploy the home environment described by these files.\n"
 msgstr ""
 
-#: guix/scripts/home.scm:626
+#: guix/scripts/home.scm:649
 #, scheme-format
 msgid "no home environment generation, nothing to describe~%"
 msgstr ""
 
-#: guix/scripts/home.scm:660
+#: guix/scripts/home.scm:683
 msgid "build and deploy home environments"
 msgstr ""
 
-#: guix/scripts/home.scm:697
+#: guix/scripts/home.scm:720
 #, scheme-format
 msgid "guix home: missing command name~%"
 msgstr ""
 
-#: guix/scripts/home.scm:699
+#: guix/scripts/home.scm:722
 #, scheme-format
 msgid "Try 'guix home --help' for more information.~%"
 msgstr ""
 
-#: guix/scripts/home.scm:729
+#: guix/scripts/home.scm:752
 #, scheme-format
 msgid "~a: extraneous command~%"
 msgstr ""
 
-#: guix/scripts/home.scm:899
+#: guix/scripts/home.scm:922
 #, scheme-format
 msgid "cannot switch to home environment generation '~a'~%"
 msgstr ""
@@ -10791,12 +10865,12 @@ msgid ""
 "      --branch=BRANCH    use the tip of the specified BRANCH"
 msgstr ""
 
-#: guix/scripts/time-machine.scm:210
+#: guix/scripts/time-machine.scm:215
 #, scheme-format
 msgid "cannot travel past commit `~a' from May 1st, 2019"
 msgstr ""
 
-#: guix/scripts/time-machine.scm:220
+#: guix/scripts/time-machine.scm:225
 msgid "run commands from a different revision"
 msgstr ""
 
@@ -12245,7 +12319,7 @@ msgstr ""
 msgid "allow builds to start even if address space layout randomization (ASLR) cannot be disabled"
 msgstr ""
 
-#: nix/nix-daemon/guix-daemon.cc:542
+#: nix/nix-daemon/guix-daemon.cc:543
 #, c++-format
 msgid "socket-activated with {} socket"
 msgid_plural "socket-activated with {} sockets"

@@ -15,7 +15,7 @@ msgstr ""
 "Project-Id-Version: guix-manual 1.2.0-pre3\n"
 "Report-Msgid-Bugs-To: bug-guix@gnu.org\n"
 "POT-Creation-Date: 2026-11-21 05:00+0000\n"
-"PO-Revision-Date: 2026-09-23 06:54+0000\n"
+"PO-Revision-Date: 2026-12-12 19:55+0000\n"
 "Last-Translator: pelzflorian <pelzflorian@noreply.codeberg.org>\n"
 "Language-Team: German <https://translate.codeberg.org/projects/guix/documentation-manual/de/>\n"
 "Language: de\n"
@@ -23,7 +23,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.9.1\n"
+"X-Generator: Weblate 2026.11.2\n"
 "X-Bugs: Report translation errors to the Language-Team address.\n"
 
 msgid "Contributing"
@@ -91,6 +91,12 @@ msgstr "Programmierstil"
 
 msgid "Hygiene of the contributor."
 msgstr "Wie Mitwirkende hygienisch arbeiten."
+
+msgid "Copyright Matters"
+msgstr "Urheberrecht betreffendes"
+
+msgid "Because copyleft matters."
+msgstr "Weil uns Copyleft betrifft."
 
 msgid "Submitting Patches"
 msgstr "Einreichen von Patches"
@@ -188,8 +194,14 @@ msgstr "@url{https://codeberg.org/guile-gcrypt/guile-gcrypt, Guile-Gcrypt}, Vers
 msgid "0.1.0 or later;"
 msgstr "0.1.0 oder neuer,"
 
+msgid "@uref{https://codeberg.org/guile-gnutls/guile-gnutls, Guile-GnuTLS} (@pxref{Guile Preparations, how to install the GnuTLS bindings for Guile,, gnutls-guile, GnuTLS-Guile})@footnote{The Guile bindings to @uref{https://gnutls.org/, GnuTLS} were distributed as part of GnuTLS until version 3.7.8 included.};"
+msgstr "@uref{https://codeberg.org/guile-gnutls/guile-gnutls, Guile-GnuTLS} (siehe die @ref{Guile Preparations, Installationsanleitung der GnuTLS-Anbindungen für Guile,, gnutls-guile, GnuTLS-Guile})@footnote{Bis einschließlich Version 3.7.8 wurden die Guile-Anbindungen für @uref{https://gnutls.org/, GnuTLS} bei GnuTLS mitgeliefert.},"
+
 msgid "@uref{https://codeberg.org/guile-sqlite3/guile-sqlite3, Guile-SQLite3}, version 0.1.0 or later;"
 msgstr "@uref{https://codeberg.org/guile-sqlite3/guile-sqlite3, Guile-SQLite3}, Version 0.1.0 oder neuer,"
+
+msgid "@uref{https://codeberg.org/guile-compression/guile-zlib, Guile-zlib},"
+msgstr "@uref{https://codeberg.org/guile-compression/guile-zlib, Guile-zlib},"
 
 msgid "version 0.1.0 or later;"
 msgstr "Version 0.1.0 oder neuer,"
@@ -199,6 +211,9 @@ msgstr "@uref{https://codeberg.org/guile-compression/guile-lzlib, Guile-lzlib},"
 
 msgid "@uref{https://www.nongnu.org/guile-avahi/, Guile-Avahi};"
 msgstr "@uref{https://www.nongnu.org/guile-avahi/, Guile-Avahi},"
+
+msgid "@uref{https://codeberg.org/guile-git/guile-git, Guile-Git}, version 0.10.0 or later;"
+msgstr "@uref{https://codeberg.org/guile-git/guile-git, Guile-Git}, Version 0.10.0 oder neuer,"
 
 msgid "@uref{https://git-scm.com, Git} (yes, both!);"
 msgstr "@uref{https://git-scm.com, Git} (ja, beide!),"
@@ -261,6 +276,15 @@ msgstr "Authentifizieren, eines Guix-Checkouts"
 msgid "How do you ensure that you obtained a genuine copy of the repository? To do that, run @command{guix git authenticate}, passing it the commit and OpenPGP fingerprint of the @dfn{channel introduction} (@pxref{Invoking guix git authenticate}):"
 msgstr "Doch wie können Sie sichergehen, dass sie eine unverfälschte Kopie des Repositorys erhalten haben? Dazu müssen Sie @command{guix git authenticate} ausführen, wobei Sie den Commit und den OpenPGP-Fingerabdruck der @dfn{Kanaleinführung} angeben (siehe @ref{Invoking guix git authenticate}):"
 
+msgid ""
+"guix git authenticate -k origin/keyring \\\n"
+"   9edb3f66fd807b096b48283debdcddccfea34bad \\\n"
+"  \"BBB0 2DDF 2CEA F6A8 0D1D  E643 A2A0 6DF2 A33A 54FA\"\n"
+msgstr ""
+"guix git authenticate -k origin/keyring \\\n"
+"   9edb3f66fd807b096b48283debdcddccfea34bad \\\n"
+"  \"BBB0 2DDF 2CEA F6A8 0D1D  E643 A2A0 6DF2 A33A 54FA\"\n"
+
 msgid "This command completes with exit code zero on success; it prints an error message and exits with a non-zero code otherwise."
 msgstr "Dieser Befehl gibt bei Erfolg am Ende null als Exit-Status zurück, ansonsten wird eine Fehlermeldung ausgegeben und ein anderer Exit-Status zurückgegeben."
 
@@ -270,8 +294,18 @@ msgstr "Wie Sie sehen können, liegt hier ein Henne-Ei-Problem vor: Sie müssen 
 msgid "The easiest way to set up a development environment for Guix is, of course, by using Guix! The following command starts a new shell where all the dependencies and appropriate environment variables are set up to hack on Guix:"
 msgstr "Der einfachste Weg, eine Entwicklungsumgebung für Guix einzurichten, ist natürlich, Guix zu benutzen! Der folgende Befehl startet eine neue Shell, in der alle Abhängigkeiten und Umgebungsvariablen bereits eingerichtet sind, um an Guix zu arbeiten:"
 
+msgid "guix shell -D guix --pure\n"
+msgstr "guix shell -D guix --pure\n"
+
 msgid "or even, from within a Git worktree for Guix:"
 msgstr "Oder kürzer, aus einem Git-Arbeitsverzeichnis von Guix heraus:"
+
+msgid ""
+"echo $(pwd) >> ~/.config/guix/shell-authorized-directories\n"
+"guix shell --pure\n"
+msgstr ""
+"echo $(pwd) >> ~/.config/guix/shell-authorized-directories\n"
+"guix shell --pure\n"
 
 msgid "If you are unable to use Guix when building Guix from a checkout, the following are the required packages in addition to those mentioned in the installation instructions (@pxref{Requirements})."
 msgstr "Wenn Sie Guix nicht benutzen können, wenn Sie es aus einem Checkout erstellen, werden die folgenden Pakete zusätzlich zu denen benötigt, die in den Installationsanweisungen angegeben sind (siehe @ref{Requirements})."
@@ -293,6 +327,12 @@ msgstr "@url{https://www.graphviz.org/, Graphviz},"
 
 msgid "@url{https://www.gnu.org/software/help2man/, GNU Help2man (optional)}."
 msgstr "@url{https://www.gnu.org/software/help2man/, GNU Help2man (optional)}."
+
+msgid "On Guix, other development tools, like @code{strace}, can be included by giving them as extra arguments to @command{guix shell}:"
+msgstr "Auf Guix können zusätzliche Entwicklungswerkzeuge wie @code{strace} hinzugefügt werden, indem Sie sie als weitere Argumente an @command{guix shell} angeben:"
+
+msgid "guix shell --pure -D guix strace\n"
+msgstr "guix shell --pure -D guix strace\n"
 
 msgid "From there you can generate the build system infrastructure using Autoconf and Automake:"
 msgstr "Damit können Sie die Infrastruktur des Erstellungssystems mit Autoconf und Automake erzeugen."
@@ -336,6 +376,9 @@ msgstr "./configure\n"
 msgid "Optionally, @code{--localstatedir} and @code{--sysconfdir} can also be provided as arguments.  By default, @code{localstatedir} is @file{/var} (@pxref{The Store}, for information about this) and @code{sysconfdir} is @file{/etc}.  Note that you will probably not run @command{make install} at the end (you don't have to) but it's still important to pass the right @code{localstatedir} and @code{sysconfdir} values, which get recorded in the @code{(guix config)} Guile module."
 msgstr "Optional können auch @code{--localstatedir} und @code{--sysconfdir} als Argumente angegeben werden. Vorgegeben ist, dass @file{/var} als @code{localstatedir}-Wert benutzt wird (weitere Informationen siehe @ref{The Store}) und @file{/etc} für @code{sysconfdir}. Denken Sie daran, dass Sie am Ende wahrscheinlich @emph{nicht} @command{make install} ausführen möchten (müssen Sie auch nicht), aber es ist dennoch wichtig, die richtige @code{localstatedir} und @code{sysconfdir} zu übergeben, welche im Guile-Modul @code{(guix config)} festgehalten werden."
 
+msgid "Finally, you can build Guix and, if you feel so inclined, run the tests (depending on how you setup your environment, some tests might fail, @pxref{Running the Test Suite}):"
+msgstr "Schließlich können Sie Guix erstellen und, wenn Sie möchten, die Tests ausführen (manche davon können fehlschlagen, je nachdem was in Ihrer Umgebung enthalten ist, siehe @ref{Running the Test Suite}):"
+
 msgid ""
 "make\n"
 "make check\n"
@@ -345,6 +388,15 @@ msgstr ""
 
 msgid "From there on, you can authenticate all the commits included in your checkout by running:"
 msgstr "Von da an können Sie alle Commits in Ihrem Checkout authentifizieren, indem Sie dies ausführen:"
+
+msgid ""
+"guix git authenticate -k origin/keyring \\\n"
+"  9edb3f66fd807b096b48283debdcddccfea34bad \\\n"
+"  \"BBB0 2DDF 2CEA F6A8 0D1D  E643 A2A0 6DF2 A33A 54FA\"\n"
+msgstr ""
+"guix git authenticate -k origin/keyring \\\n"
+"  9edb3f66fd807b096b48283debdcddccfea34bad \\\n"
+"  \"BBB0 2DDF 2CEA F6A8 0D1D  E643 A2A0 6DF2 A33A 54FA\"\n"
 
 msgid "The first run takes a couple of minutes, but subsequent runs are faster.  On subsequent runs, you can run the command without any arguments since the @dfn{introduction} (the commit ID and OpenPGP fingerprints above)  will have been recorded@footnote{This requires a recent version of Guix, from May 2024 or more recent.}:"
 msgstr "Der erste Durchlauf dauert einige Minuten, aber spätere Durchläufe gehen schneller. Bei späteren Durchläufen brauchen Sie keine Argumente anzugeben, denn die @dfn{Einführung} (die Commit-ID und OpenPGP-Fingerabdrücke oben) ist gespeichert worden@footnote{Das gilt für neue Versionen von Guix ab Mai 2024 oder neuer.}:"
@@ -723,6 +775,9 @@ msgstr ""
 "(add-hook 'prog-mode-hook #'bug-reference-prog-mode)\n"
 "(add-hook 'erc-mode-hook #'bug-reference-mode)\n"
 ";; Fügen Sie weitere Hooks je nach Ihrem Mail User Agent hinzu: Gnus, mu4e etc.\n"
+
+msgid "When working from a Git checkout of Guix, setup is automatic: @code{bug-reference} automatically detects that the project is hosted on Codeberg and infers the issue and pull request URL from there."
+msgstr "Wenn Sie aus einem Git-Checkout von Guix heraus arbeiten, wird dies automatisch eingerichtet: @code{bug-reference} stellt automatisch fest, dass das Projekt auf Codeberg zu finden ist und erkennt daran die URL für ein Issue oder einen Pull Request."
 
 msgid "Guile Studio is a pre-configured Emacs with mostly everything you need to start hacking in Guile. If you are not familiar with Emacs it makes the transition easier for you."
 msgstr "Guile Studio ist ein voreingestellter Emacs mit ziemlich allem, um in Guile loszulegen. Wenn Sie Emacs nicht kennen, ist es ein leichterer Einstieg."
@@ -1129,6 +1184,9 @@ msgstr "Dort befindet sich die Dokumentation in Form von Texinfo-Dateien, d.h.@:
 msgid "po"
 msgstr "po"
 
+msgid "This is the location of translations of Guix itself, of package synopses and descriptions, of the manual, and of the cookbook.  Note that @file{.po} files that live here are pulled directly from the @url{https://codeberg.org/guix/translations/, guix/translations repository} (@pxref{Translating Guix})."
+msgstr "An diesem Ort sind die Übersetzungen von Guix selbst, von Zusammenfassungen und Beschreibungen der Pakete, vom Handbuch und vom Kochbuch. Beachten Sie, dass die @file{.po}-Dateien hier direkt vom @url{https://codeberg.org/guix/translations/, guix/translations-Repository} heruntergeladen werden (siehe @ref{Translating Guix})."
+
 msgid "etc"
 msgstr "etc"
 
@@ -1179,6 +1237,12 @@ msgstr "Software-Freiheit"
 
 msgid "What may go into the distribution."
 msgstr "Was in die Distribution aufgenommen werden darf."
+
+msgid "Extracting Bundled Dependencies"
+msgstr "Gebündelte Abhängigkeiten loslösen"
+
+msgid "Why do we unbundle dependencies."
+msgstr "Warum wir Abhängigkeiten entbündeln"
 
 msgid "Package Naming"
 msgstr "Paketbenennung"
@@ -1272,6 +1336,15 @@ msgstr "Ansonsten freier Paketquellcode von manchen Anbietern enthält einen kle
 
 msgid "bundling"
 msgstr "gebündelt"
+
+msgid "vendoring"
+msgstr "Vendoring"
+
+msgid "bundled dependencies"
+msgstr "gebündelte Abhängigkeiten"
+
+msgid "vendored dependencies"
+msgstr "mitgelieferte Abhängigkeiten"
 
 msgid "package name"
 msgstr "Paketname"
@@ -1607,8 +1680,14 @@ msgstr "Bei Java-Paketen, die eine einzelne Klasse oder eine kleine Klassenhiera
 msgid "rust"
 msgstr "rust"
 
+msgid "In the Rust community it is common for multiple incompatible versions of a package to be used at any given time, so all libraries should have a versioned suffix.  The versioned suffix is the left-most non-zero digit (and any leading zeros, of course).  This follows the ``caret'' version scheme intended by Cargo.  Examples@: @code{rust-clap-2}, @code{rust-rand-0.6}."
+msgstr "Im Umfeld von Rust werden oft mehrere inkompatible Versionen desselben Pakets gleichzeitig benutzt, daher sollte allen Bibliotheken ein die Version angebendes Suffix gegeben werden. Das Versionssuffix besteht aus der am weitesten links stehenden Ziffer, die @emph{nicht} null ist (natürlich mit allen führenden Nullen). Dabei folgen wir dem von Cargo gewollten „Caret“-Versionsschema. Beispiele: @code{rust-clap-2}, @code{rust-rand-0.6}."
+
 msgid "Warning"
 msgstr "Warnung"
+
+msgid "Commit messages"
+msgstr "Commit-Nachrichten"
 
 msgid "Elm"
 msgstr "Elm"
@@ -1795,6 +1874,45 @@ msgstr "Wir fordern von allen Prozeduren auf oberster Ebene, dass sie über eine
 
 msgid "Procedures should not have more than four positional parameters.  Use keyword parameters for procedures that take more than four parameters."
 msgstr "Prozeduren sollten nicht mehr als vier positionsbestimmte Parameter haben. Benutzen Sie Schlüsselwort-Parameter für Prozeduren, die mehr als vier Parameter entgegennehmen."
+
+msgid "project license, GNU GPL version 3 or later"
+msgstr "Projektlizenz, GNU GPL in Version 3 oder neuer"
+
+msgid "GNU Guix is made available under the @url{https://www.gnu.org/licenses/gpl-3.0.html, GNU GPL version 3 or later} license, and authors retain their copyright.  Below are some copyright-related project policies."
+msgstr "GNU Guix wird unter der @url{https://www.gnu.org/licenses/gpl-3.0.html, GNU GPL in Version 3 oder neuer} als Lizenz angeboten. Autoren behalten, was das Urheberrecht gewährt. Im Folgenden lesen Sie einige Projektrichtlinien dazu."
+
+msgid "Copyright Notices"
+msgstr "Copyright-Vermerk"
+
+msgid "copyright notices, usage in Guix"
+msgstr "Copyright-Vermerk, Gebrauch in Guix"
+
+msgid "The copyright notices in Guix follow the guidance provided by the GNU Project (@pxref{Copyright Notices,,,maintain,Information for Maintainers of GNU Software}).  Using ranges for adjacent years is preferred to listing each individual years.  Below is an example of the preferred style used for copyright notices in source file headers:"
+msgstr "In Guix schreiben wir einen Copyright-Vermerk so wie beim GNU-Projekt empfohlen (siehe @ref{Copyright Notices,,,maintain,Informationen für Betreuer von GNU-Software}). Benachbarte Jahre geben wir bevorzugt als Zeitintervalle statt als einzelne Jahre an. Es folgt ein Beispiel für den bevorzugten Stil der Copyright-Vermerke am Kopf von Quelldateien:"
+
+msgid ";;; Copyright © 2019-2023, 2025 Your Name <email@@example.org>\n"
+msgstr ";;; Copyright © 2019-2023, 2025 Ihr Name <email@@example.org>\n"
+
+msgid "The above example means there were copyright-able changes made for the years 2019, 2020, 2021, 2022, 2023 and 2025."
+msgstr "Mit diesem Beispiel wird ausgedrückt, dass es in den Jahren 2019, 2020, 2021, 2022, 2023 und 2025 unter das Urheberrecht fallende Änderungen gab."
+
+msgid "Coding Assistants (LLM) Policy"
+msgstr "Richtlinie zu LLM-Programmierhelfern"
+
+msgid "LLM, policy"
+msgstr "LLM, Richtlinie"
+
+msgid "coding assistants policy"
+msgstr "Programmierhelfer, Richtlinie dazu"
+
+msgid "policy, coding assistants"
+msgstr "Richtlinie, Programmierhelfer"
+
+msgid "policy, LLM"
+msgstr "Richtlinie, LLM"
+
+msgid "We do not accept contributions that were written by, or based on code written by, a @acronym{LLM, Large Language Model} coding assistant.  This is due to the uncertain copyright status of the outputs generated by an LLM, which could be incompatible with and undermine the @url{https://www.gnu.org/licenses/gpl-3.0.html, license} used by the GNU Guix project."
+msgstr "Wir akzeptieren @emph{keine} Beiträge, die von einem ein Sprachmodell (@acronym{LLM, Large Language Model}) nutzenden Programmierhelfer geschrieben wurden oder die auf Code aufbauen, der mit einem solchen geschrieben wurde. Der Grund ist die unklare Urheberrechtslage bei Erzeugnissen von Sprachmodellen, die mit der @url{https://www.gnu.org/licenses/gpl-3.0.html, Lizenz} des GNU-Guix-Projekts unvereinbar sein könnten oder sie zu unterminieren drohen."
 
 msgid "patch submission"
 msgstr "Patch einreichen"
@@ -2150,6 +2268,9 @@ msgstr "Wenn diese Personen nicht verfügbar sind, um den Fehler zeitnah zu behe
 
 msgid "Once the problem has been dealt with, it is the responsibility of those involved to make sure the situation is understood.  If you are working to understand what happened, focus on gathering information and avoid assigning any blame.  Do ask those involved to describe what happened, do not ask them to explain the situation---this would implicitly blame them, which is unhelpful.  Accountability comes from a consensus about the problem, learning from it and improving processes so that it's less likely to reoccur."
 msgstr "Wenn das Problem erledigt wurde, müssen die Beteiligten ein Verständnis für die Situation sicherstellen. Während Sie sich um Verständnis bemühen, legen Sie den Fokus auf das Sammeln von Informationen und vermeiden Sie Schuldzuweisungen. Lassen Sie die Beteiligten beschreiben, was passiert ist, aber bitten Sie sie nicht, die Situation zu erklären, weil ihnen das implizit Schuld zuspricht, was nicht hilfreich ist. Verantwortung ergibt sich aus Einigkeit über das Problem, dass man daraus lernt und die Prozesse verbessert, damit es nicht wieder vorkommt."
+
+msgid "Reverting commits"
+msgstr "Revert von Commits"
 
 msgid "Commit Revocation"
 msgstr "Entzug des Commit-Zugriffs"
@@ -3313,6 +3434,12 @@ msgstr "Aufruf von guix processes"
 msgid "Listing client processes."
 msgstr "Auflisten der Client-Prozesse"
 
+msgid "Extending Guix"
+msgstr "Guix erweitern"
+
+msgid "Adding commands."
+msgstr "Befehle hinzunehmen."
+
 msgid "Invoking @command{guix build}"
 msgstr "Aufruf von @command{guix build}"
 
@@ -3790,6 +3917,9 @@ msgstr "Persönliche Guix-Dienste"
 msgid "Services for Guix."
 msgstr "Dienste zu Guix."
 
+msgid "Backup Home Services"
+msgstr "Persönliche Backup-Dienste"
+
 msgid "Fonts Home Services"
 msgstr "Persönliche Schriftarten-Dienste"
 
@@ -3910,8 +4040,8 @@ msgstr "Das Allerwichtigste erstellen."
 msgid "purpose"
 msgstr "Zweck"
 
-msgid "GNU Guix@footnote{``Guix'' is pronounced like ``geeks'', or ``ɡiːks'' using the international phonetic alphabet (IPA).} is a package management tool for and distribution of the GNU system.  Guix makes it easy for unprivileged users to install, upgrade, or remove software packages, to roll back to a previous package set, to build packages from source, and generally assists with the creation and maintenance of software environments."
-msgstr "GNU Guix@footnote{„Guix“ wird wie „geeks“ ausgesprochen, also als „ɡiːks“ in der Notation des Internationalen Phonetischen Alphabets (IPA).} ist ein Werkzeug zur Verwaltung von Softwarepaketen für das GNU-System und eine Distribution (eine „Verteilung“) desselbigen GNU-Systems. Guix macht es @emph{nicht} mit besonderen Berechtigungen ausgestatteten, „unprivilegierten“ Nutzern leicht, Softwarepakete zu installieren, zu aktualisieren oder zu entfernen, zu einem vorherigen Satz von Paketen zurückzuwechseln, Pakete aus ihrem Quellcode heraus zu erstellen und hilft allgemein bei der Erzeugung und Wartung von Software-Umgebungen."
+msgid "GNU Guix@footnote{``Guix'' is pronounced like ``geeks'', or ``ɡiːks'' using the international phonetic alphabet (IPA).} is three things: a set of tools for reproducible software deployment, a large collection of software packages, and a standalone operating system distribution.  It is also a human endeavor: a project designed to increase the autonomy of computer users, built by hundreds of volunteers with a passion for what they do; @pxref{Contributing}."
+msgstr "GNU Guix@footnote{„Guix“ wird wie „geeks“ ausgesprochen, also als „ɡiːks“ in der Notation des Internationalen Phonetischen Alphabets (IPA).} ist drei Dinge: eine Gruppe von Werkzeugen zum reproduzierbaren Einrichten von Software, eine große Sammlung von Softwarepaketen und eine eigenständige Betriebssystemdistribution. Auch ist es das Streben von Menschen, den Nutzerinnen und Nutzern von Computern mehr Unabhängigkeit zu geben; ein Projekt, das Hunderte Freiwillige auf sich nehmen möchten, denen wichtig ist, was sie tun. Siehe @ref{Contributing}."
 
 msgid "Guix System"
 msgstr "Guix System"
@@ -3922,20 +4052,35 @@ msgstr "GuixSD, was jetzt Guix System heißt"
 msgid "Guix System Distribution, now Guix System"
 msgstr "Guix System Distribution, welche jetzt Guix System heißt"
 
-msgid "You can install GNU@tie{}Guix on top of an existing GNU/Linux system where it complements the available tools without interference (@pxref{Installation}), or you can use it as a standalone operating system distribution, @dfn{Guix@tie{}System}@footnote{We used to refer to Guix System as ``Guix System Distribution'' or ``GuixSD''.  We now consider it makes more sense to group everything under the ``Guix'' banner since, after all, Guix System is readily available through the @command{guix system} command, even if you're using a different distro underneath!}.  @xref{GNU Distribution}."
-msgstr "Sie können GNU@tie{}Guix auf ein bestehendes GNU/Linux-System aufsetzen, wo es die bereits verfügbaren Werkzeuge ergänzt, ohne zu stören (siehe @ref{Installation}), oder Sie können es als eine eigenständige Betriebssystem-Distribution namens @dfn{Guix@tie{}System} verwenden@footnote{Der Name @dfn{Guix@tie{}System} wird auf englische Weise ausgesprochen. Früher hatten wir „Guix System“ als „Guix System Distribution“ bezeichnet und mit „GuixSD“ abgekürzt. Wir denken mittlerweile aber, dass es sinnvoller ist, alles unter der Fahne von Guix zu gruppieren, weil schließlich „Guix System“ auch über den Befehl @command{guix system} verfügbar ist, selbst wenn Sie Guix auf einer fremden Distribution benutzen!}. Siehe @ref{GNU Distribution}."
+msgid "You can install GNU@tie{}Guix on top of an existing GNU/Linux system where it complements the available tools without interference (@pxref{Installation}), or you can use it as a standalone operating system distribution, @dfn{Guix@tie{}System}@footnote{We used to refer to Guix System as ``Guix System Distribution'' or ``GuixSD''.  We now consider it makes more sense to group everything under the ``Guix'' banner since, after all, Guix System is readily available through the @command{guix system} command, even if you're using a different distro underneath!}.  Read on to get an overview!"
+msgstr "Sie können GNU@tie{}Guix auf ein bestehendes GNU/Linux-System aufsetzen, wo es die bereits verfügbaren Werkzeuge ergänzt, ohne zu stören (siehe @ref{Installation}), oder Sie können es als eine eigenständige Betriebssystem-Distribution (eine „Verteilung“) namens @dfn{Guix@tie{}System} verwenden@footnote{Der Name @dfn{Guix@tie{}System} wird auf englische Weise ausgesprochen. Früher hatten wir „Guix System“ als „Guix System Distribution“ bezeichnet und mit „GuixSD“ abgekürzt. Wir denken mittlerweile aber, dass es sinnvoller ist, alles unter der Fahne von Guix zu gruppieren, weil schließlich „Guix System“ auch über den Befehl @command{guix system} verfügbar ist, selbst wenn Sie Guix auf einer fremden Distribution benutzen!}. Lesen Sie weiter für einen Überblick:"
 
 msgid "user interfaces"
 msgstr "Benutzeroberflächen"
 
-msgid "Guix provides a command-line package management interface (@pxref{Package Management}), tools to help with software development (@pxref{Development}), command-line utilities for more advanced usage (@pxref{Utilities}), as well as Scheme programming interfaces (@pxref{Programming Interface})."
-msgstr "Guix bietet eine befehlszeilenbasierte Paketverwaltungsschnittstelle (siehe @ref{Invoking guix package}), Werkzeuge als Hilfestellung bei der Software-Entwicklung (siehe @ref{Development}), Befehlszeilenwerkzeuge für fortgeschrittenere Nutzung (siehe @ref{Utilities}) sowie Schnittstellen zur Programmierung in Scheme (siehe @ref{Programming Interface})."
+msgid "reproducibility"
+msgstr "Reproduzierbarkeit"
 
-msgid "build daemon"
-msgstr "Erstellungs-Daemon"
+msgid "Guix is best described as a @dfn{reproducible software deployment toolbox}.  It's accurate but it's also a mouthful, so let's see what it means.  Software deployment is about making software available on a computer.  Guix is a @dfn{toolbox} because it can help you with software deployment in different ways:"
+msgstr "Guix kann man verstehen als ein @dfn{Werkzeugkasten für das reproduzierbare Einrichten von Software}. Statt der knappen Beschreibung können wir auch erklären, was es kann. Software einzurichten macht sie auf dem Rechner verfügbar. Guix ist ein @dfn{Werkzeugkasten}, weil Sie damit auf jeweils passende Weise an die Software kommen:"
 
-msgid "Its @dfn{build daemon} is responsible for building packages on behalf of users (@pxref{Setting Up the Daemon}) and for downloading pre-built binaries from authorized sources (@pxref{Substitutes})."
-msgstr "Der @dfn{Erstellungs-Daemon} ist für das Erstellen von Paketen im Auftrag von Nutzern verantwortlich (siehe @ref{Setting Up the Daemon}) und für das Herunterladen vorerstellter Binärdateien aus autorisierten Quellen (siehe @ref{Substitutes})."
+msgid "It can be used as a ``package manager'', which makes it easy for unprivileged users to install, upgrade, and remove software packages, and to roll back to a previous package set.  @xref{Getting Started}."
+msgstr "Man kann wie bei anderen „Paketmanagern“ @emph{ohne} Administratorrechte Softwarepakete installieren, aktualisieren oder entfernen und zu einem vorherigen Satz von Paketen zurückwechseln. Siehe @ref{Getting Started}."
+
+msgid "It can be used to set up environments consisting of a set of software packages; @pxref{Invoking guix shell}."
+msgstr "Man kann Umgebungen aus Softwarepaketen, die man bestimmt, aufsetzen. Siehe @ref{Invoking guix shell}."
+
+msgid "It can be used to manage your entire work environment, not just the applications you use but also their configuration; @pxref{Home Configuration}."
+msgstr "Man kann die gesamte für normales Arbeiten vorgesehene Umgebung verwalten, einschließlich der verfügbaren Anwendungen, aber auch der Konfiguration davon. Siehe @ref{Home Configuration}."
+
+msgid "It can create ``application bundles'' such as Docker images for use on machines where Guix in not installed; @pxref{Invoking guix pack}."
+msgstr "Es lassen sich „Anwendungsbündel“ wie zum Beispiel Docker-Abbilder erzeugen, die auf Maschinen laufen, auf denen Guix nicht installiert ist. Siehe @ref{Invoking guix pack}."
+
+msgid "It can manage an entire system (@pxref{Getting Started with the System})  and even a fleet of systems (@pxref{Invoking guix deploy})."
+msgstr "Man kann sogar ein vollständiges System davon verwalten lassen (siehe @ref{Getting Started with the System}) und sogar eine Flotte von Systemen (siehe @ref{Invoking guix deploy})."
+
+msgid "Finally, the @dfn{reproducible} qualifier means that Guix makes it possible to deploy @emph{the exact same software}, bit-for-bit, on different machines or a different points in time---something that's usually not a given! @xref{Replicating Guix}, to learn more about it."
+msgstr "Insbesondere meinen wir mit dem Attribut „reproduzierbar“, dass Sie mit Guix @emph{genau dieselbe Software}, Bit für Bit, auf verschiedenen Maschinen oder zu verschiedenen Zeiten erhalten – diese Garantie geben nicht viele! Siehe @ref{Replicating Guix}, um mehr zu erfahren."
 
 msgid "extensibility of the distribution"
 msgstr "Erweiterbarkeit der Distribution"
@@ -3943,8 +4088,8 @@ msgstr "Erweiterbarkeit der Distribution"
 msgid "customization, of packages"
 msgstr "Anpassung, von Paketen"
 
-msgid "Guix includes package definitions for many GNU and non-GNU packages, all of which @uref{https://www.gnu.org/philosophy/free-sw.html, respect the user's computing freedom}.  It is @emph{extensible}: users can write their own package definitions (@pxref{Defining Packages}) and make them available as independent package modules (@pxref{Package Modules}).  It is also @emph{customizable}: users can @emph{derive} specialized package definitions from existing ones, including from the command line (@pxref{Package Transformation Options})."
-msgstr "Guix enthält Paketdefinitionen für viele Pakete, manche aus GNU und andere nicht aus GNU, die alle @uref{https://www.gnu.org/philosophy/free-sw.html, die Freiheit des Computernutzers respektieren}. Es ist @emph{erweiterbar}: Nutzer können ihre eigenen Paketdefinitionen schreiben (siehe @ref{Defining Packages}) und sie als unabhängige Paketmodule verfügbar machen (siehe @ref{Package Modules}). Es ist auch @emph{anpassbar}: Nutzer können spezialisierte Paketdefinitionen aus bestehenden @emph{ableiten}, auch von der Befehlszeile (siehe @ref{Package Transformation Options})."
+msgid "Guix includes definitions for tens of thousands of packages, all of which @uref{https://www.gnu.org/philosophy/free-sw.html, respect the user's computing freedom}.  It is @emph{extensible}: users can write their own package definitions (@pxref{Defining Packages}) and make them available as independent package modules (@pxref{Package Modules}).  It is also @emph{customizable}: users can @emph{derive} specialized package definitions from existing ones, including from the command line (@pxref{Package Transformation Options})."
+msgstr "Guix enthält Definitionen für zehntausende Pakete, manche aus GNU und andere nicht aus GNU, die alle @uref{https://www.gnu.org/philosophy/free-sw.de.html, die Freiheit des Computernutzers respektieren}. Es ist @emph{erweiterbar}: Nutzer können ihre eigenen Paketdefinitionen schreiben (siehe @ref{Defining Packages}) und sie als unabhängige Paketmodule verfügbar machen (siehe @ref{Package Modules}). Es ist auch @emph{anpassbar}: Nutzer können spezialisierte Paketdefinitionen aus bestehenden @emph{ableiten}, auch von der Befehlszeile (siehe @ref{Package Transformation Options})."
 
 msgid "functional package management"
 msgstr "funktionale Paketverwaltung"
@@ -3958,8 +4103,8 @@ msgstr "Intern implementiert Guix die Disziplin der @dfn{funktionalen Paketverwa
 msgid "store"
 msgstr "store"
 
-msgid "The result of package build functions is @dfn{cached} in the file system, in a special directory called @dfn{the store} (@pxref{The Store}).  Each package is installed in a directory of its own in the store---by default under @file{/gnu/store}.  The directory name contains a hash of all the inputs used to build that package; thus, changing an input yields a different directory name."
-msgstr "Das Ergebnis von Paketerstellungsfunktionen wird im Dateisystem @dfn{zwischengespeichert} in einem besonderen Verzeichnis, was als @dfn{der Store} bezeichnet wird (siehe @ref{The Store}). Jedes Paket wird in sein eigenes Verzeichnis im Store installiert@tie{}– standardmäßig ist er unter @file{/gnu/store} zu finden. Der Verzeichnisname enthält einen Hash aller Eingaben, anhand derer das Paket erzeugt wurde, somit hat das Ändern einer Eingabe einen völlig anderen Verzeichnisnamen zur Folge."
+msgid "The result of package build functions is @dfn{cached} in the file system, in a special directory called @dfn{the store} (@pxref{The Store}).  Each package is installed in a directory of its own in the store---by default under @file{/gnu/store}.  The directory name contains a hash of all the inputs used to build that package; thus, changing an input yields a different directory name.  The @dfn{build daemon} is responsible for building packages on behalf of users (@pxref{Setting Up the Daemon}) and for downloading pre-built binaries from authorized sources (@pxref{Substitutes})."
+msgstr "Das Ergebnis von Paketerstellungsfunktionen wird im Dateisystem @dfn{zwischengespeichert} in einem besonderen Verzeichnis, was als @dfn{der Store} bezeichnet wird (siehe @ref{The Store}). Jedes Paket wird in sein eigenes Verzeichnis im Store installiert@tie{}– standardmäßig ist er unter @file{/gnu/store} zu finden. Der Verzeichnisname enthält einen Hash aller Eingaben, anhand derer das Paket erzeugt wurde, somit hat das Ändern einer Eingabe einen völlig anderen Verzeichnisnamen zur Folge. Der @dfn{Erstellungs-Daemon} ist für das Erstellen von Paketen im Auftrag von Nutzern verantwortlich (siehe @ref{Setting Up the Daemon}) und für das Herunterladen vorerstellter Binärdateien aus autorisierten Quellen (siehe @ref{Substitutes})."
 
 msgid "This approach is the foundation for the salient features of Guix: support for transactional package upgrade and rollback, per-user installation, and garbage collection of packages (@pxref{Features})."
 msgstr "Dieses Vorgehen ist die Grundlage für die Guix auszeichnenden Funktionalitäten: Unterstützung transaktionsbasierter Paketaktualisierungen und -rücksetzungen, Installation von Paketen für jeden Nutzer sowie Garbage Collection für Pakete (siehe @ref{Features})."
@@ -4184,6 +4329,9 @@ msgstr "Wir empfehlen Systemadministratoren, die Guix installieren, egal ob übe
 
 msgid "daemon"
 msgstr "Daemon"
+
+msgid "build daemon"
+msgstr "Erstellungs-Daemon"
 
 msgid "During installation, the @dfn{build daemon} that must be running to use Guix has already been set up and you can run @command{guix} commands in your terminal program, @pxref{Getting Started}:"
 msgstr "Bei der Installation wurde der @dfn{Erstellungs-Daemon}, der laufen muss, damit man Guix benutzen kann, bereits eingerichtet und Sie können Befehle mit @command{guix} in Ihrem Terminalprogramm ausführen, siehe @ref{Getting Started}:"
@@ -5201,6 +5349,15 @@ msgstr "nsswitch.conf"
 msgid "The GNU C library implements a @dfn{name service switch} (NSS), which is an extensible mechanism for ``name lookups'' in general: host name resolution, user accounts, and more (@pxref{Name Service Switch,,, libc, The GNU C Library Reference Manual})."
 msgstr "Die GNU-C-Bibliothek implementiert einen @dfn{Name Service Switch} (NSS), welcher einen erweiterbaren Mechanismus zur allgemeinen „Namensauflösung“ darstellt: Hostnamensauflösung, Benutzerkonten und weiteres (siehe @ref{Name Service Switch,,, libc, Referenzhandbuch der GNU-C-Bibliothek})."
 
+msgid "Network Information Service (NIS)"
+msgstr "Network Information Service (NIS)"
+
+msgid "NIS (Network Information Service)"
+msgstr "NIS (Network Information Service)"
+
+msgid "Being extensible, the NSS supports @dfn{plugins}, which provide new name lookup implementations: for example, the @code{nss-mdns} plugin allow resolution of @code{.local} host names, the @code{nis} plugin allows user account lookup using @acronym{NIS, Network Information Service}, and so on.  These extra ``lookup services'' are configured system-wide in @file{/etc/nsswitch.conf}, and all the programs running on the system honor those settings (@pxref{NSS Configuration File,,, libc, The GNU C Reference Manual})."
+msgstr "Für die Erweiterbarkeit unterstützt der NSS @dfn{Plugins}, welche neue Implementierungen zur Namensauflösung bieten: Zum Beispiel ermöglicht das Plugin @code{nss-mdns} die Namensauflösung für @code{.local}-Hostnamen, das Plugin @code{nis} gestattet die Auflösung von Benutzerkonten über den @acronym{NIS, Network Information Service} und so weiter. Diese zusätzlichen „Auflösungsdienste“ werden systemweit konfiguriert in @file{/etc/nsswitch.conf} und alle auf dem System laufenden Programme halten sich an diese Einstellungen (siehe @ref{NSS Configuration File,,, libc, GNU-C-Referenzhandbuch})."
+
 msgid "When they perform a name lookup---for instance by calling the @code{getaddrinfo} function in C---applications first try to connect to the nscd; on success, nscd performs name lookups on their behalf.  If the nscd is not running, then they perform the name lookup by themselves, by loading the name lookup services into their own address space and running it.  These name lookup services---the @file{libnss_*.so} files---are @code{dlopen}'d, but they may come from the host system's C library, rather than from the C library the application is linked against (the C library coming from Guix)."
 msgstr "Wenn sie eine Namensauflösung durchführen@tie{}– zum Beispiel, indem sie die @code{getaddrinfo}-Funktion in C aufrufen@tie{}–, versuchen die Anwendungen als Erstes, sich mit dem nscd zu verbinden; ist dies erfolgreich, führt nscd für sie die weiteren Namensauflösungen durch. Falls nscd nicht läuft, führen sie selbst die Namensauflösungen durch, indem sie die Namensauflösungsdienste in ihren eigenen Adressraum laden und ausführen. Diese Namensauflösungsdienste@tie{}– die @file{libnss_*.so}-Dateien@tie{}– werden mit @code{dlopen} geladen, aber sie kommen von der C-Bibliothek des Wirtssystems und nicht von der C-Bibliothek, an die die Anwendung gebunden wurde (also der C-Bibliothek von Guix)."
 
@@ -5662,6 +5819,9 @@ msgstr "DHCP"
 msgid "At this point, you need to acquire an IP address.  On a network where IP addresses are automatically assigned @i{via} DHCP, you can run:"
 msgstr "Zu diesem Zeitpunkt müssen Sie sich eine IP-Adresse beschaffen. Auf einem Netzwerk, wo IP-Adressen automatisch @i{via} DHCP zugewiesen werden, können Sie das hier ausführen:"
 
+msgid "dhcpcd @var{interface}\n"
+msgstr "dhcpcd @var{Schnittstelle}\n"
+
 msgid "Try to ping a server to see if networking is up and running:"
 msgstr "Versuchen Sie, einen Server zu pingen, um zu prüfen, ob sie mit dem Internet verbunden sind und alles richtig funktioniert:"
 
@@ -5733,6 +5893,12 @@ msgstr "grub-efi-bootloader"
 
 msgid "Unsure whether to use EFI- or BIOS-based GRUB? If the directory @file{/sys/firmware/efi} exists in the installation image, then you should probably perform an EFI installation, using @code{grub-efi-bootloader}.  Otherwise you should use the BIOS-based GRUB, known as @code{grub-bootloader}.  @xref{Bootloader Configuration}, for more info on bootloaders."
 msgstr "Falls Sie nicht wissen, ob Sie einen EFI- oder BIOS-basierten GRUB installieren möchten: Wenn bei Ihnen das Verzeichnis @file{/sys/firmware/efi} im Dateisystem existiert, möchten Sie vermutlich eine EFI-Installation durchführen, wozu Sie in Ihrer Konfiguration @code{grub-efi-bootloader} benutzen. Ansonsten sollten Sie den BIOS-basierten GRUB benutzen, der mit @code{grub-bootloader} bezeichnet wird.  Siehe @ref{Bootloader Configuration}, wenn Sie mehr Informationen über Bootloader brauchen."
+
+msgid "Once you are done partitioning the target hard disk drive, you have to create a file system on the relevant partition(s)@footnote{Currently Guix System can mount only ext4, Btrfs, JFS, F2FS, and XFS file systems at boot time.  In particular, code that reads file system UUIDs and labels works only for these file system types.  The code for bcachefs is in place, but support for loading out-of-tree kernel modules in the initrd is not.}."
+msgstr "Sobald Sie die Platte fertig partitioniert haben, auf die Sie installieren möchten, müssen Sie ein Dateisystem auf Ihrer oder Ihren für Guix System vorgesehenen Partition(en) erzeugen@footnote{Derzeit kann Guix System nur die Dateisystemtypen ext4, Btrfs, JFS, F2FS und XFS beim Hochfahren einbinden. Insbesondere funktioniert Guix-Code, der Dateisystem-UUIDs und -Bezeichnungen ausliest, nur auf diesen Dateisystemtypen. Der Code für bcachefs liegt vor, aber externe Kernelmodule in der initrd zu laden, wird nicht unterstützt.}."
+
+msgid "For the ESP, if you have one and assuming it is @file{/dev/sda1}, run:"
+msgstr "Wenn Sie eine ESP brauchen und dafür die Partition @file{/dev/sda1} vorgesehen haben, müssen Sie diesen Befehl ausführen:"
 
 msgid "mkfs.fat -F32 /dev/sda1\n"
 msgstr "mkfs.fat -F32 /dev/sda1\n"
@@ -6130,9 +6296,6 @@ msgstr "Zudem kann jede Pakettransaktion @emph{zurückgesetzt} werden (Rollback)
 
 msgid "All packages in the package store may be @emph{garbage-collected}.  Guix can determine which packages are still referenced by user profiles, and remove those that are provably no longer referenced (@pxref{Invoking guix gc}).  Users may also explicitly remove old generations of their profile so that the packages they refer to can be collected."
 msgstr "Alle Pakete im Paket-Store können vom @emph{Müllsammler} (Garbage Collector) gelöscht werden. Guix ist in der Lage, festzustellen, welche Pakete noch durch Benutzerprofile referenziert werden, und entfernt nur diese, die nachweislich nicht mehr referenziert werden (siehe @ref{Invoking guix gc}). Benutzer können auch ausdrücklich alte Generationen ihres Profils löschen, damit die zugehörigen Pakete vom Müllsammler gelöscht werden können."
-
-msgid "reproducibility"
-msgstr "reproducibility"
 
 msgid "Guix takes a @dfn{purely functional} approach to package management, as described in the introduction (@pxref{Introduction}).  Each @file{/gnu/store} package directory name contains a hash of all the inputs that were used to build that package---compiler, libraries, build scripts, etc.  This direct correspondence allows users to make sure a given package installation matches the current state of their distribution.  It also helps maximize @dfn{build reproducibility}: thanks to the isolated build environments that are used, a given build is likely to yield bit-identical files when performed on different machines (@pxref{Invoking guix-daemon, container})."
 msgstr "Guix verfolgt einen @dfn{rein funktionalen} Ansatz bei der Paketverwaltung, wie er in der Einleitung beschrieben wurde (siehe @ref{Introduction}). Jedes Paketverzeichnis im @file{/gnu/store} hat einen Hash all seiner bei der Erstellung benutzten Eingaben im Namen@tie{}– Compiler, Bibliotheken, Erstellungs-Skripts etc. Diese direkte Entsprechung ermöglicht es Benutzern, eine Paketinstallation zu benutzen, die sicher dem aktuellen Stand ihrer Distribution entspricht. Sie hilft auch dabei, die @dfn{Reproduzierbarkeit der Erstellungen} zu maximieren: Dank den isolierten Erstellungsumgebungen, die benutzt werden, resultiert eine Erstellung wahrscheinlich in bitweise identischen Dateien, auch wenn sie auf unterschiedlichen Maschinen durchgeführt wird (siehe @ref{Invoking guix-daemon, Container})."
@@ -6854,6 +7017,9 @@ msgstr "@code{@value{SUBSTITUTE-SERVER-1}} und @code{@value{SUBSTITUTE-SERVER-2}
 
 msgid "Substitute URLs can be either HTTP or HTTPS.  HTTPS is recommended because communications are encrypted; conversely, using HTTP makes all communications visible to an eavesdropper, who could use the information gathered to determine, for instance, whether your system has unpatched security vulnerabilities."
 msgstr "Substitut-URLs können entweder HTTP oder HTTPS sein. HTTPS wird empfohlen, weil die Kommunikation verschlüsselt ist; umgekehrt kann bei HTTP die Kommunikation belauscht werden, wodurch der Angreifer zum Beispiel erfahren könnte, ob Ihr System über noch nicht behobene Sicherheitsschwachstellen verfügt."
+
+msgid "Substitutes from the official build farms are enabled by default when using Guix System (@pxref{GNU Distribution}).  However, they are disabled by default when using Guix on a foreign distribution, unless you have explicitly enabled them via one of the recommended installation steps (@pxref{Installation}).  Please @pxref{Substitute Server Authorization} on how to enable or disable substitutes for the official build farm; the same procedure can also be used to enable substitutes for any other substitute server."
+msgstr "Substitute von den offiziellen Erstellungsfarmen sind standardmäßig erlaubt, wenn Sie Guix System verwenden (siehe @ref{GNU Distribution}). Auf Fremddistributionen sind sie allerdings standardmäßig ausgeschaltet, solange Sie sie nicht ausdrücklich in einem der empfohlenen Installationsschritte erlaubt haben (siehe @ref{Installation}). Siehe @pxref{Substitute Server Authorization} für Erklärungen, wie Sie Substitute für die offizielle Erstellungsfarm an- oder ausschalten; dieselbe Prozedur kann auch benutzt werden, um Substitute für einen beliebigen anderen Substitutserver zu erlauben."
 
 msgid "security"
 msgstr "Sicherheit"
@@ -7642,6 +7808,24 @@ msgstr "Konfigurationsdatei für Kanäle"
 msgid "These options are provided for convenience, but you can also specify your configuration in the @file{~/.config/guix/channels.scm} file or using the @option{--channels} option (see below)."
 msgstr "Diese Befehlszeilenoptionen sind manchmal bequemer, aber Sie können Ihre Konfiguration auch in der Datei @file{~/.config/guix/channels.scm} oder über die Option @option{--channels} angeben (siehe unten)."
 
+msgid "--channels=@var{file-or-uri}"
+msgstr "--channels=@var{Datei-oder-URI}"
+
+msgid "-C @var{file-or-uri}"
+msgstr "-C @var{Datei-oder-URI}"
+
+msgid "Read the list of channels from @var{file-or-uri} instead of @file{~/.config/guix/channels.scm} or @file{/etc/guix/channels.scm}.  @var{file-or-uri} must contain Scheme code that evaluates to a list of channel objects.  @xref{Channels}, for more information."
+msgstr "Die Liste der Kanäle aus der angegebenen @var{Datei-oder-URI} statt aus @file{~/.config/guix/channels.scm} oder aus @file{/etc/guix/channels.scm} auslesen. Die @var{Datei-oder-URI} muss Scheme-Code enthalten, der zu einer Liste von Kanalobjekten ausgewertet wird. Siehe @ref{Channels} für nähere Informationen."
+
+msgid "indirection, for downloaded channels"
+msgstr "Umleitung, für heruntergeladene Kanäle"
+
+msgid "--max-indirections=@var{n}"
+msgstr "--max-indirections=@var{n}"
+
+msgid "Allow up to @var{n} channel indirections @i{via} @code{downloaded-channels} (@pxref{Downloading a List of Channels}).  The default is 2.  Setting it to zero disallows use of @code{downloaded-channels}."
+msgstr "Bis zu @var{n} Kanalumleitungen durch @code{downloaded-channels} zulassen (@pxref{Downloading a List of Channels}). Vorgegeben ist 2. Ein Wert von null bedeutet, dass @code{downloaded-channels} nicht benutzt werden kann."
+
 msgid "--no-channel-files"
 msgstr "--no-channel-files"
 
@@ -7813,6 +7997,9 @@ msgstr "Dabei werden der @var{Befehl} und jedes @var{Argument}…@: unverändert
 
 msgid "Use the @code{guix} channel from the specified @var{url}, at the given @var{commit} (a valid Git commit ID represented as a hexadecimal string or the name of a tag), or @var{branch}."
 msgstr "Den @code{guix}-Kanal von der angegebenen @var{URL} benutzen, für den angegebenen @var{Commit} (eine gültige Commit-ID, dargestellt als hexadezimale Zeichenkette oder Namen eines Git-Tags) oder @var{Branch}."
+
+msgid "Read the list of channels from @var{file-or-uri}.  @var{file-or-uri} must contain Scheme code that evaluates to a list of channel objects.  @xref{Channels} for more information."
+msgstr "Die Liste der Kanäle aus der angegebenen @var{Datei-oder-URI} auslesen. Die @var{Datei-oder-URI} muss Scheme-Code enthalten, der zu einer Liste von Kanalobjekten ausgewertet wird. Siehe @ref{Channels} für nähere Informationen."
 
 msgid "Thus, @command{guix time-machine -q} is equivalent to the following Bash command, using the ``process substitution'' syntax (@pxref{Process Substitution,,, bash, The GNU Bash Reference Manual}):"
 msgstr "Anstelle von @command{guix time-machine -q} können Sie daher auch den folgenden Bash-Befehl verwenden, der die Syntax für „Prozesssubstitutionen“ verwendet (siehe @ref{Process Substitution,,, bash, Referenzhandbuch zu GNU Bash}):"
@@ -22083,9 +22270,6 @@ msgstr "Mit dem Schlüsselpaar werden Store-Objekte exportiert, z.B.@: bei @comm
 msgid "guix-configuration-channels"
 msgstr "guix-configuration-channels"
 
-msgid "@code{channels} (default: @code{#f})"
-msgstr "@code{channels} (Vorgabe: @code{#f})"
-
 msgid "List of channels to be specified in @file{/etc/guix/channels.scm}, which is what @command{guix pull} uses by default (@pxref{Invoking guix pull})."
 msgstr "Eine Liste der Kanäle, die in @file{/etc/guix/channels.scm} genannt werden sollen, von wo sie @command{guix pull} nach Vorgabe ausliest (siehe @ref{Invoking guix pull}):"
 
@@ -22833,9 +23017,6 @@ msgstr "Mit welchem Benutzerkonto der Greeter ausgeführt werden soll."
 msgid "@code{default-session-command} (default: @code{(greetd-agreety-session)})"
 msgstr "@code{default-session-command} (Vorgabe: @code{(greetd-agreety-session)})"
 
-msgid "Can be either @code{greetd-agreety-session}, @code{greetd-wlgreet-sway-session}, @code{greetd-gtkgreet-sway-session} or a file-like object to use as greeter."
-msgstr "Dafür können Sie entweder eine @code{greetd-agreety-session}, eine @code{greetd-wlgreet-sway-session} oder eine @code{greetd-gtkgreet-sway-session} angeben oder ein dateiartiges Objekt als Greeter benutzen."
-
 msgid "{Data Type} greetd-user-session"
 msgstr "{Datentyp} greetd-user-session"
 
@@ -23078,6 +23259,9 @@ msgstr "Der bei erfolgreicher Anmeldung durch @command{gtkgreet} auszuführende 
 
 msgid "Package providing the @command{sway} and @command{swaymsg} commands."
 msgstr "Paket mit den Befehlen @command{sway} und @command{swaymsg}."
+
+msgid "@code{environment-variables} (default: @code{'()})"
+msgstr "@code{environment-variables} (Vorgabe: @code{'()})"
 
 msgid "cron"
 msgstr "cron"
@@ -23719,7 +23903,7 @@ msgstr "@code{provision} (Vorgabe: @code{'(networking)})"
 msgid "If true, this should be a list of symbols for the Shepherd service corresponding to this network configuration."
 msgstr "Wenn dies ein wahrer Wert ist, bezeichnet dies die Liste von Symbolen für den Shepherd-Dienst, der dieser Netzwerkkonfiguration entspricht."
 
-msgid "@code{requirement} (default @code{'()})"
+msgid "@code{requirement} (default: @code{'()})"
 msgstr "@code{requirement} (Vorgabe: @code{'()})"
 
 msgid "The list of Shepherd services depended on."
@@ -23954,9 +24138,6 @@ msgstr "NetworkManager"
 
 msgid "network-manager-service-type"
 msgstr "network-manager-service-type"
-
-msgid "This is the service type for the @uref{https://wiki.gnome.org/Projects/NetworkManager, NetworkManager} service. The value for this service type is a @code{network-manager-configuration} record."
-msgstr "Dies ist der Diensttyp für den @uref{https://wiki.gnome.org/Projects/NetworkManager, NetworkManager-Dienst}. Der Wert dieses Diensttyps ist ein @code{network-manager-configuration}-Verbundsobjekt."
 
 msgid "This service is part of @code{%desktop-services} (@pxref{Desktop Services})."
 msgstr "Dieser Dienst gehört zu den @code{%desktop-services} (siehe @ref{Desktop Services})."
@@ -24520,9 +24701,6 @@ msgstr "Liste der Rechnernamen („Host“-Namen), die als vorgegebene NTP-Serve
 
 msgid "{Data Type} ntp-server"
 msgstr "{Datentyp} ntp-server"
-
-msgid "The data type representing the configuration of a NTP server."
-msgstr "Der Datentyp, der die Konfiguration eines NTP-Servers repräsentiert."
 
 msgid "@code{type} (default: @code{'server})"
 msgstr "@code{type} (Vorgabe: @code{'server})"
@@ -25487,56 +25665,29 @@ msgstr "{Datentyp} autossh-configuration"
 msgid "This data type represents the configuration of an AutoSSH service."
 msgstr "Dieser Datentyp repräsentiert die Konfiguration des AutoSSH-Dienstes."
 
-msgid "@code{user} (default @code{\"autossh\"})"
-msgstr "@code{user} (Vorgabe: @code{\"autossh\"})"
-
 msgid "The user as which the AutoSSH service is to be run.  This assumes that the specified user exists."
 msgstr "Das Benutzerkonto, mit dem der AutoSSH-Dienst ausgeführt wird. Es wird vorausgesetzt, dass der angegebene Benutzer existiert."
-
-msgid "@code{poll} (default @code{600})"
-msgstr "@code{poll} (Vorgabe: @code{600})"
 
 msgid "Specifies the connection poll time in seconds."
 msgstr "Gibt an, wie oft die Verbindung geprüft wird („Poll Time“), in Sekunden."
 
-msgid "@code{first-poll} (default @code{#f})"
-msgstr "@code{first-poll} (Vorgabe: @code{#f})"
-
 msgid "Specifies how many seconds AutoSSH waits before the first connection test.  After this first test, polling is resumed at the pace defined in @code{poll}.  When set to @code{#f}, the first poll is not treated specially and will also use the connection poll specified in @code{poll}."
 msgstr "Gibt an, wie viele Sekunden AutoSSH vor der ersten Verbindungsprüfung abwartet. Nach dieser ersten Prüfung werden weitere Prüfungen mit der in @code{poll} angegebenen Regelmäßigkeit durchgeführt. Wenn dies auf @code{#f} gesetzt ist, erfährt die erste Verbindungsprüfung keine Sonderbehandlung, sondern benutzt die gleichen Zeitabstände, die auch mit @code{poll} festgelegt wurden."
-
-msgid "@code{gate-time} (default @code{30})"
-msgstr "@code{gate-time} (Vorgabe: @code{30})"
 
 msgid "Specifies how many seconds an SSH connection must be active before it is considered successful."
 msgstr "Gibt an, wie viele Sekunden lang eine SSH-Verbindung aktiv sein muss, bis sie als erfolgreich angesehen wird."
 
-msgid "@code{log-level} (default @code{1})"
-msgstr "@code{log-level} (Vorgabe: @code{1})"
-
 msgid "The log level, corresponding to the levels used by syslog---so @code{0} is the most silent while @code{7} is the chattiest."
 msgstr "Die Protokollierungsstufe. Sie entspricht den bei Syslog verwendeten Stufen, d.h.@: @code{0} verschweigt die meisten Ausgaben, während @code{7} die gesprächigste Stufe ist."
-
-msgid "@code{max-start} (default @code{#f})"
-msgstr "@code{max-start} (Vorgabe: @code{#f})"
 
 msgid "The maximum number of times SSH may be (re)started before AutoSSH exits.  When set to @code{#f}, no maximum is configured and AutoSSH may restart indefinitely."
 msgstr "Wie oft SSH (neu) gestartet werden darf, bevor AutoSSH aufgibt und sich beendet. Steht dies auf @code{#f}, gibt es keine Begrenzung und AutoSSH kann endlos neu starten."
 
-msgid "@code{message} (default @code{\"\"})"
-msgstr "@code{message} (Vorgabe: @code{\"\"})"
-
 msgid "The message to append to the echo message sent when testing connections."
 msgstr "Welche Nachricht beim Prüfen von Verbindungen an die zurückkommende Echo-Nachricht angehängt werden soll."
 
-msgid "@code{port} (default @code{\"0\"})"
-msgstr "@code{port} (Vorgabe: @code{\"0\"})"
-
 msgid "The ports used for monitoring the connection.  When set to @code{\"0\"}, monitoring is disabled.  When set to @code{\"@var{n}\"} where @var{n} is a positive integer, ports @var{n} and @var{n}+1 are used for monitoring the connection, such that port @var{n} is the base monitoring port and @code{n+1} is the echo port.  When set to @code{\"@var{n}:@var{m}\"} where @var{n} and @var{m} are positive integers, the ports @var{n} and @var{m} are used for monitoring the connection, such that port @var{n} is the base monitoring port and @var{m} is the echo port."
 msgstr "Welche Ports zum Überprüfen der Verbindung benutzt werden. Steht dies auf @code{\"0\"}, werden keine Überprüfungen durchgeführt. Steht es auf @code{\"@var{n}\"} für eine positive ganze Zahl @var{n}, werden die Ports @var{n} und @var{n}+1 zum Überwachen der Verbindung eingesetzt, wobei auf Port @var{n} Daten dafür gesendet werden und Port @code{n+1} deren Echo empfangen soll. Steht es auf @code{\"@var{n}:@var{m}\"} für positive ganze Zahlen @var{n} und @var{m}, werden Ports @var{n} und @var{m} zur Überprüfung eingesetzt, wozu Port @var{n} zum Senden der Prüfdaten eingesetzt wird und Port @var{m} das Echo empfängt."
-
-msgid "@code{ssh-options} (default @code{'()})"
-msgstr "@code{ssh-options} (Vorgabe: @code{'()})"
 
 msgid "The list of command-line arguments to pass to @command{ssh} when it is run.  Options @option{-f} and @option{-M} are reserved for AutoSSH and may cause undefined behaviour."
 msgstr "Die Liste der Befehlszeilenargumente, die an @command{ssh} weitergegeben werden sollen, wenn es ausgeführt wird. Die Befehlszeilenoptionen @option{-f} und @option{-M} sind AutoSSH vorbehalten; sie anzugeben, führt zu undefiniertem Verhalten."
@@ -26230,9 +26381,6 @@ msgstr "Wenn @code{auto-login?} falsch ist, zeigt GDM einen Anmeldebildschirm an
 msgid "When @code{auto-login?} is true, GDM logs in directly as @code{default-user}."
 msgstr "Wenn @code{auto-login?} wahr ist, meldet GDM automatisch den in @code{default-user} angegebenen voreingestellten Benutzer an."
 
-msgid "@code{auto-suspend?} (default @code{#t})"
-msgstr "@code{auto-suspend?} (Vorgabe: @code{#t})"
-
 msgid "When true, GDM will automatically suspend to RAM when nobody is physically connected.  When a machine is used via remote desktop or SSH, this should be set to false to avoid GDM interrupting remote sessions or rendering the machine unavailable."
 msgstr "Wenn es wahr ist, wird GDM automatisch das System in den Bereitschaftsmodus schalten, bis wieder jemand persönlich anwesend ist und es aus dem Arbeitsspeicher (RAM) wieder aufwecken kann. Wenn geplant ist, die Maschine für entfernte Sitzungen oder SSH zu benutzen, sollte es auf falsch gesetzt werden, damit GDM nicht entfernte Sitzungen unterbricht oder die Verfügbarkeit der Maschine stört."
 
@@ -26375,17 +26523,8 @@ msgstr "Wenn es falsch ist, wird eine von einer der @file{.desktop}-Dateien in @
 msgid "You must install at least one window manager in the system profile or in your user profile.  Failing to do that, if @code{auto-login-session} is false, you will be unable to log in."
 msgstr "Sie müssen mindestens ein Fensterverwaltungsprogramm in das Systemprofil oder Ihr Benutzerprofil installieren, ansonsten können Sie sich, sofern @code{auto-login-session} falsch ist, nicht anmelden."
 
-msgid "@code{xorg-configuration} (default @code{(xorg-configuration)})"
-msgstr "@code{xorg-configuration} (Vorgabe: @code{(xorg-configuration)})"
-
-msgid "@code{display} (default @code{\":0\"})"
-msgstr "@code{display} (Vorgabe: @code{\":0\"})"
-
 msgid "The display on which to start the Xorg graphical server."
 msgstr "Die Anzeige, auf welcher der Xorg-Server für grafische Oberflächen gestartet werden soll."
-
-msgid "@code{vt} (default @code{\"vt7\"})"
-msgstr "@code{vt} (Vorgabe: @code{\"vt7\"})"
 
 msgid "The VT on which to start the Xorg graphical server."
 msgstr "Das virtuelle Terminal, auf dem der Xorg-Server für grafische Oberflächen gestartet werden soll."
@@ -26467,14 +26606,8 @@ msgstr "@code{numlock} (Vorgabe: \"on\")"
 msgid "Valid values are @samp{\"on\"}, @samp{\"off\"} or @samp{\"none\"}."
 msgstr "Gültige Werte sind @samp{\"on\"}, @samp{\"off\"} oder @samp{\"none\"}."
 
-msgid "@code{halt-command} (default @code{#~(string-append #$shepherd \"/sbin/halt\")})"
-msgstr "@code{halt-command} (Vorgabe: @code{#~(string-append #$shepherd \"/sbin/halt\")})"
-
 msgid "Command to run when halting."
 msgstr "Der Befehl, der zum Anhalten des Systems ausgeführt wird."
-
-msgid "@code{reboot-command} (default @code{#~(string-append #$shepherd \"/sbin/reboot\")})"
-msgstr "@code{reboot-command} (Vorgabe: @code{#~(string-append #$shepherd \"/sbin/reboot\")})"
 
 msgid "Command to run when rebooting."
 msgstr "Der Befehl, der zum Neustarten des Systems ausgeführt wird."
@@ -26533,14 +26666,8 @@ msgstr "@code{hide-users} (Vorgabe: \"\")"
 msgid "Usernames to hide from SDDM greeter."
 msgstr "Benutzernamen, die in SDDM @emph{nicht} sichtbar sein sollen."
 
-msgid "@code{hide-shells} (default @code{#~(string-append #$shadow \"/sbin/nologin\")})"
-msgstr "@code{hide-shells} (Vorgabe: @code{#~(string-append #$shadow \"/sbin/nologin\")})"
-
 msgid "Users with shells listed will be hidden from the SDDM greeter."
 msgstr "Benutzerkonten, für die als Shell eine davon eingestellt ist, wird SDDM @emph{nicht} anzeigen."
-
-msgid "@code{session-command} (default @code{#~(string-append #$sddm \"/share/sddm/scripts/wayland-session\")})"
-msgstr "@code{session-command} (Vorgabe: @code{#~(string-append #$sddm \"/share/sddm/scripts/wayland-session\")})"
 
 msgid "Script to run before starting a wayland session."
 msgstr "Das Skript, das vor dem Starten einer Wayland-Sitzung ausgeführt werden soll."
@@ -26551,26 +26678,14 @@ msgstr "@code{sessions-directory} (Vorgabe: \"/run/current-system/profile/share/
 msgid "Directory to look for desktop files starting wayland sessions."
 msgstr "Verzeichnis, das nach .desktop-Dateien zum Starten von Wayland-Sitzungen durchsucht wird."
 
-msgid "@code{xauth-path} (default @code{#~(string-append #$xauth \"/bin/xauth\")})"
-msgstr "@code{xauth-path} (Vorgabe: @code{#~(string-append #$xauth \"/bin/xauth\")})"
-
 msgid "Path to xauth."
 msgstr "Pfad von xauth."
-
-msgid "@code{xephyr-path} (default @code{#~(string-append #$xorg-server \"/bin/Xephyr\")})"
-msgstr "@code{xephyr-path} (Vorgabe: @code{#~(string-append #$xorg-server \"/bin/Xephyr\")})"
 
 msgid "Path to Xephyr."
 msgstr "Pfad von Xephyr."
 
-msgid "@code{xdisplay-start} (default @code{#~(string-append #$sddm \"/share/sddm/scripts/Xsetup\")})"
-msgstr "@code{xdisplay-start} (Vorgabe: @code{#~(string-append #$sddm \"/share/sddm/scripts/Xsetup\")})"
-
 msgid "Script to run after starting xorg-server."
 msgstr "Skript, das nach dem Starten vom Xorg-Server ausgeführt wird."
-
-msgid "@code{xdisplay-stop} (default @code{#~(string-append #$sddm \"/share/sddm/scripts/Xstop\")})"
-msgstr "@code{xdisplay-stop} (Vorgabe: @code{#~(string-append #$sddm \"/share/sddm/scripts/Xstop\")})"
 
 msgid "Script to run before stopping xorg-server."
 msgstr "Skript, das vor dem Stoppen vom Xorg-Server ausgeführt wird."
@@ -27883,9 +27998,6 @@ msgstr "%desktop-services"
 
 msgid "This is a list of services that builds upon @code{%base-services} and adds or adjusts services for a typical ``desktop'' setup."
 msgstr "Dies ist eine Liste von Diensten, die @code{%base-services} ergänzt und weitere Dienste hinzufügt oder bestehende anpasst, um für eine normale „Desktop“-Nutzung geeignet zu sein."
-
-msgid "In particular, it adds a graphical login manager (@pxref{X Window, @code{gdm-service-type}}), screen lockers, a network management tool (@pxref{Networking Services, @code{network-manager-service-type}}) with modem support (@pxref{Networking Services, @code{modem-manager-service-type}}), energy and color management services, the @code{elogind} login and seat manager, the Polkit privilege service, the GeoClue location service, the AccountsService daemon that allows authorized users change system passwords, a NTP client (@pxref{Networking Services}) and the Avahi daemon."
-msgstr "Insbesondere wird eine grafische Anmeldeverwaltung hinzugefügt (siehe @ref{X Window, @code{gdm-service-type}}), ebenso Programme zur Bildschirmsperre, ein Werkzeug zur Netzwerkverwaltung (siehe @ref{Networking Services, @code{network-manager-service-type}}) mit Unterstützung für Modems (siehe @ref{Networking Services, @code{modem-manager-service-type}}), Energieverbrauchs- und Farbverwaltungsdienste, Anmeldungs- und Sitzungsverwaltung über @code{elogind}, der Berechtigungsdienst Polkit, der Ortungsdienst GeoClue, der AccountsService-Daemon, mit dem autorisierte Benutzer Systempasswörter ändern können, ein NTP-Client (siehe @ref{Networking Services}) und der Avahi-Daemon."
 
 msgid "The @code{%desktop-services} variable can be used as the @code{services} field of an @code{operating-system} declaration (@pxref{operating-system Reference, @code{services}})."
 msgstr "Die @code{%desktop-services}-Variable kann als das @code{services}-Feld einer @code{operating-system}-Deklaration genutzt werden (siehe @ref{operating-system Reference, @code{services}})."
@@ -29373,9 +29485,6 @@ msgstr "Das Paket, dessen Befehl @command{updatedb} verwendet werden soll. Beisp
 
 msgid "@code{schedule} (default: @code{%default-file-database-update-schedule})"
 msgstr "@code{schedule} (Vorgabe: @code{%default-file-database-update-schedule})"
-
-msgid "@code{excluded-directories} (default @code{%default-file-database-excluded-directories})"
-msgstr "@code{excluded-directories} (Vorgabe: @code{%default-file-database-excluded-directories})"
 
 msgid "List of regular expressions of directories to ignore when building the file database.  By default, this includes @file{/tmp} and @file{/gnu/store}; the latter should instead be indexed by @command{guix locate} (@pxref{Invoking guix locate}).  This list is passed to the @option{--prunepaths} option of @command{updatedb} (@pxref{Invoking updatedb,,, find, GNU@tie{}Findutils})."
 msgstr "Eine Liste, welche Verzeichnisse @emph{nicht} in die Dateidatenbank eingetragen werden sollen, als reguläre Ausdrücke. Vorgegeben ist, @file{/tmp} und @file{/gnu/store} zu ignorieren; @file{/gnu/store} macht man besser durch @command{guix locate} suchbar (siehe @ref{Invoking guix locate}). Diese Liste wird über die Befehlszeilenoption @option{--prunepaths} an @command{updatedb} übergeben (siehe @ref{Invoking updatedb,,, find, GNU@tie{}Findutils})."
@@ -35700,9 +35809,6 @@ msgstr "@code{port} (Vorgabe: @code{5000})"
 msgid "The port where Whoogle will be exposed."
 msgstr "Der Port, auf dem Whoogle zugänglich sein wird."
 
-msgid "@code{environment-variables} (default: @code{'()})"
-msgstr "@code{environment-variables} (Vorgabe: @code{'()})"
-
 msgid "A list of strings with the environment variables to configure Whoogle.  You can consult @uref{https://github.com/benbusby/whoogle-search/blob/main/whoogle.template.env, its environment variables template} for the list of available options."
 msgstr "Eine Liste von Zeichenketten mit den Umgebungsvariablen, mit denen Sie Einstellungen an Whoogle vornehmen. Sehen Sie in @uref{https://github.com/benbusby/whoogle-search/blob/main/whoogle.template.env, den Vorlagen für dessen Umgebungsvariable} nach, was zur Verfügung steht."
 
@@ -36167,32 +36273,17 @@ msgstr "<php-fpm-static-process-manager-configuration>"
 msgid "<php-fpm-on-demand-process-manager-configuration>"
 msgstr "<php-fpm-on-demand-process-manager-configuration>"
 
-msgid "@code{display-errors} (default @code{#f})"
-msgstr "@code{display-errors} (Vorgabe: @code{#f})"
-
 msgid "Determines whether php errors and warning should be sent to clients and displayed in their browsers.  This is useful for local php development, but a security risk for public sites, as error messages can reveal passwords and personal data."
 msgstr "Legt fest, ob PHP-Fehler und Warnungen an Clients geschickt und in ihren Browsern angezeigt werden. Dies ist nützlich für lokale PHP-Entwicklung, aber ein Sicherheitsrisiko für öffentliche Webauftritte, weil Fehlermeldungen Passwörter und Passwortdaten offenlegen können."
-
-msgid "@code{timezone} (default @code{#f})"
-msgstr "@code{timezone} (Vorgabe: @code{#f})"
 
 msgid "Specifies @code{php_admin_value[date.timezone]} parameter."
 msgstr "Legt den Parameter @code{php_admin_value[date.timezone]} fest."
 
-msgid "@code{workers-logfile} (default @code{(string-append \"/var/log/php\" (version-major (package-version php)) \"-fpm.www.log\")})"
-msgstr "@code{workers-logfile} (Vorgabe: @code{(string-append \"/var/log/php\" (version-major (package-version php)) \"-fpm.www.log\")})"
-
 msgid "This file will log the @code{stderr} outputs of php worker processes.  Can be set to @code{#f} to disable logging."
 msgstr "In dieser Datei werden @code{stderr}-Ausgaben von PHP-Arbeiterprozessen protokolliert. Das Feld kann auf @code{#f} gesetzt werden, damit nicht protokolliert wird."
 
-msgid "@code{file} (default @code{#f})"
-msgstr "@code{file} (Vorgabe: @code{#f})"
-
 msgid "An optional override of the whole configuration.  You can use the @code{mixed-text-file} function or an absolute filepath for it."
 msgstr "Optional kann hier ein vorrangig benutzter Ersatz für die gesamte Konfigurationsdatei angegeben werden. Sie können dafür die @code{mixed-text-file}-Funktion oder einen absoluten Dateipfad verwenden."
-
-msgid "@code{php-ini-file} (default @code{#f})"
-msgstr "@code{php-ini-file} (Vorgabe: @code{#f})"
 
 msgid "An optional override of the default php settings.  It may be any ``file-like'' object (@pxref{G-Expressions, file-like objects}).  You can use the @code{mixed-text-file} function or an absolute filepath for it."
 msgstr "Hier können optional die PHP-Voreinstellungen geändert werden. Geben Sie dazu eine beliebige Art von „dateiartigem“ Objekt an (siehe @ref{G-Expressions, dateiartige Objekte}). Sie können dafür die @code{mixed-text-file}-Funktion oder einen absoluten Dateipfad verwenden."
@@ -38069,9 +38160,6 @@ msgstr "@code{ipsec-conf} (Vorgabe: @code{#f})"
 
 msgid "The file name of your @file{ipsec.conf}.  If not @code{#f}, then this and @code{ipsec-secrets} must both be strings."
 msgstr "Der Dateiname Ihrer @file{ipsec.conf}. Wenn es wahr ist, muss hierfür und für @code{ipsec-secrets} jeweils eine Zeichenkette angegeben werden."
-
-msgid "@code{ipsec-secrets} (default @code{#f})"
-msgstr "@code{ipsec-secrets} (Vorgabe: @code{#f})"
 
 msgid "The file name of your @file{ipsec.secrets}.  If not @code{#f}, then this and @code{ipsec-conf} must both be strings."
 msgstr "Der Dateiname Ihrer @file{ipsec.secrets}. Wenn es wahr ist, muss hierfür und für @code{ipsec-conf} jeweils eine Zeichenkette angegeben werden."
@@ -44301,26 +44389,14 @@ msgstr "{Datentyp} zram-device-configuration"
 msgid "This is the data type representing the configuration for the zram-device service."
 msgstr "Dieser Datentyp repräsentiert die Konfiguration des zram-device-Dienstes."
 
-msgid "@code{size} (default @code{\"1G\"})"
-msgstr "@code{size} (Vorgabe: @code{\"1G\"})"
-
 msgid "This is the amount of space you wish to provide for the zram device.  It accepts a string and can be a number of bytes or use a suffix, eg.: @code{\"512M\"} or @code{1024000}."
 msgstr "Wie viel Speicher Sie für das Zram-Gerät verfügbar machen möchten. Angegeben werden kann eine Zeichenkette oder eine Zahl mit der Anzahl Bytes oder mit einem Suffix, z.B.@: @code{\"512M\"} oder @code{1024000}."
-
-msgid "@code{compression-algorithm} (default @code{'lzo})"
-msgstr "@code{compression-algorithm} (Vorgabe: @code{'lzo})"
 
 msgid "This is the compression algorithm you wish to use.  It is difficult to list all the possible compression options, but common ones supported by Guix's Linux Libre Kernel include @code{'lzo}, @code{'lz4} and @code{'zstd}."
 msgstr "Welchen Kompressionsalgorithmus Sie verwenden möchten. Alle Konfigurationsmöglichkeiten lassen sich hier nicht aufzählen, aber der Linux-Libre-Kernel von Guix unterstützt unter anderem die häufig benutzten @code{'lzo}, @code{'lz4} und @code{'zstd}."
 
-msgid "@code{memory-limit} (default @code{0})"
-msgstr "@code{memory-limit} (Vorgabe: @code{0})"
-
 msgid "This is the maximum amount of memory which the zram device can use.  Setting it to '0' disables the limit.  While it is generally expected that compression will be 2:1, it is possible that uncompressable data can be written to swap and this is a method to limit how much memory can be used.  It accepts a string and can be a number of bytes or use a suffix, eg.: @code{\"2G\"}."
 msgstr "Wie viel Arbeitsspeicher dem Zram-Gerät höchstens zur Verfügung steht. Wenn es auf 0 steht, entfällt die Beschränkung. Obwohl im Allgemeinen von einem Kompressionsverhältnis von 2:1 ausgegangen wird, kann es passieren, dass @emph{nicht} komprimierbare Daten den Swap-Speicher füllen. Mit diesem Feld kann das begrenzt werden. Es nimmt eine Zeichenkette oder eine Anzahl Bytes; ein Suffix kann angegeben werden, z.B.@: @code{\"2G\"}."
-
-msgid "@code{priority} (default @code{#f})"
-msgstr "@code{priority} (Vorgabe: @code{#f})"
 
 msgid "This is the priority of the swap device created from the zram device.  @xref{Swap Space} for a description of swap priorities.  You might want to set a specific priority for the zram device, otherwise it could end up not being used much for the reasons described there."
 msgstr "Welche Priorität dem Swap-Gerät gegeben wird, das aus dem Zram-Gerät entsteht. Siehe @ref{Swap Space} für eine Beschreibung der Swap-Prioritäten. Es kann wichtig sein, für das Zram-Gerät eine bestimmte Priorität zuzuweisen, sonst bleibt es am Ende aus den dort beschriebenen Gründen praktisch ungenutzt."
@@ -44710,9 +44786,6 @@ msgstr "Docker-Dienst"
 msgid "The @code{(gnu services docker)} module provides the following services."
 msgstr "Das Modul @code{(gnu services docker)} stellt die folgenden Dienste zur Verfügung."
 
-msgid "@code{debug?} (default @code{#f})"
-msgstr "@code{debug?} (Vorgabe: @code{#f})"
-
 msgid "Enable or disable debug output."
 msgstr "Ausgaben zur Fehlersuche an- oder abschalten."
 
@@ -44755,14 +44828,8 @@ msgstr "@code{proxy} (Vorgabe: @var{docker-libnetwork-cmd-proxy})"
 msgid "The Docker user-land networking proxy package to use."
 msgstr "Das Paket des mit Benutzerrechten (im „User-Land“) ausgeführten Docker-Netzwerkproxys, das verwendet werden soll."
 
-msgid "@code{enable-proxy?} (default @code{#t})"
-msgstr "@code{enable-proxy?} (Vorgabe: @code{#t})"
-
 msgid "Enable or disable the use of the Docker user-land networking proxy."
 msgstr "Den mit Benutzerrechten (im „User-Land“) ausgeführten Docker-Netzwerkproxy an- oder abschalten."
-
-msgid "@code{enable-iptables?} (default @code{#t})"
-msgstr "@code{enable-iptables?} (Vorgabe: @code{#t})"
 
 msgid "Enable or disable the addition of iptables rules."
 msgstr "Das Hinzufügen von iptables-Regeln durch Docker an- oder abschalten."
@@ -44972,9 +45039,6 @@ msgstr "@code{package} (Vorgabe: @code{r-shiny})"
 msgid "The package to use."
 msgstr "Das zu benutzende Paket."
 
-msgid "@code{binary} (default @code{\"rshiny\"})"
-msgstr "@code{binary} (Vorgabe: @code{\"rshiny\"})"
-
 msgid "The name of the binary or shell script located at @code{package/bin/} to run when the service is run."
 msgstr "Der Name der Binärdatei oder des Shell-Skripts, das sich in @code{Paket/bin/} befindet und beim Starten des Dienstes ausgeführt werden soll."
 
@@ -45065,9 +45129,6 @@ msgstr "Nach @command{guix system reconfigure} können Sie Nix für Ihr Benutzer
 
 msgid "Add a Nix channel and update it.  See"
 msgstr "Fügen Sie einen Nix-Kanal ein und aktualisieren Sie ihn. Siehe"
-
-msgid "@url{https://wiki.nixos.org/wiki/Nix_channels, Nix channels} for more information about the available channels.  If you would like to use the unstable Nix channel you can do this by running:"
-msgstr "@url{https://wiki.nixos.org/wiki/Nix_channels, Nix channels} für eine Übersicht, welche Kanäle es gibt. Wenn Sie den Nix-Kanal „unstable“ nutzen möchten, führen Sie dazu das aus:"
 
 msgid ""
 "$ nix-channel --add https://nixos.org/channels/nixpkgs-unstable\n"
@@ -46773,9 +46834,6 @@ msgstr "Als Konfiguration des Betriebssystems das @code{operating-system}-Objekt
 msgid "Attempt to build for @var{system} instead of the host system type.  This works as per @command{guix build} (@pxref{Invoking guix build})."
 msgstr "Versuchen, für das angegebene @var{System} statt für denselben Systemtyp wie auf dem Wirtssystem zu erstellen. Dies funktioniert wie bei @command{guix build} (siehe @ref{Invoking guix build})."
 
-msgid "Return the derivation file name of the given operating system without building anything."
-msgstr "Liefert den Namen der Ableitungsdatei für das angegebene Betriebssystem, ohne dazu etwas zu erstellen."
-
 msgid "As discussed above, @command{guix system init} and @command{guix system reconfigure} always save provenance information @i{via} a dedicated service (@pxref{Service Reference, @code{provenance-service-type}}).  However, other commands don't do that by default.  If you wish to, say, create a virtual machine image that contains provenance information, you can run:"
 msgstr "Wie zuvor erläutert, speichern @command{guix system init} und @command{guix system reconfigure} Provenienzinformationen immer über einen dedizierten Dienst (siehe @ref{Service Reference, @code{provenance-service-type}}). Andere Befehle tun das nach Voreinstellung jedoch @emph{nicht}. Wenn Sie zum Beispiel ein Abbild für eine virtuelle Maschine mitsamt Provenienzinformationen erzeugen möchten, können Sie dies ausführen:"
 
@@ -47855,9 +47913,6 @@ msgstr "Diese Liste von Symbolen gibt an, was vom Dienst angeboten wird."
 
 msgid "These are the names that may be passed to @command{herd start}, @command{herd status}, and similar commands (@pxref{Invoking herd,,, shepherd, The GNU Shepherd Manual}).  @xref{Defining Services,,, shepherd, The GNU Shepherd Manual}, for details."
 msgstr "Das bedeutet, es sind die Namen, die an @command{herd start}, @command{herd status} und ähnliche Befehle übergeben werden können (siehe @ref{Invoking herd,,, shepherd, The GNU Shepherd Manual}). Siehe @ref{Defining Services,,, shepherd, The GNU Shepherd Manual} für Details."
-
-msgid "@code{requirement} (default: @code{'()})"
-msgstr "@code{requirement} (Vorgabe: @code{'()})"
 
 msgid "List of symbols denoting the Shepherd services this one depends on."
 msgstr "Eine Liste von Symbolen, die angeben, von welchen anderen Shepherd-Diensten dieser hier abhängt."
@@ -51743,9 +51798,6 @@ msgstr "Auf die Standardausgabe den @dfn{Abhängigkeitsgraphen} der Shepherd-Die
 
 msgid "Consider the home-environment @var{expr} evaluates to.  This is an alternative to specifying a file which evaluates to a home environment."
 msgstr "Als Konfiguration der Persönlichen Umgebung das @code{home-environment}-Objekt betrachten, zu dem der @var{Ausdruck} ausgewertet wird. Dies ist eine Alternative dazu, die Konfiguration in einer Datei festzulegen."
-
-msgid "Instruct @command{guix home reconfigure} to allow system downgrades."
-msgstr "An @command{guix home reconfigure} die Anweisung erteilen, Systemherabstufungen zuzulassen."
 
 msgid "Just like @command{guix system}, @command{guix home reconfigure}, by default, prevents you from downgrading your home to older or unrelated revisions compared to the channel revisions that were used to deploy it---those shown by @command{guix home describe}.  Using @option{--allow-downgrades} allows you to bypass that check, at the risk of downgrading your home---be careful!"
 msgstr "Genau wie bei @command{guix system} verhindert @command{guix home reconfigure} standardmäßig, dass Sie Ihre Persönliche Umgebung herabstufen auf ältere Versionen oder auf Versionen, die mit den Kanalversionen Ihrer vorigen Persönlichen Umgebung (@command{guix home describe} zeigt diese) @emph{nicht} zusammenhängen. Sie können @option{--allow-downgrades} angeben, um die Überprüfung zu umgehen, und tragen dann selbst die Schuld, wenn Sie Ihre Persönliche Umgebung herabstufen. Vorsicht ist geboten!"

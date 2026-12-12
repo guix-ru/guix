@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GNU guix\n"
 "Report-Msgid-Bugs-To: bug-guix@gnu.org\n"
-"POT-Creation-Date: 2026-11-22 05:00+0000\n"
+"POT-Creation-Date: 2026-11-25 05:00+0000\n"
 "PO-Revision-Date: 2026-08-12 11:26+0000\n"
 "Last-Translator: Marek Felšöci <marek@felsoci.sk>\n"
 "Language-Team: Slovak <https://translate.codeberg.org/projects/guix/guix/sk/>\n"
@@ -1561,15 +1561,15 @@ msgstr "~a nie je položka local-file, plain-file ani computed-file~%"
 msgid "`~a' lacks the required `.pa' file name extension~%"
 msgstr "„~a“ postráda požadovanú príponu názvu súboru „.pa“~%"
 
-#: gnu/services/sound.scm:372
+#: gnu/services/sound.scm:374
 msgid "Configure PulseAudio sound support."
 msgstr "Nastaviť podporu zvuku PulseAudio."
 
-#: gnu/services/sound.scm:400
+#: gnu/services/sound.scm:402
 msgid "Configure LADSPA plugins."
 msgstr "Nastaviť zásuvné moduly LADSPA."
 
-#: gnu/services/sound.scm:482
+#: gnu/services/sound.scm:484
 msgid ""
 "Run @command{speakersafetyd}, a user space daemon that\n"
 "implements an analogue of the Texas Instruments Smart Amp speaker protection\n"
@@ -2316,7 +2316,7 @@ msgstr ""
 #: guix/scripts/container.scm:35 guix/scripts/container/exec.scm:43
 #: guix/scripts/archive.scm:104 guix/scripts/shell.scm:86
 #: guix/scripts/environment.scm:171 guix/scripts/style.scm:855
-#: guix/scripts/home.scm:161 guix/scripts/time-machine.scm:93
+#: guix/scripts/home.scm:171 guix/scripts/time-machine.scm:93
 #: guix/scripts/import.scm:81 guix/scripts/import/cpan.scm:44
 #: guix/scripts/import/cran.scm:49 guix/scripts/import/crate.scm:59
 #: guix/scripts/import/egg.scm:45 guix/scripts/import/gem.scm:50
@@ -4348,7 +4348,7 @@ msgstr ""
 #: guix/scripts/system.scm:1062 guix/scripts/copy.scm:121
 #: guix/scripts/pack.scm:1691 guix/scripts/deploy.scm:71
 #: guix/scripts/archive.scm:93 guix/scripts/environment.scm:143
-#: guix/scripts/home.scm:150
+#: guix/scripts/home.scm:156
 msgid ""
 "\n"
 "  -v, --verbosity=LEVEL  use the given verbosity LEVEL"
@@ -4388,7 +4388,7 @@ msgstr ""
 #: guix/scripts/deploy.scm:60 guix/scripts/container.scm:37
 #: guix/scripts/container/exec.scm:45 guix/scripts/archive.scm:106
 #: guix/scripts/shell.scm:88 guix/scripts/environment.scm:173
-#: guix/scripts/style.scm:857 guix/scripts/home.scm:163
+#: guix/scripts/style.scm:857 guix/scripts/home.scm:173
 #: guix/scripts/time-machine.scm:95 guix/scripts/import.scm:85
 #: guix/scripts/import/cpan.scm:48 guix/scripts/import/cran.scm:58
 #: guix/scripts/import/crate.scm:61 guix/scripts/import/egg.scm:49
@@ -6713,27 +6713,27 @@ msgstr "orientovaný acyklický graf služieb"
 msgid "the dependency graph of shepherd services"
 msgstr "graf závislostí služieb shepherda"
 
-#: guix/scripts/system.scm:487 guix/scripts/home.scm:812
+#: guix/scripts/system.scm:487 guix/scripts/home.scm:835
 #, scheme-format
 msgid "      repository URL: ~a~%"
 msgstr "      prepojenie na repozitár: ~a~%"
 
-#: guix/scripts/system.scm:489 guix/scripts/home.scm:814
+#: guix/scripts/system.scm:489 guix/scripts/home.scm:837
 #, scheme-format
 msgid "      branch: ~a~%"
 msgstr "      vetva: ~a~%"
 
-#: guix/scripts/system.scm:490 guix/scripts/home.scm:815
+#: guix/scripts/system.scm:490 guix/scripts/home.scm:838
 #, scheme-format
 msgid "      commit: ~a~%"
 msgstr "      úprava: ~a~%"
 
-#: guix/scripts/system.scm:510 guix/scripts/home.scm:828
+#: guix/scripts/system.scm:510 guix/scripts/home.scm:851
 #, scheme-format
 msgid "  file name: ~a~%"
 msgstr "  názov súboru: ~a~%"
 
-#: guix/scripts/system.scm:511 guix/scripts/home.scm:829
+#: guix/scripts/system.scm:511 guix/scripts/home.scm:852
 #, scheme-format
 msgid "  canonical file name: ~a~%"
 msgstr "  normatívny názov súboru: ~a~%"
@@ -6774,17 +6774,17 @@ msgstr "  zavedenie viacerých operačných systémov (multiboot): ~a~%"
 
 #. TRANSLATORS: Here "channel" is the same terminology as used in
 #. "guix describe" and "guix pull --channels".
-#: guix/scripts/system.scm:541 guix/scripts/home.scm:835
+#: guix/scripts/system.scm:541 guix/scripts/home.scm:858
 #, scheme-format
 msgid "  channels:~%"
 msgstr "  kanály:~%"
 
-#: guix/scripts/system.scm:544 guix/scripts/home.scm:838
+#: guix/scripts/system.scm:544 guix/scripts/home.scm:861
 #, scheme-format
 msgid "  configuration file: ~a~%"
 msgstr "  súbor nastavení: ~a~%"
 
-#: guix/scripts/system.scm:549 guix/scripts/home.scm:843
+#: guix/scripts/system.scm:549 guix/scripts/home.scm:866
 msgid "  packages:\n"
 msgstr "  balíky:\n"
 
@@ -6969,7 +6969,7 @@ msgstr ""
 "  -e, --expression=VÝRAZ  vybrať operačný systém určený VÝRAZOM namiesto\n"
 "                         čítania SÚBORU, ak je to možné"
 
-#: guix/scripts/system.scm:1017 guix/scripts/home.scm:137
+#: guix/scripts/system.scm:1017 guix/scripts/home.scm:139
 msgid ""
 "\n"
 "      --allow-downgrades for 'reconfigure', allow downgrades to earlier\n"
@@ -6979,7 +6979,7 @@ msgstr ""
 "      --allow-downgrades pre „reconfigure“, povoliť návrat k starším\n"
 "                         úpravám kanálov"
 
-#: guix/scripts/system.scm:1020
+#: guix/scripts/system.scm:1020 guix/scripts/home.scm:142
 msgid ""
 "\n"
 "      --on-error=STRATEGY\n"
@@ -7133,7 +7133,7 @@ msgstr ""
 "\n"
 "      --skip-checks      preskočiť bezpečnostné overenie súborového systému a initrd"
 
-#: guix/scripts/system.scm:1065 guix/scripts/home.scm:152
+#: guix/scripts/system.scm:1065 guix/scripts/home.scm:158
 msgid ""
 "\n"
 "      --graph-backend=BACKEND\n"
@@ -7183,12 +7183,12 @@ msgstr "„~a“ nevracia operačný systém ani obraz~%"
 msgid "'--save-provenance' has no effect~%"
 msgstr ""
 
-#: guix/scripts/system.scm:1299 guix/scripts/home.scm:541
+#: guix/scripts/system.scm:1299 guix/scripts/home.scm:562
 #, scheme-format
 msgid "both file and expression cannot be specified~%"
 msgstr "nie je možné zároveň určiť súbor aj výraz~%"
 
-#: guix/scripts/system.scm:1306 guix/scripts/home.scm:548
+#: guix/scripts/system.scm:1306 guix/scripts/home.scm:569
 #, scheme-format
 msgid "no configuration specified~%"
 msgstr "nebolo určené žiadne nastavenie~%"
@@ -7199,9 +7199,9 @@ msgstr "obraz postráda člena operating-system"
 
 #: guix/scripts/system.scm:1425 guix/scripts/system.scm:1454
 #: guix/scripts/system.scm:1461 guix/scripts/system.scm:1467
-#: guix/scripts/home.scm:610 guix/scripts/home.scm:635
-#: guix/scripts/home.scm:640 guix/scripts/home.scm:646
-#: guix/scripts/home.scm:653 guix/scripts/import/gnu.scm:100
+#: guix/scripts/home.scm:633 guix/scripts/home.scm:658
+#: guix/scripts/home.scm:663 guix/scripts/home.scm:669
+#: guix/scripts/home.scm:676 guix/scripts/import/gnu.scm:100
 #: guix/scripts/offload.scm:850 guix/scripts/offload.scm:862
 #, scheme-format
 msgid "wrong number of arguments~%"
@@ -7216,12 +7216,12 @@ msgstr "žiadne pokolenie systému, nie je k čomu poskytnúť popis~%"
 msgid "build and deploy full operating systems"
 msgstr "zostaviť a nasadiť úplné operačné systémy"
 
-#: guix/scripts/system.scm:1488 guix/scripts/home.scm:676
+#: guix/scripts/system.scm:1488 guix/scripts/home.scm:699
 #, scheme-format
 msgid "~a: unknown action~%"
 msgstr "~a: neznáma činnosť~%"
 
-#: guix/scripts/system.scm:1507 guix/scripts/home.scm:692
+#: guix/scripts/system.scm:1507 guix/scripts/home.scm:715
 #, scheme-format
 msgid "wrong number of arguments for action '~a'~%"
 msgstr "nesprávny počet parametrov pre činnosť „~a“~%"
@@ -9122,12 +9122,12 @@ msgstr "nebol zadaný žiadny príkaz~%"
 msgid "no such process ~d~%"
 msgstr "žiadny proces s číslom ~d~%"
 
-#: guix/scripts/container/exec.scm:108 guix/scripts/home.scm:479
+#: guix/scripts/container/exec.scm:108 guix/scripts/home.scm:500
 #, scheme-format
 msgid "process terminated with signal ~a~%"
 msgstr "proces bol ukončený signálom ~a~%"
 
-#: guix/scripts/container/exec.scm:110 guix/scripts/home.scm:481
+#: guix/scripts/container/exec.scm:110 guix/scripts/home.scm:502
 #, scheme-format
 msgid "process stopped with signal ~a~%"
 msgstr "proces bol zastavený signálom ~a~%"
@@ -11184,7 +11184,7 @@ msgstr ""
 "\n"
 "  -C, --container        spustiť príkaz v izolovanom kontajneri"
 
-#: guix/scripts/environment.scm:113 guix/scripts/home.scm:141
+#: guix/scripts/environment.scm:113 guix/scripts/home.scm:147
 msgid ""
 "\n"
 "  -N, --network          allow containers to access the network"
@@ -11249,7 +11249,7 @@ msgstr ""
 "\n"
 "      --writable-root    spraviť koreňový súborový systém kontajnera zapisovateľným"
 
-#: guix/scripts/environment.scm:134 guix/scripts/home.scm:143
+#: guix/scripts/environment.scm:134 guix/scripts/home.scm:149
 msgid ""
 "\n"
 "      --share=SPEC       for containers, share writable host file system\n"
@@ -11259,7 +11259,7 @@ msgstr ""
 "      --share=URČENIE       pre kontajnery, zdieľať hostiteľský súborový systém\n"
 "                         na čítanie aj zápis podľa URČENIA"
 
-#: guix/scripts/environment.scm:137 guix/scripts/home.scm:146
+#: guix/scripts/environment.scm:137 guix/scripts/home.scm:152
 msgid ""
 "\n"
 "      --expose=SPEC      for containers, expose read-only host file system\n"
@@ -11819,6 +11819,18 @@ msgid "   shepherd-graph     emit the graph of shepherd services\n"
 msgstr "   shepherd-graph     vytvoriť graf služieb shepherda\n"
 
 #: guix/scripts/home.scm:134
+#, fuzzy
+#| msgid ""
+#| "\n"
+#| "  -d, --derivation       return the derivation of the given system"
+msgid ""
+"\n"
+"  -d, --derivation       return the derivation of the given home environment"
+msgstr ""
+"\n"
+"  -d, --derivation       vrátiť odvodeninu zadaného systému"
+
+#: guix/scripts/home.scm:136
 msgid ""
 "\n"
 "  -e, --expression=EXPR  consider the home-environment EXPR evaluates to\n"
@@ -11828,7 +11840,7 @@ msgstr ""
 "  -e, --expression=VÝRAZ  zohľadniť domovské prostredie určené VÝRAZOM namiesto\n"
 "                         čítania SÚBORU, ak je to možné"
 
-#: guix/scripts/home.scm:156
+#: guix/scripts/home.scm:162
 msgid ""
 "\n"
 "  -I, --list-installed[=REGEXP]\n"
@@ -11840,27 +11852,27 @@ msgstr ""
 "                         pre „describe“ a „list-generations“, zobraziť nainštalované balíky,\n"
 "                         ktoré sa zhodujú s REGULÁRNYM-VÝRAZOM"
 
-#: guix/scripts/home.scm:515
+#: guix/scripts/home.scm:536
 #, scheme-format
 msgid "'~a' does not contain a home environment for user '~a'~%"
 msgstr "„~a“ neobsahuje domovské prostredie pre používateľa „~a“~%"
 
-#: guix/scripts/home.scm:518
+#: guix/scripts/home.scm:539
 #, scheme-format
 msgid "'~a' does not have a service of type 'guix-home-service-type'~%"
 msgstr ""
 
-#: guix/scripts/home.scm:521
+#: guix/scripts/home.scm:542
 #, scheme-format
 msgid "'~a' does not return a home environment~%"
 msgstr "„~a“ nevracia domovské prostredie~%"
 
-#: guix/scripts/home.scm:616
+#: guix/scripts/home.scm:639
 #, scheme-format
 msgid "'~a' populated with all the Home configuration files~%"
 msgstr "„~a“ obsahuje všetky súbory nastavení domovského priečinka~%"
 
-#: guix/scripts/home.scm:618
+#: guix/scripts/home.scm:641
 #, scheme-format
 msgid ""
 "Run @command{guix home reconfigure ~a/home-configuration.scm} to effectively\n"
@@ -11869,31 +11881,31 @@ msgstr ""
 "Vykonajte @command{guix home reconfigure ~a/home-configuration.scm} pre nasadenie\n"
 "domovského prostredia, ktoré určujú tieto súbory.\n"
 
-#: guix/scripts/home.scm:626
+#: guix/scripts/home.scm:649
 #, scheme-format
 msgid "no home environment generation, nothing to describe~%"
 msgstr "žiadne pokolenie domovského prostredia, nie je čo popísať~%"
 
-#: guix/scripts/home.scm:660
+#: guix/scripts/home.scm:683
 msgid "build and deploy home environments"
 msgstr "zostaviť a nasadiť domovské prostredia"
 
-#: guix/scripts/home.scm:697
+#: guix/scripts/home.scm:720
 #, scheme-format
 msgid "guix home: missing command name~%"
 msgstr "guix home: chýba názov príkazu~%"
 
-#: guix/scripts/home.scm:699
+#: guix/scripts/home.scm:722
 #, scheme-format
 msgid "Try 'guix home --help' for more information.~%"
 msgstr "Skúste „guix home --help“ pre viac podrobností.~%"
 
-#: guix/scripts/home.scm:729
+#: guix/scripts/home.scm:752
 #, scheme-format
 msgid "~a: extraneous command~%"
 msgstr "~a: nadbytočný príkaz~%"
 
-#: guix/scripts/home.scm:899
+#: guix/scripts/home.scm:922
 #, scheme-format
 msgid "cannot switch to home environment generation '~a'~%"
 msgstr "nepodarilo sa prepnúť na pokolenie domovského prostredia „~a“~%"

@@ -14,7 +14,7 @@ msgstr ""
 "Project-Id-Version: guix manual checkout\n"
 "Report-Msgid-Bugs-To: bug-guix@gnu.org\n"
 "POT-Creation-Date: 2026-11-21 05:00+0000\n"
-"PO-Revision-Date: 2026-03-29 11:50+0000\n"
+"PO-Revision-Date: 2026-12-09 16:23+0000\n"
 "Last-Translator: pelzflorian <pelzflorian@noreply.codeberg.org>\n"
 "Language-Team: Italian <https://translate.codeberg.org/projects/guix/documentation-manual/it/>\n"
 "Language: it\n"
@@ -22,7 +22,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.16.2\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 msgid "Contributing"
 msgstr "Contribuire"
@@ -3973,9 +3973,6 @@ msgstr "Compilare ciò che conta di più."
 msgid "purpose"
 msgstr "scopo"
 
-msgid "GNU Guix@footnote{``Guix'' is pronounced like ``geeks'', or ``ɡiːks'' using the international phonetic alphabet (IPA).} is a package management tool for and distribution of the GNU system.  Guix makes it easy for unprivileged users to install, upgrade, or remove software packages, to roll back to a previous package set, to build packages from source, and generally assists with the creation and maintenance of software environments."
-msgstr "GNU Guix@footnote{``Guix'' si pronuncia come «ghiks», o «ɡiːks» usando l'alfabeto fonetico internazionale (IPA).} è uno strumento di gestione dei pacchetti e una distribuzione del sistema GNU. Guix rende facile per gli utenti non privilegiati installare, aggiornare o rimuovere pacchetti software, tornare a un insieme di pacchetti precedente, compilare pacchetti dai sorgenti, e in generale assiste con la creazione e la manutenzione di ambienti software."
-
 msgid "Guix System"
 msgstr "Guix System"
 
@@ -3985,29 +3982,17 @@ msgstr "GuixSD, ora Guix System"
 msgid "Guix System Distribution, now Guix System"
 msgstr "Guix System Distribution, ora Guix System"
 
-msgid "You can install GNU@tie{}Guix on top of an existing GNU/Linux system where it complements the available tools without interference (@pxref{Installation}), or you can use it as a standalone operating system distribution, @dfn{Guix@tie{}System}@footnote{We used to refer to Guix System as ``Guix System Distribution'' or ``GuixSD''.  We now consider it makes more sense to group everything under the ``Guix'' banner since, after all, Guix System is readily available through the @command{guix system} command, even if you're using a different distro underneath!}.  @xref{GNU Distribution}."
-msgstr "È possibile installare GNU@tie{}Guix su un sistema GNU/Linux esistente, dove completa gli strumenti disponibili senza interferenze (@pxref{Installation}), oppure si può usare come una distribuzione di sistema operativo autonoma, @dfn{Guix@tie{}System}@footnote{In passato ci riferivamo a Guix System come ``Guix System Distribution'' o ``GuixSD''. Ora riteniamo che abbia più senso raggruppare tutto sotto l'insegna di ``Guix'' poiché, dopotutto, Guix System è prontamente disponibile tramite il comando @command{guix system}, anche se si sta usando una distro diversa sotto!}. @xref{GNU Distribution}."
-
 msgid "user interfaces"
 msgstr "interfacce utente"
 
-msgid "Guix provides a command-line package management interface (@pxref{Package Management}), tools to help with software development (@pxref{Development}), command-line utilities for more advanced usage (@pxref{Utilities}), as well as Scheme programming interfaces (@pxref{Programming Interface})."
-msgstr "Guix fornisce un'interfaccia di gestione dei pacchetti da riga di comando (@pxref{Package Management}), strumenti per aiutare nello sviluppo software (@pxref{Development}), utilità da riga di comando per un uso più avanzato (@pxref{Utilities}), così come interfacce di programmazione Scheme (@pxref{Programming Interface})."
-
-msgid "build daemon"
-msgstr "demone di build"
-
-msgid "Its @dfn{build daemon} is responsible for building packages on behalf of users (@pxref{Setting Up the Daemon}) and for downloading pre-built binaries from authorized sources (@pxref{Substitutes})."
-msgstr "Il suo @dfn{demone di build} è responsabile della compilazione dei pacchetti per conto degli utenti (@pxref{Setting Up the Daemon}) e dello scaricamento di binari precompilati da fonti autorizzate (@pxref{Substitutes})."
+msgid "reproducibility"
+msgstr "riproducibilità"
 
 msgid "extensibility of the distribution"
 msgstr "estensibilità della distribuzione"
 
 msgid "customization, of packages"
 msgstr "personalizzazione, dei pacchetti"
-
-msgid "Guix includes package definitions for many GNU and non-GNU packages, all of which @uref{https://www.gnu.org/philosophy/free-sw.html, respect the user's computing freedom}.  It is @emph{extensible}: users can write their own package definitions (@pxref{Defining Packages}) and make them available as independent package modules (@pxref{Package Modules}).  It is also @emph{customizable}: users can @emph{derive} specialized package definitions from existing ones, including from the command line (@pxref{Package Transformation Options})."
-msgstr "Guix include definizioni di pacchetti per molti pacchetti GNU e non-GNU, tutti i quali @uref{https://www.gnu.org/philosophy/free-sw.html, rispettano la libertà informatica dell'utente}. È @emph{estensibile}: gli utenti possono scrivere le proprie definizioni di pacchetto (@pxref{Defining Packages}) e renderle disponibili come moduli di pacchetti indipendenti (@pxref{Package Modules}). È anche @emph{customizable}: gli utenti possono @emph{derivare} definizioni di pacchetti specializzate da quelle esistenti, anche da riga di comando (@pxref{Package Transformation Options})."
 
 msgid "functional package management"
 msgstr "gestione funzionale dei pacchetti"
@@ -4021,8 +4006,8 @@ msgstr "Sotto il cofano, Guix implementa la disciplina di @dfn{gestione funziona
 msgid "store"
 msgstr "store"
 
-msgid "The result of package build functions is @dfn{cached} in the file system, in a special directory called @dfn{the store} (@pxref{The Store}).  Each package is installed in a directory of its own in the store---by default under @file{/gnu/store}.  The directory name contains a hash of all the inputs used to build that package; thus, changing an input yields a different directory name."
-msgstr "Il risultato delle funzioni di build dei pacchetti viene @dfn{cached} nel file system, in una directory speciale chiamata @dfn{lo store} (@pxref{The Store}). Ogni pacchetto è installato in una propria directory nello store - per impostazione predefinita sotto @file{/gnu/store}. Il nome della directory contiene un hash di tutti gli input usati per compilare quel pacchetto; quindi, cambiare un input produce un nome di directory diverso."
+msgid "The result of package build functions is @dfn{cached} in the file system, in a special directory called @dfn{the store} (@pxref{The Store}).  Each package is installed in a directory of its own in the store---by default under @file{/gnu/store}.  The directory name contains a hash of all the inputs used to build that package; thus, changing an input yields a different directory name.  The @dfn{build daemon} is responsible for building packages on behalf of users (@pxref{Setting Up the Daemon}) and for downloading pre-built binaries from authorized sources (@pxref{Substitutes})."
+msgstr "Il risultato delle funzioni di build dei pacchetti viene @dfn{cached} nel file system, in una directory speciale chiamata @dfn{lo store} (@pxref{The Store}). Ogni pacchetto è installato in una propria directory nello store - per impostazione predefinita sotto @file{/gnu/store}. Il nome della directory contiene un hash di tutti gli input usati per compilare quel pacchetto; quindi, cambiare un input produce un nome di directory diverso. Il suo @dfn{demone di build} è responsabile della compilazione dei pacchetti per conto degli utenti (@pxref{Setting Up the Daemon}) e dello scaricamento di binari precompilati da fonti autorizzate (@pxref{Substitutes})."
 
 msgid "This approach is the foundation for the salient features of Guix: support for transactional package upgrade and rollback, per-user installation, and garbage collection of packages (@pxref{Features})."
 msgstr "Questo approccio è la base per le caratteristiche salienti di Guix: supporto per aggiornamenti e rollback transazionali dei pacchetti, installazione per utente e garbage collection dei pacchetti (@pxref{Features})."
@@ -4204,6 +4189,9 @@ msgstr "Consigliamo agli amministratori di sistema che installano Guix, sia dall
 
 msgid "daemon"
 msgstr "demone"
+
+msgid "build daemon"
+msgstr "demone di build"
 
 msgid "During installation, the @dfn{build daemon} that must be running to use Guix has already been set up and you can run @command{guix} commands in your terminal program, @pxref{Getting Started}:"
 msgstr "Durante l'installazione, il @dfn{demone di build} che deve essere in esecuzione per usare Guix è già stato configurato e puoi eseguire i comandi @command{guix} nel tuo programma terminale, @pxref{Getting Started}:"
@@ -4789,9 +4777,6 @@ msgstr "profilo"
 
 msgid "Going further"
 msgstr "Andare oltre"
-
-msgid "reproducibility"
-msgstr "riproducibilità"
 
 msgid "Update the file database."
 msgstr "Aggiorna il database dei file."
