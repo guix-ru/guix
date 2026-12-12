@@ -7508,8 +7508,8 @@ or XEmacs.")
     (license license:gpl3+)))
 
 (define-public emacs-latex-extra
-  (let ((commit "a81e7588448f85c5fcc3f3fc71cf957d0928a656")
-        (revision "0"))
+  (let ((commit "81507c1b63eb3898b654818de047544f662c1f73")
+        (revision "1"))
     (package
       (name "emacs-latex-extra")
       (version (git-version "1.14" revision commit))
@@ -7520,7 +7520,7 @@ or XEmacs.")
                       (commit commit)))
                 (sha256
                  (base32
-                  "0sajg5vmygnkcnmkrpf8r7c4b8v95hgsv1y6pz868jpznmldnxkb"))
+                  "108qr3w3y183sd9m5kjhmjylmqhwr34pkqvfqkszfcrrj5lq3sq5"))
                 (file-name (git-file-name name version))))
       (build-system emacs-build-system)
       (arguments
