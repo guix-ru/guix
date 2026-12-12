@@ -5,8 +5,8 @@
 
 (use-modules (gnu) (gnu system nss))
 (use-service-modules desktop)
-(use-package-modules bootloaders emacs emacs-xyz ratpoison suckless wm
-                     xorg)
+(use-package-modules bootloaders emacs emacs-xyz ratpoison suckless
+                     window-management xorg)
 
 (operating-system
   (host-name "antelope")
@@ -32,9 +32,11 @@
                          (type "vfat")))
                  %base-file-systems))
 
+  ;; Create user `alice' with `bob' as its initial password.
   (users (cons (user-account
                 (name "alice")
                 (comment "Bob's sister")
+                (password (crypt "bob" "$6$abc"))
                 (group "users")
                 (supplementary-groups '("wheel" "netdev"
                                         "audio" "video")))
