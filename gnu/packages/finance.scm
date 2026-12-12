@@ -694,24 +694,22 @@ do so.")
     (version "0.1.0")
     (source
      (origin
-       (method url-fetch)
-       (uri (pypi-uri "electrum_aionostr" version))
+       (method git-fetch)
+       (uri (git-reference
+              (url "https://github.com/spesmilo/electrum-aionostr")
+              (commit version)))
+       (file-name (git-file-name name version))
        (sha256
-        (base32 "117cgcll1p726qf8ar6mv1a4lgadkyf8c6l520p2g21367lghx1p"))))
+        (base32 "0vqalshxld57m03vgrj005z5jqk8c5wna6w6avcpl9d6v6m5lmr3"))))
     (build-system pyproject-build-system)
-    (arguments
-     (list
-      ;; Test below fails to match an exit code, pointing to this in Click:
-      ;; https://github.com/pallets/click/pull/1489
-      ;; This was fixed in Click 8.2.0.
-      #:test-flags #~(list "-k" "not test_command_line_interface")))
-    (inputs (list python-aiohttp
-                  python-aiohttp-socks
-                  python-aiorpcx
-                  python-cryptography
-                  python-electrum-ecc))
-    (native-inputs (list python-click
-                         python-pytest
+    (propagated-inputs (list python-aiohttp
+                             python-aiohttp-socks
+                             python-aiorpcx
+                             python-click
+                             python-cryptography
+                             python-electrum-ecc
+                             python-typing-extensions))
+    (native-inputs (list python-pytest
                          python-setuptools))
     (home-page "https://github.com/spesmilo/electrum-aionostr")
     (synopsis "Asyncio nostr client")
