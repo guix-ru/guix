@@ -26,15 +26,15 @@ msgstr ""
 "Project-Id-Version: guix-manual 1.2.0-pre2\n"
 "Report-Msgid-Bugs-To: bug-guix@gnu.org\n"
 "POT-Creation-Date: 2026-11-21 05:00+0000\n"
-"PO-Revision-Date: 2026-06-24 07:18+0000\n"
-"Last-Translator: excata <excata@disroot.org>\n"
+"PO-Revision-Date: 2026-12-12 15:52+0000\n"
+"Last-Translator: pelzflorian <pelzflorian@noreply.codeberg.org>\n"
 "Language-Team: Russian <https://translate.codeberg.org/projects/guix/documentation-manual/ru/>\n"
 "Language: ru\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
-"X-Generator: Weblate 2026.6.1\n"
+"X-Generator: Weblate 2026.11.2\n"
 "X-Bugs: Report translation errors to the Language-Team address.\n"
 
 msgid "Contributing"
@@ -1796,7 +1796,9 @@ msgid "@url{https://codeberg.org/guix/maintenance.git/src/branch/master/hydra/}"
 msgstr "@url{https://codeberg.org/guix/maintenance.git/src/branch/master/hydra/}"
 
 msgid "@documentencoding UTF-8"
-msgstr "@documentencoding UTF-8"
+msgstr ""
+"@documentencoding UTF-8\n"
+"@documentlanguage ru"
 
 msgid "GNU Guix Reference Manual"
 msgstr "Руководство по GNU Guix"
@@ -1883,7 +1885,7 @@ msgid "This document describes GNU Guix version @value{VERSION}, a functional pa
 msgstr "В этом документе описывается GNU Guix версии @value{VERSION} — менеджер пакетов, написанный для системы GNU."
 
 msgid "This manual is also available in Simplified Chinese (@pxref{Top,,, guix.zh_CN, GNU Guix参考手册}), French (@pxref{Top,,, guix.fr, Manuel de référence de GNU Guix}), German (@pxref{Top,,, guix.de, Referenzhandbuch zu GNU Guix}), Spanish (@pxref{Top,,, guix.es, Manual de referencia de GNU Guix}), Italian (@pxref{Top,,, guix.it, Manuale di riferimento di GNU Guix}), Brazilian Portuguese (@pxref{Top,,, guix.pt_BR, Manual de referência do GNU Guix}), and Russian (@pxref{Top,,, guix.ru, Руководство GNU Guix}).  If you would like to translate it in your native language, consider joining @uref{https://translate.codeberg.org/projects/guix/documentation-manual, Weblate} (@pxref{Translating Guix})."
-msgstr "Это руководство доступно также на английском (@pxref{Top,,, guix, GNU Guix Reference Manual}), (упрощённом) китайском языке (@pxref{Top,,, guix.zh_CN, GNU Guix参考手册}), на французском (@pxref{Top,,, guix.fr, Manuel de référence de GNU Guix}), немецком (@pxref{Top,,, guix.de, Referenzhandbuch zu GNU Guix}), испанском (@pxref{Top,,, guix.es, Manual de referencia de GNU Guix}), итальянском (@pxref{Top,,, guix.it, Manuale di riferimento di GNU Guix}) и бразильский португальский (@pxref{Top,,, guix.pt_BR, Manual de referência do GNU Guix}) языках. Если вы хотите перевести его на свой язык, присоединяйтесь к @uref{https://translate.codeberg.org/projects/guix/documentation-manual, Weblate} (@pxref{Translating Guix})."
+msgstr "Это руководство также доступно на английском (@pxref{Top,,, guix, GNU Guix Reference Manual}), упрощённом китайском (@pxref{Top,,, guix.zh_CN, GNU Guix参考手册}), французском (@pxref{Top,,, guix.fr, Manuel de référence de GNU Guix}), немецком (@pxref{Top,,, guix.de, Referenzhandbuch zu GNU Guix}), испанском (@pxref{Top,,, guix.es, Manual de referencia de GNU Guix}), итальянском (@pxref{Top,,, guix.it, Manuale di riferimento di GNU Guix}) и бразильском португальском языках (@pxref{Top,,, guix.pt_BR, Manual de referência do GNU Guix}). Если вы хотите перевести его на свой родной язык, подумайте о том, чтобы присоединиться к @uref{https://translate.codeberg.org/projects/guix/documentation-manual, Weblate} (@pxref{Перевод Guix})."
 
 msgid "Introduction"
 msgstr "Введение"
@@ -2821,9 +2823,6 @@ msgstr "Сборка самого главного."
 msgid "purpose"
 msgstr "цель"
 
-msgid "GNU Guix@footnote{``Guix'' is pronounced like ``geeks'', or ``ɡiːks'' using the international phonetic alphabet (IPA).} is a package management tool for and distribution of the GNU system.  Guix makes it easy for unprivileged users to install, upgrade, or remove software packages, to roll back to a previous package set, to build packages from source, and generally assists with the creation and maintenance of software environments."
-msgstr "GNU Guix@footnote{\"Guix\" произносится \"гикс\".} --- это утилита для управления пакетами и дистрибутив системы GNU. Guix позволяет непривилегированным пользователям устанавливать, обновлять и удалять программные пакеты, откатываться до предыдущих наборов пакетов, собирать пакеты из исходников и обеспечивает создание и поддержку программного окружения в целом."
-
 msgid "Guix System"
 msgstr "Система Guix"
 
@@ -2833,29 +2832,17 @@ msgstr "GuixSD, теперь система Guix"
 msgid "Guix System Distribution, now Guix System"
 msgstr "Guix System Distribution, теперь система Guix"
 
-msgid "You can install GNU@tie{}Guix on top of an existing GNU/Linux system where it complements the available tools without interference (@pxref{Installation}), or you can use it as a standalone operating system distribution, @dfn{Guix@tie{}System}@footnote{We used to refer to Guix System as ``Guix System Distribution'' or ``GuixSD''.  We now consider it makes more sense to group everything under the ``Guix'' banner since, after all, Guix System is readily available through the @command{guix system} command, even if you're using a different distro underneath!}.  @xref{GNU Distribution}."
-msgstr "Вы можете установить GNU@tie{}Guix поверх существующей системы GNU/Linux, где он дополнит имеющиеся инструменты, не внося помехи (@pxref{Installation}), или вы можете использовать его как отдельный дистрибутив операционной системы, @dfn{Guix@tie{}System}@footnote{Мы раньше называли Guix System как ``Guix System Distribution'' или ``GuixSD''.  Теперь мы считаем, что логичнее объединить все под баннером ``Guix'', поскольку, в конце концов, Guix System легко доступна через команду @command{guix system}, даже если вы используете под ней другой дистрибутив!}  @xref{GNU Distribution}."
-
 msgid "user interfaces"
 msgstr "пользовательские интерфейсы"
 
-msgid "Guix provides a command-line package management interface (@pxref{Package Management}), tools to help with software development (@pxref{Development}), command-line utilities for more advanced usage (@pxref{Utilities}), as well as Scheme programming interfaces (@pxref{Programming Interface})."
-msgstr "Guix предоставляет интерфейс командной строки для управления пакетами (@pxref{Package Management}), инструменты, которые помогают в разработке программного обеспечения (@pxref{Development}), более сложные утилиты командной строки (@pxref{Utilities}), а также программный интерфейс Scheme (@pxref{Programming Interface})."
-
-msgid "build daemon"
-msgstr "демон сборки"
-
-msgid "Its @dfn{build daemon} is responsible for building packages on behalf of users (@pxref{Setting Up the Daemon}) and for downloading pre-built binaries from authorized sources (@pxref{Substitutes})."
-msgstr "Его @dfn{демон сборки} отвечает за сборку пакетов по запросам пользователей (@pxref{Setting Up the Daemon}) и за скачивание компилированных бинарников из авторизованных ресурсов (@pxref{Субституты})."
+msgid "reproducibility"
+msgstr "воспроизводимость"
 
 msgid "extensibility of the distribution"
 msgstr "расширяемость дистрибутива"
 
 msgid "customization, of packages"
 msgstr "настройка, пакетов"
-
-msgid "Guix includes package definitions for many GNU and non-GNU packages, all of which @uref{https://www.gnu.org/philosophy/free-sw.html, respect the user's computing freedom}.  It is @emph{extensible}: users can write their own package definitions (@pxref{Defining Packages}) and make them available as independent package modules (@pxref{Package Modules}).  It is also @emph{customizable}: users can @emph{derive} specialized package definitions from existing ones, including from the command line (@pxref{Package Transformation Options})."
-msgstr "Guix включает определения пакетов для множества проектов GNU и не-GNU, каждый из которых @uref{https://www.gnu.org/philosophy/free-sw.html, уважает свободу пользователя в работе за компьютером}. Он @emph{расширяемый}: пользователи могут писать свои собственные определения пакетов (@pxref{Defining Packages}) и делать их доступными как независимые пакетные модули (@pxref{Package Modules}). Он также @emph{настраиваемый}: пользователи могут @emph{получать} специальные определения пакетов из существующих, в том числе через командную строку (@pxref{Package Transformation Options})."
 
 msgid "functional package management"
 msgstr "функциональное управление пакетами"
@@ -2869,8 +2856,8 @@ msgstr "Под капотом Guix работает как @dfn{функцион
 msgid "store"
 msgstr "store"
 
-msgid "The result of package build functions is @dfn{cached} in the file system, in a special directory called @dfn{the store} (@pxref{The Store}).  Each package is installed in a directory of its own in the store---by default under @file{/gnu/store}.  The directory name contains a hash of all the inputs used to build that package; thus, changing an input yields a different directory name."
-msgstr "Результат работы функций сборки пакетов кешируется в файловой системе в специальной директории, называемой @dfn{склад} (@pxref{The Store}).Каждый пакет устанавливается в собственную директорию склада, по умолчанию --- под @file{/gnu/store}. Имя директории содержит хеш всех входных данных, используемых для сборки этого пакета, так что изменение входных данных порождает различные имена директорий."
+msgid "The result of package build functions is @dfn{cached} in the file system, in a special directory called @dfn{the store} (@pxref{The Store}).  Each package is installed in a directory of its own in the store---by default under @file{/gnu/store}.  The directory name contains a hash of all the inputs used to build that package; thus, changing an input yields a different directory name.  The @dfn{build daemon} is responsible for building packages on behalf of users (@pxref{Setting Up the Daemon}) and for downloading pre-built binaries from authorized sources (@pxref{Substitutes})."
+msgstr "Результат работы функций сборки пакетов кешируется в файловой системе в специальной директории, называемой @dfn{склад} (@pxref{The Store}).Каждый пакет устанавливается в собственную директорию склада, по умолчанию --- под @file{/gnu/store}. Имя директории содержит хеш всех входных данных, используемых для сборки этого пакета, так что изменение входных данных порождает различные имена директорий. Его @dfn{демон сборки} отвечает за сборку пакетов по запросам пользователей (@pxref{Setting Up the Daemon}) и за скачивание компилированных бинарников из авторизованных ресурсов (@pxref{Субституты})."
 
 msgid "This approach is the foundation for the salient features of Guix: support for transactional package upgrade and rollback, per-user installation, and garbage collection of packages (@pxref{Features})."
 msgstr "Этот подход является принципиальным, на нём основаны ключевые особенностей Guix: поддержка транзакционного обновления пакета и откаты, установка для отдельного пользователя, сборка мусора от пакетов (@pxref{Features})."
@@ -2969,7 +2956,7 @@ msgid "installing Guix"
 msgstr "Установка Guix"
 
 msgid "foreign distro"
-msgstr "дистрибутив GNU/Linux, отличный от Guix System"
+msgstr "сторонний дистрибутив"
 
 msgid "You can install the package management tool Guix on top of an existing GNU/Linux or GNU/Hurd system@footnote{Hurd support is currently limited.}, referred to as a @dfn{foreign distro}.  If, instead, you want to install the complete, standalone GNU system distribution, @dfn{Guix@tie{}System}, @pxref{System Installation}.  This section is concerned only with the installation of Guix on a foreign distro."
 msgstr "Менеджер пакетов Guix можно установить поверх обычной системы GNU/Linux или GNU/Hurd@footnote{Поддержка Hurd на данный момент ограничена.} --- в этом случае её называют @dfn{сторонним дистрибутивом}.  Если же вам нужен самостоятельный дистрибутив системы GNU --- Guix@tie{}System, перейдите к разделу @pxref{System Installation}.  Этот раздел посвящён только установке Guix в стороннем дистрибутиве."
@@ -3061,6 +3048,9 @@ msgstr "Мы рекомендуем системным администрато�
 
 msgid "daemon"
 msgstr "демон"
+
+msgid "build daemon"
+msgstr "демон сборки"
 
 msgid "During installation, the @dfn{build daemon} that must be running to use Guix has already been set up and you can run @command{guix} commands in your terminal program, @pxref{Getting Started}:"
 msgstr "В процессе установки @dfn{демон сборки}, который должен быть запущен для использования Guix, уже был настроен, и вы можете запускать команды @command{guix} в терминале, @pxref{Getting Started}:"
@@ -4592,7 +4582,7 @@ msgid "The rest of this manual provides a reference for all things Guix.  Here a
 msgstr "Остальная часть этого руководства представляет собой справочник по всему, что связано с Guix.  Вот несколько дополнительных ресурсов, которые могут вам пригодиться:"
 
 msgid "@xref{Top,,, guix-cookbook, The GNU Guix Cookbook}, for a list of ``how-to'' style of recipes for a variety of applications."
-msgstr "@xref{Top,,, guix-cookbook.ru, GNU Guix Рецепты}, статьи с готовыми решениями для различных ситуаций в стиле ``how-to''."
+msgstr "@xref{Top,,, guix-cookbook.ru, Книга рецептов GNU Guix}, в ней собраны рецепты вида ``как сделать'' на самые разные случаи."
 
 msgid "The @uref{https://guix.gnu.org/guix-refcard.pdf, GNU Guix Reference Card} lists in two pages most of the commands and options you'll ever need."
 msgstr "@uref{https://guix.gnu.org/guix-refcard.pdf, GNU Guix Reference Card} шпаргалка с большинством команд и опций, которые вам когда-либо понадобятся."
@@ -4638,9 +4628,6 @@ msgstr "Команда предоставляет обязательные оп�
 
 msgid "All packages in the package store may be @emph{garbage-collected}.  Guix can determine which packages are still referenced by user profiles, and remove those that are provably no longer referenced (@pxref{Invoking guix gc}).  Users may also explicitly remove old generations of their profile so that the packages they refer to can be collected."
 msgstr "Все пакеты на складе могут быть @emph{собраны как мусор}. Guix может определить, какие пакеты всё ещё используются профилями пользователей, и удалить те, которые однозначно больше не используются  (@pxref{Invoking guix gc}). Также пользователи могут явно удалить старые поколения (generations) их профилей, поэтому пакеты, на которые ссылались старые профили, могут быть удалены."
-
-msgid "reproducibility"
-msgstr "воспроизводимость"
 
 msgid "Guix takes a @dfn{purely functional} approach to package management, as described in the introduction (@pxref{Introduction}).  Each @file{/gnu/store} package directory name contains a hash of all the inputs that were used to build that package---compiler, libraries, build scripts, etc.  This direct correspondence allows users to make sure a given package installation matches the current state of their distribution.  It also helps maximize @dfn{build reproducibility}: thanks to the isolated build environments that are used, a given build is likely to yield bit-identical files when performed on different machines (@pxref{Invoking guix-daemon, container})."
 msgstr "Guix реализует @dfn{чисто функциональный} подход к управлению пакетами, как описано во введении (@pxref{Introduction}). В @file{/gnu/store} имя директории каждого пакета содержит хеш всех входных данных, которые использовались при сборке пакета: компилятор, библиотеки, скрипты сборки и т.д. Это прямое соответствие позволяет пользователям убедиться, что данная установка пакета соответствует текущему состоянию дистрибутива. Также это помогает улучшить @dfn{воспроизводимость сборки}: благодаря изолированному окружению сборки, которая используется при установке пакета, результат сборки содержит точно такие же файлы на разных машинах (@pxref{Invoking guix-daemon, container})."
@@ -5284,7 +5271,7 @@ msgid "Substitutes can be anything resulting from a derivation build (@pxref{Der
 msgstr "В качестве субститутов может выступать какой угодно результат сборки деривации (@pxref{Derivations}). Конечно, обычно это собранные пакеты, но также архивы исходников, например, представляя собой результаты сборок дериваций, могут быть доступны в качестве субститутов."
 
 msgid "build farm"
-msgstr "ферма сборки"
+msgstr "сборочная ферма"
 
 msgid "@code{@value{SUBSTITUTE-SERVER-1}} and @code{@value{SUBSTITUTE-SERVER-2}} are both front-ends to official build farms that build packages from Guix continuously for some architectures, and make them available as substitutes.  These are the default source of substitutes; which can be overridden by passing the @option{--substitute-urls} option either to @command{guix-daemon} (@pxref{daemon-substitute-urls,, @code{guix-daemon --substitute-urls}})  or to client tools such as @command{guix package} (@pxref{client-substitute-urls,, client @option{--substitute-urls} option})."
 msgstr "@code{@value{SUBSTITUTE-SERVER-1}} и @code{@value{SUBSTITUTE-SERVER-2}} - это интерфейсы для официальных сборочных ферм, которые постоянно собирают пакеты из Guix для некоторых архитектур и делают их доступными в качестве субститутов. Это источники субститутов по умолчанию; их можно переопределить, передав опцию @option{--substitute-urls} либо в @command{guix-daemon} (@pxref{daemon-substitute-urls,, @code{guix-daemon --substitute-urls}}), либо в клиентские инструменты, такие как @command{guix package} (@pxref{client-substitute-urls,, client @option{--substitute-urls} option})."
@@ -7124,7 +7111,7 @@ msgid "If you are looking for ways to exchange binaries among machines that alre
 msgstr "Если вы ищете способ обмена бинарниками между машинами, работающими с Guix, @pxref{Invoking guix copy}, @ref{Invoking guix publish} и @ref{Invoking guix archive}."
 
 msgid "pack"
-msgstr "упаковка"
+msgstr "комплект"
 
 msgid "bundle"
 msgstr "набор"
@@ -7718,6 +7705,9 @@ msgstr "@code{replacement} (по умолчанию: @code{#f})"
 msgid "This must be either @code{#f} or a package object that will be used as a @dfn{replacement} for this package.  @xref{Security Updates, grafts}, for details."
 msgstr "Это должен быть либо @code{#f}, либо объект пакета, который будет использоваться как @dfn{замена} для этого пакета.  @xref{Security Updates, grafts}, чтобы узнать подробности."
 
+msgid "synopsis"
+msgstr "краткий обзор"
+
 msgid "A one-line description of the package."
 msgstr "Описание пакета в одну строку."
 
@@ -8008,7 +7998,7 @@ msgid "Return a fixed-output derivation that fetches @var{ref}, a @code{<svn-ref
 msgstr "Вернуть derivation с фиксированным выводом, которая выбирает объект @var{ref}, @code{<svn-reference>}.  Ожидается, что на выходе будет рекурсивный хеш @var{hash} типа @var{hash-algo} (символ).  Использовать @var{name} в качестве имени файла или общее имя, если @code{#f}."
 
 msgid "revision"
-msgstr "revision"
+msgstr "ревизия"
 
 msgid "Return a fixed-output derivation that fetches @var{ref}, a @code{<bzr-reference>} object.  The output is expected to have recursive hash @var{hash} of type @var{hash-algo} (a symbol).  Use @var{name} as the file name, or a generic name if @code{#f}."
 msgstr "Вернуть derivation с фиксированным выводом, которая выбирает объект @var{ref}, @code{<bzr-reference>}.  Ожидается, что на выходе будет рекурсивный хеш @var{hash} типа @var{hash-algo} (символ).  Использовать @var{name} в качестве имени файла или общее имя, если @code{#f}."
@@ -8699,7 +8689,7 @@ msgid "Which rakudo package is used can be specified with @code{rakudo}.  Which 
 msgstr "Какой пакет rakudo используется, можно указать с помощью @code{rakudo}.  Какой пакет perl6-tap-harness, используемый для тестов, можно указать с помощью @code{#:verify6} или удалить, передав @code{#f} в параметр @code{with-verify6?}.  Какой пакет perl6-zef, используемый для тестирования и установки, можно указать с помощью @code{#:zef} или удалить, передав @code{#f} в параметр @code{with-zef?}."
 
 msgid "bootstrap"
-msgstr "bootstrap"
+msgstr "раскрутка"
 
 msgid "This variable is exported by @code{(guix build-system texlive)}.  It is used to build TeX packages in batch mode with a specified engine.  The build system sets the @env{TEXINPUTS} variable to find all TeX source files in the inputs."
 msgstr "Эта переменная экспортируется в @code{(guix build-system texlive)}.  Она используется для сборки пакетов TeX в batch режиме с указанным движком.  Система сборки устанавливает переменную @env{TEXINPUTS} для поиска всех исходных файлов TeX во входных данных."
@@ -10551,7 +10541,7 @@ msgid "directory"
 msgstr "directory"
 
 msgid "input"
-msgstr "input"
+msgstr "входные данные"
 
 msgid "output"
 msgstr "output"
@@ -10564,6 +10554,9 @@ msgstr "Доступные поля этого типа данных следу�
 
 msgid "addresses"
 msgstr "addresses"
+
+msgid "@code{requirement} (default: @code{'()})"
+msgstr "@code{features} (default: @code{'()})"
 
 msgid "destination"
 msgstr "destination"
@@ -10688,33 +10681,6 @@ msgstr "{Тип данных} build-machine"
 
 msgid "This data type represents the configuration of an AutoSSH service."
 msgstr "Управление конфигурацией операционной системы."
-
-msgid "@code{user} (default @code{\"autossh\"})"
-msgstr "@code{port} (default: @code{22})"
-
-msgid "@code{poll} (default @code{600})"
-msgstr "@code{port} (default: @code{22})"
-
-msgid "@code{first-poll} (default @code{#f})"
-msgstr "@code{port} (default: @code{22})"
-
-msgid "@code{gate-time} (default @code{30})"
-msgstr "@code{port} (default: @code{22})"
-
-msgid "@code{log-level} (default @code{1})"
-msgstr "@code{speed} (default: @code{1.0})"
-
-msgid "@code{max-start} (default @code{#f})"
-msgstr "@code{port} (default: @code{22})"
-
-msgid "@code{message} (default @code{\"\"})"
-msgstr "@code{port} (default: @code{22})"
-
-msgid "@code{port} (default @code{\"0\"})"
-msgstr "@code{port} (default: @code{22})"
-
-msgid "@code{ssh-options} (default @code{'()})"
-msgstr "@code{features} (default: @code{'()})"
 
 msgid "{Data Type} webssh-configuration"
 msgstr "Конфигурирование системы"
@@ -10865,12 +10831,6 @@ msgstr "@code{port} (default: @code{22})"
 msgid "@code{log-file} (default: @code{\"/var/log/unattended-upgrade.log\"})"
 msgstr "@code{daemon-socket} (default: @code{\"/var/guix/daemon-socket/socket\"})"
 
-msgid "@code{display} (default @code{\":0\"})"
-msgstr "@code{speed} (default: @code{1.0})"
-
-msgid "@code{vt} (default @code{\"vt7\"})"
-msgstr "@code{port} (default: @code{22})"
-
 msgid "This data type represents the configuration of the SDDM login manager.  The available fields are:"
 msgstr "Этот тип данных представляет машины для сборки, на которые демон может разгружать сборки. Важные поля:"
 
@@ -10897,7 +10857,7 @@ msgstr ""
 "             (list cups-filters epson-inkjet-printer-escpr hplip-minimal))))\n"
 
 msgid "log"
-msgstr "log"
+msgstr "журнал"
 
 msgid "@code{xfce} (default: @code{xfce})"
 msgstr "@code{speed} (default: @code{1.0})"
@@ -11193,9 +11153,6 @@ msgstr "@code{speed} (default: @code{1.0})"
 
 msgid "@code{socket-group} (default: @code{nginx})"
 msgstr "@code{port} (default: @code{22})"
-
-msgid "@code{php-ini-file} (default @code{#f})"
-msgstr "@code{speed} (default: @code{1.0})"
 
 msgid ""
 "(service gmnisrv-service-type\n"
@@ -11986,15 +11943,6 @@ msgstr "{Data Type} pagekite-configuration"
 msgid "This is the data type representing the configuration for the zram-device service."
 msgstr "Управление конфигурацией операционной системы."
 
-msgid "@code{size} (default @code{\"1G\"})"
-msgstr "@code{port} (default: @code{22})"
-
-msgid "@code{compression-algorithm} (default @code{'lzo})"
-msgstr "@code{compression-level} (default: @code{3})"
-
-msgid "@code{memory-limit} (default @code{0})"
-msgstr "@code{port} (default: @code{22})"
-
 msgid "{Data Type} hurd-console-configuration"
 msgstr "Конфигурирование системы"
 
@@ -12042,9 +11990,6 @@ msgstr "Создание служб"
 msgid "The @code{(gnu services docker)} module provides the following services."
 msgstr "Модуль @code{(gnu services docker)} предоставляет следующие сервисы."
 
-msgid "@code{debug?} (default @code{#f})"
-msgstr "@code{features} (default: @code{'()})"
-
 msgid "Enable or disable debug output."
 msgstr "Включить или выключить подробный вывод."
 
@@ -12059,12 +12004,6 @@ msgstr "@code{port} (default: @code{22})"
 
 msgid "The Docker user-land networking proxy package to use."
 msgstr "Используемый пользователей сетевой прокси-пакет Docker."
-
-msgid "@code{enable-proxy?} (default @code{#t})"
-msgstr "@code{speed} (default: @code{1.0})"
-
-msgid "@code{enable-iptables?} (default @code{#t})"
-msgstr "@code{speed} (default: @code{1.0})"
 
 msgid "Singularity, container service"
 msgstr "целостность, склада"
@@ -12440,9 +12379,6 @@ msgstr "сервисы shepherd"
 
 msgid "PID 1"
 msgstr "PID 1"
-
-msgid "@code{requirement} (default: @code{'()})"
-msgstr "@code{features} (default: @code{'()})"
 
 msgid "herd doc @var{service-name}\n"
 msgstr "herd doc @var{service-name}\n"

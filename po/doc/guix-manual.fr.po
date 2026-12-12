@@ -54,15 +54,15 @@ msgstr ""
 "Project-Id-Version: guix-manual 1.2.0-pre3\n"
 "Report-Msgid-Bugs-To: bug-guix@gnu.org\n"
 "POT-Creation-Date: 2026-11-21 05:00+0000\n"
-"PO-Revision-Date: 2026-11-23 14:27+0000\n"
-"Last-Translator: roptat <roptat@noreply.codeberg.org>\n"
+"PO-Revision-Date: 2026-12-09 16:23+0000\n"
+"Last-Translator: pelzflorian <pelzflorian@noreply.codeberg.org>\n"
 "Language-Team: French <https://translate.codeberg.org/projects/guix/documentation-manual/fr/>\n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 2026.10.1\n"
+"X-Generator: Weblate 2026.11.2\n"
 "X-Bugs: Report translation errors to the Language-Team address.\n"
 
 msgid "Contributing"
@@ -3598,143 +3598,6 @@ msgstr "Manuel de référence de GNU Guix"
 msgid "version.texi"
 msgstr "version-fr.texi"
 
-msgid "Copyright @copyright{} 2012--2026 Ludovic Courtès@* Copyright @copyright{} 2013, 2014, 2016, 2024 Andreas Enge@* Copyright @copyright{} 2013 Nikita Karetnikov@* Copyright @copyright{} 2014, 2015, 2016 Alex Kost@* Copyright @copyright{} 2015, 2016 Mathieu Lirzin@* Copyright @copyright{} 2014 Pierre-Antoine Rault@* Copyright @copyright{} 2015 Taylan Ulrich Bayırlı/Kammer@* Copyright @copyright{} 2015, 2016, 2017, 2019, 2020, 2021, 2023, 2025 Leo Famulari@* Copyright @copyright{} 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023 Ricardo Wurmus@* Copyright @copyright{} 2016 Ben Woodcroft@* Copyright @copyright{} 2016, 2017, 2018, 2021 Chris Marusich@* Copyright @copyright{} 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2025 Efraim Flashner@* Copyright @copyright{} 2016 John Darrington@* Copyright @copyright{} 2016, 2017 Nikita Gillmann@* Copyright @copyright{} 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025 Janneke Nieuwenhuizen@* Copyright @copyright{} 2016, 2017, 2018, 2019, 2020, 2021 Julien Lepiller@* Copyright @copyright{} 2016 Alex ter Weele@* Copyright @copyright{} 2016, 2017, 2018, 2019, 2020, 2021 Christopher Baines@* Copyright @copyright{} 2017, 2018, 2019 Clément Lassieur@* Copyright @copyright{} 2017, 2018, 2020, 2021, 2022 Mathieu Othacehe@* Copyright @copyright{} 2017 Federico Beffa@* Copyright @copyright{} 2017, 2018, 2024, 2025 Carlo Zancanaro@* Copyright @copyright{} 2017 Thomas Danckaert@* Copyright @copyright{} 2017 humanitiesNerd@* Copyright @copyright{} 2017, 2021 Christine Lemmer-Webber@* Copyright @copyright{} 2017, 2018, 2019, 2020, 2021, 2022 Marius Bakke@* Copyright @copyright{} 2017, 2019, 2020, 2022 Hartmut Goebel@* Copyright @copyright{} 2017, 2019--2026 Maxim Cournoyer@* Copyright @copyright{} 2017–2022 Tobias Geerinckx-Rice@* Copyright @copyright{} 2017 George Clemmer@* Copyright @copyright{} 2017 Andy Wingo@* Copyright @copyright{} 2017, 2018, 2019, 2020, 2023, 2024, 2025, 2026 Arun Isaac@* Copyright @copyright{} 2017 nee@* Copyright @copyright{} 2018 Rutger Helling@* Copyright @copyright{} 2018, 2021, 2023, 2025, 2026 Oleg Pykhalov@* Copyright @copyright{} 2018 Mike Gerwitz@* Copyright @copyright{} 2018 Pierre-Antoine Rouby@* Copyright @copyright{} 2018, 2019 Gábor Boskovits@* Copyright @copyright{} 2018, 2019, 2020, 2022, 2023, 2024 Florian Pelz@* Copyright @copyright{} 2018 Laura Lazzati@* Copyright @copyright{} 2018 Alex Vong@* Copyright @copyright{} 2019 Josh Holland@* Copyright @copyright{} 2019, 2020 Diego Nicola Barbato@* Copyright @copyright{} 2019 Ivan Petkov@* Copyright @copyright{} 2019 Jakob L. Kreuze@* Copyright @copyright{} 2019 Kyle Andrews@* Copyright @copyright{} 2019 Alex Griffin@* Copyright @copyright{} 2019, 2020, 2021, 2022 Guillaume Le Vaillant@* Copyright @copyright{} 2020 Liliana Marie Prikler@* Copyright @copyright{} 2019, 2020, 2021, 2022, 2023 Simon Tournier@* Copyright @copyright{} 2020 Wiktor Żelazny@* Copyright @copyright{} 2020 Damien Cassou@* Copyright @copyright{} 2020 Jakub Kądziołka@* Copyright @copyright{} 2020 Jack Hill@* Copyright @copyright{} 2020 Naga Malleswari@* Copyright @copyright{} 2020, 2021, 2025 Brice Waegeneire@* Copyright @copyright{} 2020 R Veera Kumar@* Copyright @copyright{} 2020, 2021, 2022 Pierre Langlois@* Copyright @copyright{} 2020 pinoaffe@* Copyright @copyright{} 2020, 2023 André Batista@* Copyright @copyright{} 2020, 2021 Alexandru-Sergiu Marton@* Copyright @copyright{} 2020 raingloom@* Copyright @copyright{} 2020 Daniel Brooks@* Copyright @copyright{} 2020 John Soo@* Copyright @copyright{} 2020 Jonathan Brielmaier@* Copyright @copyright{} 2020 Edgar Vincent@* Copyright @copyright{} 2021, 2022 Maxime Devos@* Copyright @copyright{} 2021 B. Wilson@* Copyright @copyright{} 2021 Xinglu Chen@* Copyright @copyright{} 2021 Raghav Gururajan@* Copyright @copyright{} 2021 Domagoj Stolfa@* Copyright @copyright{} 2021 Hui Lu@* Copyright @copyright{} 2021 pukkamustard@* Copyright @copyright{} 2021 Alice Brenon@* Copyright @copyright{} 2021-2023 Josselin Poiret@* Copyright @copyright{} 2021, 2023 muradm@* Copyright @copyright{} 2021, 2022 Andrew Tropin@* Copyright @copyright{} 2021 Sarah Morgensen@* Copyright @copyright{} 2022, 2026 Remco van 't Veer@* Copyright @copyright{} 2022 Aleksandr Vityazev@* Copyright @copyright{} 2022 Philip M@sup{c}Grath@* Copyright @copyright{} 2022 Karl Hallsby@* Copyright @copyright{} 2022 Justin Veilleux@* Copyright @copyright{} 2022 Reily Siegel@* Copyright @copyright{} 2022 Simon Streit@* Copyright @copyright{} 2022 (@* Copyright @copyright{} 2022 John Kehayias@* Copyright @copyright{} 2022⁠–⁠2023 Bruno Victal@* Copyright @copyright{} 2022 Ivan Vilata-i-Balaguer@* Copyright @copyright{} 2023-2026 Giacomo Leidi@* Copyright @copyright{} 2022 Antero Mejr@* Copyright @copyright{} 2023 Karl Hallsby@* Copyright @copyright{} 2023 Nathaniel Nicandro@* Copyright @copyright{} 2023 Tanguy Le Carrour@* Copyright @copyright{} 2023-2024 Zheng Junjie@* Copyright @copyright{} 2023 Brian Cully@* Copyright @copyright{} 2023 Felix Lechner@* Copyright @copyright{} 2023 Foundation Devices, Inc.@* Copyright @copyright{} 2023 Thomas Ieong@* Copyright @copyright{} 2023 Saku Laesvuori@* Copyright @copyright{} 2023 Graham James Addis@* Copyright @copyright{} 2023-2026 Tomas Volf@* Copyright @copyright{} 2024-2026 Herman Rimm@* Copyright @copyright{} 2024 Matthew Trzcinski@* Copyright @copyright{} 2024 Richard Sent@* Copyright @copyright{} 2024 Dariqq@* Copyright @copyright{} 2024 Denis 'GNUtoo' Carikli@* Copyright @copyright{} 2024 Fabio Natali@* Copyright @copyright{} 2024 Arnaud Daby-Seesaram@* Copyright @copyright{} 2024 Wilko Meyer@* Copyright @copyright{} 2024-2025 Nigko Yerden@* Copyright @copyright{} 2024 Troy Figiel@* Copyright @copyright{} 2024 Sharlatan Hellseher@* Copyright @copyright{} 2024 45mg@* Copyright @copyright{} 2024 Greg Hogan@* Copyright @copyright{} 2025 Sören Tempel@* Copyright @copyright{} 2025 Rostislav Svoboda@* Copyright @copyright{} 2025 Zacchaeus@* Copyright @copyright{} 2025, 2026 Sergio Pastor Pérez@* Copyright @copyright{} 2024 Evgeny Pisemsky@* Copyright @copyright{} 2025 jgart@* Copyright @copyright{} 2025-2026 Artur Wroblewski@* Copyright @copyright{} 2025 Edouard Klein@* Copyright @copyright{} 2025 Rodion Goritskov@* Copyright @copyright{} 2025 dan@* Copyright @copyright{} 2025 Noé Lopez@* Copyright @copyright{} 2026 David Elsing@* Copyright @copyright{} 2026 Nguyễn Gia Phong@* Copyright @copyright{} 2026 Yarl Baudig@* Copyright @copyright{} 2026 Joan Vilardaga Castro@* Copyright @copyright{} 2026 Nemin@* Copyright @copyright{} 2026 Fredrik Salomonsson@* Copyright @copyright{} 2026 Sughosha@* Copyright @copyright{} 2026 Igorj Gorjaĉev@*"
-msgstr ""
-"Copyright @copyright{} 2012--2026 Ludovic Courtès@*\n"
-"Copyright @copyright{} 2013, 2014, 2016, 2024 Andreas Enge@*\n"
-"Copyright @copyright{} 2013 Nikita Karetnikov@*\n"
-"Copyright @copyright{} 2014, 2015, 2016 Alex Kost@*\n"
-"Copyright @copyright{} 2015, 2016 Mathieu Lirzin@*\n"
-"Copyright @copyright{} 2014 Pierre-Antoine Rault@*\n"
-"Copyright @copyright{} 2015 Taylan Ulrich Bayırlı/Kammer@*\n"
-"Copyright @copyright{} 2015, 2016, 2017, 2019, 2020, 2021, 2023, 2025 Leo Famulari@*\n"
-"Copyright @copyright{} 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023 Ricardo Wurmus@*\n"
-"Copyright @copyright{} 2016 Ben Woodcroft@*\n"
-"Copyright @copyright{} 2016, 2017, 2018, 2021 Chris Marusich@*\n"
-"Copyright @copyright{} 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2025 Efraim Flashner@*\n"
-"Copyright @copyright{} 2016 John Darrington@*\n"
-"Copyright @copyright{} 2016, 2017 Nikita Gillmann@*\n"
-"Copyright @copyright{} 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025 Janneke Nieuwenhuizen@*\n"
-"Copyright @copyright{} 2016, 2017, 2018, 2019, 2020, 2021 Julien Lepiller@*\n"
-"Copyright @copyright{} 2016 Alex ter Weele@*\n"
-"Copyright @copyright{} 2016, 2017, 2018, 2019, 2020, 2021 Christopher Baines@*\n"
-"Copyright @copyright{} 2017, 2018, 2019 Clément Lassieur@*\n"
-"Copyright @copyright{} 2017, 2018, 2020, 2021, 2022 Mathieu Othacehe@*\n"
-"Copyright @copyright{} 2017 Federico Beffa@*\n"
-"Copyright @copyright{} 2017, 2018, 2024, 2025 Carlo Zancanaro@*\n"
-"Copyright @copyright{} 2017 Thomas Danckaert@*\n"
-"Copyright @copyright{} 2017 humanitiesNerd@*\n"
-"Copyright @copyright{} 2017, 2021 Christine Lemmer-Webber@*\n"
-"Copyright @copyright{} 2017, 2018, 2019, 2020, 2021, 2022 Marius Bakke@*\n"
-"Copyright @copyright{} 2017, 2019, 2020, 2022 Hartmut Goebel@*\n"
-"Copyright @copyright{} 2017, 2019--2026 Maxim Cournoyer@*\n"
-"Copyright @copyright{} 2017–2022 Tobias Geerinckx-Rice@*\n"
-"Copyright @copyright{} 2017 George Clemmer@*\n"
-"Copyright @copyright{} 2017 Andy Wingo@*\n"
-"Copyright @copyright{} 2017, 2018, 2019, 2020, 2023, 2024, 2025, 2026 Arun Isaac@*\n"
-"Copyright @copyright{} 2017 nee@*\n"
-"Copyright @copyright{} 2018 Rutger Helling@*\n"
-"Copyright @copyright{} 2018, 2021, 2023, 2025, 2026 Oleg Pykhalov@*\n"
-"Copyright @copyright{} 2018 Mike Gerwitz@*\n"
-"Copyright @copyright{} 2018 Pierre-Antoine Rouby@*\n"
-"Copyright @copyright{} 2018, 2019 Gábor Boskovits@*\n"
-"Copyright @copyright{} 2018, 2019, 2020, 2022, 2023, 2024 Florian Pelz@*\n"
-"Copyright @copyright{} 2018 Laura Lazzati@*\n"
-"Copyright @copyright{} 2018 Alex Vong@*\n"
-"Copyright @copyright{} 2019 Josh Holland@*\n"
-"Copyright @copyright{} 2019, 2020 Diego Nicola Barbato@*\n"
-"Copyright @copyright{} 2019 Ivan Petkov@*\n"
-"Copyright @copyright{} 2019 Jakob L. Kreuze@*\n"
-"Copyright @copyright{} 2019 Kyle Andrews@*\n"
-"Copyright @copyright{} 2019 Alex Griffin@*\n"
-"Copyright @copyright{} 2019, 2020, 2021, 2022 Guillaume Le Vaillant@*\n"
-"Copyright @copyright{} 2020 Liliana Marie Prikler@*\n"
-"Copyright @copyright{} 2019, 2020, 2021, 2022, 2023 Simon Tournier@*\n"
-"Copyright @copyright{} 2020 Wiktor Żelazny@*\n"
-"Copyright @copyright{} 2020 Damien Cassou@*\n"
-"Copyright @copyright{} 2020 Jakub Kądziołka@*\n"
-"Copyright @copyright{} 2020 Jack Hill@*\n"
-"Copyright @copyright{} 2020 Naga Malleswari@*\n"
-"Copyright @copyright{} 2020, 2021, 2025 Brice Waegeneire@*\n"
-"Copyright @copyright{} 2020 R Veera Kumar@*\n"
-"Copyright @copyright{} 2020, 2021, 2022 Pierre Langlois@*\n"
-"Copyright @copyright{} 2020 pinoaffe@*\n"
-"Copyright @copyright{} 2020, 2023 André Batista@*\n"
-"Copyright @copyright{} 2020, 2021 Alexandru-Sergiu Marton@*\n"
-"Copyright @copyright{} 2020 raingloom@*\n"
-"Copyright @copyright{} 2020 Daniel Brooks@*\n"
-"Copyright @copyright{} 2020 John Soo@*\n"
-"Copyright @copyright{} 2020 Jonathan Brielmaier@*\n"
-"Copyright @copyright{} 2020 Edgar Vincent@*\n"
-"Copyright @copyright{} 2021, 2022 Maxime Devos@*\n"
-"Copyright @copyright{} 2021 B. Wilson@*\n"
-"Copyright @copyright{} 2021 Xinglu Chen@*\n"
-"Copyright @copyright{} 2021 Raghav Gururajan@*\n"
-"Copyright @copyright{} 2021 Domagoj Stolfa@*\n"
-"Copyright @copyright{} 2021 Hui Lu@*\n"
-"Copyright @copyright{} 2021 pukkamustard@*\n"
-"Copyright @copyright{} 2021 Alice Brenon@*\n"
-"Copyright @copyright{} 2021-2023 Josselin Poiret@*\n"
-"Copyright @copyright{} 2021, 2023 muradm@*\n"
-"Copyright @copyright{} 2021, 2022 Andrew Tropin@*\n"
-"Copyright @copyright{} 2021 Sarah Morgensen@*\n"
-"Copyright @copyright{} 2022, 2026 Remco van 't Veer@*\n"
-"Copyright @copyright{} 2022 Aleksandr Vityazev@*\n"
-"Copyright @copyright{} 2022 Philip M@sup{c}Grath@*\n"
-"Copyright @copyright{} 2022 Karl Hallsby@*\n"
-"Copyright @copyright{} 2022 Justin Veilleux@*\n"
-"Copyright @copyright{} 2022 Reily Siegel@*\n"
-"Copyright @copyright{} 2022 Simon Streit@*\n"
-"Copyright @copyright{} 2022 (@*\n"
-"Copyright @copyright{} 2022 John Kehayias@*\n"
-"Copyright @copyright{} 2022⁠–⁠2023 Bruno Victal@*\n"
-"Copyright @copyright{} 2022 Ivan Vilata-i-Balaguer@*\n"
-"Copyright @copyright{} 2023-2026 Giacomo Leidi@*\n"
-"Copyright @copyright{} 2022 Antero Mejr@*\n"
-"Copyright @copyright{} 2023 Karl Hallsby@*\n"
-"Copyright @copyright{} 2023 Nathaniel Nicandro@*\n"
-"Copyright @copyright{} 2023 Tanguy Le Carrour@*\n"
-"Copyright @copyright{} 2023-2024 Zheng Junjie@*\n"
-"Copyright @copyright{} 2023 Brian Cully@*\n"
-"Copyright @copyright{} 2023 Felix Lechner@*\n"
-"Copyright @copyright{} 2023 Foundation Devices, Inc.@*\n"
-"Copyright @copyright{} 2023 Thomas Ieong@*\n"
-"Copyright @copyright{} 2023 Saku Laesvuori@*\n"
-"Copyright @copyright{} 2023 Graham James Addis@*\n"
-"Copyright @copyright{} 2023-2026 Tomas Volf@*\n"
-"Copyright @copyright{} 2024-2026 Herman Rimm@*\n"
-"Copyright @copyright{} 2024 Matthew Trzcinski@*\n"
-"Copyright @copyright{} 2024 Richard Sent@*\n"
-"Copyright @copyright{} 2024 Dariqq@*\n"
-"Copyright @copyright{} 2024 Denis 'GNUtoo' Carikli@*\n"
-"Copyright @copyright{} 2024 Fabio Natali@*\n"
-"Copyright @copyright{} 2024 Arnaud Daby-Seesaram@*\n"
-"Copyright @copyright{} 2024 Wilko Meyer@*\n"
-"Copyright @copyright{} 2024-2025 Nigko Yerden@*\n"
-"Copyright @copyright{} 2024 Troy Figiel@*\n"
-"Copyright @copyright{} 2024 Sharlatan Hellseher@*\n"
-"Copyright @copyright{} 2024 45mg@*\n"
-"Copyright @copyright{} 2024 Greg Hogan@*\n"
-"Copyright @copyright{} 2025 Sören Tempel@*\n"
-"Copyright @copyright{} 2025 Rostislav Svoboda@*\n"
-"Copyright @copyright{} 2025 Zacchaeus@*\n"
-"Copyright @copyright{} 2025, 2026 Sergio Pastor Pérez@*\n"
-"Copyright @copyright{} 2024 Evgeny Pisemsky@*\n"
-"Copyright @copyright{} 2025 jgart@*\n"
-"Copyright @copyright{} 2025-2026 Artur Wroblewski@*\n"
-"Copyright @copyright{} 2025 Edouard Klein@*\n"
-"Copyright @copyright{} 2025 Rodion Goritskov@*\n"
-"Copyright @copyright{} 2025 dan@*\n"
-"Copyright @copyright{} 2025 Noé Lopez@*\n"
-"Copyright @copyright{} 2026 David Elsing@*\n"
-"Copyright @copyright{} 2026 Nguyễn Gia Phong@*\n"
-"Copyright @copyright{} 2026 Yarl Baudig@*\n"
-"Copyright @copyright{} 2026 Joan Vilardaga Castro@*\n"
-"Copyright @copyright{} 2026 Nemin@*\n"
-"Copyright @copyright{} 2026 Fredrik Salomonsson@*\n"
-"Copyright @copyright{} 2026 Sughosha@*\n"
-"Copyright @copyright{} 2026 Igorj Gorjaĉev@*"
-
 msgid "Permission is granted to copy, distribute and/or modify this document under the terms of the GNU Free Documentation License, Version 1.3 or any later version published by the Free Software Foundation; with no Invariant Sections, no Front-Cover Texts, and no Back-Cover Texts.  A copy of the license is included in the section entitled ``GNU Free Documentation License''."
 msgstr "Vous avez la permission de copier, distribuer ou modifier ce document sous les termes de la Licence GNU Free Documentation, version 1.3 ou toute version ultérieure publiée par la Free Software Foundation ; sans section invariante, texte de couverture et sans texte de quatrième de couverture.  Une copie de la licence est incluse dans la section intitulée « GNU Free Documentation License »."
 
@@ -5172,9 +5035,6 @@ msgstr "Construire ce qui compte le plus."
 msgid "purpose"
 msgstr "but"
 
-msgid "GNU Guix@footnote{``Guix'' is pronounced like ``geeks'', or ``ɡiːks'' using the international phonetic alphabet (IPA).} is a package management tool for and distribution of the GNU system.  Guix makes it easy for unprivileged users to install, upgrade, or remove software packages, to roll back to a previous package set, to build packages from source, and generally assists with the creation and maintenance of software environments."
-msgstr "GNU Guix@footnote{« Guix » se prononce comme « geeks » (en prononçant le « s »), ou « ɡiːks » dans l'alphabet phonétique international (API).} est un outil de gestion de paquets et une distribution pour le système GNU@.  Guix facilite pour les utilisateur·rice·s non privilégié·e·s l'installation, la mise à jour et la suppression de paquets, la restauration à un ensemble de paquets précédent, la construction de paquets depuis les sources et, plus généralement, aide à la création et à la maintenance d'environnements logiciels."
-
 msgid "Guix System"
 msgstr "Système Guix"
 
@@ -5184,29 +5044,17 @@ msgstr "GuixSD, maintenant le système Guix"
 msgid "Guix System Distribution, now Guix System"
 msgstr "Distribution Système Guix, maintenant le système Guix"
 
-msgid "You can install GNU@tie{}Guix on top of an existing GNU/Linux system where it complements the available tools without interference (@pxref{Installation}), or you can use it as a standalone operating system distribution, @dfn{Guix@tie{}System}@footnote{We used to refer to Guix System as ``Guix System Distribution'' or ``GuixSD''.  We now consider it makes more sense to group everything under the ``Guix'' banner since, after all, Guix System is readily available through the @command{guix system} command, even if you're using a different distro underneath!}.  @xref{GNU Distribution}."
-msgstr "Vous pouvez installer GNU@tie{}Guix sur un système GNU/Linux existant pour compléter les outils disponibles sans interférence (@pxref{Installation}) ou vous pouvez l'utiliser comme distribution système indépendante, @dfn{Guix System}@footnote{Nous appelions par le passé le système Guix « la distribution système Guix » ou « GuixSD ».  Nous considérons maintenant qu'il est plus pertinent de tout regrouper sous la bannière de « Guix » puisque, après tout, le système Guix est directement disponible sous la commande @command{guix system}, même si vous utilisez une autre distro en dessous !}.  @xref{GNU Distribution}."
-
 msgid "user interfaces"
 msgstr "interfaces utilisateur·rice"
 
-msgid "Guix provides a command-line package management interface (@pxref{Package Management}), tools to help with software development (@pxref{Development}), command-line utilities for more advanced usage (@pxref{Utilities}), as well as Scheme programming interfaces (@pxref{Programming Interface})."
-msgstr "Guix fournit une interface de gestion des paquets par la ligne de commande (@pxref{Package Management}), des outils pour aider au développement logiciel (@pxref{Development}), des utilitaires en ligne de commande pour des utilisations plus avancées (@pxref{Utilities}), ainsi que des interfaces de programmation Scheme (@pxref{Programming Interface})."
-
-msgid "build daemon"
-msgstr "démon de construction"
-
-msgid "Its @dfn{build daemon} is responsible for building packages on behalf of users (@pxref{Setting Up the Daemon}) and for downloading pre-built binaries from authorized sources (@pxref{Substitutes})."
-msgstr "Son @dfn{démon de construction} est responsable de la construction des paquets pour les utilisateur·rice·s (@pxref{Setting Up the Daemon}) et du téléchargement des binaires pré-construits depuis les sources autorisées (@pxref{Substitutes})."
+msgid "reproducibility"
+msgstr "reproductibilité"
 
 msgid "extensibility of the distribution"
 msgstr "extensibilité de la distribution"
 
 msgid "customization, of packages"
 msgstr "personnalisation, des paquets"
-
-msgid "Guix includes package definitions for many GNU and non-GNU packages, all of which @uref{https://www.gnu.org/philosophy/free-sw.html, respect the user's computing freedom}.  It is @emph{extensible}: users can write their own package definitions (@pxref{Defining Packages}) and make them available as independent package modules (@pxref{Package Modules}).  It is also @emph{customizable}: users can @emph{derive} specialized package definitions from existing ones, including from the command line (@pxref{Package Transformation Options})."
-msgstr "Guix contient de nombreuses définitions de paquet GNU et non-GNU qui respectent tous les @uref{https://www.gnu.org/philosophy/free-sw.fr.html, libertés de l'utilisateur ou utilisatrice}.  Il est @emph{extensible}  : chacun·e peut écrire ses propres définitions de paquets (@pxref{Defining Packages}) et les rendre disponibles dans des modules de paquets indépendants (@pxref{Package Modules}).  Il est aussi @emph{personnalisable} : on peut @emph{dériver} des définitions de paquets spécialisées à partir de définitions existantes, même depuis la ligne de commande (@pxref{Package Transformation Options})."
 
 msgid "functional package management"
 msgstr "gestion de paquets fonctionnelle"
@@ -5220,8 +5068,8 @@ msgstr "Sous le capot, Guix implémente la discipline de @dfn{gestion de paquets
 msgid "store"
 msgstr "store"
 
-msgid "The result of package build functions is @dfn{cached} in the file system, in a special directory called @dfn{the store} (@pxref{The Store}).  Each package is installed in a directory of its own in the store---by default under @file{/gnu/store}.  The directory name contains a hash of all the inputs used to build that package; thus, changing an input yields a different directory name."
-msgstr "Le résultat des fonctions de construction de paquets est mis en @dfn{cache} dans le système de fichier, dans répertoire spécial appelé le @dfn{dépôt} (@pxref{The Store}).  Chaque paquet est installé dans son répertoire propre dans le dépôt — par défaut dans @file{/gnu/store}.  Le nom du répertoire contient un hash de toutes les entrées utilisées pour construire le paquet ; ainsi, changer une entrée donnera un nom de répertoire différent."
+msgid "The result of package build functions is @dfn{cached} in the file system, in a special directory called @dfn{the store} (@pxref{The Store}).  Each package is installed in a directory of its own in the store---by default under @file{/gnu/store}.  The directory name contains a hash of all the inputs used to build that package; thus, changing an input yields a different directory name.  The @dfn{build daemon} is responsible for building packages on behalf of users (@pxref{Setting Up the Daemon}) and for downloading pre-built binaries from authorized sources (@pxref{Substitutes})."
+msgstr "Le résultat des fonctions de construction de paquets est mis en @dfn{cache} dans le système de fichier, dans répertoire spécial appelé le @dfn{dépôt} (@pxref{The Store}).  Chaque paquet est installé dans son répertoire propre dans le dépôt — par défaut dans @file{/gnu/store}.  Le nom du répertoire contient un hash de toutes les entrées utilisées pour construire le paquet ; ainsi, changer une entrée donnera un nom de répertoire différent. Son @dfn{démon de construction} est responsable de la construction des paquets pour les utilisateur·rice·s (@pxref{Setting Up the Daemon}) et du téléchargement des binaires pré-construits depuis les sources autorisées (@pxref{Substitutes})."
 
 msgid "This approach is the foundation for the salient features of Guix: support for transactional package upgrade and rollback, per-user installation, and garbage collection of packages (@pxref{Features})."
 msgstr "Cette approche est le fondement des fonctionnalités les plus importante de Guix : le support des mises à jour des paquets et des retours en arrière transactionnels, l'installation différenciée par utilisateur·rice et le ramassage de miettes pour les paquets (@pxref{Fonctionnalités})."
@@ -5470,6 +5318,9 @@ msgstr "Si votre distribution externe utilise systemd, n'essayez pas d'effectuer
 
 msgid "daemon"
 msgstr "démon"
+
+msgid "build daemon"
+msgstr "démon de construction"
 
 msgid "During installation, the @dfn{build daemon} that must be running to use Guix has already been set up and you can run @command{guix} commands in your terminal program, @pxref{Getting Started}:"
 msgstr "Pendant l'installation, le @dfn{démon de construction} qui doit être lancé pour utiliser Guix a déjà été configuré et vous pouvez exécuter les commandes @command{guix} dans votre terminal, @pxref{Getting Started} :"
@@ -7503,9 +7354,6 @@ msgstr "En plus, il est possible @emph{d'annuler} toute transaction sur les paqu
 
 msgid "All packages in the package store may be @emph{garbage-collected}.  Guix can determine which packages are still referenced by user profiles, and remove those that are provably no longer referenced (@pxref{Invoking guix gc}).  Users may also explicitly remove old generations of their profile so that the packages they refer to can be collected."
 msgstr "Tout paquet du dépôt des paquets peut être @emph{glané}.  Guix peut déterminer quels paquets sont toujours référencés par les profils des utilisateur·rice·s et supprimer ceux qui ne sont de tout évidence plus référencés (@pxref{Invoking guix gc}).  Les utilisateur·rice·s peuvent toujours explicitement supprimer les anciennes générations de leur profil pour que les paquets auxquels elles faisaient référence puissent être glanés."
-
-msgid "reproducibility"
-msgstr "reproductibilité"
 
 msgid "Guix takes a @dfn{purely functional} approach to package management, as described in the introduction (@pxref{Introduction}).  Each @file{/gnu/store} package directory name contains a hash of all the inputs that were used to build that package---compiler, libraries, build scripts, etc.  This direct correspondence allows users to make sure a given package installation matches the current state of their distribution.  It also helps maximize @dfn{build reproducibility}: thanks to the isolated build environments that are used, a given build is likely to yield bit-identical files when performed on different machines (@pxref{Invoking guix-daemon, container})."
 msgstr "Guix prend une approche @dfn{purement fonctionnelle} de la gestion de paquets, telle que décrite dans l'introduction (@pxref{Introduction}).  Chaque nom de répertoire de paquet dans @file{/gnu/store} contient un hash de toutes les entrées qui ont été utilisées pendant la construction de ce paquet — le compilateur, les bibliothèques, les scripts de construction, etc.  Cette correspondance directe permet aux utilisateur·rice·s de s'assurer que l'installation d'un paquet donné correspond à l'état actuel de leur distribution.  Elle aide aussi à maximiser la @dfn{reproductibilité} : grâce aux environnements de construction utilisés, une construction donnée a de forte chances de donner des fichiers identiques bit-à-bit lorsqu'elle est effectuée sur des machines différentes (@pxref{Invoking guix-daemon, container})."
@@ -10050,7 +9898,7 @@ msgid "If you save the content above as @file{~/.config/guix/channels.scm}, ever
 msgstr "Si vous sauvegardez le contenu ci-dessus dans @file{~/.config/guix/channels.scm}, chaque fois que vous exécuterez @command{guix pull}, il téléchargera d'abord le fichier de canaux donné puis récupérera les canaux qu'il spécifie."
 
 msgid "This mechanism is safe because, by default, the channel file itself is evaluated in an isolated environment (@pxref{channel-evaluation, @command{guix pull} channel evaluation}), and because only @dfn{trusted channels} are accepted (@pxref{trusted-channels, the definition of ``trusted channels''}).  Likewise, the @option{--max-indirections} option of @command{guix pull} allows you to set an upper bound on the number of times a channel file might create an indirection to another channel file @i{via} @code{downloaded-channels}."
-msgstr "Ce mécanisme est sans danger car, par défaut, le fichier de canaux lui-même est évalué dans un environnement isolé (@pxref{channel-evaluation, évaluation des canaux par @command{guix pull}}) et parce que seuls les @dfn{canaux de confiance} sont acceptés (@pxref{trusted-channels, la définition d'un « canal de confiance »}). De même, l'option @option{--max-indirections} de @command{guix pull} vous permet d'indiquer une limite haute sur le nombre de fois un fichier de canaux peut créer une indirection vers un autre fichier de canaux via @code{dowloaded-chanels}."
+msgstr "Ce mécanisme est sans danger car, par défaut, le fichier de canaux lui-même est évalué dans un environnement isolé (@pxref{channel-evaluation, évaluation des canaux par @command{guix pull}}) et parce que seuls les @dfn{canaux de confiance} sont acceptés (@pxref{trusted-channels, la définition d'un « canal de confiance »}). De même, l'option @option{--max-indirections} de @command{guix pull} vous permet d'indiquer une limite haute sur le nombre de fois un fichier de canaux peut créer une indirection vers un autre fichier de canaux via @code{downloaded-channels}."
 
 msgid "@code{downloaded-channels} causes the download a channel file as currently provided by a server; the contents of that file may change over time, or the server might stop providing it altogether."
 msgstr "@code{downloaded-channels} fait télécharger un fichier de canaux tel qu'il est actuellement fourni par un serveur. Le contenu de ce fichier peut changer avec le temps, ou le serveur peut arrêter de le fournir."
@@ -10242,7 +10090,7 @@ msgid "Compatibility Note"
 msgstr "Notes de compatibilité"
 
 msgid "@code{downloaded-channels} did not exist in Guix 1.5.0 and earlier."
-msgstr "@code{dowloaded-channels} n'existait pas dans Guix 1.5.0 et inférieur."
+msgstr "@code{downloaded-channels} n'existait pas dans Guix 1.5.0 et inférieur."
 
 msgid "channel-with-substitutes-available"
 msgstr "channel-with-substitutes-available"
@@ -18282,9 +18130,6 @@ msgstr "En interne, @option{--without-tests} repose sur le changement de l'optio
 msgid "Wondering how to achieve the same effect using Scheme code, for example in your manifest, or how to write your own package transformation? @xref{Defining Package Variants}, for an overview of the programming interfaces available."
 msgstr "Vous vous demandez comme faire la même chose dans du code Scheme, par exemple dans votre manifeste, ou comme écrire votre propre transformation de paquets ? @xref{Defining Package Variants}, pour un aperçu des interfaces de programmation disponibles."
 
-msgid "To use package transformations at the level of the entire system, @pxref{operating-system-transformation, the @code{transformation} field of @code{operating-system}}.  @xref{home-environment-transformation, the @code{transformation} field of @code{home-environment}}, for how to do it at the level of the home environment"
-msgstr "Pour utiliser des transformations de paquet au niveau du système entier, @pxref{operating-system-transformation, le champ @code{transformation} de @code{operating-system}}. @xref{home-environment-transformation, le champ @code{transformation} de @code{home-environment}}, pour apprendre à faire cela au niveau de l'environnement personnel"
-
 msgid "The command-line options presented below are specific to @command{guix build}."
 msgstr "Les options de la ligne de commande ci-dessous sont spécifiques à @command{guix build}."
 
@@ -25354,9 +25199,6 @@ msgstr "Cette paire de clés est utilisée pour exporter les éléments du dép�
 msgid "guix-configuration-channels"
 msgstr "guix-configuration-channels"
 
-msgid "@code{channels} (default: @code{#f})"
-msgstr "@code{channels} (par défaut : @code{#f})"
-
 msgid "List of channels to be specified in @file{/etc/guix/channels.scm}, which is what @command{guix pull} uses by default (@pxref{Invoking guix pull})."
 msgstr "Liste des canaux à spécifier dans @file{/etc/guix/channels.scm}, l'emplacement que @command{guix pull} utilise par défaut (@pxref{Invoking guix pull})."
 
@@ -26122,9 +25964,6 @@ msgstr "L'utilisateur à utiliser pour lancer l'écran d'accueil."
 msgid "@code{default-session-command} (default: @code{(greetd-agreety-session)})"
 msgstr "@code{default-session-command} (par défaut : @code{(greetd-agreety-session)})"
 
-msgid "Can be either @code{greetd-agreety-session}, @code{greetd-wlgreet-sway-session}, @code{greetd-gtkgreet-sway-session} or a file-like object to use as greeter."
-msgstr "Peut être soit @code{greetd-agreety-session}, @code{greetd-wlgreet-sway-session}, @code{greetd-gtkgreet-sway-session} ou un objet simili-fichier à utiliser comme écran d'accueil."
-
 msgid "{Data Type} greetd-user-session"
 msgstr "{Type de donnée} greetd-user-session"
 
@@ -26528,6 +26367,9 @@ msgstr "@code{extra-style} (type : peut-être liste d'association de chaînes v
 
 msgid "List of CSS selectors associated to their lists of CSS properties associated to their values."
 msgstr "Liste de sélecteurs CSS associés à leur liste de propriétés CSS elle-même associées à leurs valeurs."
+
+msgid "@code{environment-variables} (default: @code{'()})"
+msgstr "@code{environment-variables} (par défaut : @code{'()})"
 
 msgid "cron"
 msgstr "cron"
@@ -27317,7 +27159,7 @@ msgstr "@code{provision} (par défaut : @code{'(networking)})"
 msgid "If true, this should be a list of symbols for the Shepherd service corresponding to this network configuration."
 msgstr "Si la valeur est vraie, cela devrait être une liste de symboles pour le service Shepherd correspondant à cette configuration réseau."
 
-msgid "@code{requirement} (default @code{'()})"
+msgid "@code{requirement} (default: @code{'()})"
 msgstr "@code{requirement} (par défaut : @code{'()})"
 
 msgid "The list of Shepherd services depended on."
@@ -27687,9 +27529,6 @@ msgstr "NetworkManager"
 msgid "network-manager-service-type"
 msgstr "network-manager-service-type"
 
-msgid "This is the service type for the @uref{https://wiki.gnome.org/Projects/NetworkManager, NetworkManager} service. The value for this service type is a @code{network-manager-configuration} record."
-msgstr "C'est le type de service pour le service @uref{https://wiki.gnome.org/Projects/NetworkManager, NetworkManager}. La valeur pour ce type de service est un enregistrement @code{network-manager-configuration}."
-
 msgid "This service is part of @code{%desktop-services} (@pxref{Desktop Services})."
 msgstr "Ce service fait partie de @code{%desktop-services} (@pxref{Desktop Services})."
 
@@ -27928,9 +27767,6 @@ msgstr "Permet à connman de modifier le nom de domaine du système. Cela peut a
 
 msgid "@code{single-connected-technology?} (type: maybe-boolean)"
 msgstr "@code{single-connected-technology?} (type : peut-être-booléen)"
-
-msgid "Keep only a single connected technology at any time.  When a new service is connected by the user or a better one is found according to preferred-technologies, the new service is kept connected and all the other previously connected services are disconnected.  With this setting it does not matter whether the previously connected services are in 'online' or 'ready' states, the newly connected service is the only one that will be kept connected.  A service connected by the user will be used until going out of network coverage.  With this setting enabled applications will notice more network breaks than normal.  Note this options can't be used with VPNs.  Default value is @code{#f}."
-msgstr "Ne garde qu'une seule technologie connectée à la fois. Lorsque vous vous connectez à un nouveau service ou qu'un meilleur service est trouvé d'après vos préférences de technologies, le nouveau service reste connecté et les autres services précédemment connectés sont déconnectés. Avec ce paramètre, le fait que les service précédemment connectés soient dans l'état « en ligne » ou « prêt » n'a aucune importance. Le service nouvellement connecté est le seul à pouvoir rester connecté. Si vous connectez un service, il sera utilisé jusqu'à ne plus être à portée. Lorsque ce paramètre est activé, les applications auront plus de déconnexions réseau qu'à la normale. Remarquez que cette option ne peut pas être utilisée avec des VPN. La valeur par défaut est @code{#f}."
 
 msgid "@code{tethering-technologies} (type: maybe-list)"
 msgstr "@code{tethering-technologies} (type : peut-être liste)"
@@ -28386,9 +28222,6 @@ msgstr "Indique si l'exécution réussie d'une commande doit être journalisée.
 msgid "@code{persist?} (default: @code{#f}) (type: boolean)"
 msgstr "@code{persist?} (par défaut : @code{#f}) (type : booléen)"
 
-msgid "When true, ther after the user sucessfully authenticates, do not ask for a password again for some time."
-msgstr "Lorsque la valeur est vraie, alors après authentification de l'utilisateur, le mot de passe ne sera plus demandé pendant un certain temps."
-
 msgid "@code{keepenv?} (default: @code{#f}) (type: boolean)"
 msgstr "@code{keepenv?} (par défaut : @code{#f}) (type : booléen)"
 
@@ -28690,9 +28523,6 @@ msgstr "Liste de noms d'hôtes à utiliser comme serveurs NTP par défaut.  Ce s
 msgid "{Data Type} ntp-server"
 msgstr "{Type de donnée} ntp-server"
 
-msgid "The data type representing the configuration of a NTP server."
-msgstr "Le type de données représentant la configuration d'un serveur NTP."
-
 msgid "@code{type} (default: @code{'server})"
 msgstr "@code{type} (par défaut : @code{'server})"
 
@@ -28760,9 +28590,6 @@ msgstr "@code{command-port} (par défaut : @code{0}) (type : peut-être-entier
 
 msgid "Port that is used for run-time monitoring."
 msgstr "Port utilisé pour la surveillance à l'exécution."
-
-msgid "@code{drift-file} (default: @code{\"/var/lib/chronyd/drift\"}) (type: maybe-)"
-msgstr "@code{drift-file} (par défaut : @code{\"/var/lib/chronyd/drift\"}) (type : peut-être-)"
 
 msgid "File where @command{chronyd} stores rate information."
 msgstr "Fichier où @command{chronyd} stocke les informations de décallage."
@@ -29389,9 +29216,6 @@ msgstr "@code{gid} (par défaut : @code{\"rsyncd\"})"
 msgid "Group name or group ID that will be used when accessing the module."
 msgstr "Nom du groupe ou ID du groupe qui sera utilisé lors de l'accès au module."
 
-msgid "@code{modules} (default: @code{'())})"
-msgstr "@code{modules} (par défaut : @code{'()})"
-
 msgid "List of ``modules''---i.e., directories exported over rsync.  Each element must be a @code{rsync-module} record, as described below."
 msgstr "Liste des « modules » --- c.-à-d.@: des répertoires exportés par rsync. Chaque élément doit être un enregistrement @code{rsync-module}, comme décrit plus bas."
 
@@ -29537,7 +29361,7 @@ msgstr "@code{folders} (par défaut : @code{(list (syncthing-folder (id \"defaul
 msgid "The default here is the same as Syncthing's default.  The value should be a list of @code{syncthing-folder}s."
 msgstr "La valeur par défaut ici est la même que la valeur par défaut de Syncthing. La valeur devrait être une liste d'objets @code{syncthing-folder}."
 
-msgid "@code{devices} (default: @code{'()}"
+msgid "@code{devices} (default: @code{'()})"
 msgstr "@code{devices} (par défaut : @code{'()})"
 
 msgid "This should be a list of @code{syncthing-device}s.  Guix will automatically add any devices specified in any `folders' to this list.  There are instances when you want to connect to a device despite not (initially) sharing any folders (such as a device with autoAcceptFolders).  In such instances, you should specify those devices here.  If multiple versions of the same device (as determined by comparing device ID) are discovered, the one in this list is prioritized.  Otherwise, the first instance in the first folder is used."
@@ -29827,9 +29651,6 @@ msgstr "@code{ignore-permissions?} (par défaut : @code{#f})"
 
 msgid "@code{auto-normalize?} (default: @code{#t})"
 msgstr "@code{auto-normalize?} (par défaut : @code{#t})"
-
-msgid "@code{devices} (default: @code{'()})"
-msgstr "@code{devices} (par défaut : @code{'()})"
 
 msgid "This should be a list of other Syncthing devices.  You do not need to specify the current device.  Each device can be listed as a a @code{syncthing-device} record or a @code{syncthing-folder-device} record if you want files to be encrypted on disk.  See below."
 msgstr "Cela devrait être une liste d'autres appareils Syncthing. Vous n'avez pas besoin de spécifier l'appareil actuel. Chaque appareil peut être listé avec un enregistrement @code{syncthing-device} ou un enregistrement @code{syncthing-folder-device} si vous souhaitez que les fichiers soient chiffrés sur le disque. Voir plus bas."
@@ -30482,62 +30303,32 @@ msgstr "{Type de donnée} autossh-configuration"
 msgid "This data type represents the configuration of an AutoSSH service."
 msgstr "Ce type de données représente la configuration du service AutoSSH."
 
-msgid "@code{user} (default @code{\"autossh\"})"
-msgstr "@code{user} (par défaut : @code{\"autossh\"})"
-
 msgid "The user as which the AutoSSH service is to be run.  This assumes that the specified user exists."
 msgstr "L'utilisateur·rice en tant que responsable du service AutoSSH.  Cela suppose que l'utilisateur spécifié existe."
-
-msgid "@code{poll} (default @code{600})"
-msgstr "@code{poll} (par défaut : @code{600})"
 
 msgid "Specifies the connection poll time in seconds."
 msgstr "Spécifie le temps de sondage de la connexion en secondes."
 
-msgid "@code{first-poll} (default @code{#f})"
-msgstr "@code{first-poll} (par défaut : @code{#f})"
-
 msgid "Specifies how many seconds AutoSSH waits before the first connection test.  After this first test, polling is resumed at the pace defined in @code{poll}.  When set to @code{#f}, the first poll is not treated specially and will also use the connection poll specified in @code{poll}."
 msgstr "Indique le nombre de secondes que l'AutoSSH attend avant le premier test de connexion.  Après ce premier test, le vote reprend au rythme défini dans @code{poll}.  Lorsqu'il est défini à @code{#f}, le premier sondage n'est pas traité spécialement et utilisera également le sondage de connexion spécifié dans @code{poll}."
-
-msgid "@code{gate-time} (default @code{30})"
-msgstr "@code{gate-time} (par défaut : @code{30})"
 
 msgid "Specifies how many seconds an SSH connection must be active before it is considered successful."
 msgstr "Spécifie combien de secondes une connexion SSH doit être active avant qu'elle soit considérée comme réussie."
 
-msgid "@code{log-level} (default @code{1})"
-msgstr "@code{log-level} (par défaut : @code{1})"
-
 msgid "The log level, corresponding to the levels used by syslog---so @code{0} is the most silent while @code{7} is the chattiest."
 msgstr "Le niveau du log, correspondant aux niveaux utilisés par syslog---donc @code{0} est le plus silencieux tandis que @code{7} est le plus bavard."
-
-msgid "@code{max-start} (default @code{#f})"
-msgstr "@code{max-start} (par défaut : @code{#f})"
 
 msgid "The maximum number of times SSH may be (re)started before AutoSSH exits.  When set to @code{#f}, no maximum is configured and AutoSSH may restart indefinitely."
 msgstr "Le nombre maximum de fois que SSH peut être (re)démarré avant la sortie d'AutoSSH.  Lorsqu'il est défini sur @code{#f}, aucun maximum n'est configuré et AutoSSH peut redémarrer indéfiniment."
 
-msgid "@code{message} (default @code{\"\"})"
-msgstr "@code{message} (par défaut : @code{\"\"})"
-
 msgid "The message to append to the echo message sent when testing connections."
 msgstr "Le message à ajouter à celui de echo envoyé lors du test des connexions."
-
-msgid "@code{port} (default @code{\"0\"})"
-msgstr "@code{port} (par défaut : @code{\"0\"})"
 
 msgid "The ports used for monitoring the connection.  When set to @code{\"0\"}, monitoring is disabled.  When set to @code{\"@var{n}\"} where @var{n} is a positive integer, ports @var{n} and @var{n}+1 are used for monitoring the connection, such that port @var{n} is the base monitoring port and @code{n+1} is the echo port.  When set to @code{\"@var{n}:@var{m}\"} where @var{n} and @var{m} are positive integers, the ports @var{n} and @var{m} are used for monitoring the connection, such that port @var{n} is the base monitoring port and @var{m} is the echo port."
 msgstr "Les ports utilisés pour la surveillance de la connexion.  Lorsqu'il est défini sur @code{\"0\"}, la surveillance est désactivée.  Lorsqu'il est défini sur @code{\"@var{n}\"} où @var{n} est un entier positif, les ports @var{n} et @var{n}+1 sont utilisés pour surveiller la connexion, de sorte que le port @var{n} est le port de surveillance de base et @code{n+1} est le port d'echo.  Lorsqu'ils sont définis sur @code{\"@var{n}:@var{m}\"} où @var{n} et @var{m} sont des entiers positifs, les ports @var{n} et @var{m} sont utilisés pour surveiller la connexion, de sorte que le port @var{n} est le port de surveillance de base et @var{m} est le port d'echo."
 
-msgid "@code{ssh-options} (default @code{'()})"
-msgstr "@code{ssh-options} (par défaut : @code{'()})"
-
 msgid "The list of command-line arguments to pass to @command{ssh} when it is run.  Options @option{-f} and @option{-M} are reserved for AutoSSH and may cause undefined behaviour."
 msgstr "La liste des arguments de la ligne de commande à passer à @command{ssh} lorsqu'elle est exécutée.  Les options @option{-f} et @option{-M} sont réservées à AutoSSH et peuvent provoquer un comportement indéfini."
-
-msgid "@code{auto-start?} (default @code{#t})"
-msgstr "@code{auto-start?} (par défaut : @code{#t})"
 
 msgid "Whether this service should be started automatically by the Shepherd.  If it is @code{#f}, the service has to be started manually with @command{herd start}."
 msgstr "Indique si ce service doit être démarré automatiquement par le Shepherd.  Si la valeur est @code{#f}, le service doit être démarré manuellement avec @command{herd start}."
@@ -31097,6 +30888,9 @@ msgstr "Ce type de données représente la configuration du service de mise à j
 msgid "@code{schedule} (default: @code{\"30 01 * * 0\"})"
 msgstr "@code{schedule} (par défaut : @code{\"30 01 * * 0\"})"
 
+msgid "This is the schedule of upgrades, expressed as a string in traditional cron syntax or as a gexp evaluating to a Shepherd calendar event (@pxref{Timers,,, shepherd, The GNU Shepherd Manual})."
+msgstr "C'est le planning de mise à jour, exprimé avec une chaîne dans la syntaxe cron traditionnelle ou avec une gexp qui s'évalue en un événement de calendrier du Shepherd (@pxref{Timers,,, shepherd, le manuel de GNU Shepherd})."
+
 msgid "@code{channels} (default: @code{#~%default-channels})"
 msgstr "@code{channels} (par défaut : @code{#~%default-channels})"
 
@@ -31143,6 +30937,12 @@ msgstr ""
 
 msgid "@code{reboot?} (default: @code{#f})"
 msgstr "@code{reboot?} (par défaut : @code{#f})"
+
+msgid "This field specifies whether the system should reboot after completing an unattended upgrade."
+msgstr "Ce champ indique si le système devrait redémarrer après avoir terminé une mise à jour non surveillée."
+
+msgid "When @code{reboot?} is @code{#t}, services are not restarted before rebooting.  This means that the value for @code{services-to-restart} is ignored.  The updated services will be started after the system reboots."
+msgstr "Lorsque @code{reboot?} est @code{#t}, les services ne sont pas redémarrés avant de redémarrer. Cela signifie que la valeur de @code{services-to-restart} est ignorée. Les services mis à jour seront démarrés après le démarrage du système."
 
 msgid "@code{services-to-restart} (default: @code{'(unattended-upgrade)})"
 msgstr "@code{services-to-restart} (par défaut : @code{'(unattended-upgrade)})"
@@ -31213,6 +31013,9 @@ msgstr "gestionnaire de fenêtre"
 msgid "To use X11, you must install at least one @dfn{window manager}---for example the @code{windowmaker} or @code{openbox} packages---preferably by adding it to the @code{packages} field of your operating system definition (@pxref{operating-system Reference, system-wide packages})."
 msgstr "Pour utiliser X11, vous devez installer au moins un @dfn{gestionnaire de fenêtre} — par exemple les paquets @code{windowmaker} ou @code{openbox} — de préférence en l'ajoutant au champ @code{packages} de votre définition de système d'exploitation (@pxref{operating-system Reference, system-wide packages})."
 
+msgid "GDM also supports Wayland: it can itself use Wayland instead of X11 for its user interface, and it can also start Wayland sessions.  Wayland support is enabled by default.  To disable it, set @code{wayland?} to @code{#f} in @code{gdm-configuration}."
+msgstr "GDM prend aussi en charge Wayland : il peut lui-même utiliser Wayland au lieu de X11 pour son interface utilisateur, et il peut aussi démarrer des sessions Wayland. La prise en charge de Wayland est activée par défaut. Pour la désactiver paramétrez @code{wayland?} à @code{#f} dans @code{gdm-configuration}."
+
 msgid "gdm-service-type"
 msgstr "gdm-service-type"
 
@@ -31242,9 +31045,6 @@ msgstr "Lorsque @code{auto-login?} est faux, GDM présente un écran de connexio
 
 msgid "When @code{auto-login?} is true, GDM logs in directly as @code{default-user}."
 msgstr "Lorsque @code{auto-login?} est vrai, GDM se connecte directement en tant que @code{default-user}."
-
-msgid "@code{auto-suspend?} (default @code{#t})"
-msgstr "@code{auto-suspend?} (par défaut : @code{#t})"
 
 msgid "When true, GDM will automatically suspend to RAM when nobody is physically connected.  When a machine is used via remote desktop or SSH, this should be set to false to avoid GDM interrupting remote sessions or rendering the machine unavailable."
 msgstr "Lorsque la valeur est vraie, GDM passera en veille lorsque personne n'est connecté physiquement. Si votre machine peut être utilisée avec un bureau à distance ou SSH, cette option devrait être mise à faux pour éviter que GDM n'interrompe les sessions distantes ou rende la machine indisponible."
@@ -31388,17 +31188,8 @@ msgstr "Si la valeur est fausse, une session décrite par l'un des fichiers @fil
 msgid "You must install at least one window manager in the system profile or in your user profile.  Failing to do that, if @code{auto-login-session} is false, you will be unable to log in."
 msgstr "Vous devez installer au moins un gestionnaire de fenêtres dans le profil du système ou dans votre profil utilisateur.  Sinon, si @code{auto-login-session} est faux, vous ne serez jamais capable de vous connecter."
 
-msgid "@code{xorg-configuration} (default @code{(xorg-configuration)})"
-msgstr "@code{xorg-configuration} (par défaut : @code{(xorg-configuration)})"
-
-msgid "@code{display} (default @code{\":0\"})"
-msgstr "@code{display} (par défaut : @code{\":0\"})"
-
 msgid "The display on which to start the Xorg graphical server."
 msgstr "La session d'affichage sur laquelle démarrer le serveur graphique Xorg."
-
-msgid "@code{vt} (default @code{\"vt7\"})"
-msgstr "@code{vt} (par défaut : @code{\"vt7\"})"
 
 msgid "The VT on which to start the Xorg graphical server."
 msgstr "Le terminal virtuel sur lequel démarrer le serveur d'affichage graphique Xorg."
@@ -31465,6 +31256,9 @@ msgstr "{Type de donnée} sddm-configuration"
 msgid "This data type represents the configuration of the SDDM login manager.  The available fields are:"
 msgstr "Ce type de données représente la configuration du gestionnaire de connexion SDDM.  Les champs disponibles sont :"
 
+msgid "@code{sddm} (default: @code{sddm-qt5})"
+msgstr "@code{sddm} (par défaut : @code{sddm-qt5})"
+
 msgid "The SDDM package to use."
 msgstr "Le paquet SDDM à utiliser."
 
@@ -31480,14 +31274,8 @@ msgstr "@code{numlock} (par défaut : \"on\")"
 msgid "Valid values are @samp{\"on\"}, @samp{\"off\"} or @samp{\"none\"}."
 msgstr "Les valeurs valides sont @samp{\"on\"}, @samp{\"off\"} or @samp{\"none\"}."
 
-msgid "@code{halt-command} (default @code{#~(string-append #$shepherd \"/sbin/halt\")})"
-msgstr "@code{halt-command} (par défaut : @code{#~(string-append #$shepherd \"/sbin/halt\")})"
-
 msgid "Command to run when halting."
 msgstr "La commande à lancer à l'arrêt du système."
-
-msgid "@code{reboot-command} (default @code{#~(string-append #$shepherd \"/sbin/reboot\")})"
-msgstr "@code{reboot-command} (par défaut : @code{#~(string-append #$shepherd \"/sbin/reboot\")})"
 
 msgid "Command to run when rebooting."
 msgstr "La commande à lancer lors du redémarrage du système."
@@ -31546,14 +31334,8 @@ msgstr "@code{hide-users} (par défaut : \"\")"
 msgid "Usernames to hide from SDDM greeter."
 msgstr "Les noms d'utilisateurs à cacher sur l'écran d'accueil de SDDM."
 
-msgid "@code{hide-shells} (default @code{#~(string-append #$shadow \"/sbin/nologin\")})"
-msgstr "@code{hide-shells} (par défaut : @code{#~(string-append #$shadow \"/sbin/nologin\")})"
-
 msgid "Users with shells listed will be hidden from the SDDM greeter."
 msgstr "Les utilisateurs avec les shells listés seront cachés sur l'écran d'accueil de SDDM."
-
-msgid "@code{session-command} (default @code{#~(string-append #$sddm \"/share/sddm/scripts/wayland-session\")})"
-msgstr "@code{session-command} (par défaut : @code{#~(string-append #$sddm \"/share/sddm/scripts/wayland-session\")})"
 
 msgid "Script to run before starting a wayland session."
 msgstr "Le script à lancer avant de démarrer une session wayland."
@@ -31564,26 +31346,14 @@ msgstr "@code{sessions-directory} (par défaut : \"/run/current-system/profile/s
 msgid "Directory to look for desktop files starting wayland sessions."
 msgstr "Le répertoire où trouver les fichiers .desktop qui démarrent des sessions wayland."
 
-msgid "@code{xauth-path} (default @code{#~(string-append #$xauth \"/bin/xauth\")})"
-msgstr "@code{xauth-path} (par défaut : @code{#~(string-append #$xauth \"/bin/xauth\")})"
-
 msgid "Path to xauth."
 msgstr "Chemin vers xauth."
-
-msgid "@code{xephyr-path} (default @code{#~(string-append #$xorg-server \"/bin/Xephyr\")})"
-msgstr "@code{xephyr-path} (par défaut : @code{#~(string-append #$xorg-server \"/bin/Xephyr\")})"
 
 msgid "Path to Xephyr."
 msgstr "Chemin vers Xephyr."
 
-msgid "@code{xdisplay-start} (default @code{#~(string-append #$sddm \"/share/sddm/scripts/Xsetup\")})"
-msgstr "@code{xdisplay-start} (par défaut : @code{#~(string-append #$sddm \"/share/sddm/scripts/Xsetup\")})"
-
 msgid "Script to run after starting xorg-server."
 msgstr "Le script à lancer après avoir démarré xorg-server."
-
-msgid "@code{xdisplay-stop} (default @code{#~(string-append #$sddm \"/share/sddm/scripts/Xstop\")})"
-msgstr "@code{xdisplay-stop} (par défaut : @code{#~(string-append #$sddm \"/share/sddm/scripts/Xstop\")})"
 
 msgid "Script to run before stopping xorg-server."
 msgstr "Le script à lancer avant d'arrêter xorg-server."
@@ -31980,8 +31750,55 @@ msgstr "Renvoie un script @code{startx} dans lequel les modules, les polices, et
 msgid "Usually the X server is started by a login manager."
 msgstr "Habituellement le serveur X est démarré par un gestionnaire de connexion."
 
+msgid "{Procedure} xorg-start-command-xinit [config]"
+msgstr "{Procédure} xorg-start-command-xinit [config]"
+
+msgid "Return a @code{startx} script in which the modules, fonts, etc. specified in @var{config} are available.  The result should be used in place of @code{startx} and should be invoked by the user from a tty after login.  Unlike @code{xorg-start-command}, this script calls xinit.  Therefore it works well when executed from a tty.  This script can be set up as @code{startx} using @code{startx-command-service-type} or @code{home-startx-command-service-type}.  If you are using a desktop environment, you are unlikely to need this procedure."
+msgstr "Renvoie un script @code{startx} dans lequel les modules, polices, etc, spécifiés dans @var{config} sont disponibles. Le résultat devrait être utilisé à la place de @code{startx} et devrait être invoqué par l'utilisateur ou l'utilisatrice d'un tty après la connexion. Contrairement à @code{xorg-start-command}, ce script appelle xinit. Cela lui permet de bien fonctionner quand il est appelé depuis un tty. Ce script peut être paramétré comme étant @code{startx} avec @code{startx-command-service-type} ou @code{home-startx-command-service-type}. Si vous utilisez un environnement de bureau, vous n'aurez probablement pas besoin de cette procédure."
+
+msgid "screen-locker-service-type"
+msgstr "screen-locker-service-type"
+
+msgid "Type for a service that adds a package for a screen locker or screen saver to the set of privileged programs and/or add a PAM entry for it.  The value for this service is a @code{<screen-locker-configuration>} object."
+msgstr "Type d'un service qui ajoute un paquet pour un verrouilleur d'écran ou un économiseur d'écran à l'ensemble des programmes privilégiés ou qui ajoute une entrée PAM pour ce programme. La valeur de ce service est un objet @code{<screen-locker-configuration>}."
+
+msgid "While the default behavior is to setup both a privileged program and PAM entry, these two methods are redundant.  Screen locker programs may not execute when PAM is configured and @code{setuid} is set on their executable.  In this case, @code{using-setuid?} can be set to @code{#f}."
+msgstr "Bien que le comportement par défaut soit de paramétrer à la fois un programme privilégié et une entrée PAM, ces deux méthodes sont redondantes. Les programmes de verrouillage d'écran peuvent ne pas s'exécuter si PAM est configuré et que le bit @code{setuid} est paramétré sur leur binaire. Dans ce cas, @code{using-setuid?} peut être paramétré à @code{#f}."
+
+msgid "For example, to make XlockMore usable:"
+msgstr "Par exemple, pour rendre XlockMore utilisable :"
+
+msgid ""
+"(service screen-locker-service-type\n"
+"         (screen-locker-configuration\n"
+"           (name \"xlock\")\n"
+"           (program (file-append xlockmore \"/bin/xlock\"))))\n"
+msgstr ""
+"(service screen-locker-service-type\n"
+"         (screen-locker-configuration\n"
+"           (name \"xlock\")\n"
+"           (program (file-append xlockmore \"/bin/xlock\"))))\n"
+
 msgid "makes the good ol' XlockMore usable."
 msgstr "rend utilisable le bon vieux XlockMore."
+
+msgid "For example, swaylock fails to execute when compiled with PAM support and setuid enabled.  One can thus disable setuid:"
+msgstr "Par exemple, swaylock échoue à s'exécuter lorsqu'il est compilé avec la prise en charge de PAM et que le setuid est activé. Il est possible de désactiver setuid :"
+
+msgid ""
+"(service screen-locker-service-type\n"
+"         (screen-locker-configuration\n"
+"           (name \"swaylock\")\n"
+"           (program (file-append swaylock \"/bin/swaylock\"))\n"
+"           (using-pam? #t)\n"
+"           (using-setuid? #f)))\n"
+msgstr ""
+"(service screen-locker-service-type\n"
+"         (screen-locker-configuration\n"
+"           (name \"swaylock\")\n"
+"           (program (file-append swaylock \"/bin/swaylock\"))\n"
+"           (using-pam? #t)\n"
+"           (using-setuid? #f)))\n"
 
 msgid "{Data Type} screen-locker-configuration"
 msgstr "{Type de donnée} screen-locker-configuration"
@@ -31989,14 +31806,38 @@ msgstr "{Type de donnée} screen-locker-configuration"
 msgid "Available @code{screen-locker-configuration} fields are:"
 msgstr "Les champs de @code{screen-locker-configuration} disponibles sont :"
 
+msgid "Name of the screen locker."
+msgstr "Nom du programme de verrouillage d'écran."
+
+msgid "@code{program} (type: file-like)"
+msgstr "@code{program} (type : simili-fichier)"
+
+msgid "Path to the executable for the screen locker as a G-Expression."
+msgstr "Chemin vers l'exécutable du programme de verrouillage d'écran, en tant que G-Expression."
+
 msgid "@code{allow-empty-password?} (default: @code{#f}) (type: boolean)"
 msgstr "@code{allow-empty-password?} (par défaut : @code{#f}) (type : booléen)"
 
 msgid "@code{using-pam?} (default: @code{#t}) (type: boolean)"
 msgstr "@code{using-pam?} (par défaut : @code{#t}) (type : booléen)"
 
+msgid "Whether to setup PAM entry."
+msgstr "Indique s'il faut paramétrer l'entrée PAM."
+
 msgid "@code{using-setuid?} (default: @code{#t}) (type: boolean)"
 msgstr "@code{using-setuid?} (par défaut : @code{#t}) (type : booléen)"
+
+msgid "Whether to setup program as setuid binary."
+msgstr "Indique s'il faut configurer le programme comme un binaire setuid."
+
+msgid "startx-command-service-type"
+msgstr "startx-command-service-type"
+
+msgid "Add @command{startx} to the system profile putting it onto @env{PATH}."
+msgstr "Ajoute @command{startx} au profil du système en l'ajoutant au @env{PATH}."
+
+msgid "The value for this service is a @code{<xorg-configuration>} object which is passed to the @code{xorg-start-command-xinit} procedure producing the @command{startx} used.  Default value is @code{(xorg-configuration)}."
+msgstr "La valeur de ce service est un objet @code{<xorg-configuration>} qui est passé à la procédure @code{xorg-start-command-xinit} et produit le programme @command{startx} utilisé. La valeur par défaut est @code{(xorg-configuration)}."
 
 msgid "printer support with CUPS"
 msgstr "support des imprimantes avec CUPS"
@@ -32289,6 +32130,12 @@ msgstr "Spécifie s'il faut vider l'historique des travaux automatiquement lorsq
 
 msgid "{@code{cups-configuration} parameter} comma-separated-string-list browse-dns-sd-sub-types"
 msgstr "{paramètre de @code{cups-configuration}} comma-separated-string-list browse-dns-sd-sub-types"
+
+msgid "Specifies a list of DNS-SD sub-types to advertise for each shared printer."
+msgstr "Spécifie uneliste de sous-type DNS-SD à publier pour chaque imprimante partagée."
+
+msgid "The default @samp{(list \"_cups\" \"_print\" \"_universal\")} tells clients that CUPS sharing, IPP Everywhere, AirPrint, and Mopria are supported."
+msgstr "La valeur par défaut @samp{( \"_cups\" \"_print\" \"_universal\")} dit aux clients que le partage CUPS, IPP Everywhere, AirPrint et Mopria sont pris en charge."
 
 msgid "{@code{cups-configuration} parameter} browse-local-protocols browse-local-protocols"
 msgstr "{paramètre de @code{cups-configuration}} browse-local-protocols browse-local-protocols"
@@ -32587,6 +32434,30 @@ msgstr "Spécifie la taille maximale des fichiers de journaux avant qu'on ne les
 msgid "Defaults to @samp{1048576}."
 msgstr "La valeur par défaut est @samp{1048576}."
 
+msgid "{@code{cups-configuration} parameter} non-negative-integer max-subscriptions"
+msgstr "{paramètre de @code{cups-configuration}} entier-non-négatif max-subscriptions"
+
+msgid "Specifies the maximum number of simultaneous event subscriptions that are allowed.  Set to @samp{0} to allow an unlimited number of subscriptions."
+msgstr "Spécifie le nombre maximum autorisé de souscriptions simultanées à des événements.  La valeur @samp{0} permet un nombre illimité de souscriptions."
+
+msgid "{@code{cups-configuration} parameter} non-negative-integer max-subscriptions-per-job"
+msgstr "{paramètre de @code{cups-configuration}} entier-non-négatif max-subscriptions-per-job"
+
+msgid "Specifies the maximum number of simultaneous event subscriptions that are allowed per job.  A value of @samp{0} allows up to @code{max-subscriptions} per job."
+msgstr "Spécifie le nombre maximum autorisé de souscriptions simultanées à des événements par tâche.  La valeur @samp{0} en permet au plus @code{max-subscriptions} par tâche."
+
+msgid "{@code{cups-configuration} parameter} non-negative-integer max-subscriptions-per-printer"
+msgstr "{paramètre de @code{cups-configuration}} entier-non-négatif max-subscriptions-per-printer"
+
+msgid "Specifies the maximum number of simultaneous event subscriptions that are allowed per printer.  A value of @samp{0} allows up to @code{max-subscriptions} per printer."
+msgstr "Spécifie le nombre maximum autorisé de souscriptions simultanées à des événements par imprimante.  La valeur @samp{0} en permet au plus @code{max-subscriptions} par imprimante."
+
+msgid "{@code{cups-configuration} parameter} non-negative-integer max-subscriptions-per-user"
+msgstr "{paramètre de @code{cups-configuration}} entier-non-négatif max-subscriptions-per-user"
+
+msgid "Specifies the maximum number of simultaneous event subscriptions that are allowed per user.  A value of @samp{0} allows up to @code{max-subscriptions} per user."
+msgstr "Spécifie le nombre maximum autorisé de souscriptions à des événements par utilisateur.  La valeur @samp{0} en permet au plus @code{max-subscriptions} par utilisateur."
+
 msgid "{@code{cups-configuration} parameter} non-negative-integer multiple-operation-timeout"
 msgstr "{paramètre de @code{cups-configuration}} entier-non-négatif multiple-operation-timeout"
 
@@ -32667,6 +32538,15 @@ msgstr "{paramètre de @code{cups-configuration}} booléen-ou-entier-non-négati
 
 msgid "Specifies whether the job history is preserved after a job is printed.  If a numeric value is specified, the job history is preserved for the indicated number of seconds after printing.  If @code{#t}, the job history is preserved until the MaxJobs limit is reached."
 msgstr "Spécifie si l'historique des travaux est préservé après qu'un travail est imprimé.  Si une valeur numérique est spécifiée, l'historique des travaux est préservé pour le nombre de secondes indiquées après l'impression.  Si la valeur est @code{#t}, l'historique des travaux est préservé jusqu'à atteindre la limite MaxJobs."
+
+msgid "{@code{cups-configuration} parameter} comma-separated-string-list-or-#f ready-paper-sizes"
+msgstr "{paramètre de @code{cups-configuration}} comma-separated-string-list-ou-#f ready-paper-sizes"
+
+msgid "Specifies a list of potential paper sizes that are reported as ready, that is: loaded.  The actual list will contain only the sizes that each printer supports."
+msgstr "Spécifie une liste de tailles de papiers potentielles qui sont rapportées comme étant prêtes, c'est à dire : chargées. La vraie liste ne contiendra que les tailles prises en charge par les imprimantes."
+
+msgid "The default value of @code{#f} is a special case: CUPS will use @samp{(list \\\"Letter\\\" \\\"Legal\\\" \\\"Tabloid\\\" \\\"4x6\\\" \\\"Env10\\\")} if the default paper size is \\\"Letter\\\", and @samp{(list \\\"A3\\\" \\\"A4\\\" \\\"A5\\\" \\\"A6\\\" \\\"EnvDL\\\")} otherwise."
+msgstr "La valeur par défaut de @code{#f} est un cas spécial : CUPS utilisera @samp{(list \\\"Letter\\\" \\\"Legal\\\" \\\"Tabloid\\\" \\\"4x6\\\" \\\"Env10\\\")} si la taille de papier par défaut est \\\"Letter\\\", et @samp{(list \\\"A3\\\" \\\"A4\\\" \\\"A5\\\" \\\"A6\\\" \\\"EnvDL\\\")} dans les autres cas."
 
 msgid "{@code{cups-configuration} parameter} non-negative-integer reload-timeout"
 msgstr "{paramètre de @code{cups-configuration}} entier-non-négatif reload-timeout"
@@ -32790,6 +32670,33 @@ msgstr "C'est la liste des services qui étend @code{%base-services} en ajoutant
 msgid "The @code{%desktop-services} variable can be used as the @code{services} field of an @code{operating-system} declaration (@pxref{operating-system Reference, @code{services}})."
 msgstr "La variable @code{%desktop-services} peut être utilisée comme champ @code{services} d'une déclaration @code{operating-system} (@pxref{operating-system Reference, @code{services}})."
 
+msgid "Additionally, the following procedures add one (or more!) desktop environments to a system."
+msgstr "De plus, les procédures suivantes ajoute un (ou plus !) environnement de bureau au système."
+
+msgid "@code{gnome-desktop-service-type} adds GNOME,"
+msgstr "@code{gnome-desktop-service-type} ajoute GNOME,"
+
+msgid "@code{plasma-desktop-service-type} adds KDE Plasma,"
+msgstr "@code{plasma-desktop-service-type} ajoute KDE Plasma,"
+
+msgid "@code{enlightenment-desktop-service-type} adds Enlightenment,"
+msgstr "@code{enlightenment-desktop-service-type} ajoute Enlightenment,"
+
+msgid "@code{lxqt-desktop-service-type} adds LXQt,"
+msgstr "@code{lxqt-desktop-service-type} ajoute LXQt,"
+
+msgid "@code{mate-desktop-service-type} adds MATE, and"
+msgstr "@code{mate-desktop-service-type} ajoute MATE et"
+
+msgid "@code{xfce-desktop-service-type} adds Xfce."
+msgstr "@code{xfce-desktop-service-type} ajoute XFCE."
+
+msgid "These service types add ``metapackages'' such as @code{gnome} or @code{plasma} to the system profile, but most of them also set up other useful services that mere packages can't do."
+msgstr "Ces types de service ajoutent des « métapaquets » comme @code{gnome} ou @code{plasma} au profil du système,mais la plupart d'entre eux paramètrent également des services utiles, ce que de simples paquets ne peuvent pas faire."
+
+msgid "For example, they may elevate privileges on a limited number of special-purpose system interfaces and programs.  This allows backlight adjustment helpers, power management utilities, screen lockers, and other integrated functionality to work as expected."
+msgstr "Par exemple, ils peuvent élever les privilège d'un nombre limité d'interfaces systèmes ou de programmes spécifiques. Cela permet aux programmes auxiliaires d'ajustement du rétroéclairage, aux utilitaires de gestion de l'énergie, aux programmes de verrouillage d'écran, et à d'autres fonctionnalités intégrées de fonctionner comme attendu."
+
 msgid "gnome-desktop-service-type"
 msgstr "gnome-desktop-service-type"
 
@@ -32805,11 +32712,74 @@ msgstr "{Type de donnée} gnome-desktop-configuration"
 msgid "Configuration record for the GNOME desktop environment.  Available @code{gnome-desktop-configuration} fields are:"
 msgstr "Enregistrement de la configuration de l'environnement de bureau GNOME. Les champs disponibles de @code{gnome-desktop-configuration} sont :"
 
+msgid "@code{core-services} (type: list-of-packages)"
+msgstr "@code{core-services} (type : liste-de-paquets)"
+
+msgid "A list of packages that the GNOME Shell and applications may rely on."
+msgstr "Une liste de paquets sur lesquels GNOME Shell et les applications peuvent s'appuyer."
+
+msgid "@code{shell} (type: list-of-packages)"
+msgstr "@code{shell} (type : liste-de-paquets)"
+
+msgid "A list of packages that constitute the GNOME Shell, without applications."
+msgstr "Une liste de paquets qui constituent le GNOME SHell, sans les applications."
+
+msgid "@code{utilities} (type: list-of-packages)"
+msgstr "@code{utilities} (type : liste-de-paquets)"
+
+msgid "A list of packages that serve as applications to use on top of the GNOME Shell."
+msgstr "Une liste de paquets qui servent à utiliser des applications par dessus GNOME Shell."
+
+msgid "@code{gnome} (type: maybe-package)"
+msgstr "@code{gnome} (type : peut-être-paquet)"
+
+msgid "This field used to be the only configuration point and specified a GNOME meta-package to install system-wide.  Since the meta-package itself provides neither sources nor the actual packages and is only used to propagate them, this field is deprecated."
+msgstr "Ce champ était le seul point de configuration et spécifiait un méta-paquet GNOME à installer sur le système. Comme le méta-paquet lui-même fournit ni les sources ni les paquets, et qu'il n'est utilisé que pour les propager, ce champ est obsolète."
+
+msgid "@code{extra-packages} (type: list-of-packages)"
+msgstr "@code{extra-packages} (type : liste-de-paquets)"
+
+msgid "A list of GNOME-adjacent packages to also include.  This field is intended for users to add their own packages to their GNOME experience.  Note, that it already includes some packages that are considered essential by some (most?) GNOME users."
+msgstr "Une liste de paquets liés à GNOME à ajouter également. Ce champ est conçu pour les personnes qui ajoutent leurs propres paquets à leur expérience GNOME. Remarquez, qu'elle contient déjà certains paquets qui sont considérés essentiels par certain (la plupart ?) des utilisateurs et utilisatrices de GNOME."
+
+msgid "@code{udev-ignorelist} (default: @code{()}) (type: list-of-strings)"
+msgstr "@code{udev-ignored} (par défaut : @code{()}) (type : liste-de-chaines)"
+
+msgid "A list of regular expressions denoting udev rules or hardware file names provided by any package that should not be installed.  By default, every udev rule and hardware file specified by any package referenced in the other fields are installed."
+msgstr "Une liste d'expressions régulières qui dénotent des règles udev ou des noms de fichiers matériels fournis par n'importe quel paquet qui ne devrait pas être installé. Par défaut, chaque règle et fichier matériel spécifié par n'importe quelle référence du paquet dans les autres champs sont installés."
+
+msgid "@code{polkit-ignorelist} (default: @code{()}) (type: list-of-strings)"
+msgstr "@code{polkit-ignorelist} (par défaut : @code{()}) (type : liste-de-chaines)"
+
+msgid "A list of regular expressions denoting polkit rules provided by any package that should not be installed.  By default, every polkit rule added by any package referenced in the other fields are installed."
+msgstr "Une liste d'expressions régulières qui dénotent des règles polkit fournie par n'importe quel paquet et qui ne devraient pas être installées. Par défaut, les règles polkit ajoutées par un paquet référencé dans les autres champs sont installées."
+
+msgid "@code{keyring} (type: gnome-keyring-configuration-or-#f)"
+msgstr "@code{keyring} (type : gnome-keyring-configuration-ou-#f)"
+
+msgid "A <gnome-keyring-configuration> record used to better integrate the GNOME keyring with the system.  Refer to the documentation of the @code{gnome-keyring-service-type} for more information.  If you'd rather avoid integrating the GNOME keyring, you can set this to @code{#f}."
+msgstr "Un enregistrement <gnome-keyring-configuration> utilisé pour mieux intégrer le port-clé GNOME au système. Consultez la documentation de @code{gnome-keyring-service-type} pour plus d'informations. Si vous souhaitez éviter d'intégrer le port-clé GNOME, vous pouvez paramétrer ce champ à @code{#f}."
+
+msgid "plasma-desktop-service-type"
+msgstr "plasma-desktop-service-type"
+
+msgid "This is the type of the service that adds the @uref{https://kde.org/plasma-desktop/, Plasma} desktop environment.  Its value is a @code{plasma-desktop-configuration} object (see below)."
+msgstr "C'est le type de service qui ajoute l'environnement de bureau @uref{https://kde.org/plasma-desktop/, PLASMA}.  Sa valeur est un objet @code{plasma-desktop-configuration} (voir plus bas)."
+
+msgid "This service adds the @code{plasma} package to the system profile."
+msgstr "Ce service ajoute le paquet @code{plasma} au profil du système."
+
 msgid "{Data Type} plasma-desktop-configuration"
 msgstr "{Type de donnée} plasma-desktop-configuration"
 
+msgid "Configuration record for the Plasma desktop environment."
+msgstr "Enregistrement de la configuration de l'environnement de bureau Plasma."
+
 msgid "@code{plasma} (default: @code{plasma})"
 msgstr "@code{plasma} (par défaut : @code{plasma})"
+
+msgid "The Plasma package to use."
+msgstr "Le paquet Plasma à utiliser."
 
 msgid "xfce-desktop-service-type"
 msgstr "xfce-desktop-service-type"
@@ -32877,17 +32847,70 @@ msgstr "@code{lxqt} (par défaut : @code{lxqt})"
 msgid "The LXQT package to use."
 msgstr "Le paquet LXQT à utiliser."
 
+msgid "sugar-desktop-service-type"
+msgstr "sugar-desktop-service-type"
+
+msgid "This is the type of the service that runs the @uref{https://www.sugarlabs.org, Sugar desktop environment}.  Its value is a @code{sugar-desktop-configuration} object (see below)."
+msgstr "C'est le type de service qui lance @uref{https://www.sugarlabs.org/, l'environnement de bureau Sugar}.  Sa valeur est un objet @code{sugar-desktop-configuration} (voir plus bas)."
+
+msgid "This service adds the @code{sugar} package to the system profile, as well as any selected Sugar activities.  By default it only includes a minimal set of activities."
+msgstr "Ce service ajoute le paquet @code{sugar} au profil du système, ainsi que n'importe quelle activité Sugar sélectionnée. Par défaut il ne contient que l'ensemble minimal d'activités."
+
 msgid "{Data Type} sugar-desktop-configuration"
 msgstr "{Type de donnée} sugar-desktop-configuration"
+
+msgid "Configuration record for the Sugar desktop environment."
+msgstr "Enregistrement de la configuration de l'environnement de bureau Sugar."
 
 msgid "@code{sugar} (default: @code{sugar})"
 msgstr "@code{sugar} (par défaut : @code{sugar})"
 
+msgid "The Sugar package to use."
+msgstr "Le paquet Sugar à utiliser."
+
 msgid "@code{gobject-introspection} (default: @code{gobject-introspection})"
 msgstr "@code{gobject-introspection} (par défaut : @code{gobject-introspection})"
 
+msgid "The @code{gobject-introspection} package to use.  This package is used to access libraries installed as dependencies of Sugar activities."
+msgstr "Le paquet @code{gobject-introspection} à utiliser. Ce paquet est utilisé pour accéder aux bibliothèques installées en tant que dépendances des activités Sugar."
+
 msgid "@code{activities} (default: @code{(list sugar-help-activity)})"
 msgstr "@code{activities} (par défaut : @code{(list sugar-help-activity)})"
+
+msgid "A list of Sugar activities to install."
+msgstr "Une liste d'activités Sugar à installer."
+
+msgid "The following example configures the Sugar desktop environment with a number of useful activities:"
+msgstr "L'exemple suivant configure l'environnement de bureau Sugar avec un certain nombre d'activités utiles :"
+
+msgid ""
+"(use-modules (gnu))\n"
+"(use-package-modules sugar)\n"
+"(use-service-modules desktop)\n"
+"(operating-system\n"
+"  ...\n"
+"  (services (cons* (service sugar-desktop-service-type\n"
+"                            (sugar-desktop-configuration\n"
+"                              (activities (list sugar-browse-activity\n"
+"                                                sugar-help-activity\n"
+"                                                sugar-jukebox-activity\n"
+"                                                sugar-typing-turtle-activity))))\n"
+"                   %desktop-services))\n"
+"  ...)\n"
+msgstr ""
+"(use-modules (gnu))\n"
+"(use-package-modules sugar)\n"
+"(use-service-modules desktop)\n"
+"(operating-system\n"
+"  ...\n"
+"  (services (cons* (service sugar-desktop-service-type\n"
+"                            (sugar-desktop-configuration\n"
+"                              (activities (list sugar-browse-activity\n"
+"                                                sugar-help-activity\n"
+"                                                sugar-jukebox-activity\n"
+"                                                sugar-typing-turtle-activity))))\n"
+"                   %desktop-services))\n"
+"  ...)\n"
 
 msgid "enlightenment-desktop-service-type"
 msgstr "enlightenment-desktop-service-type"
@@ -32934,17 +32957,53 @@ msgstr "Ces environnements de bureau seront alors disponibles comme une option d
 msgid "The actual service definitions included in @code{%desktop-services} and provided by @code{(gnu services dbus)} and @code{(gnu services desktop)} are described below."
 msgstr "Les définitions de service qui sont vraiment incluses dans @code{%desktop-services} et fournies par @code{(gnu services dbus)} et @code{(gnu services desktop)} sont décrites plus bas."
 
+msgid "dbus-root-service-type"
+msgstr "dbus-root-service-type"
+
+msgid "Type for a service that runs the D-Bus ``system bus''.  @footnote{@uref{https://dbus.freedesktop.org/, D-Bus} is an inter-process communication facility.  Its system bus is used to allow system services to communicate and to be notified of system-wide events.}"
+msgstr "Type d'un service qui exécute le « bus système » D-Bus@footnote{@uref{https://dbus.freedesktop.org/, D-Bus} est un utilitaire de communication inter-processus.  Son bus système est utilisé pour permettre à des services systèmes de communiquer et d'être notifiés d'événements systèmes.}."
+
+msgid "The value for this service type is a @code{<dbus-configuration>} record."
+msgstr "La valeur de ce type de service est un enregistrement @code{<dbus-configuration>}."
+
 msgid "{Data Type} dbus-configuration"
 msgstr "{Type de donnée} dbus-configuration"
+
+msgid "Data type representing the configuration for @code{dbus-root-service-type}."
+msgstr "Type de données représentant la configuration de @code{dbus-root-service-type}."
 
 msgid "@code{dbus} (default: @code{dbus}) (type: file-like)"
 msgstr "@code{dbus} (par défaut : @code{dbus}) (type : simili-fichier)"
 
+msgid "Package object for dbus."
+msgstr "Objet du paquet pour dbus."
+
 msgid "@code{services} (default: @code{'()}) (type: list)"
 msgstr "@code{services} (par défaut : @code{'()}) (type : liste)"
 
+msgid "List of packages that provide an @file{etc/dbus-1/system.d} directory containing additional D-Bus configuration and policy files.  For example, to allow avahi-daemon to use the system bus, @var{services} must be equal to @code{(list avahi)}."
+msgstr "Liste de paquets qui fournissent un répertoire @file{etc/dbus-1/system.d} contenant de la configuration D-Bus supplémentaire et des fichiers de politiques.  Par exemple, pour permettre à avahi-daemon d'utiliser le bus système, @var{services} doit être égal à @code{(list avahi)}."
+
 msgid "@code{verbose?} (default: @code{#f}) (type: boolean)"
 msgstr "@code{verbose?} (par défaut : @code{#f}) (type : booléen)"
+
+msgid "When @code{#t}, D-Bus is launched with environment variable @samp{DBUS_VERBOSE} set to @samp{1}.  A verbose-enabled D-Bus package such as @code{dbus-verbose} should be provided to @var{dbus} in this scenario. The verbose output is logged to @file{/var/log/dbus-daemon.log}."
+msgstr "Lorsque la valeur est @code{#t}, D-Bus est exécuté avec la variable d'environnement @samp{DBUS_VERBOSE} à @samp{1}. Un paquet D-Bus verbeux comme @code{dbus-verbose} devrait être fournit au champ @var{dbus} dans ce cas. La sortie verbeuse est enregistrée dans @file{/var/log/dbus-daemon.log}."
+
+msgid "Elogind"
+msgstr "Elogind"
+
+msgid "@uref{https://github.com/elogind/elogind, Elogind} is a login and seat management daemon that also handles most system-level power events for a computer, for example suspending the system when a lid is closed, or shutting it down when the power button is pressed."
+msgstr "@uref{https://github.com/elogind/elogind, Elogind} est un démon de gestion des connexions et des sièges qui gère également la plupart des événements liés à l'énergie du système, par exemple mettre en veille le système quand l'écran est rabattu ou en l'éteignant quand le bouton de démarrage est appuyé."
+
+msgid "It also provides a D-Bus interface that can be used to know which users are logged in, know what kind of sessions they have open, suspend the system, inhibit system suspend, reboot the system, and other tasks."
+msgstr "Il fournit également une interface D-Bus qui peut être utilisée pour connaître quels utilisateurs sont connectés, le type de session qu'ils sont ouverte, suspendre le système, désactiver la veille système, redémarrer le système et d'autre tâches."
+
+msgid "elogind-service-type"
+msgstr "elogind-service-type"
+
+msgid "Type of the service that runs @command{elogind}, a login and seat management daemon.  The value for this service is a @code{<elogind-configuration>} object."
+msgstr "Type de service qui exécute @command{elogind}, un démon de gestion de sièges et de connexion.  La valeur de ce service est un objet @code{<elogind-configuration>}."
 
 msgid "{Data Type} elogind-configuration"
 msgstr "{Type de donnée} elogind-configuration"
@@ -32954,6 +33013,177 @@ msgstr "Les champs de @code{elogind-configuration} disponibles sont :"
 
 msgid "@code{elogind} (default: @code{elogind}) (type: file-like)"
 msgstr "@code{elogind} (par défaut : @code{elogind}) (type : simili-fichier)"
+
+msgid "The elogind package to use."
+msgstr "Le paquet elogind à utiliser."
+
+msgid "@code{system-sleep-hook-files} (default: @code{()}) (type: list-of-file-likes)"
+msgstr "@code{system-sleep-hook-files} (par défaut : @code{()}) (type : liste-de-simili-fichiers)"
+
+msgid "A list of executables (file-like objects) that will be installed into the @file{/etc/elogind/system-sleep} hook directory.  See `Hook directories' in the @samp{loginctl(1)} man page for more information."
+msgstr "Une liste d'exécutables (des objets simili-fichiers) qui seront installés dans le répertoire des crochets @file{/etc/elogind/system-sleep}. Consultez « Hook directories » dans la page de manuel @samp{loginctl(1)} pour plus d'informations."
+
+msgid "@code{system-shutdown-hook-files} (default: @code{()}) (type: list-of-file-likes)"
+msgstr "@code{system-shutdown-hook-files} (par défaut : @code{()}) (type : liste-de-simili-fichiers)"
+
+msgid "A list of executables (file-like objects) that will be installed into the @file{/etc/elogind/system-shutdown/} hook directory."
+msgstr "Une liste d'exécutables (objets simili-fichiers) qui seront installés dans le répertoire des crochets @file{/etc/elogind/system-shutdown/}."
+
+msgid "@code{allow-power-off-interrupts?} (default: @code{#f}) (type: maybe-boolean)"
+msgstr "@code{allow-power-off-interrupts?} (par défaut : @code{#f}) (type : peut-être-booléen)"
+
+msgid "Whether the executables in elogind's hook directories (see above) can cause a power-off action to be cancelled (interrupted) by printing an appropriate error message to stdout."
+msgstr "Indique si les exécutables dans les répertoires des crochets d'elogind (voir plus haut) peut annuler une action d'extinction de la machine (l'interrompre) en affichant un message d'erreur approprié sur la sortie standard."
+
+msgid "@code{allow-suspend-interrupts?} (default: @code{#f}) (type: maybe-boolean)"
+msgstr "@code{allow-suspend-interrupts?} (par défaut : @code{#f}) (type : peut-être-booléen)"
+
+msgid "Likewise as the @code{allow-power-off-interrupts?} option, but for the suspend action."
+msgstr "Comme pour l'option @code{allow-power-off-interrupts?}, mais pour l'action de mise en veille."
+
+msgid "@code{broadcast-power-off-interrupts?} (default: @code{#t}) (type: maybe-boolean)"
+msgstr "@code{broadcast-power-off-interrupts?} (par défaut : @code{#t}) (type : peut-être-booléen)"
+
+msgid "Whether an interrupt of a power-off action is broadcasted."
+msgstr "Indique si l'interruption d'une action d'extinction est diffusée."
+
+msgid "@code{broadcast-suspend-interrupts?} (default: @code{#t}) (type: maybe-boolean)"
+msgstr "@code{broadcast-suspend-interrupts?} (par défaut : @code{#t}) (type : peut-être-booléen)"
+
+msgid "Whether an interrupt of a suspend action is broadcasted."
+msgstr "Indique si l'interruption d'une action de mise en veille est diffusée."
+
+msgid "@code{kill-user-processes?} (default: @code{#f}) (type: maybe-boolean)"
+msgstr "@code{kill-user-processes?} (par défaut : @code{#f}) (type : peut-être-booléen)"
+
+msgid "Whether the processes of a user should be killed when the user logs out."
+msgstr "Indique si les processus d'un utilisateur devraient être tués lorsque cet utilisateur se déconnecte."
+
+msgid "@code{kill-only-users} (type: maybe-list-of-user-names)"
+msgstr "@code{kill-only-users} (type : peut-liste-de-noms-d'utilisateurs)"
+
+msgid "Usernames whose processes should be killed, regardless the value of @code{kill-user-processes?}."
+msgstr "Les noms d'utilisateur dont les processus devraient être tués, indépendamment de la valeur de @code{kill-user-processes?}."
+
+msgid "@code{kill-exclude-users} (default: @code{(\"root\")}) (type: maybe-list-of-user-names)"
+msgstr "@code{kill-exclude-users} (par défaut : @code{(\"root\")}) (type : peut-être-liste-de-noms-d'utilisateurs)"
+
+msgid "Usernames whose processes should @emph{not} be killed, regardless the value of @code{kill-user-processes?}."
+msgstr "Noms d'utilisateurs dont les processus ne devraient @emph{pas} être tués, indépendamment de la valeur de @code{kill-user-processes?}."
+
+msgid "@code{inhibit-delay-max-seconds} (default: @code{5}) (type: maybe-non-negative-integer)"
+msgstr "@code{inhibit-delay-max-seconds} (par défaut : @code{5}) (type : peut-être-entier-positif)"
+
+msgid "The maximum time a system shutdown or sleep request is delayed due to an inhibitor lock of type delay being active before the inhibitor is ignored and the operation executes anyway."
+msgstr "Le temps maximum de retard de traitement d'une requête d'extinction ou de mise en veille causé par un verrou d'inhibition actif de type délai avant que l'inhibiteur ne soit ignoré et que l'opération s'exécute quand même."
+
+msgid "@code{handle-power-key} (default: @code{poweroff}) (type: maybe-action)"
+msgstr "@code{handle-power-key} (par défaut : @code{poweroff}) (type : peut-être-action)"
+
+msgid "The action done when the power key is pressed."
+msgstr "L'action effectuée lors de l'appui du bouton d'alimentation."
+
+msgid "@code{handle-power-key-long-press} (default: @code{ignore}) (type: maybe-action)"
+msgstr "@code{handle-power-key-long-press} (par défaut : @code{ignore}) (type : peut-être-action)"
+
+msgid "The action done when the power key is long pressed."
+msgstr "L'action à effectuer lors de l'appui long du bouton d'alimentation."
+
+msgid "@code{handle-suspend-key} (default: @code{suspend}) (type: maybe-action)"
+msgstr "@code{handle-suspend-key} (par défaut : @code{suspend}) (type : peut-être action)"
+
+msgid "The action done when the suspend key is pressed."
+msgstr "L'action à effectuer lors de l'appui du bouton de mise en veille."
+
+msgid "@code{handle-suspend-key-long-press} (default: @code{hibernate}) (type: maybe-action)"
+msgstr "@code{handle-suspend-key-long-press} (par défaut : @code{hibernate}) (type : peut-être-action)"
+
+msgid "The action done when the suspend key is long pressed."
+msgstr "L'action à effectuer lors de l'appui long du bouton de mise en veille."
+
+msgid "@code{handle-hibernate-key} (default: @code{hibernate}) (type: maybe-action)"
+msgstr "@code{handle-hibernate-key} (par défaut : @code{hibernate}) (type : peut-être-action)"
+
+msgid "The action done when the hibernate key is pressed."
+msgstr "L'action à effectuer lors de l'appui du bouton d'hibernation."
+
+msgid "@code{handle-hibernate-key-long-press} (default: @code{ignore}) (type: maybe-action)"
+msgstr "@code{handle-hibernate-key-long-press} (par défaut : @code{ignore}) (type : peut-être-action)"
+
+msgid "The action done when the hibernate key is long pressed."
+msgstr "L'action à effectuer lors de l'appui long du bouton d'hibernation."
+
+msgid "@code{handle-lid-switch} (default: @code{suspend}) (type: maybe-action)"
+msgstr "@code{handle-lid-switch} (par défaut : @code{suspend}) (type : peut-être-action)"
+
+msgid "The action done when the lid is closed."
+msgstr "L'action à effectuer lorsque l'écran est fermé."
+
+msgid "@code{handle-lid-switch-docked} (default: @code{ignore}) (type: maybe-action)"
+msgstr "@code{handle-lid-switch-docked} (par défaut : @code{ignore}) (type : peut-être-action)"
+
+msgid "The action done when the lid is closed and the device docked."
+msgstr "L'action à effectuer lorsque l'écran est fermé et que l'appareil est branché à un dock."
+
+msgid "@code{handle-lid-switch-external-power} (default: @code{suspend}) (type: maybe-action)"
+msgstr "@code{handle-lid-switch-external-power} (par défaut : @code{suspend}) (type : peut-être-action)"
+
+msgid "The action done when the lid is closed and the device is externally powered."
+msgstr "L'action à effectuer lorsque l'écran est fermé et que l'appareil est branché à une prise de courant."
+
+msgid "@code{power-key-ignore-inhibited?} (default: @code{#f}) (type: maybe-boolean)"
+msgstr "@code{power-key-ignore-inhibited?} (par défaut : @code{#f}) (type : peut-être-booléen)"
+
+msgid "Whether to ignore high-level inhibitor locks (shutdown, reboot, sleep or idle) when the power key is pressed."
+msgstr "Indique s'il faut ignorer les verrous inhibiteurs de haut-niveau (extinction, redémarrage, veille ou ne rien faire) lors de l'appui du bouton d'alimentation."
+
+msgid "@code{suspend-key-ignore-inhibited?} (default: @code{#f}) (type: maybe-boolean)"
+msgstr "@code{suspend-key-ignore-inhibited?} (par défaut : @code{#f}) (type : peut-être-booléen)"
+
+msgid "Whether to ignore high-level inhibitor locks (shutdown, reboot, sleep or idle) when the suspend key is pressed."
+msgstr "Indique s'il faut ignorer les verrous inhibiteurs de haut-niveau (extinction, redémarrage, veille ou ne rien faire) lors de l'appui du bouton de mise en veille."
+
+msgid "@code{hibernate-key-ignore-inhibited?} (default: @code{#f}) (type: maybe-boolean)"
+msgstr "@code{hibernate-key-ignore-inhibited?} (par défaut : @code{#f}) (type : peut-être-booléen)"
+
+msgid "Whether to ignore high-level inhibitor locks (shutdown, reboot, sleep or idle) when the hibernate key is pressed."
+msgstr "Indique s'il faut ignorer les verrous inhibiteurs de haut-niveau (extinction, redémarrage, veille ou ne rien faire) lors de l'appui du bouton d'hibernation."
+
+msgid "@code{lid-switch-ignore-inhibited?} (default: @code{#f}) (type: maybe-boolean)"
+msgstr "@code{lid-switch-ignore-inhibited?} (par défaut : @code{#f}) (type : peut-être-booléen)"
+
+msgid "Whether to ignore high-level inhibitor locks (shutdown, reboot, sleep or idle) when the lid is closed."
+msgstr "Indique s'il faut ignorer les verrous inhibiteurs de haut-niveau (extinction, redémarrage, veille ou ne rien faire) lorsque l'écran est fermé."
+
+msgid "@code{holdoff-timeout-seconds} (default: @code{30}) (type: maybe-non-negative-integer)"
+msgstr "@code{holdoff-timeout-seconds} (par défaut : @code{30}) (type : peut-être-entier-positif)"
+
+msgid "Specifies the number of seconds after system startup or system resume during which elogind will hold off on reacting to lid events."
+msgstr "Spécifie le nombre de secondes après le démarrage du système ou la reprise du système pendant lequel elogind attendra avant de recommencer à réagir aux événements liés à l'écran."
+
+msgid "@code{idle-action} (default: @code{ignore}) (type: maybe-action)"
+msgstr "@code{idle-action} (par défaut : @code{ignore}) (type : peut-être-action)"
+
+msgid "Action to take when the system is idle."
+msgstr "Action à effectuer lorsque le système ne reçoit aucune activité."
+
+msgid "@code{idle-action-seconds} (type: maybe-non-negative-integer)"
+msgstr "@code{idle-action-seconds} (type : peut-être-entier-positif)"
+
+msgid "The delay after which the action configured in @code{idle-action} is taken after the system is idle."
+msgstr "Le délai après lequel l'action configurée par @code{idle-action} est effectuée lorsque le système ne reçoit plus d'activité."
+
+msgid "@code{runtime-directory-size} (default: @code{'(10 . %)}) (type: maybe-non-negative-integer-and-suffix)"
+msgstr "@code{runtime-directory-size} (par défaut : @code{'(10 . %)}) (type : peut-être-entier-positif-et-suffixe)"
+
+msgid "Set the size limit on the @env{XDG_RUNTIME_DIR} runtime directory for each user who logs in.  The size in bytes can be given as an integer and paired with symbols: K, M, G, or T.  When paired with @code{'%}, the integer represents the limit as a percentage share of the total amount of physical @acronym{RAM,read access memory}."
+msgstr "Indique la taille limite du répertoire à l'exécution @env{XDG_RUNTIME_DIR} pour chaque utilisateur qui se connecte. La taille en octets peut être donnée avec un entier associé à l'un de ces symboles : K, M, G ou T. Lorsqu'il est associé à @code{%}, l'entier représente la limite en pourcentage de la @acronym{RAM,read access memory} physique totale."
+
+msgid "@code{remove-ipc?} (default: @code{#t}) (type: maybe-boolean)"
+msgstr "@code{remove-ipc?} (par défaut : @code{#t}) (type : peut-être-booléen)"
+
+msgid "Whether @acronym{IPC,inter-process communication} objects belonging to the user shall be removed when the user fully logs out."
+msgstr "Indique si les objets @acronym{IPC,@i{inter-process communication}, communication inter-processus} qui appartiennent à l'utilisateur devraient être supprimés lorsqu'il se déconnecte."
 
 msgid "Available @code{gardenhostd-configuration} fields are:"
 msgstr "Les champs de @code{gardenhostd-configuration} disponibles sont :"
@@ -40270,9 +40500,6 @@ msgstr "@code{host} (par défaut : @code{\"127.0.0.1\"})"
 msgid "@code{port} (default: @code{5000})"
 msgstr "@code{port} (par défaut : @code{5000})"
 
-msgid "@code{environment-variables} (default: @code{'()})"
-msgstr "@code{environment-variables} (par défaut : @code{'()})"
-
 msgid "Patchwork"
 msgstr "Patchwork"
 
@@ -40782,32 +41009,17 @@ msgstr "<php-fpm-static-process-manager-configuration> ou"
 msgid "<php-fpm-on-demand-process-manager-configuration>"
 msgstr "<php-fpm-on-demand-process-manager-configuration>"
 
-msgid "@code{display-errors} (default @code{#f})"
-msgstr "@code{display-errors} (par défaut : @code{#f})"
-
 msgid "Determines whether php errors and warning should be sent to clients and displayed in their browsers.  This is useful for local php development, but a security risk for public sites, as error messages can reveal passwords and personal data."
 msgstr "Détermine si les erreurs et les avertissements php doivent être envoyés aux clients et affichés dans leur navigateur.  Cela est utile pour un développement php local, mais un risque pour la sécurité pour les sites publics, comme les messages d'erreur peuvent révéler des mots de passes et des données personnelles."
-
-msgid "@code{timezone} (default @code{#f})"
-msgstr "@code{timezone} (par défaut : @code{#f})"
 
 msgid "Specifies @code{php_admin_value[date.timezone]} parameter."
 msgstr "Spécifie le paramètre @code{php_admin_value[date.timezone]}."
 
-msgid "@code{workers-logfile} (default @code{(string-append \"/var/log/php\" (version-major (package-version php)) \"-fpm.www.log\")})"
-msgstr "@code{workers-logfile} (par défaut : @code{(string-append \"/var/log/php\" (version-major (package-version php)) \"-fpm.www.log\")})"
-
 msgid "This file will log the @code{stderr} outputs of php worker processes.  Can be set to @code{#f} to disable logging."
 msgstr "Ce fichier enregistrera la sortie @code{stderr} des processus de travail de php.  On peut indiquer @code{#f} pour désactiver la journalisation."
 
-msgid "@code{file} (default @code{#f})"
-msgstr "@code{file} (par défaut : @code{#f})"
-
 msgid "An optional override of the whole configuration.  You can use the @code{mixed-text-file} function or an absolute filepath for it."
 msgstr "Une version alternative de la configuration complète.  Vous pouvez utiliser la fonction @code{mixed-text-file} ou un chemin de fichier absolu."
-
-msgid "@code{php-ini-file} (default @code{#f})"
-msgstr "@code{php-ini-file} (par défaut : @code{#f})"
 
 msgid "An optional override of the default php settings.  It may be any ``file-like'' object (@pxref{G-Expressions, file-like objects}).  You can use the @code{mixed-text-file} function or an absolute filepath for it."
 msgstr "Une version alternative de la configuration de php par défaut.  Il peut s'agir de n'importe quel objet « simili-fichier » (@pxref{G-Expressions, file-like objects}).  Vous pouvez utiliser la fonction @code{mixed-text-file} ou un chemin de fichier absolu."
@@ -42693,9 +42905,6 @@ msgstr "@code{ipsec-conf} (par défaut : @code{#f})"
 
 msgid "The file name of your @file{ipsec.conf}.  If not @code{#f}, then this and @code{ipsec-secrets} must both be strings."
 msgstr "Le nom de fichier de votre @file{ipsec.conf}. Si différent de @code{#f}, alors cette valeur et @code{ipsec-secrets} doivent toutes deux être des chaînes de caractères."
-
-msgid "@code{ipsec-secrets} (default @code{#f})"
-msgstr "@code{ipsec-secrets} (par défaut : @code{#f})"
 
 msgid "The file name of your @file{ipsec.secrets}.  If not @code{#f}, then this and @code{ipsec-conf} must both be strings."
 msgstr "Le nom de fichier de votre @file{ipsec.secrets}. Si différent de @code{#f}, alors cette valeur et @code{ipsec-conf} doivent toutes deux être des chaînes de caractères."
@@ -45806,7 +46015,7 @@ msgid "ganeti-kvmd-service-type"
 msgstr "ganeti-kvmd-service-type"
 
 msgid "@command{ganeti-kvmd} is responsible for determining whether a given KVM instance was shut down by an administrator or a user.  Normally Ganeti will restart an instance that was not stopped through Ganeti itself.  If the cluster option @code{user_shutdown} is true, this daemon monitors the @code{QMP} socket provided by QEMU and listens for shutdown events, and marks the instance as @dfn{USER_down} instead of @dfn{ERROR_down} when it shuts down gracefully by itself."
-msgstr "@command{ganeti-kvmd} doit déterminer si une instance KVM donnée a été éteinte par un administrateur ou un utilisateur.  Normalement Ganeti redémarre une instance qui a été arrêtée par Ganeti lui-même.  Si l'option de grappe @code{user_shutdown} est vraie, ce démon vérifie la socket @code{QMP} fournie par QEMU et écoute les évènements d'extinction, et marque l'instance @dfn{USER down} au lieu de @dfn{ERROR down} lorsqu'elle s'éteint correctement par elle-même."
+msgstr "@command{ganeti-kvmd} doit déterminer si une instance KVM donnée a été éteinte par un administrateur ou un utilisateur.  Normalement Ganeti redémarre une instance qui a été arrêtée par Ganeti lui-même.  Si l'option de grappe @code{user_shutdown} est vraie, ce démon vérifie la socket @code{QMP} fournie par QEMU et écoute les événements d'extinction, et marque l'instance @dfn{USER down} au lieu de @dfn{ERROR down} lorsqu'elle s'éteint correctement par elle-même."
 
 msgid "It takes a @code{ganeti-kvmd-configuration} object."
 msgstr "Il prend un objet @code{ganeti-kvmd-configuration}."
@@ -47506,7 +47715,7 @@ msgid "@code{hooks} (default: @var{'()})"
 msgstr "@code{hooks} (par défaut : @var{'()})"
 
 msgid "An association list of hooks.  These provide a way to execute arbitrary code upon certain events, like a build result being processed."
-msgstr "Une liste d'association de crochets.  Ils fournissent une manière d'exécuter du code arbitraire en fonction d'évènements, comme le traitement des résultats des constructions."
+msgstr "Une liste d'association de crochets.  Ils fournissent une manière d'exécuter du code arbitraire en fonction d'événements, comme le traitement des résultats des constructions."
 
 msgid "@code{parallel-hooks} (default: @var{'()})"
 msgstr "@code{parallel-hooks} (par défaut : @var{'()})"
@@ -48232,26 +48441,14 @@ msgstr "{Type de donnée} zram-device-configuration"
 msgid "This is the data type representing the configuration for the zram-device service."
 msgstr "C'est le type de données représentant la configuration du service zram-device."
 
-msgid "@code{size} (default @code{\"1G\"})"
-msgstr "@code{size} (par défaut : @code{\"1G\"})"
-
 msgid "This is the amount of space you wish to provide for the zram device.  It accepts a string and can be a number of bytes or use a suffix, eg.: @code{\"512M\"} or @code{1024000}."
 msgstr "C'est l'espace que vous voulez fournir à votre périphérique zram.  Il accepte une chaine et peut être un nombre d'octets ou utiliser un suffixe, p.@: ex.@: : @code{\"512M\"} ou @code{\"1024000\"}."
-
-msgid "@code{compression-algorithm} (default @code{'lzo})"
-msgstr "@code{compression-algorithm} (par défaut : @code{'lzo})"
 
 msgid "This is the compression algorithm you wish to use.  It is difficult to list all the possible compression options, but common ones supported by Guix's Linux Libre Kernel include @code{'lzo}, @code{'lz4} and @code{'zstd}."
 msgstr "C'est l'algorithme de compression à utiliser.  Il est difficile de lister toutes les possibilités, mais les options habituelles prises en charge par le noyau Linux Libre de Guix sont @code{'lzo}, @code{'lz4} et @code{'zstd}."
 
-msgid "@code{memory-limit} (default @code{0})"
-msgstr "@code{memory-limit} (par défaut : @code{0})"
-
 msgid "This is the maximum amount of memory which the zram device can use.  Setting it to '0' disables the limit.  While it is generally expected that compression will be 2:1, it is possible that uncompressable data can be written to swap and this is a method to limit how much memory can be used.  It accepts a string and can be a number of bytes or use a suffix, eg.: @code{\"2G\"}."
 msgstr "C'est la quantité de mémoire maximal que le périphérique zram peut utiliser.  le mettre à « 0 » désactive la limite.  Bien qu'il soit généralement accepté que la compression aura un ratio de 2 pour 1, il est possible que des données non-comprimables soient écrites en espace d'échange et c'est une méthode pour limiter la quantité de mémoire qui peut être utilisée.  Le paramètre accepte une chaine qui peut être un nombre d'octets ou utiliser un suffixe, p.@: ex.@: @code{\"2G\"}."
-
-msgid "@code{priority} (default @code{#f})"
-msgstr "@code{priority} (par défaut : @code{#f})"
 
 msgid "This is the priority of the swap device created from the zram device.  @xref{Swap Space} for a description of swap priorities.  You might want to set a specific priority for the zram device, otherwise it could end up not being used much for the reasons described there."
 msgstr "C'est la priorité du périphérique d'échange créé à partir du périphérique zram. @xref{Swap Space} pour une description des priorités des espaces d'échange. Vous voudrez peut-être indiquer une priorité spécifique pour le périphérique zram, sinon il pourrait ne pas être utilisé du tout pour les raisons qui y sont décrites."
@@ -48602,9 +48799,6 @@ msgstr "Le type de données qui représente la configuration de containerd."
 msgid "@code{containerd} (default: @code{containerd})"
 msgstr "@code{containerd} (par défaut : @code{containerd})"
 
-msgid "@code{debug?} (default @code{#f})"
-msgstr "@code{debug?} (par défaut : @code{#f})"
-
 msgid "Enable or disable debug output."
 msgstr "Indique s'il faut activer la sortie de débogage."
 
@@ -48644,14 +48838,8 @@ msgstr "@code{proxy} (par défaut : @var{docker-libnetwork-cmd-proxy})"
 msgid "The Docker user-land networking proxy package to use."
 msgstr "Le paquet du mandataire réseau en espace utilisateur de Docker à utiliser."
 
-msgid "@code{enable-proxy?} (default @code{#t})"
-msgstr "@code{enable-proxy?} (par défaut : @code{#t})"
-
 msgid "Enable or disable the use of the Docker user-land networking proxy."
 msgstr "Indique s'il faut utiliser le mandataire réseau en espace utilisateur de Docker."
-
-msgid "@code{enable-iptables?} (default @code{#t})"
-msgstr "@code{enable-iptables?} (par défaut : @code{#t})"
 
 msgid "Enable or disable the addition of iptables rules."
 msgstr "Indique s'il faut ajouter des règles iptables."
@@ -48865,7 +49053,7 @@ msgid "Network access"
 msgstr "Les accès réseau"
 
 msgid "@command{auditctl} from the @code{audit} package can be used in order to add or remove events to be tracked (until the next reboot).  In order to permanently track events, put the command line arguments of auditctl into a file called @code{audit.rules} in the configuration directory (see below).  @command{aureport} from the @code{audit} package can be used in order to view a report of all recorded events.  The audit daemon by default logs into the file @file{/var/log/audit/audit.log}."
-msgstr "@command{auditctl} du paquet @code{audit} peut être utilisé pour ajouter ou supprimer des évènements à suivre (jusqu'au prochain redémarrage).  Pour suivre les évènements de manière permanente, ajoutez des arguments à la commande auditctl dans un fichier nommé @code{audit.rules} dans le répertoire de configuration (voir plus bas).  @command{aureport} du paquet @code{audit} peut être utilisé pour visualiser un rapport de tous les évènements enregistrés.  le démon d'audit enregistre par défaut dans le fichier @file{/var/log/audit/audit.log}."
+msgstr "@command{auditctl} du paquet @code{audit} peut être utilisé pour ajouter ou supprimer des événements à suivre (jusqu'au prochain redémarrage).  Pour suivre les événements de manière permanente, ajoutez des arguments à la commande auditctl dans un fichier nommé @code{audit.rules} dans le répertoire de configuration (voir plus bas).  @command{aureport} du paquet @code{audit} peut être utilisé pour visualiser un rapport de tous les événements enregistrés.  le démon d'audit enregistre par défaut dans le fichier @file{/var/log/audit/audit.log}."
 
 msgid "{Data Type} auditd-configuration"
 msgstr "{Type de donnée} auditd-configuration"
@@ -48911,9 +49099,6 @@ msgstr "@code{package} (par défaut : @code{r-shiny})"
 
 msgid "The package to use."
 msgstr "Le paquet à utiliser."
-
-msgid "@code{binary} (default @code{\"rshiny\"})"
-msgstr "@code{binary} (par défaut : @code{\"rshiny\"})"
 
 msgid "The name of the binary or shell script located at @code{package/bin/} to run when the service is run."
 msgstr "Le nom du binaire ou du script shell situé dans @code{package/bin/} à lancer au démarrage du service."
@@ -49561,7 +49746,7 @@ msgid "@code{setgid?} (default: @code{#f})"
 msgstr "@code{setgid?} (par défaut : @code{#f})"
 
 msgid "Whether to set group setgid bit."
-msgstr "Indique s'il faut active le bit setgid."
+msgstr "Indique s'il faut activer le bit setgid."
 
 msgid "@code{user} (default: @code{0})"
 msgstr "@code{user} (par défaut : @code{0})"
@@ -50669,9 +50854,6 @@ msgstr "Considère le système d'exploitation en lequel s'évalue @var{expr}.  C
 msgid "Attempt to build for @var{system} instead of the host system type.  This works as per @command{guix build} (@pxref{Invoking guix build})."
 msgstr "Essaye de construire pour @var{system} au lieu du type du système hôte.  Cela fonction comme pour @command{guix build} (@pxref{Invoking guix build})."
 
-msgid "Return the derivation file name of the given operating system without building anything."
-msgstr "Renvoie le nom du fichier de dérivation du système d'exploitation donné sans rien construire."
-
 msgid "As discussed above, @command{guix system init} and @command{guix system reconfigure} always save provenance information @i{via} a dedicated service (@pxref{Service Reference, @code{provenance-service-type}}).  However, other commands don't do that by default.  If you wish to, say, create a virtual machine image that contains provenance information, you can run:"
 msgstr "Comme nous en avons parlé précédemment, @command{guix system init} et @command{guix system reconfigure} enregistrent toujours les informations de provenance via un service dédié (@pxref{Service Reference, @code{provenance-service-type}}).  Cependant, d'autres commande ne le font pas par défaut.  Si vous voulez, disons, créer une image de machine virtuelle contenant les informations de provenance, vous pouvez lancer :"
 
@@ -51721,9 +51903,6 @@ msgstr "C'est une liste de symboles dénotant ce que le service fournit."
 
 msgid "These are the names that may be passed to @command{herd start}, @command{herd status}, and similar commands (@pxref{Invoking herd,,, shepherd, The GNU Shepherd Manual}).  @xref{Defining Services,,, shepherd, The GNU Shepherd Manual}, for details."
 msgstr "Ce sont les noms qui peuvent être passés à @command{herd start}, @command{herd status} et les commandes similaires (@pxref{Invoking herd,,, shepherd, The GNU Shepherd Manual}).  @xref{Defining Services,,, shepherd, The GNU Shepherd Manual}, pour plus de détails."
-
-msgid "@code{requirement} (default: @code{'()})"
-msgstr "@code{requirement} (par défaut : @code{'()})"
 
 msgid "List of symbols denoting the Shepherd services this one depends on."
 msgstr "Liste de symboles dénotant les services du Shepherd dont celui-ci dépend."
@@ -54016,9 +54195,6 @@ msgstr "Affiche le @dfn{graphe de dépendance} des services shepherd de l'enviro
 
 msgid "Consider the home-environment @var{expr} evaluates to.  This is an alternative to specifying a file which evaluates to a home environment."
 msgstr "Considère l'environnement personnel en lequel s'évalue @var{expr}.  C'est une alternative à la spécification d'un fichier qui s'évalue en un environnement personnel."
-
-msgid "Instruct @command{guix home reconfigure} to allow system downgrades."
-msgstr "Dit à @command{guix home reconfigure} de permettre le retour en arrière du système."
 
 msgid "Just like @command{guix system}, @command{guix home reconfigure}, by default, prevents you from downgrading your home to older or unrelated revisions compared to the channel revisions that were used to deploy it---those shown by @command{guix home describe}.  Using @option{--allow-downgrades} allows you to bypass that check, at the risk of downgrading your home---be careful!"
 msgstr "Comme pour @command{guix system}, @command{guix home reconfigure}, par défaut, vous empêche de faire revenir votre dossier personnel à une révision plus vieille ou non liée par rapport aux révisions des canaux utilisés pour le déployer --- cette information est affichée par @command{guix home describe}. Avec @option{--allow-downgrades}, vous pouvez outrepasser cette vérification, au risque de faire revenir votre dossier personnel en arrière --- faites attention !"

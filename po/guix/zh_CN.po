@@ -24,7 +24,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: guix 0.14.0\n"
 "Report-Msgid-Bugs-To: bug-guix@gnu.org\n"
-"POT-Creation-Date: 2026-11-22 05:00+0000\n"
+"POT-Creation-Date: 2026-11-25 05:00+0000\n"
 "PO-Revision-Date: 2026-09-29 13:17+0000\n"
 "Last-Translator: cygauss <cygauss@noreply.codeberg.org>\n"
 "Language-Team: Chinese (Simplified Han script) <https://translate.codeberg.org/projects/guix/guix/zh_Hans/>\n"
@@ -1359,15 +1359,15 @@ msgstr "~a 不是本地文件、普通文件或计算文件对象~%"
 msgid "`~a' lacks the required `.pa' file name extension~%"
 msgstr "`~a' 缺少所需的 `.pa' 文件名扩展名~%"
 
-#: gnu/services/sound.scm:372
+#: gnu/services/sound.scm:374
 msgid "Configure PulseAudio sound support."
 msgstr "配置 PulseAudio 声音支持。"
 
-#: gnu/services/sound.scm:400
+#: gnu/services/sound.scm:402
 msgid "Configure LADSPA plugins."
 msgstr "配置 LADSPA 插件。"
 
-#: gnu/services/sound.scm:482
+#: gnu/services/sound.scm:484
 msgid ""
 "Run @command{speakersafetyd}, a user space daemon that\n"
 "implements an analogue of the Texas Instruments Smart Amp speaker protection\n"
@@ -2007,7 +2007,7 @@ msgstr ""
 #: guix/scripts/container.scm:35 guix/scripts/container/exec.scm:43
 #: guix/scripts/archive.scm:104 guix/scripts/shell.scm:86
 #: guix/scripts/environment.scm:171 guix/scripts/style.scm:855
-#: guix/scripts/home.scm:161 guix/scripts/time-machine.scm:93
+#: guix/scripts/home.scm:171 guix/scripts/time-machine.scm:93
 #: guix/scripts/import.scm:81 guix/scripts/import/cpan.scm:44
 #: guix/scripts/import/cran.scm:49 guix/scripts/import/crate.scm:59
 #: guix/scripts/import/egg.scm:45 guix/scripts/import/gem.scm:50
@@ -3996,7 +3996,7 @@ msgstr ""
 #: guix/scripts/system.scm:1062 guix/scripts/copy.scm:121
 #: guix/scripts/pack.scm:1691 guix/scripts/deploy.scm:71
 #: guix/scripts/archive.scm:93 guix/scripts/environment.scm:143
-#: guix/scripts/home.scm:150
+#: guix/scripts/home.scm:156
 msgid ""
 "\n"
 "  -v, --verbosity=LEVEL  use the given verbosity LEVEL"
@@ -4036,7 +4036,7 @@ msgstr ""
 #: guix/scripts/deploy.scm:60 guix/scripts/container.scm:37
 #: guix/scripts/container/exec.scm:45 guix/scripts/archive.scm:106
 #: guix/scripts/shell.scm:88 guix/scripts/environment.scm:173
-#: guix/scripts/style.scm:857 guix/scripts/home.scm:163
+#: guix/scripts/style.scm:857 guix/scripts/home.scm:173
 #: guix/scripts/time-machine.scm:95 guix/scripts/import.scm:85
 #: guix/scripts/import/cpan.scm:48 guix/scripts/import/cran.scm:58
 #: guix/scripts/import/crate.scm:61 guix/scripts/import/egg.scm:49
@@ -6342,27 +6342,27 @@ msgstr "服务的有向无环图（DAG）"
 msgid "the dependency graph of shepherd services"
 msgstr "shepherd 服务的依赖图"
 
-#: guix/scripts/system.scm:487 guix/scripts/home.scm:812
+#: guix/scripts/system.scm:487 guix/scripts/home.scm:835
 #, scheme-format
 msgid "      repository URL: ~a~%"
 msgstr "      仓库 URL：~a~%"
 
-#: guix/scripts/system.scm:489 guix/scripts/home.scm:814
+#: guix/scripts/system.scm:489 guix/scripts/home.scm:837
 #, scheme-format
 msgid "      branch: ~a~%"
 msgstr "      分支：~a~%"
 
-#: guix/scripts/system.scm:490 guix/scripts/home.scm:815
+#: guix/scripts/system.scm:490 guix/scripts/home.scm:838
 #, scheme-format
 msgid "      commit: ~a~%"
 msgstr "      提交：~a~%"
 
-#: guix/scripts/system.scm:510 guix/scripts/home.scm:828
+#: guix/scripts/system.scm:510 guix/scripts/home.scm:851
 #, scheme-format
 msgid "  file name: ~a~%"
 msgstr "  文件名：~a~%"
 
-#: guix/scripts/system.scm:511 guix/scripts/home.scm:829
+#: guix/scripts/system.scm:511 guix/scripts/home.scm:852
 #, scheme-format
 msgid "  canonical file name: ~a~%"
 msgstr "  规范文件名：~a~%"
@@ -6403,17 +6403,17 @@ msgstr "  文件名：~a~%"
 
 #. TRANSLATORS: Here "channel" is the same terminology as used in
 #. "guix describe" and "guix pull --channels".
-#: guix/scripts/system.scm:541 guix/scripts/home.scm:835
+#: guix/scripts/system.scm:541 guix/scripts/home.scm:858
 #, scheme-format
 msgid "  channels:~%"
 msgstr "  频道：~%"
 
-#: guix/scripts/system.scm:544 guix/scripts/home.scm:838
+#: guix/scripts/system.scm:544 guix/scripts/home.scm:861
 #, scheme-format
 msgid "  configuration file: ~a~%"
 msgstr "  配置文件：~a~%"
 
-#: guix/scripts/system.scm:549 guix/scripts/home.scm:843
+#: guix/scripts/system.scm:549 guix/scripts/home.scm:866
 msgid "  packages:\n"
 msgstr "  软件包：\n"
 
@@ -6594,7 +6594,7 @@ msgstr ""
 "\n"
 "  -e, --expression=EXPR  考虑操作系统 EXPR 的计算结果，适用时替代读取 FILE"
 
-#: guix/scripts/system.scm:1017 guix/scripts/home.scm:137
+#: guix/scripts/system.scm:1017 guix/scripts/home.scm:139
 msgid ""
 "\n"
 "      --allow-downgrades for 'reconfigure', allow downgrades to earlier\n"
@@ -6603,7 +6603,7 @@ msgstr ""
 "\n"
 "      --allow-downgrades 对于 'reconfigure'，允许降级到更早的频道修订版本"
 
-#: guix/scripts/system.scm:1020
+#: guix/scripts/system.scm:1020 guix/scripts/home.scm:142
 msgid ""
 "\n"
 "      --on-error=STRATEGY\n"
@@ -6754,7 +6754,7 @@ msgstr ""
 "\n"
 "      --skip-checks      跳过文件系统和 initrd 模块的安全检查"
 
-#: guix/scripts/system.scm:1065 guix/scripts/home.scm:152
+#: guix/scripts/system.scm:1065 guix/scripts/home.scm:158
 msgid ""
 "\n"
 "      --graph-backend=BACKEND\n"
@@ -6804,12 +6804,12 @@ msgstr "'~a' 未返回操作系统或镜像~%"
 msgid "'--save-provenance' has no effect~%"
 msgstr ""
 
-#: guix/scripts/system.scm:1299 guix/scripts/home.scm:541
+#: guix/scripts/system.scm:1299 guix/scripts/home.scm:562
 #, scheme-format
 msgid "both file and expression cannot be specified~%"
 msgstr "文件和表达式不能同时指定~%"
 
-#: guix/scripts/system.scm:1306 guix/scripts/home.scm:548
+#: guix/scripts/system.scm:1306 guix/scripts/home.scm:569
 #, fuzzy, scheme-format
 msgid "no configuration specified~%"
 msgstr "未指定配置文件~%"
@@ -6820,9 +6820,9 @@ msgstr "镜像缺少操作系统"
 
 #: guix/scripts/system.scm:1425 guix/scripts/system.scm:1454
 #: guix/scripts/system.scm:1461 guix/scripts/system.scm:1467
-#: guix/scripts/home.scm:610 guix/scripts/home.scm:635
-#: guix/scripts/home.scm:640 guix/scripts/home.scm:646
-#: guix/scripts/home.scm:653 guix/scripts/import/gnu.scm:100
+#: guix/scripts/home.scm:633 guix/scripts/home.scm:658
+#: guix/scripts/home.scm:663 guix/scripts/home.scm:669
+#: guix/scripts/home.scm:676 guix/scripts/import/gnu.scm:100
 #: guix/scripts/offload.scm:850 guix/scripts/offload.scm:862
 #, scheme-format
 msgid "wrong number of arguments~%"
@@ -6837,12 +6837,12 @@ msgstr "无系统生成，无法描述~%"
 msgid "build and deploy full operating systems"
 msgstr "构建和部署完整操作系统"
 
-#: guix/scripts/system.scm:1488 guix/scripts/home.scm:676
+#: guix/scripts/system.scm:1488 guix/scripts/home.scm:699
 #, scheme-format
 msgid "~a: unknown action~%"
 msgstr "~a：未知操作~%"
 
-#: guix/scripts/system.scm:1507 guix/scripts/home.scm:692
+#: guix/scripts/system.scm:1507 guix/scripts/home.scm:715
 #, scheme-format
 msgid "wrong number of arguments for action '~a'~%"
 msgstr "操作 '~a' 的参数数量错误~%"
@@ -8741,13 +8741,13 @@ msgstr "未指定命令~%"
 msgid "no such process ~d~%"
 msgstr "无此进程 ~d~%"
 
-#: guix/scripts/container/exec.scm:108 guix/scripts/home.scm:479
+#: guix/scripts/container/exec.scm:108 guix/scripts/home.scm:500
 #, fuzzy, scheme-format
 #| msgid "guix: ~a: command not found~%"
 msgid "process terminated with signal ~a~%"
 msgstr "guix：~a：未找到命令~%"
 
-#: guix/scripts/container/exec.scm:110 guix/scripts/home.scm:481
+#: guix/scripts/container/exec.scm:110 guix/scripts/home.scm:502
 #, fuzzy, scheme-format
 #| msgid "guix: ~a: command not found~%"
 msgid "process stopped with signal ~a~%"
@@ -10761,7 +10761,7 @@ msgstr ""
 "\n"
 "  -C, --container        在隔离容器中运行命令"
 
-#: guix/scripts/environment.scm:113 guix/scripts/home.scm:141
+#: guix/scripts/environment.scm:113 guix/scripts/home.scm:147
 msgid ""
 "\n"
 "  -N, --network          allow containers to access the network"
@@ -10824,7 +10824,7 @@ msgstr ""
 "\n"
 "      --writable-root    使容器的根文件系统可写"
 
-#: guix/scripts/environment.scm:134 guix/scripts/home.scm:143
+#: guix/scripts/environment.scm:134 guix/scripts/home.scm:149
 msgid ""
 "\n"
 "      --share=SPEC       for containers, share writable host file system\n"
@@ -10833,7 +10833,7 @@ msgstr ""
 "\n"
 "      --share=SPEC       对于容器，根据 SPEC 共享可写的主机文件系统"
 
-#: guix/scripts/environment.scm:137 guix/scripts/home.scm:146
+#: guix/scripts/environment.scm:137 guix/scripts/home.scm:152
 msgid ""
 "\n"
 "      --expose=SPEC      for containers, expose read-only host file system\n"
@@ -11383,6 +11383,18 @@ msgid "   shepherd-graph     emit the graph of shepherd services\n"
 msgstr "   shepherd-graph     输出 shepherd 服务的图\n"
 
 #: guix/scripts/home.scm:134
+#, fuzzy
+#| msgid ""
+#| "\n"
+#| "  -d, --derivation       return the derivation of the given system"
+msgid ""
+"\n"
+"  -d, --derivation       return the derivation of the given home environment"
+msgstr ""
+"\n"
+"  -d, --derivation       返回给定系统的派生文件"
+
+#: guix/scripts/home.scm:136
 msgid ""
 "\n"
 "  -e, --expression=EXPR  consider the home-environment EXPR evaluates to\n"
@@ -11392,7 +11404,7 @@ msgstr ""
 "  -e, --expression=EXPR  考虑家环境 EXPR 的计算结果\n"
 "                         而不是读取文件，当适用时"
 
-#: guix/scripts/home.scm:156
+#: guix/scripts/home.scm:162
 msgid ""
 "\n"
 "  -I, --list-installed[=REGEXP]\n"
@@ -11403,27 +11415,27 @@ msgstr ""
 "  -I, --list-installed[=REGEXP]\n"
 "                         对于“描述”或“列出生成”，列出匹配 REGEXP 的已安装包"
 
-#: guix/scripts/home.scm:515
+#: guix/scripts/home.scm:536
 #, fuzzy, scheme-format
 msgid "'~a' does not contain a home environment for user '~a'~%"
 msgstr "连接到 `~a' 失败：~a~%"
 
-#: guix/scripts/home.scm:518
+#: guix/scripts/home.scm:539
 #, scheme-format
 msgid "'~a' does not have a service of type 'guix-home-service-type'~%"
 msgstr ""
 
-#: guix/scripts/home.scm:521
+#: guix/scripts/home.scm:542
 #, scheme-format
 msgid "'~a' does not return a home environment~%"
 msgstr "'~a' 不返回家环境~%"
 
-#: guix/scripts/home.scm:616
+#: guix/scripts/home.scm:639
 #, scheme-format
 msgid "'~a' populated with all the Home configuration files~%"
 msgstr "'~a' 填充了所有家配置文件~%"
 
-#: guix/scripts/home.scm:618
+#: guix/scripts/home.scm:641
 #, scheme-format
 msgid ""
 "Run @command{guix home reconfigure ~a/home-configuration.scm} to effectively\n"
@@ -11432,32 +11444,32 @@ msgstr ""
 "运行 @command{guix home reconfigure ~a/home-configuration.scm} 以有效地\n"
 "部署由这些文件描述的家环境。\n"
 
-#: guix/scripts/home.scm:626
+#: guix/scripts/home.scm:649
 #, scheme-format
 msgid "no home environment generation, nothing to describe~%"
 msgstr "没有家环境生成，无内容可描述~%"
 
-#: guix/scripts/home.scm:660
+#: guix/scripts/home.scm:683
 msgid "build and deploy home environments"
 msgstr "构建并部署家环境"
 
-#: guix/scripts/home.scm:697
+#: guix/scripts/home.scm:720
 #, scheme-format
 msgid "guix home: missing command name~%"
 msgstr "guix home：缺少命令名称~%"
 
-#: guix/scripts/home.scm:699
+#: guix/scripts/home.scm:722
 #, fuzzy, scheme-format
 #| msgid "Try `guix --help' for more information.~%"
 msgid "Try 'guix home --help' for more information.~%"
 msgstr "请尝试“guix --help”，以获取更多信息。~%"
 
-#: guix/scripts/home.scm:729
+#: guix/scripts/home.scm:752
 #, fuzzy, scheme-format
 msgid "~a: extraneous command~%"
 msgstr "~A: 未预期的参数~%"
 
-#: guix/scripts/home.scm:899
+#: guix/scripts/home.scm:922
 #, fuzzy, scheme-format
 #| msgid "cannot switch to system generation '~a'~%"
 msgid "cannot switch to home environment generation '~a'~%"
