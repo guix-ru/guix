@@ -688,9 +688,9 @@ do so.")
 @code{libsecp256k1}.")
     (license license:expat)))
 
-(define-public electrum-aionostr
+(define-public python-electrum-aionostr
   (package
-    (name "electrum-aionostr")
+    (name "python-electrum-aionostr")
     (version "0.1.0")
     (source
      (origin
@@ -716,6 +716,9 @@ do so.")
     (description "This package is a fork of @code{aionostr} that does not
 require Coincurve.")
     (license license:bsd-3)))
+
+;; Deprecated on <2026-12-13>
+(define-deprecated-package electrum-aionostr python-electrum-aionostr)
 
 (define-public electrum
   (package
@@ -754,13 +757,13 @@ require Coincurve.")
               (setenv "HOME" "/tmp"))))))
     (native-inputs (list python-pytest python-setuptools))
     (inputs
-     (list electrum-aionostr
-           python-aiohttp
+     (list python-aiohttp
            python-aiohttp-socks
            python-aiorpcx
            python-certifi
            python-cryptography
            python-dnspython
+           python-electrum-aionostr
            python-electrum-ecc
            python-hidapi
            python-jsonpatch
