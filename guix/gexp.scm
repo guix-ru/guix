@@ -1010,6 +1010,14 @@ list."
 (define filterm
   (lift1 (cut filter ->bool <>) %store-monad))
 
+;; Store a gexp input in the derivation environment so builders can share a
+;; script.  At run time the script reads the expression from NAME.
+(define-record-type <environment-variable>
+  (environment-variable name exp)
+  environment-variable?
+  (name   environment-variable-name)
+  (exp    environment-variable-exp))
+
 (define (lower-inputs inputs system target)
   "Turn any object from INPUTS into a derivation input for SYSTEM or a store
 item (a \"source\"); return the corresponding input list as a monadic value.
@@ -1093,26 +1101,6 @@ names and file names suitable for the #:allowed-references argument to
                   (module-ref iface 'default-guile-derivation)))))
     (lambda (system)
       ((force proc) system))))
-
-;; Object that teaks an expression and extracts it as an environment variable.
-;; For example:
-;;
-;; #~#$(environment-variable "#:coreutils" coreutils)
-;;
-;; Expands to:
-;;
-;; ((@ (guile) call-with-input-string)
-;;  ((@ (guile) getenv) "#:coreutils")
-;;  (@ (guile) read))
-;;
-;; This is an abstraction that allows build-system builders to share a common
-;; script where the different expressions are retrieved from the '.drv' files
-;; environment field.
-(define-record-type <environment-variable>
-  (environment-variable name exp)
-  environment-variable?
-  (name   environment-variable-name)
-  (exp    environment-variable-exp))
 
 (define (write-environment-variable variable port)
   (match variable
