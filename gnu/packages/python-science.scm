@@ -491,7 +491,7 @@ simulations.")
 (define-public python-autoray
   (package
     (name "python-autoray")
-    (version "0.8.10")
+    (version "0.11.0")
     (source
      (origin
        (method git-fetch)
@@ -500,14 +500,14 @@ simulations.")
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1gqfkpdng09l804xm9r1r098w10gr1bc5ax2xmhrpz9niybv71f5"))))
+        (base32 "06nixqrqg0f6f999fbw3n1z7iak54n2bdls0xd1w9vi411bh6vf4"))))
     (build-system pyproject-build-system)
-    ;; tests: 1758 passed, 1483 skipped, 96 xfailed, 4 warnings
     (native-inputs
      (list python-hatch-vcs
            python-hatchling
            python-pytest))
     (propagated-inputs
+     ;; [optional] full dependencies
      (list python-dask
            python-matplotlib
            python-networkx
@@ -518,10 +518,10 @@ simulations.")
     (home-page "https://github.com/jcmgray/autoray")
     (synopsis "Library for abstracting tensor operations")
     (description
-     "This package provides a lightweight Python library for
-abstracting tensor operations.  It provides an automatic dispatch mechanism
-that means you can write backend agnostic code that works for any library
-that provides a @code{numpy} compatible API.")
+     "This package provides a lightweight Python library for abstracting
+tensor operations.  It provides an automatic dispatch mechanism that means you
+can write backend agnostic code that works for any library that provides a
+@code{numpy} compatible API.")
     (license license:asl2.0)))
 
 (define-public python-baycomp
