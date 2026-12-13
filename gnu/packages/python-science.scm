@@ -781,16 +781,16 @@ it can be used for displaying many qualitatively different samples.")
 (define-public python-cotengra
   (package
     (name "python-cotengra")
-    (version "0.8.0")
+    (version "0.8.4")
     (source
      (origin
        (method git-fetch)
        (uri (git-reference
-             (url "https://github.com/jcmgray/cotengra")
-             (commit (string-append "v" version))))
+              (url "https://github.com/jcmgray/cotengra")
+              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "000z233s6nr2qmpjyn4sl1gym8a980xh2vf1jkvfjxfnrv40zl73"))))
+        (base32 "0zahmq1s81dx0dplwnrqxawy52v75b7h72wdj81dw706jnf0nrak"))))
     (build-system pyproject-build-system)
     (native-inputs
      (list python-hatch-vcs
@@ -801,8 +801,7 @@ it can be used for displaying many qualitatively different samples.")
            python-matplotlib
            python-seaborn))
     (home-page "https://cotengra.readthedocs.io")
-    (synopsis
-     "Hyper optimized contraction trees")
+    (synopsis "Hyper optimized contraction trees")
     (description
      "This library allows for contracting tensor networks or einsum expressions
 involving large numbers of tensors.  It includes drop-in replacements for
