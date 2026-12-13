@@ -12586,7 +12586,15 @@ across many levels and collect all the coaches to win.")
     (build-system cmake-build-system)
     (arguments
      (list
-      #:tests? #f                       ;no test
+      ;; XXX: Enabling BUILD_TESTING also tries to enable code coverage, which
+      ;; currently does not succeed because build profile used by cmake is the
+      ;; default "RelWithDebInfo", not "Coverage". This prints two warning
+      ;; messages on the build log.  Review it on newer versions, as this
+      ;; behavior could change.
+      #:configure-flags #~(list "-DBUILD_TESTING=ON")
+      ;; XXX: Tests, such as SmokeTestGame and SmokeTestHostless, use the same
+      ;; port to open the server and they collide.
+      #:parallel-tests? #f
       #:phases
       #~(modify-phases %standard-phases
           (add-after 'unpack 'unbundle-fonts
@@ -12602,7 +12610,11 @@ across many levels and collect all the coaches to win.")
                    ;; and they usually do not deduce to the same template
                    ;; instantiations when passed as parameter.
                    (format #f "std::string{\"~a/Roboto-~a.ttf\"});" roboto-dir
-                           type)))))))))
+                           type))))))
+          ;; Tests use $HOME/.config/freeorion, use build directory
+          (add-before 'check 'set-home-to-current-dir
+            (lambda _
+              (setenv "HOME" (getcwd)))))))
     (inputs
      (list boost
            font-google-roboto
