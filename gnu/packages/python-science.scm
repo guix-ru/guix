@@ -456,26 +456,20 @@ of solids.")
 
 (define-public python-ase
   (package
+    ;; TODO: Move to (gnu packages physiscs).
     (name "python-ase")
-    (version "3.26.0")
+    (version "3.30.0")
     (source
      (origin
        (method url-fetch)
        (uri (pypi-uri "ase" version))
        (sha256
-        (base32 "0xahqqyxkxrjh1g23icydngrvc8iv3lnd4iys9i802jvfxas6wd0"))))
+        (base32 "1zrhv0605vixnzkz6l8876kmy0ah6hb4spc4xfk7b1r0mbjv3qar"))))
     (build-system pyproject-build-system)
     (arguments
      (list
-      ;; tests: 2 failed, 2999 passed, 566 skipped, 5 xfailed, 47 warnings
       #:test-flags
-      #~(list "--numprocesses" (number->string (min 8 (parallel-job-count)))
-              ;; DeprecationWarning.
-              "--deselect"
-              "ase/test/fio/test_espresso.py::test_pw_input_write_nested_flat"
-              ;; UserWarning.
-              "--deselect"
-              "ase/test/fio/test_espresso.py::TestConstraints::test_fix_scaled")))
+      #~(list "--numprocesses" (number->string (min 8 (parallel-job-count))))))
     (native-inputs
      (list python-pytest
            python-pytest-xdist
