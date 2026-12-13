@@ -787,22 +787,16 @@ in FITS files.")
 (define-public cianna
   (package
     (name "cianna")
-    ;; Project does not publish regular releases, see:
-    ;; <https://github.com/Deyht/CIANNA/issues/3>.
-    (properties '((commit . "7e22ab36c9ee2ad32e22c54772fd40687b8bcd0a")
-                  (revision . "1")))
-    (version (git-version "1.0.1.4"
-                          (assoc-ref properties 'revision)
-                          (assoc-ref properties 'commit)))
+    (version "1.1.0.4")
     (source
      (origin
        (method git-fetch)
        (uri (git-reference
               (url "https://github.com/Deyht/CIANNA")
-              (commit (assoc-ref properties 'commit))))
+              (commit (string-append "V-" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0922n0frvvzia5il1jjxs7yzjrlzymn790c6rbyddz9xnxrp99jd"))))
+        (base32 "08i9njlam1rscz2s3ahdr0bqlbcis3aal2a3lrbs185dqcyf5rxj"))))
     (build-system cmake-build-system)
     (arguments
      (list
