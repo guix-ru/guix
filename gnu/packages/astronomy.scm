@@ -1286,7 +1286,7 @@ programs for the manipulation and analysis of astronomical data.")
 (define-public gpredict
   (package
     (name "gpredict")
-    (version "2.6")
+    (version "2.7")
     (source
      (origin
        (method git-fetch)
@@ -1295,21 +1295,34 @@ programs for the manipulation and analysis of astronomical data.")
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1np1fif9jgmv3s28lcwc4pvkx386bwf9v08g5ix8izqm4wvk8l9s"))))
+        (base32 "0idcg1ghdgdxp56qc6310whmw808x797i5k0imrvkm8y5nanbbcp"))))
     (build-system gnu-build-system)
     (arguments
      (list
       #:phases
       #~(modify-phases %standard-phases
+          ;; XXX: Running provided bootstrap script fail with errors:
+          ;; sh: line 1: ./git-version-gen: cannot execute: required file not
+          ;; found
+          ;; ./autogen.sh: line 57: ./configure: cannot execute: required file
+          ;; not found
+          ;; This is a partial part from autogen.sh; it's fixed in 2.8
+          ;; (2026-12-31).
           (replace 'bootstrap
             (lambda _
-              (invoke "autoreconf" "-vif")
-              (invoke "intltoolize" "--force" "--automake"))))))
+              (invoke "glib-gettextize" "--copy" "--force")
+              (invoke "autopoint" "--force")
+              (invoke "libtoolize" "--force")
+              (invoke "intltoolize" "--copy" "--force")
+              (invoke "aclocal")
+              (invoke "autoheader")
+              (invoke "autoconf")
+              (invoke "automake" "--add-missing" "--gnu"))))))
     (native-inputs
      (list autoconf
            automake
            gettext-minimal
-           (list glib "bin") ; glib-gettextize
+           (list glib "bin")    ;glib-gettextize
            intltool
            libtool
            pkg-config))
