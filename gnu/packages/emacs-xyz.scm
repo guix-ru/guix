@@ -7513,15 +7513,15 @@ or XEmacs.")
     (package
       (name "emacs-latex-extra")
       (version (git-version "1.14" revision commit))
-      (source (origin
-                (method git-fetch)
-                (uri (git-reference
-                      (url "https://github.com/Malabarba/latex-extra")
-                      (commit commit)))
-                (sha256
-                 (base32
-                  "108qr3w3y183sd9m5kjhmjylmqhwr34pkqvfqkszfcrrj5lq3sq5"))
-                (file-name (git-file-name name version))))
+      (source
+       (origin
+         (method git-fetch)
+         (uri (git-reference
+                (url "https://github.com/Malabarba/latex-extra")
+                (commit commit)))
+         (file-name (git-file-name name version))
+         (sha256
+          (base32 "108qr3w3y183sd9m5kjhmjylmqhwr34pkqvfqkszfcrrj5lq3sq5"))))
       (build-system emacs-build-system)
       (arguments
        (list
