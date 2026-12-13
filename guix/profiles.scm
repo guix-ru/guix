@@ -2267,14 +2267,11 @@ former profiles were found."
         generations)))
 
 (define (relative-generation-spec->number profile spec)
-  "Return PROFILE's generation specified by SPEC, which is a string.  The SPEC
-may be a N, -N, or +N, where N is a number.  If the spec is N, then the number
-returned is N.  If it is -N, then the number returned is the profile's current
-generation number minus N.  If it is +N, then the number returned is the
-profile's current generation number plus N.  Return #f if there is no such
-generation."
+  "Return the generation number for SPEC in PROFILE, or #f if invalid or absent.
+SPEC is an absolute number or an offset +N or -N counting retained generations
+from the current one.  N must be a non-negative integer."
   (let ((number (string->number spec)))
-    (and number
+    (and (exact-integer? number)
          (case (string-ref spec 0)
            ((#\+ #\-)
             (relative-generation profile number))
