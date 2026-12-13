@@ -10549,13 +10549,12 @@ something with a bit more flair than the Modus themes.")
                    license:fdl1.3+))))
 
 (define-public emacs-efar
-  ;; Upstream git repo tagged 1.29, but master tip is labeled 1.33 in source
-  ;; code.
-  (let ((commit "78618a6cd9fe7d46c3728db3589d1fe50f7c1c6b")
-        (revision "0"))
+  ;; Upstream repo is not updating Git tags since 1.29, however the version
+  ;; registered as efar-version in efar.el keeps being incremented.
+  (let ((commit "2fd3ddad93d499219fb909fc4d4bc7bd73485c99")) ; Version bump.
     (package
       (name "emacs-efar")
-      (version (git-version "1.33" revision commit))
+      (version "1.36")
       (source
        (origin
          (method git-fetch)
@@ -10565,7 +10564,7 @@ something with a bit more flair than the Modus themes.")
          (file-name (git-file-name name version))
          (sha256
           (base32
-           "1dl7nfsg6ya1lvn1mjvask75x73vinxbpg5hxiqmif27gdi68qc1"))))
+           "117lx7wr197drsd1c8xszrkvrpx0acj6rawfssk303simkrrwbbf"))))
       (build-system emacs-build-system)
       (arguments
        (list
