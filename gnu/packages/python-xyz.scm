@@ -7534,8 +7534,14 @@ Python's built-in @code{re} module with compatible interfaces.")
     (build-system pyproject-build-system)
     (arguments
      (list
+      #:test-flags
       ;; Break cycle with virtualenv.
-      #:test-flags #~(list "--ignore=tests/test_virtualenv.py")))
+      #~(list "--ignore=tests/test_virtualenv.py"
+              #$@(if (target-aarch64?)
+                     ;; These spawn threads that keep running after timeout
+                     ;; which can break other tests.
+                     '("-k" "not test_threaded")
+                     '()))))
     (native-inputs
      (list python-hatch-vcs
            python-hatchling
