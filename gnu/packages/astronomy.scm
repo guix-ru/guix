@@ -1570,10 +1570,9 @@ floating-point (no compression, LZW- or ZIP-compressed), FITS 8-bit, 16-bit,
     (build-system cmake-build-system)
     (arguments
      (list
-      #:parallel-tests? #f  ; Socket address collisions between tests
       #:configure-flags
-      #~(list "-DINDI_BUILD_UNITTESTS=ON"
-              "-DINDI_BUILD_INTEGTESTS=ON"
+      #~(list "-DINDI_BUILD_INTEGTESTS=ON"
+              "-DINDI_BUILD_UNITTESTS=ON"
               "-DCMAKE_INSTALL_LIBDIR=lib"
               ;; See: <https://github.com/indilib/indi/issues/2422>.
               "-DFIX_WARNINGS=OFF"
@@ -1583,13 +1582,12 @@ floating-point (no compression, LZW- or ZIP-compressed), FITS 8-bit, 16-bit,
       #:phases
       #~(modify-phases %standard-phases
           (add-after 'unpack 'patch-udev-rules
-            (lambda _
+            (lambda* (#:key inputs #:allow-other-keys)
               (substitute* (list "drivers/auxiliary/99-indi_auxiliary.rules"
                                  "drivers/video/80-dbk21-camera.rules")
-                (("/bin/sh") (which "sh"))
+                (("/bin/sh") (search-input-file inputs "/bin/sh"))
                 (("/sbin/modprobe")
-                 (string-append #$(this-package-input "kmod")
-                                "/bin/modprobe")))))
+                 (search-input-file inputs "/bin/modprobe")))))
           (replace 'check
             (lambda* (#:key tests? #:allow-other-keys)
               (when tests?
@@ -1603,6 +1601,7 @@ floating-point (no compression, LZW- or ZIP-compressed), FITS 8-bit, 16-bit,
     (inputs
      (list cfitsio
            curl
+           erfa
            fftw
            gsl
            kmod
@@ -1611,6 +1610,7 @@ floating-point (no compression, LZW- or ZIP-compressed), FITS 8-bit, 16-bit,
            libnova
            libtiff
            libusb
+           libxisf
            zlib))
     (home-page "https://www.indilib.org")
     (synopsis "Library for astronimical instrumentation control")
