@@ -204,7 +204,7 @@ by @url{https://www.pasqal.com, Pasqal}.")
 (define-public python-quimb
   (package
     (name "python-quimb")
-    (version "1.14.0")
+    (version "1.16.0")
     (source
      (origin
        (method git-fetch)
@@ -213,7 +213,7 @@ by @url{https://www.pasqal.com, Pasqal}.")
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "13h57cq183nb73j83jc2lrlcyy4km3d297arbps17wawq04wwyiv"))))
+        (base32 "08hjf8v1vhd650i25qi6hb4a6xl9v6cdizm988fnbnw1f4ql1rag"))))
     (build-system pyproject-build-system)
     (arguments
      (list
