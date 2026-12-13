@@ -25,6 +25,7 @@
   #:use-module (guix store)
   #:use-module (guix monads)
   #:use-module (guix packages)
+  #:use-module ((guix utils) #:select (call-with-temporary-directory))
   #:use-module (guix derivations)
   #:use-module (guix build-system trivial)
   #:use-module (gnu packages bootstrap)
@@ -76,6 +77,22 @@
 
 
 (test-begin "profiles")
+
+(call-with-temporary-directory
+ (lambda (directory)
+   (let ((profile (string-append directory "/profile")))
+     (for-each (lambda (number)
+                 (symlink "/unused" (generation-file-name profile number)))
+               '(2 4 7))
+     (symlink "profile-4-link" profile)
+     (test-equal "relative-generation-spec->number, generation gaps"
+       '(2 4 7 #f)
+       (map (lambda (spec) (relative-generation-spec->number profile spec))
+            '("-1" "4" "+1" "+2")))
+     (test-equal "relative-generation-spec->number, non-integer offsets"
+       '(#f #f #f)
+       (map (lambda (spec) (relative-generation-spec->number profile spec))
+            '("+1/2" "-0.5" "+1.0"))))))
 
 (test-assert "manifest-installed?"
   (let ((m (manifest (list guile-2.0.9 guile-2.0.9:debug))))
