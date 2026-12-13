@@ -902,6 +902,12 @@ document and bibtex retrieval.")
      (list
       #:tests? #f                  ; no way to rebuild the binary input files
       #:test-target "test"
+      ;; Disable cpu-specific optimizations for reproducible builds
+      #:configure-flags #~(list "--disable-avx2"
+                                "--disable-avx512"
+                                ;; "--disable-neon" ; armhf-linux
+                                ;; "--disable-sse2" ; i686-linux
+                                )
       #:phases
       #~(modify-phases %standard-phases
           (add-before 'check 'check-setup
