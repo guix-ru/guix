@@ -370,9 +370,9 @@ Browser.")
                (lambda (file) (invoke "patch" "--force" "-p1" "-i" file))
                '(#$(local-file
                     (search-patch "torbrowser-compare-paths.patch"))
-		 #$(local-file
-		    (search-patch
-		     "torbrowsers-add-store-to-rdd-allowlist.patch"))
+                 #$(local-file
+                    (search-patch
+                     "torbrowsers-add-store-to-rdd-allowlist.patch"))
                  #$(local-file
                     (search-patch "torbrowser-use-system-wide-dir.patch"))))))
           (add-after 'apply-guix-specific-patches 'remove-bundled-libraries
@@ -610,11 +610,11 @@ Browser.")
               ;; system/architecture-specific file name.
               (install-file (first (find-files "." "geckodriver"))
                             (string-append #$output "/bin"))))
-	  (add-after 'install 'remove-duplicate-bin
+          (add-after 'install 'remove-duplicate-bin
             (lambda* (#:key outputs #:allow-other-keys)
               (delete-file (string-append #$output "/lib/"
-					  #$moz-app-name "/"
-					  #$moz-app-name "-bin"))))
+                                          #$moz-app-name "/"
+                                          #$moz-app-name "-bin"))))
           (add-after 'install 'wrap-program
             (lambda* (#:key inputs #:allow-other-keys)
               (let* ((gtk #$(this-package-input "gtk+"))
@@ -721,22 +721,22 @@ Browser.")
                     ;; Add-ons panel (see settings.js in Icecat source).
                     (format #t "pref(~s, ~s);~%"
                             "extensions.getAddons.search.browseURL"
-                            "https://gnuzilla.gnu.org/mozzarella")
+                            "https://gnuzilla.gnu.org")
                     (format #t "pref(~s, ~s);~%"
                             "extensions.getAddons.get.url"
-                            "https://gnuzilla.gnu.org/mozzarella")
+                            "https://gnuzilla.gnu.org")
                     (format #t "pref(~s, ~s);~%"
                             "extensions.getAddons.link.url"
-                            "https://gnuzilla.gnu.org/mozzarella")
+                            "https://gnuzilla.gnu.org")
                     (format #t "pref(~s, ~s);~%"
                             "extensions.getAddons.discovery.api_url"
-                            "https://gnuzilla.gnu.org/mozzarella")
+                            "https://gnuzilla.gnu.org")
                     (format #t "pref(~s, ~s);~%"
                             "extensions.getAddons.langpacks.url"
-                            "https://gnuzilla.gnu.org/mozzarella")
+                            "https://gnuzilla.gnu.org")
                     (format #t "pref(~s, ~s);~%"
                             "lightweightThemes.getMoreURL"
-                            "https://gnuzilla.gnu.org/mozzarella"))))))
+                            "https://gnuzilla.gnu.org"))))))
           (add-after 'autoconfig 'autoconfig-tor
             (lambda* (#:key inputs #:allow-other-keys)
               (let ((lib (in-vicinity #$output "lib/torbrowser"))
