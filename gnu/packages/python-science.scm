@@ -432,26 +432,28 @@ supersedes the RTED algorithm for computing the tree edit distance.")
 
 (define-public python-asap3
   (package
+    ;; TODO: Move to (gnu packages physiscs).
     (name "python-asap3")
-    (version "3.13.10")
+    (version "3.13.11")
     (source
      (origin
        (method url-fetch)
        (uri (pypi-uri "asap3" version))
        (sha256
-        (base32 "1qpy9nnwv692hd3cg70n2zwjank25mlsfvvirklijwis3m4lfqg4"))))
+        (base32 "1md0sd6jhcgc74rj2ahcljn4p7qs9gnsiblzp8pfj83mwziqr1sg"))))
     (build-system pyproject-build-system)
     (native-inputs
-     (list python-pytest
-           python-setuptools
-           which)) ;for build
+     (list python-pytest python-setuptools which))
     (propagated-inputs
      (list python-ase
            python-numpy))
     (home-page "https://wiki.fysik.dtu.dk/asap")
     (synopsis "ASAP - classical potentials for Molecular Dynamics with ASE.")
-    (description "This package provides accelerated simulations and potentials
-of solids.")
+    (description
+     "ASAP is a calculator for doing large-scale molecular dynamics (MD)
+within the Atomic Simulation Environment.  The focus of ASAP is on solid-state
+physics (as opposed to molecular chemistry), and in particular metallic
+systems.")
     (license license:lgpl3)))
 
 (define-public python-ase
