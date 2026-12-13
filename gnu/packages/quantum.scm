@@ -253,7 +253,7 @@ networks.")
 (define-public python-symmray
   (package
     (name "python-symmray")
-    (version "0.4.0")
+    (version "0.5.0")
     (source
      (origin
        (method git-fetch)
@@ -262,7 +262,7 @@ networks.")
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1zrb873jfh43k290i36lapvlhp7i5lx39p40yj2jia2ddjg9f7cg"))))
+        (base32 "1hrw6wz3krp11a8b1wlqzl4mpjrzaagny087w062psi0nxqa5cl4"))))
     (build-system pyproject-build-system)
     (arguments
      (list
@@ -281,7 +281,9 @@ networks.")
            python-pytest
            python-quimb))
     (propagated-inputs
-     (list python-autoray))
+     (list python-autoray
+           python-cotengra
+           python-threadpoolctl))
     (home-page "https://symmray.readthedocs.io")
     (synopsis "Minimal block sparse symmetric and fermionic tensor library")
     (description
