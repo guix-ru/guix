@@ -1510,7 +1510,7 @@ you login.")
 (define-public kwin
   (package
     (name "kwin")
-    (version "6.5.5")
+    (version "6.8.3")
     (source (origin
               (method url-fetch)
               (uri (string-append "mirror://kde/stable/plasma/"
@@ -1519,7 +1519,7 @@ you login.")
               (patches (search-patches "kwin-unwrap-executable-name-for-dot-desktop-search.patch"))
               (sha256
                (base32
-                "0ihy0lzi0skp4jn4rnc9abvbdl8k2wnmfiddgb5784938i889bgv"))))
+                "1p7vwzzn4rksbjy1j6zryxzfihw2nmr2zvmgm4k4bsi0ya1vfp7x"))))
     (build-system qt-build-system)
     (arguments
      (list
@@ -1573,7 +1573,33 @@ you login.")
                            "kwin-testSecurityContext"
                            "kwin-testXwaylandSelection"
 
-                           "kwin-testA11yKeyboardMonitor")
+                           "kwin-testA11yKeyboardMonitor"
+
+                           ;; These tests need /dev/dri, so they
+                           ;; cannot run in sandbox
+                           "kwin-testTouchInput"
+                           "kwin-testDontCrashCancelAnimation"
+                           "kwin-testSceneOpenGL"
+                           "kwin-testWindowSelection"
+                           "kwin-testLayerShellV1Window"
+                           "kwin-testIdleInhibition"
+                           "kwin-testDontCrashReinitializeCompositor"
+                           "kwin-testOutputChanges"
+                           "kwin-testFakeInput"
+                           "kwin-testFifo"
+                           "kwin-testSubsurface"
+                           "kwin-testXwaylandServerCrash"
+                           "kwin-testXwaylandServerRestart"
+                           "kwin-testScreencasting"
+                           "kwin-testSlidingPopups"
+                           "kwin-testToplevelOpenCloseAnimation"
+                           "kwin-testPopupOpenCloseAnimation"
+                           "kwin-testDesktopSwitchingAnimation"
+                           "kwin-testMinimizeAnimation"
+                           "kwin-testMaximizeAnimation"
+                           "kwin-testTranslucency"
+                           "kwin-testActivation"
+                           "kwin-testSelection")
                          "|")
                      ")")
       #:phases
@@ -1606,7 +1632,8 @@ you login.")
               (substitute* '("cmake/modules/Findhwdata.cmake")
                 (("/usr/share")
                  (string-append #$(this-package-input "hwdata") "/share")))))
-          (replace 'check
+          (delete 'check)
+          (add-after 'install 'check-after-install
             (lambda* (#:key tests? (test-exclude "") #:allow-other-keys)
               (when tests?
                 (setenv "XDG_RUNTIME_DIR" (getcwd))
@@ -1618,6 +1645,10 @@ you login.")
                         (string-append #$output
                                        "/lib/qt6/plugins:"
                                        (getenv "QT_PLUGIN_PATH")))
+                (setenv "QML_IMPORT_PATH"
+                        (string-append #$output
+                                       "/lib/qt6/qml:"
+                                       (getenv "QML_IMPORT_PATH")))
                 (setenv "DISPLAY" ":1")
                 (system "Xvfb :1 &")
                 (sleep 5)
@@ -1689,6 +1720,7 @@ you login.")
                   qtwayland
                   qtsensors
                   qtsvg
+                  vulkan-loader
                   xcb-util ;fails at build time without this
                   xcb-util-cursor
                   xcb-util-keysyms
