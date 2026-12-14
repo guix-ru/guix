@@ -1264,20 +1264,26 @@ to JUnit and other XUnit testing frameworks.")
     (inherit ocaml-ounit2)
     (name "ocaml5-ounit")
     (arguments
-     `(#:tests? #f ;tests have been observed to hang.
-       #:phases (modify-phases %standard-phases
-                  (replace 'install
-                    (lambda _
-                      (invoke "make" "install-ounit"
-                              ,(string-append "version="
-                                              (package-version ocaml-ounit2))))))))
+     (list
+      #:phases
+      ;; Work around an ocamlfind error on bytecode-only architectures by
+      ;; installing the package content (a single file) directly.
+      #~(modify-phases %standard-phases
+          (delete 'configure)
+          (delete 'build)
+          (delete 'check)
+          (replace 'install
+            (lambda* (#:key outputs #:allow-other-keys)
+              (let ((out (assoc-ref outputs "out")))
+                (install-file "src/lib/oUnit/META"
+                              (string-append
+                               out "/lib/ocaml/site-lib/oUnit"))))))))
     (propagated-inputs (list ocaml-ounit2))
-    (home-page "http://ounit.forge.ocamlcore.org")
-    (synopsis "Unit testing framework for OCaml")
-    (description
-     "Unit testing framework for OCaml.  It is similar to JUnit and
-other XUnit testing frameworks.")
-    (license license:expat)))
+    (synopsis "Compatibility shim for ounit2 package")
+    (description "This package provides a compatibility shim for ounit2, a unit testing framework
+for OCaml.  It is needed only for dependent packages that refer to the library
+by its legacy name, oUnit.")
+))
 
 (define-public camlzip
   (package
