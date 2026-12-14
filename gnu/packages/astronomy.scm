@@ -1622,6 +1622,22 @@ more.")
                    license:lgpl2.0+
                    license:lgpl2.1+))))
 
+(define-public indi-qt
+  (package
+    (inherit indi)
+    (name "indi-qt")
+    (arguments
+     (substitute-keyword-arguments arguments
+       ((#:configure-flags flags #~(list))
+        #~(cons "-DINDI_BUILD_QT_CLIENT=ON" #$flags))))
+    (inputs
+     (modify-inputs inputs
+       (append qtbase)))
+    (description
+     "This package provides INDI Qt Client Library - cross-platform POSIX and
+Qt5/Qt6-based client libraries.  They can be embedded in 3rd party
+applications to communicate with INDI server and devices.")))
+
 (define-public iraf-community
   (package
     (name "iraf-community")
