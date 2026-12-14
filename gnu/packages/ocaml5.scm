@@ -1606,6 +1606,17 @@ config.h files for instance.  Among other things, dune-configurator allows one t
 @item generate config.h file
 @end itemize")))
 
+(define-public ocaml5.0-dune-configurator
+  (package
+    (inherit ocaml5.4-dune-configurator)
+    (name "ocaml5.0-dune-configurator")
+    (arguments
+     `(,@(package-arguments ocaml5.4-dune-configurator)
+       #:dune ,ocaml5.0-dune-bootstrap
+       #:ocaml ,ocaml-5.0
+       #:findlib ,ocaml5.0-findlib))
+    (propagated-inputs (list ocaml5.0-csexp))))
+
 ;; Use this version of `dune-configurator` for packages built with the default
 ;; ocaml 5.x compiler.
 (define-public dune-configurator ocaml5.4-dune-configurator)
