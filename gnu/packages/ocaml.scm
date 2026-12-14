@@ -2501,7 +2501,7 @@ bitsrings in Erlang style as primitives to the language.")))
     (arguments
      `(#:dune ,dune-bootstrap))
     (properties `((ocaml4.09-variant . ,(delay ocaml4.09-result))
-                  (ocaml5.0-variant . ,(delay ocaml5.0-result))
+                  (ocaml5.0-variant . ,(delay ocaml5:ocaml5.0-result))
                   (ocaml5.4-variant . ,(delay ocaml5:ocaml5.4-result))))
     (home-page "https://github.com/janestreet/result")
     (synopsis "Compatibility Result module")
@@ -2518,15 +2518,6 @@ defined in this library.")
      `(#:dune ,ocaml4.09-dune-bootstrap
        #:ocaml ,ocaml-4.09
        #:findlib ,ocaml4.09-findlib))))
-
-(define-public ocaml5.0-result
-  (package
-    (inherit ocaml-result)
-    (name "ocaml5.0-result")
-    (arguments
-     `(#:dune ,ocaml5:ocaml5.0-dune-bootstrap
-       #:ocaml ,ocaml5:ocaml-5.0
-       #:findlib ,ocaml5:ocaml5.0-findlib))))
 
 (define-public ocaml-iso8601
   (package
