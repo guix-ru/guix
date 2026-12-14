@@ -123,7 +123,7 @@ correction with both a Fortran and a C interface.")
 (define-public fortran-forutils
   (package
     (name "fortran-forutils")
-    (version "1.1.2")
+    (version "1.1.0")
     (source
      (origin
        (method git-fetch)
@@ -132,7 +132,7 @@ correction with both a Fortran and a C interface.")
               (commit version)))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1aq944s7ssapjqnn04lws72xb582zm581ab2fk105w99fzzjj52l"))))
+        (base32 "15h7xf82l1sa8wxq1xq48hzsvc5ha8nnxa10xrr7vgffz923k6dx"))))
     (build-system gnu-build-system)
     (arguments
      (list
