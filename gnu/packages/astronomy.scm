@@ -11778,9 +11778,9 @@ instruments.")
     (arguments
      (list
       #:test-flags
-      ;; When --numprocesses is porvided tests fail randomly with error:
-      ;; "thread(s) were leaked from test".
-      #~(list "--pyargs" "spectral_cube")
+      #~(list "--pyargs" "spectral_cube"
+              ;; See: <https://github.com/radio-astro-tools/spectral-cube/issues/1035>.
+              "-k" "not test_dask_distributed")
       #:phases
       #~(modify-phases %standard-phases
           (add-before 'check 'remove-local-source
