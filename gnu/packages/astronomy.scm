@@ -1550,7 +1550,7 @@ floating-point (no compression, LZW- or ZIP-compressed), FITS 8-bit, 16-bit,
 (define-public indi
   (package
     (name "indi")
-    (version "2.2.5")
+    (version "2.2.6.1")
     (source
      (origin
        (method git-fetch)
@@ -1559,13 +1559,14 @@ floating-point (no compression, LZW- or ZIP-compressed), FITS 8-bit, 16-bit,
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "01gwvpdsxhbxrnfaxgkwkv96xzhprwd7bgsfaxdfxi7clzw3bh6w"))))
+        (base32 "0l1mfg8jjn30yi04pdy9q3hqpvqi90yi8hnpl3bl32ywvvpzlq05"))))
     (build-system cmake-build-system)
     (arguments
      (list
       #:configure-flags
       #~(list "-DINDI_BUILD_INTEGTESTS=ON"
               "-DINDI_BUILD_UNITTESTS=ON"
+              "-DINDI_SYSTEM_GTEST=ON"
               "-DCMAKE_INSTALL_LIBDIR=lib"
               ;; See: <https://github.com/indilib/indi/issues/2422>.
               "-DFIX_WARNINGS=OFF"
@@ -1581,13 +1582,9 @@ floating-point (no compression, LZW- or ZIP-compressed), FITS 8-bit, 16-bit,
                 (("/bin/sh") (search-input-file inputs "/bin/sh"))
                 (("/sbin/modprobe")
                  (search-input-file inputs "/bin/modprobe")))))
-          (replace 'check
-            (lambda* (#:key tests? #:allow-other-keys)
-              (when tests?
-                (with-directory-excursion "integs"
-                  (invoke "ctest" "-V" "--output-on-failure"))
-                (with-directory-excursion "test"
-                  (invoke "ctest" "-V"))))))))
+          (add-before 'check 'pre-check
+            (lambda _
+              (setenv "HOME" "/tmp"))))))
     (native-inputs
      (list googletest
            pkg-config))
