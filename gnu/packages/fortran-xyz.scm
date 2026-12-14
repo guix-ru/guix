@@ -123,7 +123,7 @@ correction with both a Fortran and a C interface.")
 (define-public fortran-forutils
   (package
     (name "fortran-forutils")
-    (version "1.1.2")
+    (version "1.1.3")
     (source
      (origin
        (method git-fetch)
@@ -132,7 +132,7 @@ correction with both a Fortran and a C interface.")
               (commit version)))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1aq944s7ssapjqnn04lws72xb582zm581ab2fk105w99fzzjj52l"))))
+        (base32 "0mqmvy7870nh8wj0k51ib07zxhwmaqphi3ff9shxfj3rsvnbbna9"))))
     (build-system gnu-build-system)
     (arguments
      (list
@@ -156,6 +156,8 @@ correction with both a Fortran and a C interface.")
                             (string-append #$output "/lib")))))))
     (native-inputs
      (list gfortran which))
+    (inputs
+     (list lapack openblas))
     (home-page "https://github.com/cmbant/forutils")
     (synopsis "Fortran 2008 utility functions and reusable classes")
     (description
