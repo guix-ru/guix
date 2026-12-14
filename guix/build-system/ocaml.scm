@@ -129,7 +129,7 @@
   (@* (gnu packages ocaml5) ocaml5.0-findlib))
 
 (define (default-ocaml5.0-dune)
-  (@* (gnu packages ocaml) ocaml5.0-dune))
+  (@* (gnu packages ocaml5) ocaml5.0-dune))
 
 (define (default-ocaml5.4)
   (@* (gnu packages ocaml5) ocaml-5.4))
