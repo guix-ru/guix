@@ -3404,6 +3404,36 @@ of a Plasma shell.")
     (properties '((upstream-name . "systemsettings")))
     (license license:gpl2+)))
 
+(define-public union
+  (package
+    (name "union")
+    (version "6.8.3")
+    (source (origin
+              (method url-fetch)
+              (uri (string-append "mirror://kde/stable/plasma/" version
+                                  "/union-" version ".tar.xz"))
+              (sha256
+               (base32
+                "16i7lmy6m40q0p2sizl2kpxx868znh6i64gaj58i5qrys8rlvgnf"))))
+    (build-system qt-build-system)
+    (native-inputs (list extra-cmake-modules))
+    (inputs (list cxx-rust-cssparser
+                  kcolorscheme
+                  kconfig
+                  kcoreaddons
+                  kguiaddons
+                  kiconthemes
+                  kirigami
+                  qtdeclarative
+                  qtshadertools))
+    (arguments (list #:qtbase qtbase))
+    (synopsis "A Qt style supporting both QtQuick and QtWidgets")
+    (description "This package provides a style engine designed to provide
+a unified style description to a set of separate output styles.")
+    (home-page "https://invent.kde.org/plasma/union")
+    (properties '((upstream-name . "union")))
+    (license (list license:lgpl2.1+ license:lgpl3+))))
+
 (define-public wacomtablet
   (package
     (name "wacomtablet")
