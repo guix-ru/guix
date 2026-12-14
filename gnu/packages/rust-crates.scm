@@ -7766,6 +7766,10 @@ fn main() {
   (crate-source "cssparser" "0.35.0"
                 "1am2mj4rddlbmi08drk7gv9m8vw47zgicld48kwp451sfgfix42f"))
 
+(define rust-cssparser-0.37.0
+  (crate-source "cssparser" "0.37.0"
+                "165s1d8n9i181ni50fzss99gyiigfmzmwyadn217ivfm06pdm74c"))
+
 (define rust-cssparser-0.38.0
   (crate-source "cssparser" "0.38.0"
                 "0naz1kplxs07k3n66yvaqxgrxj9hbizhv4ydvhdqq3himm1rf48i"))
@@ -7778,9 +7782,17 @@ fn main() {
   (crate-source "cssparser-color" "0.3.0"
                 "09636n6ibx5x3ppvmcrpw33rkykg2nrhcr7bi7fjw48fijpgkvkf"))
 
+(define rust-cssparser-color-0.5.0
+  (crate-source "cssparser-color" "0.5.0"
+                "0sy8xnblbnrirgdlb0rrh31vl9x7yp0a5a73sfji776d3lz27amv"))
+
 (define rust-cssparser-macros-0.6.1
   (crate-source "cssparser-macros" "0.6.1"
                 "0cfkzj60avrnskdmaf7f8zw6pp3di4ylplk455zrzaf19ax8id8k"))
+
+(define rust-cssparser-macros-0.7.0
+  (crate-source "cssparser-macros" "0.7.0"
+                "1gsdnj7fz0wclg0cfz4nbwj659ly94321aj58bzsh474ysfsk8hh"))
 
 (define rust-cstr-0.2.12
   (crate-source "cstr" "0.2.12"
@@ -33162,6 +33174,10 @@ fn main() {
   (crate-source "selectors" "0.31.0"
                 "1dhgxvq8p6iald0iwlq2r5169d31iy75vyzwglp7vkxz8fpbd1an"))
 
+(define rust-selectors-0.40.0
+  (crate-source "selectors" "0.40.0"
+                "0nmpn971j4wmivk27i8s2my6kn3nzz9ih9v5f5gb0ysnfwd01vpf"))
+
 (define rust-self-cell-0.10.3
   (crate-source "self_cell" "0.10.3"
                 "0pci3zh23b7dg6jmlxbn8k4plb7hcg5jprd1qiz0rp04p1ilskp1"))
@@ -58397,6 +58413,68 @@ vulnerabilities in crates."
                  rust-zerocopy-0.8.47
                  rust-zerocopy-derive-0.8.47
                  rust-zmij-1.0.21))
+ (cxx-rust-cssparser =>
+                     (list rust-anstyle-1.0.14
+                           rust-bitflags-2.13.1
+                           rust-cc-1.4.4
+                           rust-clap-4.6.6
+                           rust-clap-builder-4.6.6
+                           rust-clap-lex-1.1.0
+                           rust-codespan-reporting-0.13.1
+                           rust-cssparser-0.37.0
+                           rust-cssparser-color-0.5.0
+                           rust-cssparser-macros-0.7.0
+                           rust-cxx-1.0.199
+                           rust-cxx-build-1.0.199
+                           rust-cxxbridge-cmd-1.0.199
+                           rust-cxxbridge-flags-1.0.199
+                           rust-cxxbridge-macro-1.0.199
+                           rust-derive-more-2.1.1
+                           rust-derive-more-impl-2.1.1
+                           rust-dtoa-1.0.11
+                           rust-dtoa-short-0.3.5
+                           rust-equivalent-1.0.2
+                           rust-fastrand-2.5.0
+                           rust-find-msvc-tools-0.1.11
+                           rust-foldhash-0.2.0
+                           rust-hashbrown-0.17.1
+                           rust-indexmap-2.14.1
+                           rust-itoa-1.0.18
+                           rust-link-cplusplus-1.0.12
+                           rust-log-0.4.34
+                           rust-memchr-2.8.3
+                           rust-new-debug-unreachable-1.0.6
+                           rust-nom-8.0.0
+                           rust-phf-0.13.1
+                           rust-phf-codegen-0.13.1
+                           rust-phf-generator-0.13.1
+                           rust-phf-macros-0.13.1
+                           rust-phf-shared-0.13.1
+                           rust-precomputed-hash-0.1.1
+                           rust-proc-macro2-1.0.107
+                           rust-quote-1.0.47
+                           rust-rustc-hash-2.1.3
+                           rust-rustc-version-0.4.1
+                           rust-scratch-1.0.9
+                           rust-selectors-0.40.0
+                           rust-semver-1.0.28
+                           rust-serde-1.0.229
+                           rust-serde-core-1.0.229
+                           rust-serde-derive-1.0.229
+                           rust-servo-arc-0.4.3
+                           rust-shlex-2.0.1
+                           rust-siphasher-1.0.3
+                           rust-smallvec-1.15.2
+                           rust-stable-deref-trait-1.2.1
+                           rust-strsim-0.11.1
+                           rust-syn-2.0.119
+                           rust-syn-3.0.4
+                           rust-termcolor-1.4.1
+                           rust-unicode-ident-1.0.24
+                           rust-unicode-width-0.2.2
+                           rust-winapi-util-0.1.11
+                           rust-windows-link-0.2.1
+                           rust-windows-sys-0.61.2))
  (cyme =>
        (list rust-android-system-properties-0.1.6
              rust-anstream-1.0.0

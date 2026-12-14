@@ -31,6 +31,7 @@
 ;;; along with GNU Guix.  If not, see <http://www.gnu.org/licenses/>.
 
 (define-module (gnu packages kde-frameworks)
+  #:use-module (guix build-system cargo)
   #:use-module (guix build-system cmake)
   #:use-module (guix build-system pyproject)
   #:use-module (guix build-system qt)
@@ -53,6 +54,7 @@
   #:use-module (gnu packages boost)
   #:use-module (gnu packages calendar)
   #:use-module (gnu packages check)
+  #:use-module (gnu packages cmake)
   #:use-module (gnu packages compression)
   #:use-module (gnu packages databases)
   #:use-module (gnu packages dns)
@@ -90,6 +92,7 @@
   #:use-module (gnu packages python-build)
   #:use-module (gnu packages python-xyz)
   #:use-module (gnu packages python-web)
+  #:use-module (gnu packages rust)
   #:use-module (gnu packages qt)
   #:use-module (gnu packages textutils)
   #:use-module (gnu packages tls)
@@ -103,6 +106,54 @@
   #:use-module (gnu packages xdisorg)
   #:use-module (gnu packages xorg)
   #:use-module (srfi srfi-1))
+
+(define-public cxx-rust-cssparser
+  (package
+    (name "cxx-rust-cssparser")
+    (version "1.1.0")
+    (source
+     (origin
+       (method url-fetch)
+       (uri (string-append "mirror://kde/stable/cxx-rust-cssparser/"
+                           "cxx-rust-cssparser-" version ".tar.xz"))
+       (sha256
+        (base32 "0n03hij85dp35f7wi2mr9327jfkl9zzbij7mgq7j8cnicwzqi3y8"))))
+    (build-system qt-build-system)
+    (arguments
+     (list #:qtbase qtbase
+           #:imported-modules
+           `(,@%qt-build-system-modules
+             ,@%cargo-build-system-modules)
+           #:modules
+           '(((guix build cargo-build-system) #:prefix cargo:)
+             (guix build qt-build-system)
+             (guix build utils))
+           #:phases
+           #~(modify-phases %standard-phases
+               (add-before 'configure 'change-directory-to-rust
+                 (lambda args
+                   (chdir "rust")
+                   (for-each
+                    (lambda (phase)
+                      (format #t "Running cargo phase: ~a~%" phase)
+                      (apply (assoc-ref cargo:%standard-phases phase) args))
+                    '(unpack-rust-crates
+                      configure
+                      check-for-pregenerated-files
+                      patch-cargo-checksums
+                      ;; build
+                      ))
+                   (chdir ".."))))))
+    (native-inputs (list corrosion
+                         extra-cmake-modules
+                         rust
+                         `(,rust "cargo")))
+    (inputs (cons* (cargo-inputs 'cxx-rust-cssparser)))
+    (synopsis "Library for parsing CSS using the Rust cssparser crate")
+    (description
+     "A C++ library for parsing CSS that uses the Rust cssparser crate internally.")
+    (home-page "https://invent.kde.org/libraries/cxx-rust-cssparser")
+    (license (list license:lgpl2.1 license:lgpl3))))
 
 (define-public extra-cmake-modules
   (package
