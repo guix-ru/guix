@@ -1,5 +1,5 @@
 ;;; GNU Guix --- Functional package management for GNU
-;;; Copyright © 2022-2023, 2025 Ludovic Courtès <ludo@gnu.org>
+;;; Copyright © 2022-2023, 2025-2026 Ludovic Courtès <ludo@gnu.org>
 ;;; Copyright © 2022 ( <paren@disroot.org>
 ;;; Copyright © 2023 conses <contact@conses.eu>
 ;;; Copyright © 2023 Janneke Nieuwenhuizen <janneke@gnu.org>
@@ -26,11 +26,18 @@
   #:use-module (gnu services configuration)
   #:use-module (gnu services xorg)
   #:autoload   (gnu packages glib)    (dbus)
-  #:autoload   (gnu packages xdisorg) (darkman redshift unclutter)
+  #:autoload   (gnu packages xdisorg) (darkman redshift-wayland unclutter)
   #:autoload   (gnu packages xorg) (setxkbmap xmodmap)
+  #:use-module ((guix diagnostics)
+                #:select (&error-location
+                          source-properties->location
+                          formatted-message))
+  #:use-module ((guix i18n) #:select (G_))
   #:use-module (guix records)
   #:use-module (guix gexp)
   #:use-module (srfi srfi-1)
+  #:use-module (srfi srfi-34)
+  #:use-module (srfi srfi-35)
   #:use-module (ice-9 match)
   #:export (home-x11-service-type
 
@@ -220,15 +227,36 @@ accordingly.  If no accessible Wayland server shows up during that time, the
   (and (number? n) (inexact? n)))
 (define-maybe inexact-number)
 (define-maybe string)
+(define-maybe symbol)
 
 (define (serialize-raw-configuration-string field value)
   value)
 (define raw-configuration-string? string?)
 
+(define (validate-display-server value properties)
+  ;; XXX: We cannot use 'define-with-syntax-properties' in this context so
+  ;; approximate it.
+  (unless (memq value '(x11 wayland))
+    (raise
+     (make-compound-condition
+      (condition
+       (&error-location
+        (location (source-properties->location properties))))
+      (formatted-message
+       (G_ "~s: invalid 'display-server' value") value))))
+  value)
+
 (define-configuration home-redshift-configuration
   (redshift
-   (file-like redshift)
-   "Redshift package to use.")
+   (file-like redshift-wayland)
+   "Redshift package to use.  The @code{redshift-wayland} variant supports
+both X11 and Wayland.")
+
+  (display-server
+   (symbol 'x11)
+   "Display server, one of @code{'wayland} or @code{'x11}."
+   (sanitizer (lambda (value)
+                (validate-display-server value (current-source-location)))))
 
   (location-provider
    (symbol 'geoclue2)
@@ -239,7 +267,7 @@ In the former case, you must also specify the @code{latitude} and
 the latter case, the Geoclue system service must be running; it will be
 queried for location information.")
   (adjustment-method
-   (symbol 'randr)
+   (maybe-symbol)
    "Color adjustment method.")
 
   ;; Default values from redshift(1).
@@ -252,10 +280,10 @@ queried for location information.")
 
   (daytime-brightness
    maybe-inexact-number
-   "Daytime screen brightness, between 0.1 and 1.0.")
+   "Daytime screen brightness, between 0.1 and 1.0, or left unspecified.")
   (nighttime-brightness
    maybe-inexact-number
-   "Nighttime screen brightness, between 0.1 and 1.0.")
+   "Nighttime screen brightness, between 0.1 and 1.0, or left unspecified.")
 
   (latitude
    maybe-inexact-number
@@ -313,13 +341,21 @@ format."))
                          (display #$(serialize-redshift-configuration config)
                                   port)))))
 
+  (define DISPLAY
+    (match (home-redshift-configuration-display-server config)
+      ('x11 "DISPLAY")
+      ('wayland "WAYLAND_DISPLAY")))
+
   (list (shepherd-service
          (documentation "Redshift program.")
          (provision '(redshift))
 
          ;; Depend on 'x11-display', which sets 'DISPLAY' if an X11 server is
          ;; available, and fails to start otherwise.
-         (requirement '(x11-display))
+         (requirement
+          (match (home-redshift-configuration-display-server config)
+            ('x11 '(x11-display))
+            ('wayland '(wayland-display))))
 
          (modules '((srfi srfi-1)
                     (srfi srfi-26)))
@@ -330,10 +366,13 @@ format."))
                               "/bin/redshift")
                            "-c" #$config-file)
 
-                     ;; Inherit the 'DISPLAY' variable set by 'x11-display'.
+                     ;; Inherit the 'DISPLAY' variable set by 'x11-display'
+                     ;; or the 'WAYLAND_DISPLAY' variable set by
+                     ;; 'wayland-display'.
                      #:environment-variables
-                     (cons (string-append "DISPLAY=" (getenv "DISPLAY"))
-                           (remove (cut string-prefix? "DISPLAY=" <>)
+                     (cons (string-append #$DISPLAY "=" (getenv #$DISPLAY))
+                           (remove (cut string-prefix?
+                                        #$(string-append DISPLAY "=") <>)
                                    (default-environment-variables))))))
          (stop #~(make-kill-destructor))
          (actions (list (shepherd-configuration-action config-file))))))
@@ -342,11 +381,7 @@ format."))
   (service-type
    (name 'home-redshift)
    (extensions (list (service-extension home-shepherd-service-type
-                                        redshift-shepherd-service)
-                     ;; Ensure 'home-x11-service-type' is instantiated so we
-                     ;; can depend on the Shepherd 'x11-display' service.
-                     (service-extension home-x11-service-type
-                                        (const #t))))
+                                        redshift-shepherd-service)))
    (default-value (home-redshift-configuration))
    (description
     "Run Redshift, a program that adjusts the color temperature of display
