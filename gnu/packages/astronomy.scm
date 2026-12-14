@@ -4010,7 +4010,7 @@ Origins Spectrograph}.")
 (define-public python-camb
   (package
     (name "python-camb")
-    (version "2.0.3")
+    (version "2.0.5")
     (source
      (origin
        (method git-fetch)
@@ -4019,7 +4019,7 @@ Origins Spectrograph}.")
               (commit version)))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1nish5xdpl8lrs6x5613plf4j84ya1q3q8wjd65dg2f8gnbxw5cl"))))
+        (base32 "0bmgw87i83rfdrb12wl791nrbhivz1zjjklj470r8j1q5ia8xkqb"))))
     (build-system pyproject-build-system)
     (arguments
      (list
