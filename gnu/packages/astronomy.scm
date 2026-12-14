@@ -2782,13 +2782,13 @@ specification.")
 (define-public python-astlib
   (package
     (name "python-astlib")
-    (version "0.13.2")
+    (version "0.13.3")
     (source
      (origin
        (method url-fetch)
        (uri (pypi-uri "astlib" version))
        (sha256
-        (base32 "0kaqb6k5rsgggg8k00x30s8055l2w6f70bsqpqv82lgnrdwgkx7j"))))
+        (base32 "0sgvzvzdmwya1jkh726b598g3wwv55is99i3gjkpjhmmbkn9k3j0"))))
     (build-system pyproject-build-system)
     (native-inputs
      (list python-pytest
