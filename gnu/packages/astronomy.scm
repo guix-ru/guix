@@ -4883,7 +4883,7 @@ Spectrograph}.")
 (define-public python-crds
   (package
     (name "python-crds")
-    (version "14.0.6")
+    (version "14.1.2")
     (source
      (origin
        (method git-fetch)
@@ -4892,7 +4892,7 @@ Spectrograph}.")
               (commit version)))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0c6x371l3jrjz0v9wpq6bafgygiam6r72a2fhrdndf1jdwa55lvn"))))
+        (base32 "1kd7q7lsfydx6y1rln39vyjcsdb5l0vppdkabfdsddjqjcqc0wjp"))))
     (build-system pyproject-build-system)
     (arguments
      (list
