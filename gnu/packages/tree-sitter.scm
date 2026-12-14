@@ -2078,8 +2078,8 @@ files.")))
 (define-public tree-sitter-vhdl
   (tree-sitter-grammar
    "vhdl" "VHDL"
-   "1jc81hj4j2h29qga34mbz4jrjbwn2r2j1crdg5m9rk6acam1959h"
-   "2.1.0"
+   "1rrf1bvnf3bdvgxxy8rrpjy9jmj2gmdipx0l0mg7ffhagc9ipig0"
+   "2.1.1"
    #:repository-url "https://github.com/jpt13653903/tree-sitter-vhdl"))
 
 (define-public tree-sitter-vim
