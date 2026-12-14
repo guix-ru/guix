@@ -2153,7 +2153,7 @@ Descriptions of projects, libraries and executables are provided in
     (propagated-inputs
      (list ocaml-csexp))
     (properties `((ocaml4.09-variant . ,(delay ocaml4.09-dune-configurator))
-                  (ocaml5.0-variant . ,(delay ocaml5.0-dune-configurator))
+                  (ocaml5.0-variant . ,(delay ocaml5:ocaml5.0-dune-configurator))
                   (ocaml5.4-variant . ,(delay ocaml5:ocaml5.4-dune-configurator))))
     (synopsis "Dune helper library for gathering system configuration")
     (description "Dune-configurator is a small library that helps writing
@@ -2178,17 +2178,6 @@ config.h files for instance.  Among other things, dune-configurator allows one t
        #:findlib ,ocaml4.09-findlib))
     (propagated-inputs
      `(("ocaml-csexp" ,ocaml4.09-csexp)))))
-
-(define-public ocaml5.0-dune-configurator
-  (package
-    (inherit dune-configurator)
-    (name "ocaml5.0-dune-configurator")
-    (arguments
-     `(,@(package-arguments dune-configurator)
-       #:dune ,ocaml5:ocaml5.0-dune-bootstrap
-       #:ocaml ,ocaml5:ocaml-5.0
-       #:findlib ,ocaml5:ocaml5.0-findlib))
-    (propagated-inputs (list ocaml5.0-csexp))))
 
 (define-public dune
   (package
