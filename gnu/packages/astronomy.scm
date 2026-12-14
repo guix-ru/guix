@@ -2991,7 +2991,7 @@ a path (for moving targets) and combining cutouts
 (define-public python-astrodata
   (package
     (name "python-astrodata")
-    (version "3.0.0")
+    (version "3.0.1")
     (source
      (origin
        (method git-fetch)
@@ -3000,7 +3000,7 @@ a path (for moving targets) and combining cutouts
               (commit version)))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0bcs283v8fgz4a175pdgiiin8sx4vcbviarsqzwzzhamsha6azwh"))))
+        (base32 "0xfb4vyxcf61g2zsiji5frvmafdy6q8d4ljifzzi6ahywi6ssfim"))))
     (build-system pyproject-build-system)
     (arguments
      (list
