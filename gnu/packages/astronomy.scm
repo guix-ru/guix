@@ -3751,29 +3751,18 @@ and @code{astropy.coordinates.SkyCoord}.
 (define-public python-astroquery
   (package
     (name "python-astroquery")
-    (version "0.4.11")
+    (version "0.4.12")
     (source
      (origin
        (method url-fetch)
        (uri (pypi-uri "astroquery" version))
        (sha256
-        (base32 "0crb0h39bs389y8x3vbl6kczbqwklnn9pkfmfgkhgyn7vndm4dsm"))))
+        (base32 "1pmwjijkjqk4pvvxkzmqmgzwxhw1c4iigf8l362x2310gbd2s8nx"))))
     (build-system pyproject-build-system)
     (arguments
      (list
-      ;; Tests are not thread save, see:
-      ;; <https://github.com/astropy/astroquery/issues/2968>.
-      ;;
-      ;; tests: 1833 passed, 11 skipped, 2047 deselected, 2 xfailed
       #:test-flags
-      #~(list "--pyargs" "astroquery"
-              "-k" (string-join
-                    ;; E fixture 'tmp_cwd' not found
-                    (list "not test_download_cache"
-                          "test_download_local"
-                          "test_download_table"
-                          "test_read_uncompressed")
-                    " and not "))
+      #~(list "--pyargs" "astroquery")
       #:phases
       #~(modify-phases %standard-phases
           (add-before 'check 'pre-check
@@ -3783,12 +3772,15 @@ and @code{astropy.coordinates.SkyCoord}.
     (native-inputs
      (list nss-certs-for-test
            python-matplotlib
+           python-moto
            python-pytest-astropy
            python-pytest-dependency
            python-pytest-doctestplus
+           python-pytest-mock
            python-pytest-rerunfailures
            python-pytest-timeout
-           python-setuptools))
+           python-setuptools
+           python-setuptools-scm))
     (propagated-inputs
      (list python-astropy
            python-beautifulsoup4
@@ -3800,8 +3792,12 @@ and @code{astropy.coordinates.SkyCoord}.
            ;; [optional]
            python-astropy-healpix
            python-boto3
+           python-botocore
            python-mocpy
-           python-regions))
+           python-pillow
+           python-regions
+           python-regions
+           python-roman-datamodels))
     (home-page "https://astroquery.readthedocs.io/en/latest/index.html")
     (synopsis "Access online astronomical data resources")
     (description
