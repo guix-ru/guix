@@ -2846,7 +2846,7 @@ wlr-layer-shell.")
 (define-public mangowm
   (package
     (name "mangowm")
-    (version "0.19.8")
+    (version "0.19.15")
     (source
      (origin
        (method git-fetch)
@@ -2855,7 +2855,7 @@ wlr-layer-shell.")
               (commit version)))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1adm5h5s6gbc4rs8gdh6scnnmmn91ny539qaf5abnmgsy1iajchx"))))
+        (base32 "16f5hmfl7b0q85w2gf9bs386wwqbc350nf2i9lg6vyjjar8sblwm"))))
     (build-system meson-build-system)
     (arguments
      (list
