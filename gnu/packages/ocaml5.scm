@@ -1524,6 +1524,12 @@ Descriptions of projects, libraries and executables are provided in
        #:ocaml ,ocaml-5.0
        #:findlib ,ocaml5.0-findlib))))
 
+(define-public ocaml5.0-dune
+  (package
+    (inherit ocaml5.0-dune-bootstrap)
+    (propagated-inputs
+     (list ocaml5.0-dune-configurator))))
+
 (define-public ocaml5.4-csexp
   (package
     (name "ocaml5.4-csexp")
