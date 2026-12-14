@@ -2186,7 +2186,7 @@ config.h files for instance.  Among other things, dune-configurator allows one t
      (list dune-configurator))
     (properties `((ocaml4.07-variant . ,(delay ocaml4.07-dune))
                   (ocaml4.09-variant . ,(delay ocaml4.09-dune))
-                  (ocaml5.0-variant . ,(delay ocaml5.0-dune))
+                  (ocaml5.0-variant . ,(delay ocaml5:ocaml5.0-dune))
                   (ocaml5.4-variant . ,(delay ocaml5:ocaml5.4-dune))))))
 
 (define-public ocaml4.09-dune
@@ -2208,12 +2208,6 @@ config.h files for instance.  Among other things, dune-configurator allows one t
               (sha256
                (base32
                 "0l4x0x2fz135pljv88zj8y6w1ninsqw0gn1mdxzprd6wbxbyn8wr"))))))
-
-(define-public ocaml5.0-dune
-  (package
-    (inherit ocaml5:ocaml5.0-dune-bootstrap)
-    (propagated-inputs
-     (list ocaml5.0-dune-configurator))))
 
 (define-public ocaml-pp
   (package
