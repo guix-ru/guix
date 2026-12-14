@@ -10442,7 +10442,7 @@ and code formatting.")
 (define-public emacs-ef-themes
   (package
     (name "emacs-ef-themes")
-    (version "2.2.1")
+    (version "2.3.0")
     (source
      (origin
        (method git-fetch)
@@ -10452,7 +10452,7 @@ and code formatting.")
        (file-name (git-file-name name version))
        (sha256
         (base32
-         "0lh0d3immpd9ahcnwnvncyahii1lrsbah8g8qri7lk0rkc4dqhc4"))))
+         "0pkzvnfgcqn0v2mmyix0ri6qq684f3zd0a48fr3cb5rp7q2l3b3v"))))
     (build-system emacs-build-system)
     (arguments
      (list
