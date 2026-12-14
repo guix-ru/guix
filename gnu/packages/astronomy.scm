@@ -2482,7 +2482,7 @@ implementation of the ASDF Standard.")
 (define-public python-asdf-astropy
   (package
     (name "python-asdf-astropy")
-    (version "0.11.0")
+    (version "0.12.0")
     (source
      (origin
        (method git-fetch)
@@ -2491,26 +2491,25 @@ implementation of the ASDF Standard.")
               (commit version)))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1a2ly230c6rrizv78mgzfcdysn2fhp1lfcc1004igr98adabwy3l"))))
+        (base32 "1hm8y52rfvz27qqbfng8l3yay6svhmcjafhlja94xbk21zyy86gb"))))
     (build-system pyproject-build-system)
     (arguments
      (list
-      ;; tests: 4437 passed, 2 skipped
       #:test-flags
-      #~(list "--numprocesses" (number->string (min 8 (parallel-job-count)))
-              ;; asdf.exceptions.AsdfConversionWarning: A node failed to
-              ;; convert with: Inconsistent data column lengths
-              (string-append "--deselect=asdf_astropy/converters/table/"
-                             "tests/test_table.py::test_mismatched_columns"))
+      #~(list "--numprocesses" (number->string (min 8 (parallel-job-count))))
       #:phases
       #~(modify-phases %standard-phases
-          (add-after 'install 'include-package-data
-            ;; XXX: Check why resources stopped being copied with setuptools
-            ;; in 0.11.0 version.
-            (lambda* (#:key inputs outputs #:allow-other-keys)
-              (copy-recursively "asdf_astropy/resources"
-                                (string-append (site-packages inputs outputs)
-                                               "/asdf_astropy/resources"))))
+          (add-after 'unpack 'patch-manifest.in
+            ;; See: <https://codeberg.org/guix/guix/issues/4393>.
+            (lambda* (#:key name source inputs #:allow-other-keys)
+              (let ((port (open-file "MANIFEST.in" "w")))
+                (for-each
+                 (lambda (file)
+                   (display "include " port)
+                   (display file port)
+                   (display "\n" port))
+                 (find-files "."))
+                (close port))))
           (add-before 'check 'set-HOME
             (lambda _
               (setenv "HOME" "/tmp"))))))
