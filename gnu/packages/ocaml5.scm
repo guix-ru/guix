@@ -291,6 +291,15 @@ staying compatible with older version of OCaml should use the Result module
 defined in this library.")
     (license license:bsd-3)))
 
+(define-public ocaml5.0-result
+  (package
+    (inherit ocaml5.4-result)
+    (name "ocaml5.0-result")
+    (arguments
+     `(#:dune ,ocaml5.0-dune-bootstrap
+       #:ocaml ,ocaml-5.0
+       #:findlib ,ocaml5.0-findlib))))
+
 ;; Use this version of `ocaml-result` for packages built with the default
 ;; ocaml 5.x compiler.
 (define-public ocaml-result ocaml5.4-result)
