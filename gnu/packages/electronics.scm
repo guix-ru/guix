@@ -4574,7 +4574,7 @@ automated testing of HDL code.")
 (define-public python-vunit-bridge
   (package
     (name "python-vunit-bridge")
-    (version "0.3.0")
+    (version "0.4.1")
     (source
      (origin
        (method git-fetch)
@@ -4583,7 +4583,7 @@ automated testing of HDL code.")
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0izc2v6yxbwp21vw7s6wlw9j03b88f3gpq2cvyx4jrw77ff1gajq"))))
+        (base32 "0hy1ib38mn2di33p1j662smsdi6rhvffby09wbvdh6nf2c9cl0fs"))))
     (build-system pyproject-build-system)
     (native-inputs
      (list python-pytest python-setuptools))
