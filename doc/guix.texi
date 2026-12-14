@@ -600,7 +600,7 @@ Configuration}.
 
 @item
 It can create ``application bundles'' such as Docker images for use on
-machines where Guix in not installed; @pxref{Invoking guix pack}.
+machines where Guix is not installed; @pxref{Invoking guix pack}.
 
 @item
 It can manage an entire system (@pxref{Getting Started with the System})
@@ -609,7 +609,7 @@ and even a fleet of systems (@pxref{Invoking guix deploy}).
 
 Finally, the @dfn{reproducible} qualifier means that Guix makes it
 possible to deploy @emph{the exact same software}, bit-for-bit, on
-different machines or a different points in time---something that's
+different machines or at different points in time---something that's
 usually not a given!  @xref{Replicating Guix}, to learn more about it.
 
 @cindex extensibility of the distribution
