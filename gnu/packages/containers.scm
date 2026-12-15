@@ -3372,7 +3372,11 @@ specifications from the docs/spec/api.md.tmpl file.
               (when tests?
                 (invoke
                  "guile" "-L" "./modules" "-s" "tests/test-compose.scm")))))))
-    (native-inputs (list guile-3.0))
+    ;; Compile with the same Guile that guix was built with to avoid
+    ;; incompatible bytecode to be loaded.
+    (native-inputs
+     (list
+      (lookup-package-native-input (this-package-input "guix") "guile")))
     ;; Avoid setting propagated so that we use the user’s profile.
     (inputs (list guix guile-dotenv guile-yamlpp))
     (synopsis "Guix' docker compose compatibility layer")
