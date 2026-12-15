@@ -1099,7 +1099,7 @@ minimalistic.")
 (define-public fzf
   (package
     (name "fzf")
-    (version "0.75.0")
+    (version "0.76.0")
     (source
      (origin
        (method git-fetch)
@@ -1108,7 +1108,7 @@ minimalistic.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "14z083yqcb9qn4b70k5lbw8wxgyq2ysrfzag93ymssyw7204pxqh"))))
+        (base32 "0cskppdcdn1l2pwb5fs7k6wzswhgw2yyra11lrinnn2kflghsrq4"))))
     (build-system go-build-system)
     (arguments
      (list
