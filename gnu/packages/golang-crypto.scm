@@ -5793,7 +5793,7 @@ traffic.")))
 (define-public ssh-to-pgp
   (package
     (name "ssh-to-pgp")
-    (version "1.1.6")
+    (version "1.1.7")
     (source
      (origin
        (method git-fetch)
@@ -5802,7 +5802,7 @@ traffic.")))
              (commit version)))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "10n4xggambw3b9nw0qsz36v7xzyvg31s8xqj66j179f78rdclpw7"))))
+        (base32 "1b6rwc76md1f562c8yk1xrm0syk3ys7z5qvfnm483qg5ba92zp59"))))
     (build-system go-build-system)
     (arguments
      (list
