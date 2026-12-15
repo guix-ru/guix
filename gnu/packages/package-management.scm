@@ -777,6 +777,47 @@ desktop environments.  The backgrounds are available in different aspect ratios
 which are indicated in the file name.")
     (license (list license:public-domain license:cc-by-sa4.0))))
 
+(define-public guix-bisect
+  (package
+    (name "guix-bisect")
+    (version "0.0.1")
+    (source
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+              (url "https://codeberg.org/guix-extensions/bisect")
+              (commit (string-append "v" version))))
+       (file-name (git-file-name name version))
+       (sha256
+        (base32 "163fmcjqsjran07fb0d901abqgz81042sr5zpmvpclgfi3mw4wcg"))))
+    (build-system guile-build-system)
+    (arguments
+     (list
+      #:scheme-file-regexp
+      #~(lambda (file stat)
+          (and ((file-name-predicate #$default-scheme-file-regexp)
+                file stat)
+               (not ((file-name-predicate "^(guix|channels|manifest)\\.scm$")
+                     file stat))))
+      #:phases
+      #~(modify-phases %standard-phases
+          (add-after 'build 'move-to-extension-directory
+            (lambda _
+              (with-directory-excursion #$output
+                (mkdir-p "share/guix/extensions/1.5/guix/extensions")
+                (rename-file (string-append "share/guile/site/"
+                                            (target-guile-effective-version)
+                                            "/guix/extensions/bisect.scm")
+                             "share/guix/extensions/1.5/guix/extensions/bisect.scm")))))))
+    (native-inputs (list guix))
+    (inputs (list (lookup-package-input guix "guile")))
+    (home-page "https://codeberg.org/guix-extensions/bisect")
+    (synopsis "Bisect Guix channels to find problematic commits")
+    (description "This extension provides the @command{guix bisect} command,
+which allows you to find problematic commits in a channel by leveraging
+@command{guix time-machine}.")
+    (license license:lgpl3+)))
+
 (define-public guix-contain
   (package
     (name "guix-contain")
@@ -1310,7 +1351,8 @@ by using a Xapian cache.")
      (list
       #:builder
       #~(mkdir #$output)))
-    (propagated-inputs (list guix-compose
+    (propagated-inputs (list guix-bisect
+                             guix-compose
                              guix-contain
                              guix-diff-channels
                              guix-diff-drv
