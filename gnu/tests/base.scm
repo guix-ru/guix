@@ -56,7 +56,6 @@
             %test-basic-os
             %test-linux-libre-6.18
             %test-linux-libre-6.12
-            %test-linux-libre-6.6
             %test-linux-debian-6.12
             %test-halt
             %test-root-unmount
@@ -674,9 +673,6 @@ test \"$BASHRC_D_OK\" = yes"))
 
 (define %test-linux-libre-6.12
   (test-basic-os linux-libre-6.12))
-
-(define %test-linux-libre-6.6
-  (test-basic-os linux-libre-6.6))
 
 (define %test-linux-debian-6.12
   (test-basic-os linux-debian-6.12))
