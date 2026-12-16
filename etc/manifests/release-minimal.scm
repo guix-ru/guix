@@ -20,7 +20,12 @@
 ;;; along with GNU Guix.  If not, see <http://www.gnu.org/licenses/>.
 
 ;;; This file returns a manifest containing packages which are needed by the
-;;; installer.
+;;; installer, as well as the bootloaders needed to run Guix System on the
+;;; supported boards.
+;;;
+;;; This manifest is system-independent: it must not depend on the value of
+;;; '%current-system' at load time.  Entries for packages that are unsupported
+;;; on a given system are filtered out by (gnu ci).
 
 (use-modules (guix packages)
              (gnu packages)
@@ -28,20 +33,6 @@
              (guix profiles)
              (guix utils)
              (srfi srfi-1))
-
-(define* (package->manifest-entry* package system
-                                   #:key target)
-  "Return a manifest entry for PACKAGE on SYSTEM, optionally cross-compiled to
-TARGET."
-  (manifest-entry
-    (inherit (package->manifest-entry package))
-    (name (string-append (package-name package) "." system
-                         (if target
-                             (string-append "." target)
-                             "'")))
-    (item (with-parameters ((%current-system system)
-                            (%current-target-system target))
-            package))))
 
 (define %system-packages
   ;; Key packages proposed by the Guix System installer.
@@ -86,23 +77,32 @@ TARGET."
           %base-packages))
 
 (define %bootloader-packages
-  ;; The bootloaders offered by the Guix System installer.
-  (append
-    (map specification->package
-         '("grub-pc" "grub-minimal" "grub-efi"))
-    ;; Add all the u-boot packages.
-    ;; TODO: Filter by target.
-    (if (or (target-arm32?)
-            (target-aarch64?)
-            (target-riscv64?))
-        `(,@(fold-packages
-              (lambda (package lst)
-                (if (string-prefix? "u-boot-"
-                                    (package-name package))
-                    (cons package lst)
-                    lst))
-              (list)))
-        '())))
+  (map specification->package
+       (list
+        ;; The bootloaders offered by the Guix System installer.
+        "grub-pc" "grub-minimal" "grub-efi"
+        ;; Needed to prepare images for the boards below.
+        "u-boot-tools")))
+
+(define %u-boot-packages
+  ;; The board-specific U-Boot packages to run Guix System on supported
+  ;; boards.
+  (fold-packages cons '()
+                 #:select? (lambda (package)
+                             (assq-ref (package-properties package)
+                                       'u-boot-triplet))))
+
+(define (u-boot-package/release-systems u-boot)
+  "Return a board-specific U-Boot package restricted to the native system of
+its board and to x86_64-linux.  The native build serves users on the board's
+architecture, and the x86_64-linux one is what board images built on x86_64
+machines use."
+  (let ((triplet (assq-ref (package-properties u-boot) 'u-boot-triplet)))
+    (package
+      (inherit u-boot)
+      (supported-systems
+       (lset-adjoin string=? (list (gnu-triplet->nix-system triplet))
+                    "x86_64-linux")))))
 
 (define %filesystem-packages
   ;; The installer offers to create filesystems which are then needed.
@@ -128,26 +128,17 @@ TARGET."
 (define %system-manifest
   (manifest
     (append
-      ;; The linux-libre-*-generic kernel is commonly used on some architectures.
-      (cond
-        ((target-aarch64?)
-         (list (package->manifest-entry (@ (gnu packages linux)
-                                           linux-libre-arm64-generic))))
-        ((target-riscv64?)
-         (list (package->manifest-entry (@ (gnu packages linux)
-                                           linux-libre-riscv64-generic))))
-        ((target-arm32?)
-         (list (package->manifest-entry (@ (gnu packages linux)
-                                           linux-libre-arm-generic))))
-        (else '()))
-
-      ;; Some of %SYSTEM-PACKAGES are currently unsupported on some
-      ;; systems--e.g., GNOME on 32-bit, due to Rust.  Filter them out.
-      (filter-map (lambda (package)
-                    (and (supported-package? package (%current-system))
-                         (package->manifest-entry package)))
-                  (append %system-packages
-                          %bootloader-packages
-                          %filesystem-packages)))))
+      (map package->manifest-entry
+           (append
+            ;; The linux-libre-*-generic kernel is commonly used on some
+            ;; architectures.
+            (list (@ (gnu packages linux) linux-libre-arm64-generic)
+                  (@ (gnu packages linux) linux-libre-riscv64-generic)
+                  (@ (gnu packages linux) linux-libre-arm-generic))
+            %system-packages
+            %bootloader-packages
+            %filesystem-packages))
+      (map (compose package->manifest-entry u-boot-package/release-systems)
+           %u-boot-packages))))
 
 %system-manifest
