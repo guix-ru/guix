@@ -647,21 +647,6 @@ GEXP)."
                             (%upstream-linux-source version hash)
                             deblob-scripts-6.12)))
 
-(define-public linux-libre-6.6-version "6.6.164")
-(define-public linux-libre-6.6-gnu-revision "gnu")
-(define deblob-scripts-6.6
-  (linux-libre-deblob-scripts
-   linux-libre-6.6-version
-   linux-libre-6.6-gnu-revision
-   (base32 "139wswpasz10l6d709fh3alvcr7cq91pkyv8z622alk2f6vyv2hd")
-   (base32 "0gxi2wkh928gdzacjb04655zwh0h8la9q5pawh6rdh9mhmfinnnk")))
-(define-public linux-libre-6.6-pristine-source
-  (let ((version linux-libre-6.6-version)
-        (hash (base32 "1a8s268m0bqfqyjhz6p9ngnb2d7sqjrgg07qdqxmcmza7gx6yczc")))
-   (make-linux-libre-source version
-                            (%upstream-linux-source version hash)
-                            deblob-scripts-6.6)))
-
 (define-public linux-libre-5.15-version "5.15.227")
 (define-public linux-libre-5.15-gnu-revision "gnu")
 (define deblob-scripts-5.15
@@ -719,11 +704,6 @@ GEXP)."
 
 (define-public linux-libre-6.12-source
   (source-with-patches linux-libre-6.12-pristine-source
-                       (list %boot-logo-patch
-                             %linux-libre-arm-export-__sync_icache_dcache-patch)))
-
-(define-public linux-libre-6.6-source
-  (source-with-patches linux-libre-6.6-pristine-source
                        (list %boot-logo-patch
                              %linux-libre-arm-export-__sync_icache_dcache-patch)))
 
@@ -876,11 +856,6 @@ GEXP)."
   (make-linux-libre-headers* linux-libre-6.12-version
                              linux-libre-6.12-gnu-revision
                              linux-libre-6.12-source))
-
-(define-public linux-libre-headers-6.6
-  (make-linux-libre-headers* linux-libre-6.6-version
-                             linux-libre-6.6-gnu-revision
-                             linux-libre-6.6-source))
 
 (define-public linux-libre-headers-5.15
   (make-linux-libre-headers* linux-libre-5.15-version
@@ -1469,14 +1444,6 @@ DFSDG}.")
   (make-linux-libre* linux-libre-6.12-version
                      linux-libre-6.12-gnu-revision
                      linux-libre-6.12-source
-                     '("x86_64-linux" "i686-linux" "armhf-linux"
-                       "aarch64-linux" "powerpc64le-linux" "riscv64-linux")
-                     #:configuration-file kernel-config))
-
-(define-public linux-libre-6.6
-  (make-linux-libre* linux-libre-6.6-version
-                     linux-libre-6.6-gnu-revision
-                     linux-libre-6.6-source
                      '("x86_64-linux" "i686-linux" "armhf-linux"
                        "aarch64-linux" "powerpc64le-linux" "riscv64-linux")
                      #:configuration-file kernel-config))
