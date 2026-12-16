@@ -2997,14 +2997,14 @@ functions expected of a Wayland compositor.")
 (define-public polybar
   (package
     (name "polybar")
-    (version "3.7.1")
+    (version "3.7.2")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "https://github.com/polybar/polybar/releases/"
                            "download/" version "/polybar-" version ".tar.gz"))
        (sha256
-        (base32 "03zz2c3ckxqbwixc2qhsnasq4j4sfia71v75li9w97d0bcwavrjx"))))
+        (base32 "0adgardvm29j8jpfrhr50ggraz9hpyy162zmsyp4pjg70aysrzp2"))))
     (build-system cmake-build-system)
     (arguments
      ;; Test is disabled because it requires downloading googletest from the
