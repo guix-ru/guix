@@ -1834,7 +1834,7 @@ desktop environment.")
 (define-public icewm
   (package
     (name "icewm")
-    (version "4.1.0")
+    (version "4.2.0")
     (source (origin
               (method git-fetch)
               (uri (git-reference
@@ -1843,7 +1843,7 @@ desktop environment.")
               (file-name (git-file-name name version))
               (sha256
                (base32
-                "0day490rhxy718dzlvz0mwdbakc9rhxgrnpbyxdw6bd6jkdzi124"))))
+                "120yd23qq12r74d45phijx2jxfmpq5pf6dn4kc97cgi0gqckd4gb"))))
     (build-system cmake-build-system)
     (native-inputs (list pkg-config gettext-minimal ruby-asciidoctor ))
     (inputs (list alsa-lib
