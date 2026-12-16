@@ -662,21 +662,6 @@ GEXP)."
                             (%upstream-linux-source version hash)
                             deblob-scripts-6.6)))
 
-(define-public linux-libre-6.1-version "6.1.194")
-(define-public linux-libre-6.1-gnu-revision "gnu")
-(define deblob-scripts-6.1
-  (linux-libre-deblob-scripts
-   linux-libre-6.1-version
-   linux-libre-6.1-gnu-revision
-   (base32 "1igc509rajpvgjm1npjn2jcj9drj2gmw9r8c2d7ms4shkyzvxgng")
-   (base32 "0bswb3lzj7bb2lpap63mrri8057gz0xaza4zrl8hsjqi2d250abj")))
-(define-public linux-libre-6.1-pristine-source
-  (let ((version linux-libre-6.1-version)
-        (hash (base32 "0nqmmfiknck9ki3810hh6zqlvwqn3fvh6m52n9fd2nxmbgg1p6nq")))
-   (make-linux-libre-source version
-                            (%upstream-linux-source version hash)
-                            deblob-scripts-6.1)))
-
 (define-public linux-libre-5.15-version "5.15.227")
 (define-public linux-libre-5.15-gnu-revision "gnu")
 (define deblob-scripts-5.15
@@ -741,14 +726,6 @@ GEXP)."
   (source-with-patches linux-libre-6.6-pristine-source
                        (list %boot-logo-patch
                              %linux-libre-arm-export-__sync_icache_dcache-patch)))
-
-(define-public linux-libre-6.1-source
-  (source-with-patches linux-libre-6.1-pristine-source
-                       (append
-                        (list %boot-logo-patch
-                              %linux-libre-arm-export-__sync_icache_dcache-patch)
-                        (search-patches
-                         "linux-libre-infodocs-target.patch"))))
 
 (define-public linux-libre-5.15-source
   (source-with-patches linux-libre-5.15-pristine-source
@@ -904,11 +881,6 @@ GEXP)."
   (make-linux-libre-headers* linux-libre-6.6-version
                              linux-libre-6.6-gnu-revision
                              linux-libre-6.6-source))
-
-(define-public linux-libre-headers-6.1
-  (make-linux-libre-headers* linux-libre-6.1-version
-                             linux-libre-6.1-gnu-revision
-                             linux-libre-6.1-source))
 
 (define-public linux-libre-headers-5.15
   (make-linux-libre-headers* linux-libre-5.15-version
@@ -1505,14 +1477,6 @@ DFSDG}.")
   (make-linux-libre* linux-libre-6.6-version
                      linux-libre-6.6-gnu-revision
                      linux-libre-6.6-source
-                     '("x86_64-linux" "i686-linux" "armhf-linux"
-                       "aarch64-linux" "powerpc64le-linux" "riscv64-linux")
-                     #:configuration-file kernel-config))
-
-(define-public linux-libre-6.1
-  (make-linux-libre* linux-libre-6.1-version
-                     linux-libre-6.1-gnu-revision
-                     linux-libre-6.1-source
                      '("x86_64-linux" "i686-linux" "armhf-linux"
                        "aarch64-linux" "powerpc64le-linux" "riscv64-linux")
                      #:configuration-file kernel-config))
