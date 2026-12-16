@@ -45,7 +45,12 @@
     (_ #f)))
 
 (define guix-dependencies
-  (filter-map input->package (package-direct-inputs guix)))
+  ;; Compute independently of the system (gnu ci) loads this manifest on.
+  (delete-duplicates
+   (append-map (lambda (system)
+                 (parameterize ((%current-system system))
+                   (filter-map input->package (package-direct-inputs guix))))
+               %hurd-systems)))
 
 (define (package-without-tests p)
   (package/inherit p
