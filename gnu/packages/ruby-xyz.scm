@@ -9606,7 +9606,7 @@ they match.")
 (define-public ruby-regexp-parser
   (package
     (name "ruby-regexp-parser")
-    (version "2.9.0")
+    (version "2.13.4")
     (source
      (origin
        (method git-fetch) ;bin/test missing from gem
@@ -9615,7 +9615,7 @@ they match.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "108yjd737f7ky0acijqd5iydnia358szbyc8a80lab2v9dpqs9ax"))))
+        (base32 "1qa50p5aj8j79wlzdsv4x7ji604kbxzsiknzy1yr2yixb1rm575l"))))
     (build-system ruby-build-system)
     (arguments
      (list
@@ -9638,7 +9638,8 @@ they match.")
                          ruby-ice-nine
                          ruby-leto
                          ruby-regexp-property-values
-                         ruby-rspec))
+                         ruby-rspec
+                         ruby-warning))
     (synopsis "Regular expression parser library for Ruby")
     (description "A Ruby gem for tokenizing, parsing, and transforming regular
 expressions.  It comprises the following components:
