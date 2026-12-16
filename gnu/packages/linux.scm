@@ -612,20 +612,6 @@ GEXP)."
 ;; The current "stable" kernels. That is, the most recently released major
 ;; versions that are still supported upstream.
 
-(define-public linux-libre-7.2-version "7.2.15")
-(define-public linux-libre-7.2-gnu-revision "gnu")
-(define deblob-scripts-7.2
-  (linux-libre-deblob-scripts
-   linux-libre-7.2-version
-   linux-libre-7.2-gnu-revision
-   (base32 "109qy4m3mcc19c1p3b87amzkmmq39jgkr70q3zyxpml41fcc8m23")
-   (base32 "1cwpmi4hxsn01pf7vpkcfda4da146hsa82jjbqwr25pymryzdz9x")))
-(define-public linux-libre-7.2-pristine-source
-  (let ((version linux-libre-7.2-version)
-        (hash (base32 "1aq931l3mn0a3yix7qmkxnr1vxzw9c4afk2wxg57r4sc6bbv3xnh")))
-   (make-linux-libre-source version
-                            (%upstream-linux-source version hash)
-                            deblob-scripts-7.2)))
 
 ;; The "longterm" kernels — the older releases with long-term upstream support.
 ;; Here are the support timelines:
@@ -736,13 +722,6 @@ GEXP)."
 
 (define-public linux-libre-7.3-source
   (source-with-patches linux-libre-7.3-pristine-source
-                       (append
-                        (list %linux-libre-arm-export-__sync_icache_dcache-patch)
-                        (search-patches "linux-shmem-hurd-xattr.patch"
-                                        "linux-libre-fix-arm64-bin-sh.patch"))))
-
-(define-public linux-libre-7.2-source
-  (source-with-patches linux-libre-7.2-pristine-source
                        (append
                         (list %linux-libre-arm-export-__sync_icache_dcache-patch)
                         (search-patches "linux-shmem-hurd-xattr.patch"
@@ -910,11 +889,6 @@ GEXP)."
   (make-linux-libre-headers* linux-libre-7.3-version
                              linux-libre-7.3-gnu-revision
                              linux-libre-7.3-source))
-
-(define-public linux-libre-headers-7.2
-  (make-linux-libre-headers* linux-libre-7.2-version
-                             linux-libre-7.2-gnu-revision
-                             linux-libre-7.2-source))
 
 (define-public linux-libre-headers-6.18
   (make-linux-libre-headers* linux-libre-6.18-version
@@ -1510,14 +1484,6 @@ DFSDG}.")
 (define-public linux-libre-pristine-source linux-libre-7.3-pristine-source)
 (define-public linux-libre-source          linux-libre-7.3-source)
 (define-public linux-libre                 linux-libre-7.3)
-
-(define-public linux-libre-7.2
-  (make-linux-libre* linux-libre-7.2-version
-                     linux-libre-7.2-gnu-revision
-                     linux-libre-7.2-source
-                     '("x86_64-linux" "i686-linux" "armhf-linux"
-                       "aarch64-linux" "powerpc64le-linux" "riscv64-linux")
-                     #:configuration-file kernel-config))
 
 (define-public linux-libre-6.18
   (make-linux-libre* linux-libre-6.18-version
