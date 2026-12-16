@@ -2758,7 +2758,6 @@ web pages.")
      (list bundler
            ruby-bacon
            ruby-bacon-colored-output
-           ruby-json-pure
            ruby-kramdown
            ruby-mime-types
            ruby-racc
