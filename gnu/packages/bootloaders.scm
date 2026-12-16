@@ -1303,7 +1303,11 @@ CONFIG_TOOLS_KWBIMAGE=n"))))
                        (let ((target-file (string-append libexec "/" file)))
                          (mkdir-p (dirname target-file))
                          (copy-file file target-file)))
-                     uboot-files)))))))))))
+                     uboot-files))))))))
+      ;; Record the board's triplet so that CI can build
+      ;; the package natively on the board's own architecture.
+      (properties `((u-boot-triplet . ,triplet)
+                    ,@(package-properties u-boot))))))
 
 (define* (make-u-boot-rockchip-package board soc #:optional configs)
   "Return the U-Boot package for BOARD with AAarch64 Rockchip SOC
@@ -1613,7 +1617,11 @@ The package name will be that of the U-BOOT package suffixed with \"-bin\"."
                   (format #f
                           "This package only contains the file ~a."
                           u-boot-bin)))
-    (license (package-license u-boot-package))))
+    (license (package-license u-boot-package))
+    (properties (filter (match-lambda
+                          (('u-boot-triplet . _) #t)
+                          (_ #f))
+                        (package-properties u-boot-package)))))
 
 (define-public %u-boot-rpi-efi-configs
   '("CONFIG_OF_EMBED"
