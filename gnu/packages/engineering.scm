@@ -1137,7 +1137,11 @@ fonts to gEDA.")
       (native-inputs
        (list pkg-config))
       (inputs
-       (list bash-minimal boost eigen guile-3.0 libpng python-wrapper qtbase))
+       (list bash-minimal boost eigen guile-3.0 libpng python-wrapper
+             ;; Rendering in Studio is broken with Qt6.
+             ;; Use Qt5 until this is fixed: <https://github.com/libfive/libfive/issues/599>
+             ;; Discussion about this: <https://codeberg.org/guix/guix/pulls/13204>
+             qtbase-5))
       (home-page "https://libfive.com")
       (synopsis "Tool for programmatic computer-aided design")
       (description
