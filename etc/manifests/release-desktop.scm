@@ -17,6 +17,10 @@
 
 ;;; This file returns a manifest containing packages which are needed by the
 ;;; installer.
+;;;
+;;; This manifest is system-independent: it must not depend on the value of
+;;; '%current-system' at load time.  Entries for packages that are unsupported
+;;; on a given system are filtered out by (gnu ci).
 
 (use-modules (guix packages)
              (gnu packages)
@@ -102,12 +106,6 @@
 
 
 (define %desktop-manifest
-  (manifest
-   ;; Some of %SYSTEM-PACKAGES are currently unsupported on some
-   ;; systems--e.g., GNOME on 32-bit, due to Rust.  Filter them out.
-   (filter-map (lambda (package)
-                 (and (supported-package? package (%current-system))
-                      (package->manifest-entry package)))
-               (append %desktop-packages))))
+  (manifest (map package->manifest-entry %desktop-packages)))
 
 %desktop-manifest
