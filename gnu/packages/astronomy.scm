@@ -132,6 +132,7 @@
   #:use-module (gnu packages textutils)
   #:use-module (gnu packages time)
   #:use-module (gnu packages tls)
+  #:use-module (gnu packages uml)
   #:use-module (gnu packages version-control)
   #:use-module (gnu packages video)
   #:use-module (gnu packages vim)
@@ -4961,6 +4962,56 @@ files and provide related services.")
            python-asdf
            python-requests
            python-parsley))))
+
+(define-public python-ctao-datamodel
+  (package
+    (name "python-ctao-datamodel")
+    (version "1.5.2")
+    (source
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+              (url (string-append "https://gitlab.cta-observatory.org/"
+                                  "cta-computing/common/ctao-datamodel"))
+              (commit (string-append "v" version))))
+       (file-name (git-file-name name version))
+       (sha256
+        (base32 "0yybx00br0gkqdb3d1sskjd45sy6knl2mhkvln81z0h404m6qf3z"))))
+    (build-system pyproject-build-system)
+    (arguments
+     (list
+      #:test-flags
+      #~(list "--pyargs" "ctao_datamodel")
+      #:phases
+      #~(modify-phases %standard-phases
+          (add-before 'check 'remove-local-source
+            (lambda _
+              (delete-file-recursively "src"))))))
+    (native-inputs
+     (list plantuml
+           python-pytest
+           python-setuptools
+           python-setuptools-scm
+           python-sphinx))
+    (propagated-inputs
+     (list python-astropy
+           python-astropydantic
+           python-email-validator
+           python-numpy
+           python-particle
+           python-pydantic
+           python-pyyaml))
+    (home-page (string-append "https://gitlab.cta-observatory.org/"
+                              "cta-computing/common/ctao-datamodel"))
+    (synopsis "CTAO Data Model")
+    (description
+     "This package provides a @acronym{CTAO, Cherenkov Telescope Array
+Observatory} Data Model in pydantic and utilities for exporting it to latex
+and plantuml.  The intention is to cover at least the metadata-aspects of the
+CTAO data model, i.e. the DataProducts model, and other models that will be
+serialized as JSON-like documents.  It does not cover the Science data
+models (DL3, etc), which are more complex.")
+    (license license:bsd-3)))
 
 (define-public python-ctapipe
   (package
