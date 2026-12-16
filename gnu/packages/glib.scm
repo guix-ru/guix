@@ -23,6 +23,7 @@
 ;;; Copyright © 2024 Remco van 't Veer <remco@remworks.net>
 ;;; Copyright © 2024 dan <i@dan.games>
 ;;; Copyright © 2025 John Kehayias <john.kehayias@protonmail.com>
+;;; Copyright © 2026 Nico Rikken <nico@nicorikken.eu>
 ;;;
 ;;; This file is part of GNU Guix.
 ;;;
@@ -710,7 +711,7 @@ The intltool collection can be used to do these things:
     (version "2.0.7")
     (source (origin
              (method url-fetch)
-             (uri (string-append "http://files.itstool.org/itstool/itstool-"
+             (uri (string-append "https://files.itstool.org/itstool/itstool-"
                                  version ".tar.bz2"))
              (sha256
               (base32
