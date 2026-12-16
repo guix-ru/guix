@@ -10085,7 +10085,7 @@ provides shared classes and tests for @code{fog} providers and services.")
 (define-public ruby-fog-json
   (package
     (name "ruby-fog-json")
-    (version "1.2.0")
+    (version "1.5.0")
     (source (origin
               (method git-fetch)        ; for tests
               (uri (git-reference
@@ -10094,10 +10094,10 @@ provides shared classes and tests for @code{fog} providers and services.")
               (file-name (git-file-name name version))
               (sha256
                (base32
-                "0f4hbmhy22b1gbkzd3pnj5xvljp6bl7inc2y4fxh29nrmcn4pgb0"))))
+                "1kv5bzfpnpdvaq3959kmgjryfic5awkq0k9kwnlm0nlpfpsjnlhv"))))
     (build-system ruby-build-system)
     (native-inputs (list ruby-minitest))
-    (propagated-inputs (list ruby-fog-core ruby-multi-json))
+    (propagated-inputs (list ruby-fog-core ruby-json))
     (synopsis "JSON parsing tools used by @code{fog} providers")
     (description "This package containse the JSON parsing tools shared between
 a number of providers in the @code{fog} gem.  @code{fog} is a Ruby cloud
