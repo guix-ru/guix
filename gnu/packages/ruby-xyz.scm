@@ -15058,7 +15058,7 @@ over many adapters.")
 (define-public ruby-faraday
   (package
     (name "ruby-faraday")
-    (version "2.13.1")
+    (version "2.16.0")
     (source (origin
               (method git-fetch)
               (uri (git-reference
@@ -15067,7 +15067,7 @@ over many adapters.")
               (file-name (git-file-name name version))
               (sha256
                (base32
-                "1nln6cs42hr99908bfjiyjpfpi1bmpgdf2w1dii2x8fczykgahsk"))))
+                "0m8yja03xh9r1sshg3ll684bdddvingagb68d0kxjy4cdq372014"))))
     (build-system ruby-build-system)
     (arguments
      (list
