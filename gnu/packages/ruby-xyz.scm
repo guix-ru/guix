@@ -10158,9 +10158,23 @@ services library.")
                (base32
                 "1ljv08gg78sgg17wmpg4zv9aabwv1zh754q7i2a2mi1wc0y3z1z8"))))
     (build-system ruby-build-system)
-    (native-inputs (list ruby-minitest-stub-const ruby-mocha ruby-net-ssh
-                         ruby-netrc ruby-octokit ruby-pry ruby-rubocop
-                         ruby-shindo ruby-simplecov ruby-yard ))
+    (arguments
+     (list
+      #:phases
+      #~(modify-phases %standard-phases
+          (add-before 'check 'drop-unneeded-gems
+            (lambda _
+              (substitute* "Rakefile"
+                (("require 'bundler/setup'") "")
+                (("require 'yard'") "")
+                (("bundle exec ") "")
+                (("YARD::Rake::YardocTask\\.new") "proc")))))))
+    (native-inputs (list ruby-minitest-stub-const
+                         ruby-mocha
+                         ruby-net-ssh
+                         ruby-netrc
+                         ruby-octokit
+                         ruby-shindo))
     (propagated-inputs (list ruby-fog-core ruby-fog-json ruby-fog-xml
                              ruby-json ruby-libvirt))
     (synopsis "Ruby libvirt provider, either standalone or as a module for
