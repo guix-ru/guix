@@ -3225,7 +3225,7 @@ XDG-Output for wlclock to work.")
 (define-public wlroots
   (package
     (name "wlroots")
-    (version "0.20.2")
+    (version "0.20.3")
     (source
      (origin
        (method git-fetch)
@@ -3234,7 +3234,7 @@ XDG-Output for wlclock to work.")
              (commit version)))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "15jizs8487pq8mi06rn2jvwds5734dnjnh4yvg8sz9yqzjd35mjm"))))
+        (base32 "01bbq925q5932y2c05gicw1yhrszckp3n80cykx471aygf5dqnii"))))
     (build-system meson-build-system)
     (arguments
      (list #:phases
