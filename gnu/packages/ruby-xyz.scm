@@ -6819,38 +6819,58 @@ net/http library.")
 (define-public ruby-multi-json
   (package
     (name "ruby-multi-json")
-    (version "1.15.0")
+    (version "1.21.2")
     (source
      (origin
        (method git-fetch)
        ;; Tests are not distributed at rubygems.org so download from GitHub
        ;; instead.
        (uri (git-reference
-              (url "https://github.com/intridea/multi_json")
+              (url "https://github.com/sferik/multi_json")
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
         (base32
-         "0mkdvy6i00yyksjvnv6znh7wf89j9506qzzjq6bsbmbkyqrszp4d"))))
+         "0prjmvs3l3nwqrvv225c9c9cnhl3c2193rnxvzrmyr42kagarsp0"))))
     (build-system ruby-build-system)
     (arguments
      (list
-      ;; TODO Tests don't currently work with Ruby 3
-      #:tests? #f
       #:phases
       #~(modify-phases %standard-phases
           (add-before 'check 'pre-check
             (lambda _
               ;; As seen in the .travis.yml file.
-              (setenv "SKIP_ADAPTERS" "gson,jr_jackson,nsjsonserialization"))))))
+              (setenv "SKIP_ADAPTERS" "gson,jr_jackson,nsjsonserialization")
+              (substitute* "Rakefile"
+                (("require \"standard/rake\"") "")
+                (("require \"rubocop/rake_task\"") "")
+                (("RuboCop::RakeTask.*") "")
+                (("require \"yard\"") "")
+                (("YARD::Rake.*") "")
+                (("require \"yardstick/.*") "")
+                (("Yardstick::Rake.*do") "proc do"))
+              (substitute* "test/test_helper.rb"
+                (("require \"bundler/setup\"") "")
+                (("require \"simplecov\"") "")
+                (("SimpleCov\\.start") "proc")
+                (("require \"mutant/.*") ""))
+              (for-each (lambda (file)
+                          (substitute* file
+                            (("cover .*") "")))
+                        (find-files "test" ".+_test.rb"))
+              (substitute* "test/multi_json/adapter_selector/default_adapter_excluding_test.rb"
+                (("test_falls_back_to_installable_when_no_adapter_is_preloaded"
+                  test)
+                 (string-append test ";skip 'no fast_jsonparser gem'")))
+              (setenv "RUBYLIB" "lib"))))))
     (native-inputs
-     (list ruby-rspec ruby-json-pure ruby-oj ruby-yajl-ruby))
+     (list ruby-activesupport ruby-rspec ruby-oj ruby-yajl-ruby))
     (synopsis "Common interface to multiple JSON libraries for Ruby")
     (description
      "This package provides a common interface to multiple JSON libraries,
 including Oj, Yajl, the JSON gem (with C-extensions), the pure-Ruby JSON gem,
 NSJSONSerialization, gson.rb, JrJackson, and OkJson.")
-    (home-page "https://github.com/intridea/multi_json")
+    (home-page "https://github.com/sferik/multi_json")
     (license license:expat)))
 
 (define-public ruby-arr-pm
