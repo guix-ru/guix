@@ -948,15 +948,19 @@ many programming languages.")
 (define-public i3lock
   (package
     (name "i3lock")
-    (version "2.13")
-    (source (origin
-              (method url-fetch)
-              (uri (string-append "https://i3wm.org/i3lock/i3lock-"
-                                  version ".tar.bz2"))
-              (sha256
-               (base32
-                "02szjsaz7rqrdkd0r2nwgwa85c4hwfrcskxw7ryk695kmjcfhzv3"))))
-    (build-system gnu-build-system)
+    (version "2.16")
+    (source
+     (origin
+       (method git-fetch)
+       (uri
+        (git-reference
+          (url "https://github.com/i3/i3lock")
+          (commit version)))
+       (file-name (git-file-name name version))
+       (sha256
+        (base32
+         "06qqfc03vj37gqk2rsqikspiibb6fi1yi4s5q4gp7dl4sm4cgr4i"))))
+    (build-system meson-build-system)
     (native-inputs
      (list pkg-config))
     (inputs
