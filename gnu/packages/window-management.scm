@@ -1670,62 +1670,57 @@ prompt.")
       (license license:wtfpl2))))
 
 (define-public quicktile
-  ;; Latest release, 0.4.0, is 5 years old and does not use pyproject.toml yet.
-  (let ((commit "2c499beedf31d5906e86c482f70129d94e429350")
-        (revision "0"))
-    (package
-      (name "quicktile")
-      (version (git-version "0.4.0" revision commit))
-      (source
-       (origin
-         (method git-fetch)
-         (uri (git-reference
-                (url "https://github.com/ssokolow/quicktile")
-                (commit commit)))
-         (file-name (git-file-name name version))
-         (sha256
-          (base32 "08kwilln32kx2cdg1sg7ffb214fkhacchx8jd64pyjbshmradgxr"))))
-      (build-system pyproject-build-system)
-      (arguments
-       (list
-        #:test-flags
-        #~(list "tests")
-        #:phases
-        #~(modify-phases %standard-phases
-            (add-before 'check 'pre-check
-              ;; tests/test_functional.py moves windows around and thus needs
-              ;; access to an X server.
-              (lambda* (#:key tests? #:allow-other-keys)
-                (when tests?
-                  (setenv "HOME" "/tmp")
-                  (mkdir-p "/tmp/.config")
-                  (system "Xvfb :1 &")
-                  (setenv "DISPLAY" ":1")
-                  ;; First run creates /tmp/.config/quicktile.cfg.
-                  (invoke "./quicktile.sh")))))))
-      (native-inputs
-       (list openbox ;necessary for test_functional.py
-             python-pluggy
-             python-pytest
-             python-setuptools
-             xorg-server-for-tests))
-      (inputs
-       (list gtk+
-             libwnck
-             python-xlib
-             python-pygobject-3.50
-             python-dbus))
-      ;; The actual home page https://ssokolow.com/quicktile/
-      ;; gives an SSL error.
-      (home-page "https://github.com/ssokolow/quicktile")
-      (synopsis "window-tiling hotkeys to any X11 desktop")
-      (description
-       "QuickTile is a simple utility, inspired by
+  (package
+    (name "quicktile")
+    (version "0.4.1")
+    (source
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+              (url "https://github.com/ssokolow/quicktile")
+              (commit (string-append "v" version))))
+       (file-name (git-file-name name version))
+       (sha256
+        (base32 "0ydcbkh1ixrdk65dxqwr3vwvp6vm3rx7jmfcfhsmscds6bcgz3ri"))))
+    (build-system pyproject-build-system)
+    (arguments
+     (list
+      #:test-flags
+      #~(list "tests")
+      #:phases
+      #~(modify-phases %standard-phases
+          (add-before 'check 'pre-check
+            ;; tests/test_functional.py moves windows around and thus needs
+            ;; access to an X server.
+            (lambda* (#:key tests? #:allow-other-keys)
+              (when tests?
+                (setenv "HOME" "/tmp")
+                (mkdir-p "/tmp/.config")
+                (system "Xvfb :1 &")
+                (setenv "DISPLAY" ":1")
+                ;; First run creates /tmp/.config/quicktile.cfg.
+                (invoke "./quicktile.sh")))))))
+    (native-inputs
+     (list openbox ;necessary for test_functional.py
+           python-pluggy
+           python-pytest
+           python-setuptools
+           xorg-server-for-tests))
+    (inputs
+     (list gtk+
+           libwnck
+           python-xlib
+           python-pygobject-3.50
+           python-dbus))
+    (home-page "https://ssokolow.com/quicktile/")
+    (synopsis "Window-tiling hotkeys to any X11 desktop")
+    (description
+     "QuickTile is a simple utility, inspired by
 @url{https://github.com/dozius/winsplit-revolution, WinSplit Revolution} for
 Windows, which adds window-tiling keybindings to existing X11 window manager.
 It may be used as a standalone alternative to the keyboard related features of
 the Compiz Grid plugin.")
-      (license license:gpl2+))))
+    (license license:gpl2+)))
 
 (define-public i3lock-color
   (package
