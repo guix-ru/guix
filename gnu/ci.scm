@@ -512,7 +512,9 @@ valid.  Append SUFFIX to the job name."
 
 (define (manifests->jobs store manifests systems)
   "Return the list of jobs for the entries in MANIFESTS, a list of file
-names, for each one of SYSTEMS."
+names, for each one of SYSTEMS.  Package entries are skipped on systems they
+do not support.  MANIFESTS are loaded once and must not depend on the value of
+'%current-system'."
   (define (load-manifest manifest)
     (save-module-excursion
      (lambda ()
@@ -548,7 +550,14 @@ names, for each one of SYSTEMS."
                               manifests)
                   manifest-entry=?)))
     (append-map (lambda (system)
-                  (map (cut manifest-entry->job <> system) entries))
+                  (filter-map (lambda (entry)
+                                (match (manifest-entry-item entry)
+                                  ((? package? package)
+                                   (and (supported-package? package system)
+                                        (manifest-entry->job entry system)))
+                                  (_
+                                   (manifest-entry->job entry system))))
+                              entries))
                 systems)))
 
 (define (arguments->systems arguments)
