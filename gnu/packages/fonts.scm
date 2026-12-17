@@ -1414,6 +1414,29 @@ ko (Korean) locales for @code{fontconfig}.")
     ;; GPLv2 with font embedding exception.
     (license license:gpl2)))
 
+(define-public font-yuji
+  (package
+    (name "font-yuji")
+    (version "3.000")
+    (source
+     (origin
+       (method url-fetch)
+       (uri (string-append
+             "https://github.com/Kinutafontfactory/Yuji/releases/download/"
+             version "/Kinutafontfactory-Yuji-"
+             (string-replace-substring version "." "_") ".zip"))
+       (sha256
+        (base32 "1nzf6xzfbz3c4nwpqjv11ba43rlaalmgcd1sx18q22g5frckkqdz"))))
+    (build-system font-build-system)
+    (home-page "https://github.com/Kinutafontfactory/Yuji")
+    (synopsis "Fonts of characters handwritten by calligrapher Yuji Kataoka")
+    (description
+     "Yuji is a family of five fonts based on characters handwritten by the
+calligrapher Yuji Kataoka: three kana-and-kanji fonts (Yuji Mai, Yuji Boku and
+Yuji Syuku) and two hentaigana fonts (Yuji Hentaigana Akari and Yuji
+Hentaigana Akebono), for Japanese typography.")
+    (license license:silofl1.1)))
+
 (define-public font-raleway
   (package
     (name "font-raleway")
