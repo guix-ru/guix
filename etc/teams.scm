@@ -1457,11 +1457,6 @@ the \"texlive\" importer."
                        "trevdev")
   emacs lisp)
 
-(define-member (person "pukkamustard"
-                       "pukkamustard@posteo.net"
-                       "pukkamustard")
-  ocaml)
-
 (define-member (person "Josselin Poiret"
                        "dev@jpoiret.xyz"
                        "jpoiret")
