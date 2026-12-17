@@ -6149,7 +6149,7 @@ optimized low-level code (primarily C) for fast computations.")
 (define-public python-galpy
   (package
     (name "python-galpy")
-    (version "1.12.1")
+    (version "1.12.2")
     (source
      (origin
        (method git-fetch)
@@ -6158,10 +6158,11 @@ optimized low-level code (primarily C) for fast computations.")
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0xcpvvswvxbhwmy6j4xsxgj1dwmxvdxf50qzv9c9h052xjkqq4jd"))))
+        (base32 "0ilrqcfxd89b6f4rbvyaa2wkhyrcvsqwpdsa6y288zaqpa4h4pq2"))))
     (build-system pyproject-build-system)
     (arguments
      (list
+      ;; tests: 1013 passed, 4 skipped, 8 deselected, 1383 warnings
       #:test-flags
       ;; Test steps are taken from project's GitHub Actions file. Full test
       ;; suite might take about 2h to complete.
@@ -6174,7 +6175,11 @@ optimized low-level code (primarily C) for fast computations.")
               "--deselect=tests/test_orbit.py::test_from_name_simbad_mirror_fallback"
               "--deselect=tests/test_orbit.py::test_from_name_simbad_not_found_inside_handler"
               "--deselect=tests/test_orbit.py::test_from_name_values"
-              "--deselect=tests/test_orbits.py::test_from_name_values")
+              "--deselect=tests/test_orbits.py::test_from_name_values"
+              ;; OSError: failed to connect to SIMBAD (tried
+              ;; simbad.cds.unistra.fr, simbad.harvard.edu, simbad.idia.ac.za)
+              ;; See: <https://github.com/jobovy/galpy/pull/2088>.
+              "--deselect=tests/test_orbit.py::test_from_name_simbad_unlisted_mirror")
       #:phases
       #~(modify-phases %standard-phases
           ;; XXX: Sanity check failes with error: ImportError: dynamic module
@@ -6212,20 +6217,20 @@ optimized low-level code (primarily C) for fast computations.")
             (lambda _
               (setenv "MPLBACKEND" "Agg"))))))
     (native-inputs
-     (list python-numexpr
-           python-pytest
-           python-setuptools))
+     (list python-pytest python-setuptools))
     (inputs
      (list gsl))
     (propagated-inputs
-     (list python-astropy
-           python-astroquery
-           python-matplotlib
-           python-numba
+     (list python-matplotlib
            python-numpy
            python-packaging
-           python-pynbody
            python-scipy
+           ;; [optional]
+           python-astropy
+           python-astroquery
+           python-numba
+           python-numexpr
+           python-pynbody
            python-tqdm))
     (home-page "https://www.galpy.org/")
     (synopsis "Galactic Dynamics in Python")
