@@ -73,7 +73,7 @@
 (define-public cuirass
   (package
     (name "cuirass")
-    (version "1.3.7")
+    (version "1.3.8")
     (source
      (origin
        (method git-fetch)
@@ -83,7 +83,7 @@
        (file-name (git-file-name name version))
        (sha256
         (base32
-         "1ck6hg20nl6nm1v1981b5349lc54vkjkbvnabvp053kgnph7vb0k"))))
+         "12bic25379y8f09m2myq58k24lviab747zvnkyg9aw4x2v0wrywv"))))
     (build-system gnu-build-system)
     (arguments
      (list #:modules `((guix build utils)
