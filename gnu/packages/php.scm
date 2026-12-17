@@ -402,13 +402,13 @@ systems, web content management systems and web frameworks.")
   (package
     (inherit php-8.5)
     (home-page "https://www.php.net/")
-    (version "8.4.28")
+    (version "8.4.29")
     (source
      (origin
        (method url-fetch)
        (uri (string-append home-page "distributions/" "php-" version ".tar.xz"))
        (sha256
-        (base32 "0wndmr6hvf0j2f8mzj1rxvk29j7c8k6m1zdjf3r590fxwmhc73hc"))
+        (base32 "0iyvhp91p8wh5a5igb0fvcj36p61p2k7dhxys14azzqak6ln3dgr"))
        (modules '((guix build utils)))
        (snippet
         '(with-directory-excursion "ext"
