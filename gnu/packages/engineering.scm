@@ -1041,8 +1041,8 @@ fonts to gEDA.")
       (license license:gpl2+))))
 
 (define-public libfive
-  (let ((commit "8d7e15dcb1aa77deaba771856a3dc10ec0ca46b1")
-        (revision "6"))
+  (let ((commit "ea5096faaa12a2953b4480ec94b1c8151e641212")
+        (revision "7"))
     (package
       (name "libfive")
       (version (git-version "0" revision commit))
@@ -1053,9 +1053,8 @@ fonts to gEDA.")
                       (commit commit)))
                 (sha256
                  (base32
-                  "1zzq831gxhr6d79glvkhmcfxsq8liagg5hfix0yaqn1nfqdrqrdj"))
-                (file-name (git-file-name name version))
-                (patches (search-patches "libfive-quaternion-header.patch"))))
+                  "1v2z3slfjn57nmxcg8cg94kwxrns6wclkb7pvlacpdd00mrp8g36"))
+                (file-name (git-file-name name version))))
       (build-system cmake-build-system)
       (arguments
        (list
