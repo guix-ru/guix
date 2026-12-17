@@ -8548,6 +8548,40 @@ translations.")
            python-numpy
            python-scipy))))
 
+(define-public python-nsb2
+  (package
+    (name "python-nsb2")
+    (version "0.1.0")
+    (source
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+              (url (string-append "https://gitlab.cta-observatory.org/"
+                                  "cta-computing/common/nsb2"))
+              (commit (string-append "v" version))))
+       (file-name (git-file-name name version))
+       (sha256
+        (base32 "1mabg3jms9nkkp63xv6bw8lxfn8dya0h58k9dwsiwakgmnk7z08y"))))
+    (build-system pyproject-build-system)
+    (native-inputs
+     (list python-pytest python-setuptools))
+    (propagated-inputs
+     (list python-astropy
+           python-dust-extinction
+           python-healpy
+           python-numpy
+           python-scikit-learn
+           python-scipy
+           python-tables))
+    (home-page "https://gerritro.github.io/nsb2/")
+    (synopsis "Night Sky Background Simulator")
+    (description
+     "nsb2 is a Python library for calculating the effect of night sky
+background (NSB) on telescopes with large pixel areas, namely imaging air
+Cherenkov telescopes (IACTs).  It includes models from theory and experimental
+data for star light, zodiacal light, moon light and airglow.")
+    (license license:bsd-3)))
+
 (define-public python-ogadf-schema
   (package
     (name "python-ogadf-schema")
