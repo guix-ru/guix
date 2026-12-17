@@ -142,6 +142,7 @@
   #:use-module (gnu packages gtk)
   #:use-module (gnu packages guile)
   #:use-module (gnu packages guile-xyz)
+  #:use-module (gnu packages haskell-apps)
   #:use-module (gnu packages haskell-xyz)
   #:use-module (gnu packages icu4c)
   #:use-module (gnu packages jemalloc)
@@ -806,7 +807,7 @@ aliasing facilities to work just as they would on normal mail.")
 (define-public mutt
   (package
     (name "mutt")
-    (version "2.3.3")
+    (version "2.4.3")
     (source
      (origin
        (method git-fetch)
@@ -818,11 +819,16 @@ aliasing facilities to work just as they would on normal mail.")
                        "-rel"))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1npij92kd0yar4b9g1afi98r9h9za5ipjk3fkyrpcj7ac24n4z20"))
+        (base32 "1jsw8yw83rpy9nxgscssqb08nbi5d8b1mijxqyc8i5c1x24dy00i"))
        (patches (search-patches "mutt-store-references.patch"))))
     (build-system gnu-build-system)
     (native-inputs
-     (list autoconf automake))
+     (list autoconf
+           automake
+           docbook-xml-4.2
+           gettext-minimal
+           libxml2
+           shellcheck))
     (inputs
      (list cyrus-sasl
            gdbm
@@ -833,20 +839,31 @@ aliasing facilities to work just as they would on normal mail.")
            perl
            sqlite))
     (arguments
-     `(#:configure-flags '("--enable-smtp"
-                           "--enable-imap"
-                           "--enable-pop"
-                           "--enable-gpgme"
-                           "--enable-hcache" ; for header caching
-                           "--enable-sidebar"
-                           "--enable-autocrypt"
-                           "--with-ssl"
-                           "--with-sasl"
-                           "--with-sqlite3" ; required for Autocrypt
-                           "--with-idn2" ; recommended for Autocrypt
-                           ;; So that mutt does not check whether the path
-                           ;; exists, which it does not in the chroot.
-                           "--with-mailpath=/var/mail")))
+     (list
+      #:configure-flags #~'("--enable-smtp"
+                            "--enable-imap"
+                            "--enable-pop"
+                            "--enable-gpgme"
+                            "--enable-hcache" ; for header caching
+                            "--enable-sidebar"
+                            "--enable-autocrypt"
+                            "--with-ssl"
+                            "--with-sasl"
+                            "--with-sqlite3" ; required for Autocrypt
+                            "--with-idn2" ; recommended for Autocrypt
+                            ;; So that mutt does not check whether the path
+                            ;; exists, which it does not in the chroot.
+                            "--with-mailpath=/var/mail")
+      #:phases
+      #~(modify-phases %standard-phases
+          (add-after 'unpack 'ignore-errors
+            (lambda _
+              (substitute* "txt2c.sh"
+                (("(echo|tr) " _ command)
+                 (string-append "# shellcheck disable=SC2317\n"
+                                (which command) " "))
+                (("if \\./txt2c")
+                 "# shellcheck disable=SC2317\nif ./txt2c")))))))
     (home-page "http://www.mutt.org/")
     (synopsis "Mail client")
     (description
