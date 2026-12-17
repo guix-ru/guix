@@ -5706,7 +5706,7 @@ of dates.")
 (define-public python-esutil
   (package
     (name "python-esutil")
-    (version "0.6.16")
+    (version "0.6.17")
     (source
      (origin
        (method git-fetch)
@@ -5715,18 +5715,8 @@ of dates.")
               (commit version)))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "05csk5asq3si7gdq8mpfh288z10rs45ylpcrrcjx0009q52l95xq"))))
+        (base32 "0nip0c7wkspbws28k9iid5zb61mfr0c5v461f4qw4cxy6i8a5fjb"))))
     (build-system pyproject-build-system)
-    (arguments
-     (list
-      #:phases
-      #~(modify-phases %standard-phases
-          (add-before 'build 'relax-gcc-14-strictness
-            (lambda _
-              (setenv "CFLAGS" (string-join
-                                (list "-g" "-O2"
-                                      "-Wno-error=incompatible-pointer-types")
-                                " ")))))))
     (native-inputs
      (list python-pytest
            python-setuptools))
