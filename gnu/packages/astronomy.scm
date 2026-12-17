@@ -5962,7 +5962,7 @@ all the input image headers.")
 (define-public python-fitscube
   (package
     (name "python-fitscube")
-    (version "2.11.0")
+    (version "2.12.2")
     (source
      (origin
        (method git-fetch)
@@ -5971,7 +5971,7 @@ all the input image headers.")
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0qbarwhdvfwi11amz31a231xcxcd3q7d2ah3fb9557vrfgyc8r44"))))
+        (base32 "1cb7ync4rqdq0q6cb3xkpamc889v6c2h6kril8qq385wki0bwq0m"))))
     (build-system pyproject-build-system)
     (native-inputs
      (list python-hatch-vcs
@@ -5983,7 +5983,10 @@ all the input image headers.")
      (list python-astropy
            python-numpy
            python-radio-beam
-           python-tqdm))
+           python-tqdm
+           ;; [optional]
+           python-pgzip
+           python-uvloop))
     (home-page "https://github.com/AlecThomson/fitscube")
     (synopsis "FITS cubes Python library")
     (description
