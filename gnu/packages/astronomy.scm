@@ -11085,7 +11085,12 @@ to produce realistic WFI images.")
               ;; sbpy's :func:`~sbpy.units.spectral_density_vega` provides the
               ;; equivalencies, which astropy would use to convert the units.
               ;; The function requires a wavelength, frequency, or bandpass:
-              "--deselect=docs/sbpy/units.rst::units.rst")
+              "--deselect=docs/sbpy/units.rst::units.rst"
+              ;; KeyError: 'Request does not have corresponding mocked data'
+              (string-append "--deselect=sbpy/data/tests/test_ephem_cli.py"
+                             "::TestEphemCLI::test_asteroid[miriade-Ceres]")
+              (string-append "--deselect=sbpy/data/tests/test_ephem_cli.py"
+                             "::TestEphemCLI::test_comet[miriade-2P]"))
       #:phases
       #~(modify-phases %standard-phases
           (add-before 'check 'pre-check
