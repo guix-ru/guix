@@ -6139,7 +6139,7 @@ c2pap web portaland to convert gadget files to HDF5.")
 (define-public python-gala
   (package
     (name "python-gala")
-    (version "1.12.0")
+    (version "1.13.0")
     (source
      (origin
        (method git-fetch)
@@ -6148,7 +6148,7 @@ c2pap web portaland to convert gadget files to HDF5.")
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0gndkcykycqckd4z42gkc9dqdv9rr8qnbx117nyyksd67a910s1i"))))
+        (base32 "0wqvpqw1lq62mzrvc0sw6nqna1qiv12dcldxh8amd5x2l76ksb86"))))
     (build-system pyproject-build-system)
     (arguments
      (list
