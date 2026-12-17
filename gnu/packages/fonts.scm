@@ -77,6 +77,7 @@
 ;;; Copyright © 2026 bdunahu <bdunahu@operationnull.com>
 ;;; Copyright © 2026 willow xyz <willow@phantoma.online>
 ;;; Copyright © 2026 Jani Juhani Sinervo <jani@sinervo.fi>
+;;; Copyright © 2026 Nico Rikken <nico@nicorikken.eu>
 ;;;
 ;;; This file is part of GNU Guix.
 ;;;
@@ -405,6 +406,26 @@ lower-case text.  Inter is a variable font with several OpenType features,
 like contextual alternates that adjusts punctuation depending on the shape of
 surrounding glyphs, slashed zero for when you need to disambiguate \"0\" from
 \"o\", tabular numbers, etc.")
+    (license license:silofl1.1)))
+
+(define-public font-librebarcode
+  (package
+    (name "font-librebarcode")
+    (version "1.008")
+    (source
+     (origin
+       (method url-fetch)
+       (uri (string-append
+             "https://github.com/graphicore/librebarcode/releases/download/"
+             "v" version "/LibreBarcode_v" version ".zip"))
+       (sha256
+        (base32 "018da53ii6121pig80pjzd60bpp6010dk55ir7wqhiqrqy6fvfg3"))))
+    (build-system font-build-system)
+    (home-page "https://graphicore.github.io/librebarcode/")
+    (synopsis "Barcode fonts")
+    (description
+     "Libre Barcode fonts enable you to write barcodes in the Code 39, Code
+128, and EAN/UPC formats, with or without text below the code.")
     (license license:silofl1.1)))
 
 (define-public font-lilex
