@@ -1120,7 +1120,7 @@ for \"genetic modifications\" as described by e.g.
 (define-public ginga
   (package
     (name "ginga")
-    (version "7.6.0")
+    (version "7.8.0")
     (source
      (origin
        (method git-fetch)
@@ -1129,18 +1129,12 @@ for \"genetic modifications\" as described by e.g.
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0zr9a1083pbci2v44zn02ii0imgzjdqi7m0jn4mxs8v1fbhaif0a"))))
+        (base32 "0hh7vcnfrll4mrnhzw6sy0znlqhxy15b4p72x9w98qqswazzzc1m"))))
     (build-system pyproject-build-system)
     (arguments
      (list
       #:phases
       #~(modify-phases %standard-phases
-         (add-after 'unpack 'relax-requirements
-           (lambda _
-             (substitute* "setup.cfg"
-               ;; All tests passed with older Pillow, remove when it's
-               ;; updated.
-               (("pillow>=12.3.0") "pillow"))))
           (add-before 'sanity-check 'set-home
             (lambda _
               (setenv "HOME" "/tmp"))))))
@@ -1164,13 +1158,17 @@ for \"genetic modifications\" as described by e.g.
            python-astroquery
            python-dateutil
            python-exif-read
+           ;; python-lcms2                 ;not packaged yet in Guix
            python-matplotlib
            python-photutils
            python-pillow-heif
+           python-pyavm
            python-pycairo
            python-pyqt-6
            python-pyside-6
+           python-pyvo
            python-scipy
+           python-sep
            python-tornado))
     (home-page "https://ejeschke.github.io/ginga/")
     (synopsis "Scientific image viewer and toolkit for FITS files")
