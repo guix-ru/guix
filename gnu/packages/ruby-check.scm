@@ -63,6 +63,7 @@
   #:use-module (guix packages)
   #:use-module (guix utils)
   #:use-module (gnu packages)
+  #:use-module (gnu packages base)
   #:use-module (gnu packages rails)
   #:use-module (gnu packages ruby)
   #:use-module (gnu packages ruby-xyz))
@@ -554,16 +555,29 @@ announcement.")
 (define-public ruby-json
   (package
     (name "ruby-json")
-    (version "2.18.1")
+    ;; Too high version is incompatible with the current packaged RuboCop.
+    (version "2.19.9")
     (source
      (origin
-       (method url-fetch)
-       (uri (rubygems-uri "json" version))
+       (method git-fetch) ;for tests
+       (uri (git-reference
+             (url "https://github.com/ruby/json")
+             (commit (string-append "v" version))))
+       (file-name (git-file-name name version))
        (sha256
         (base32
-         "11prr7nrxh1y4rfsqa51gy4ixx63r18cz9mdnmk0938va1ajf4gy"))))
+         "0rx5385d290vjnk9x5djkrgdqnypgy02ysgx1f9nzhixpjnwd4a5"))))
     (build-system ruby-build-system)
-    (arguments '(#:tests? #f)) ; dependency cycle with sdoc
+    (arguments
+     (list
+      #:phases
+      #~(modify-phases %standard-phases
+          (add-before 'check 'drop-simplecov-setup
+            (lambda _
+              (substitute* "test/json/test_helper.rb"
+                (("require 'simplecov'") "")
+                (("SimpleCov\\.start") "proc")))))))
+    (native-inputs (list ruby-rake-compiler ruby-test-unit-ruby-core which))
     (synopsis "JSON library for Ruby")
     (description "This Ruby library provides a JSON implementation written as
 a native C extension.")
