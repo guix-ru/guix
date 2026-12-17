@@ -69,14 +69,14 @@
 (define-public php-8.5
   (package
     (name "php")
-    (version "8.5.13")
+    (version "8.5.14")
     (home-page "https://www.php.net/")
     (source
      (origin
        (method url-fetch)
        (uri (string-append home-page "distributions/" "php-" version ".tar.xz"))
        (sha256
-        (base32 "0pvqbfzwfgndp5i3ia2r77ab7s2ql12fq5lris0n2c0cmyn04xk0"))
+        (base32 "0zp16lsapr8j5271yhxg0qcmpyxnh0bw4m3cnxy3fispnrybb8hs"))
        (modules '((guix build utils)))
        (snippet
         '(with-directory-excursion "ext"
