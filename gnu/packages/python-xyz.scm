@@ -26616,25 +26616,26 @@ and integration into other projects.")
     (name "python-bagit")
     (version "1.9.0")
     (source
-      (origin
-        (method git-fetch) ; no tests in PyPI
-        (uri (git-reference
-               (url "https://github.com/LibraryOfCongress/bagit-python")
-               (commit (string-append "v" version))))
-        (file-name (git-file-name name version))
-        (sha256
-         (base32
-          "12qfqha70vhc8pclq0kzv7xk0i44ramnlkphybv7419vdl4aay40"))))
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+              (url "https://github.com/LibraryOfCongress/bagit-python")
+              (commit (string-append "v" version))))
+       (file-name (git-file-name name version))
+       (sha256
+        (base32 "12qfqha70vhc8pclq0kzv7xk0i44ramnlkphybv7419vdl4aay40"))))
     (build-system pyproject-build-system)
     (arguments
-     (list #:test-flags #~(list "test.py")))
+     (list #:test-backend #~'custom
+           #:test-flags #~(list "test.py")))
     (native-inputs
-     (list python-pytest python-setuptools python-setuptools-scm python-wheel))
+     (list python-setuptools python-setuptools-scm))
     (home-page "https://libraryofcongress.github.io/bagit-python/")
     (synopsis "Create and validate BagIt packages")
-    (description "Bagit is a Python library and command line utility for working
-     with BagIt style packages.  BagIt is a minimalist packaging format for digital
-     preservation.")
+    (description
+     "Bagit is a Python library and command line utility for working with
+BagIt style packages.  BagIt is a minimalist packaging format for digital
+preservation.")
     (license license:cc0)))
 
 (define-public python-prov
