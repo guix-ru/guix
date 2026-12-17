@@ -3087,6 +3087,32 @@ Standalone}.")
 PLY,a Lex/YACC-style parser generator toolkit for Python.")
     (license license:bsd-3)))
 
+(define-public python-psrecord
+  (package
+    (name "python-psrecord")
+    (version "1.4")
+    (source
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+              (url "https://github.com/astrofrog/psrecord")
+              (commit (string-append "v" version))))
+       (file-name (git-file-name name version))
+       (sha256
+        (base32 "01s671f7s9drja0z6iiqzp52i17mfs78sjr11ldh0234j3fzqj8p"))))
+    (build-system pyproject-build-system)
+    (native-inputs
+     (list python-pytest python-setuptools python-setuptools-scm))
+    (propagated-inputs
+     (list python-psutil))
+    (home-page "https://github.com/astrofrog/psrecord")
+    (synopsis "Record the CPU and memory activity of a process")
+    (description
+     "@code{psrecord} is a small utility that uses the psutil library to
+record the CPU and memory activity of a process.  The package is still under
+development and is therefore experimental.")
+    (license license:bsd-2)))
+
 (define-public python-puccinialin
   (package
     (name "python-puccinialin")
