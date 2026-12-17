@@ -44586,8 +44586,8 @@ automatically be applied to the buffer in the format of a git merge.")
       (license license:gpl3+))))
 
 (define-public emacs-dimmer
-  (let ((commit "bbab62f01d45086b9098f6a0ab765282d9c7bc45")
-        (revision "1"))
+  (let ((commit "5525d29bac335a67040bcfc6a5c7083ebe5ac2f8")
+        (revision "2"))
     (package
       (name "emacs-dimmer")
       (version (git-version "0.4.3" revision commit))
@@ -44600,7 +44600,7 @@ automatically be applied to the buffer in the format of a git merge.")
          (file-name (git-file-name name version))
          (sha256
           (base32
-           "1azpm377q2qvwfgfpc01fgma66s52xy829r2kjadqsw0px0gjkq4"))))
+           "1ch3cq0zk3ikgmh16r9psvs0sca4l43izabxk1bj4z4dq49lvgac"))))
       (build-system emacs-build-system)
       (arguments (list #:tests? #f))    ; no tests
       (home-page "https://github.com/gonewest818/dimmer.el")
