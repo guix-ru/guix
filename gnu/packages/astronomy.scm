@@ -7285,7 +7285,7 @@ parameters described on the ensemble level.")
 (define-public python-hissw
   (package
     (name "python-hissw")
-    (version "2.3")
+    (version "3.0.0")
     (source
      (origin
        (method git-fetch)
@@ -7294,7 +7294,7 @@ parameters described on the ensemble level.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1fcd4m7m34g7b6higdxy58aw7dbjqh7wfzn82zv72vzy4rayi1qc"))))
+        (base32 "0x992cgnpz1036fap2mdsg0yvnwiif1g4a5f92240ic83g766c87"))))
     (build-system pyproject-build-system)
     (arguments
      (list #:tests? #f))        ;they need local installation of IDL
