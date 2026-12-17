@@ -5469,6 +5469,7 @@ used with local NetDRMS sites.")
       ;; tests:  363 passed, 41 skipped, 2 deselected, 74 warnings
       #:test-flags
       ;; XXX: 2 tests fail with Astropy 8.0.3.
+      ;; See: <https://github.com/karllark/dust_extinction/issues/287>.
       #~(list (string-append "--deselect=dust_extinction/tests/"
                              "test_axavtoexv.py"
                              "::test_AxAvtoExv_with_P92_fitting")
@@ -5476,7 +5477,8 @@ used with local NetDRMS sites.")
     (native-inputs
      (list python-pytest
            python-pytest-doctestplus
-           python-setuptools))
+           python-setuptools
+           python-setuptools-scm))
     (propagated-inputs
      (list python-astropy
            python-scipy))
