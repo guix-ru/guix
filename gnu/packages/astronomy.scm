@@ -9114,34 +9114,42 @@ ecosystem.")
 (define-public python-poppy
   (package
     (name "python-poppy")
-    (version "1.2.0")
+    (version "1.2.1")
     (source
      (origin
        (method url-fetch)
        (uri (pypi-uri "poppy" version))
        (sha256
-        (base32 "0vxz3slinmkyr57bgsk8k94sspl33x2h9afbvji4b355pfg6glir"))))
+        (base32 "1d6m7z97l4kkc83c89kd0jlm630id3wl1kncdvc66xgqb7hkii64"))))
     (build-system pyproject-build-system)
     (arguments
      (list
+      ;; tests: 175 passed, 8 skipped, 1 xpassed
       #:test-flags
       #~(list "--numprocesses" (number->string (parallel-job-count))
-              "--ignore=docs/exts/numfig.py")))
+              ;; LookupError: Don't know how to compute bandpass for a filter
+              ;; named johnson_u
+              (string-append "--deselect=poppy/tests/test_instrument.py"
+                             "::test_synphot_spectra_cache")
+              ;;  LookupError: Don't know how to compute bandpass for a filter
+              ;;  named johnson_b
+              (string-append "--deselect=poppy/tests/test_instrument.py"
+                             "::test_instrument_source_synphot"))))
     (native-inputs
      (list python-docutils
            python-pytest
            python-pytest-astropy
            python-pytest-xdist
-           python-setuptools-scm))
+           python-setuptools-scm
+           python-sphinx))
     (propagated-inputs
-     ;; XXX: With python-synphot (marked as optional) package added to the list
-     ;; it tries to download from remote host during tests and fails. Overall
-     ;; tests take up to 5-8min to pass.
      (list python-astropy
            python-matplotlib
            python-numexpr
            python-numpy
-           python-scipy))
+           python-scipy
+           ;; [optional]
+           python-synphot))
     (home-page "https://poppy-optics.readthedocs.io/")
     (synopsis "Physical Optics Propagation in Python")
     (description
