@@ -71,6 +71,7 @@
 ;;; Copyright © 2026 Ingar <ingar@onionmail.info>
 ;;; Copyright © 2026 Nguyễn Gia Phong <cnx@loang.net>
 ;;; Copyright © 2026 Luca Kredel <luca.kredel@web.de>
+;;; Copyright © 2026 Igorj Gorjaĉev <igor@goryachev.org>
 ;;;
 ;;; This file is part of GNU Guix.
 ;;;
@@ -2065,7 +2066,7 @@ Enterprise Cloud, and GitHub Enterprise Server 2.20+.")
   (package
     (name "cgit")
     ;; Update the ‘git-source’ input as well.
-    (version "1.3")
+    (version "1.3.1")
     (source (origin
               (method git-fetch)
               (uri (git-reference
@@ -2073,7 +2074,7 @@ Enterprise Cloud, and GitHub Enterprise Server 2.20+.")
                      (commit (string-append "v" version))))
               (sha256
                (base32
-                "1miwjvh4maxx6b5345wjnndzw58907lh9vif5ajqwwda6sicsnmj"))
+                "0n8q32gs5ajq8987yipbycd48gihn6z4q8r6zkwdn6babw0zqchz"))
               (file-name (git-file-name name version))))
     (build-system gnu-build-system)
     (arguments
@@ -2148,10 +2149,10 @@ Enterprise Cloud, and GitHub Enterprise Server 2.20+.")
              ;; Building cgit requires a Git source tree.
              ;; cgit is tightly bound to git.  Use GIT_VER from the Makefile,
              ;; which may not match the current (package-version git).
-             (uri "mirror://kernel.org/software/scm/git/git-2.53.0.tar.xz")
+             (uri "mirror://kernel.org/software/scm/git/git-2.54.0.tar.xz")
              (sha256
               (base32
-               "0ly6335f4qd5qkzk3xwib6h1i26w17b37968zsyvnqdhh1yvs62q"))
+               "18w18qay032ir85d5fzd6iz0bsrihzsdpa4sz2gff3f1chiid2gn"))
              (file-name "git-source.tar.xz"))
            bash-minimal
            openssl
