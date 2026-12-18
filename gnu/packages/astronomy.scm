@@ -10247,16 +10247,13 @@ weather indices as pysat.Instrument objects.")
 (define-public python-pysiaf
   (package
     (name "python-pysiaf")
-    (version "0.29.0")
+    (version "0.30.0")
     (source
      (origin
-       (method git-fetch)
-       (uri (git-reference
-              (url "https://github.com/spacetelescope/pysiaf")
-              (commit (string-append "v" version))))
-       (file-name (git-file-name name version))
+       (method url-fetch)
+       (uri (pypi-uri "pysiaf" version))
        (sha256
-        (base32 "04ynvwny6608mrxp54cw5lgjav7vg69alg1gyar1s1zykd75mm12"))))
+        (base32 "1i0vsvl2wqim4srp3x0ai750fhddhmxqz8hibp6nhg78260w86s3"))))
     (build-system pyproject-build-system)
     (arguments
      (list
