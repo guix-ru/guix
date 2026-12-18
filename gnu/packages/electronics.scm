@@ -3109,6 +3109,74 @@ clock tree synthesis, routing, parasitic extraction, and timing analysis.")
     (synopsis
      "Collection of tools for semiconductor digital design, cli version.")))
 
+(define-public panda-bambu
+  (package
+    (name "panda-bambu")
+    (version "2026.11")
+    (source
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+              (url "https://github.com/ferrandi/PandA-bambu")
+              (commit version)
+              ;; Requires unpackaged dependencies and relesases.
+              (recursive? #t)))
+       (sha256
+        (base32 "192xs8kkvdyps1k2y0wkdlal9yapppzj3h6swil2kwxr91j6ja64"))
+       (patches
+        (search-patches "panda-bambu-disable-glaze-install.patch"))
+       (file-name (git-file-name name version))))
+    (build-system cmake-build-system)
+    (arguments
+     (list
+      #:configure-flags
+      #~(list "-DCMAKE_C_COMPILER=gcc"
+              "-DCMAKE_CXX_COMPILER=g++")
+      #:phases
+      #~(modify-phases %standard-phases
+          (add-after 'unpack 'disable-tests
+            (lambda _
+              ;; These two tests fail with "Could not find executable".
+              (substitute* "etc/clang_plugin/CMakeLists.txt"
+                (("ac_channel_disjoint_channels") "")
+                (("ac_channel_abi_recognition") ""))))
+          (add-after 'unpack 'unbundle-glaze
+            (lambda _
+              (delete-file-recursively "ext/glaze")
+              (substitute* "ext/CMakeLists.txt"
+                (("\\$\\{CMAKE_CURRENT_SOURCE_DIR}/glaze/include")
+                 (string-append
+                  #$(this-package-input "glaze") "/glaze/include)")))))
+          (add-after 'install 'wrap
+            (lambda _
+              (for-each
+               (lambda (program)
+                 (wrap-program (string-append #$output "/bin/" program)
+                   `("PATH" ":" prefix
+                     (,(string-append
+                        #$(this-package-native-input "clang-toolchain")
+                        "/bin")))))
+               (list "bambu" "bambu-cc" "eucalyptus" "record_output")))))))
+    (native-inputs
+     (list bison
+           clang-toolchain-19
+           flex
+           (module-ref (resolve-interface '(gnu packages commencement))
+                       'gcc-toolchain)
+           python-minimal-wrapper))
+    (inputs
+     (list bash-minimal boost glaze zlib))
+    (home-page "https://panda.deib.polimi.it")
+    (synopsis
+     "@acronym{HLS, high-level synthesis} framework in HW-SW co-design")
+    (description
+     "@code{Pandas} includes methodologies supporting the research on
+high-level synthesis of hardware accelerators, on parallelism extraction for
+embedded systems, on hardware/software partitioning and mapping, on metrics
+for performance estimation of embedded software applications and on dynamic
+reconfigurable devices.")
+    (license license:asl2.0)))          ;with LLVM exceptions
+
 (define-public pulseview
   (package
     (name "pulseview")
