@@ -11725,7 +11725,7 @@ Computing Cluster, HPCC}
 (define-public python-spacepy
   (package
     (name "python-spacepy")
-    (version "0.7.0")
+    (version "0.8.0")
     (source
      (origin
        (method git-fetch)
@@ -11734,7 +11734,7 @@ Computing Cluster, HPCC}
               (commit (string-append "release-" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1i9657j4qll3f8z20n9md93yh35n0vjj32k522bdqxq5pda8dng0"))))
+        (base32 "18gmq4p504al0sj16wvch15kvn4qj4lilfx1dr9i22j1nb0yhvy8"))))
     (build-system pyproject-build-system)
     (arguments
      (list
@@ -11751,7 +11751,7 @@ Computing Cluster, HPCC}
               "--ignore=tests/test_time.py"
               ;; AssertionError: Lists differ: ['[sp[38 chars]cePy UNRELEASED
               ;; default test entry: value\n', [38 chars]]\n'] != ['[sp[38
-              ;; chars]cePy 0.7.0 default test entry: value\n', '#tes[33
+              ;; chars]cePy 0.8.0 default test entry: value\n', '#tes[33
               ;; chars]]\n']
               (string-append "--deselect=tests/test_base.py::"
                              "SpacepyConfigTests::"
