@@ -2446,13 +2446,10 @@ project's home at Codeberg}.
 @cindex branching strategy
 @cindex rebuild scheduling strategy
 
-@c TODO: Update when qa.guix is hooked up to Codeberg.
-Submitted patches are picked up and tested by the quality assurance
-service; the result of that testing eventually shows up on the dashboard
-at @indicateurl{https://qa.guix.gnu.org/issue/@var{ISSUE_NUMBER}}, where
-@var{ISSUE_NUMBER} is the number assigned by the issue tracker,
-currently Debbugs (work is in progress to support Codeberg pull
-requests).  Leave time for a review, without committing anything.
+All changes should be made through Pull Requests, one important reason
+for this is that it allows for automated testing of the changes, as well
+as providing the opportunity for human review.  Leave time for review to
+happen.
 
 As an exception, some changes considered ``trivial'' or ``obvious'' may
 be pushed directly to the @code{master} branch.  This includes changes
@@ -2460,91 +2457,42 @@ to fix typos and reverting commits that caused immediate problems.  This
 is subject to being adjusted, allowing individuals to commit directly on
 non-controversial changes on parts they’re familiar with.
 
-Changes which affect more than 300 dependent packages (@pxref{Invoking
-guix refresh}) should first be pushed to a topic branch other than
-@code{master}; the set of changes should be consistent---e.g., ``GNOME
-update'', ``NumPy update'', etc.  This allows for testing: the branch
-will automatically show up at
-@indicateurl{https://qa.guix.gnu.org/branch/@var{branch}}, with an
-indication of its build status on various platforms.
+For changes which affect more than 300 dependent packages
+(@pxref{Invoking guix refresh}), a ``branch milestone'' should be
+used. Either associate the Pull Request with an existing branch
+milestone, or create a new one.
 
-@cindex feature branches, coordination
-To help coordinate the merging of branches, you must create a new
-guix-patches issue each time you create a branch (@pxref{The Issue
-Tracker}).  The title of the issue requesting to merge a branch should
-have the following format:
+@subsubsection Branch milestones
 
-@cindex merge requests, template
+These are milestones in the @code{guix/guix} repository with a title in
+this format:
+
+@cindex branch milestone, template
 @example
-Request for merging "@var{name}" branch
+branch: @var{this-is-the-branch-name}
 @end example
 
-The @url{https://qa.guix.gnu.org/, QA infrastructure} recognizes such
-issues and lists the merge requests on its main page.  The following
-points apply to managing these branches:
+The Guix QA Bot will then automatically generate this Git branch,
+combining all the changes in the associated Pull Requests. It will push
+this branch to this Git repository
+@url{https://codeberg.org/guix-qa-bot/guix-branches}.
 
-@enumerate
-@item
-The commits on the branch should be a combination of the patches
-relevant to the branch.  Patches not related to the topic of the branch
-should go elsewhere.
+Once this branch has been created, you can then open a new Pull Request
+in the @code{guix/guix} Git repository for merging the generated branch
+in to master.
 
-@item
-Any changes that can be made on the master branch, should be made on the
-master branch.  If a commit can be split to apply part of the changes on
-master, this is good to do.
-
-@item
-It should be possible to re-create the branch by starting from master
-and applying the relevant patches.
-
-@item
-Avoid merging master in to the branch.  Prefer rebasing or re-creating
-the branch on top of an updated master revision.
-
-@item
-Minimise the changes on master that are missing on the branch prior to
-merging the branch in to master.  This means that the state of the
-branch better reflects the state of master should the branch be merged.
-
-@item
-If you don't have commit access, create the ``Request for merging''
-issue and request that someone creates the branch.  Include a list of
-issues/patches to include on the branch.
-@end enumerate
+Information about the status of this branch will show up at
+@indicateurl{https://qa.guix.gnu.org/pull-request/@var{pull-request-number}},
+with an indication of its build status on various platforms.
 
 Normally branches will be merged in a ``first come, first merged''
-manner, tracked through the guix-patches issues.  If you agree on a
-different order with those involved, you can track this by updating
-which issues block@footnote{You can mark an issue as blocked by another
-by emailing @email{control@@debbugs.gnu.org} with the following line in
-the body of the email: @code{block XXXXX by YYYYY}.  Where @code{XXXXX}
-is the number for the blocked issue, and @code{YYYYY} is the number for
-the issue blocking it.} which other issues.  Therefore, to know which
-branch is at the front of the queue, look for the oldest issue, or the
-issue that isn't @dfn{blocked} by any other branch merges.  An ordered
-list of branches with the open issues is available at
-@url{https://qa.guix.gnu.org}.
+manner, tracked through the order in which the branch Pull Requests were
+opened.  If you agree on a different order with those involved, you can
+track this by updating the dependencies of the branch Pull Requests.  An
+ordered list of branches with the open issues is available at
+@url{https://qa.guix.gnu.org/new-branches}.
 
-Once a branch is at the front of the queue, wait until sufficient time
-has passed for the build farms to have processed the changes, and for
-the necessary testing to have happened.  For example, you can check
-@indicateurl{https://qa.guix.gnu.org/branch/@var{branch}} to see
-information on some builds and substitute availability.
-
-Once the branch has been merged, the issue should be closed and the
-branch deleted.
-
-@cindex work-in-progress branches, wip
-@cindex wip branches
-Sometimes, a branch may be a work in progress, for example for larger
-efforts such as updating the GNOME desktop.  In these cases, the branch
-name should reflect this by having the @samp{wip-} prefix.  The QA
-infrastructure will avoid building work-in-progress branches, so that
-the available resources can be better focused on building the branches
-that are ready to be merged.  When the branch is no longer a work in
-progress, it should be renamed, with the @samp{wip-} prefix removed, and
-only then should the merge requests be created, as documented earlier.
+Once the branch has been merged, the milestone should be closed.
 
 @node Cuirass Build Notifications
 @subsection Cuirass Build Notifications
