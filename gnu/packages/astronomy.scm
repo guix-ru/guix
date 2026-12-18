@@ -9306,7 +9306,7 @@ and the Generalized Lomb-Scargle periodogram
 (define-public python-pyavm
   (package
     (name "python-pyavm")
-    (version "0.9.9")
+    (version "0.9.10")
     (source
      (origin
        (method git-fetch)
@@ -9315,7 +9315,7 @@ and the Generalized Lomb-Scargle periodogram
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1xh8f4w8qiynnm4gssnwwwcml7i5v371fd7kp7a6cv9xp4rns1v6"))))
+        (base32 "1awlvb5dw2xpmzgn9ay8d0hmcv9lwh2rvzavlcxf0rdi7b19pl8p"))))
     (build-system pyproject-build-system)
     (native-inputs
      (list python-astropy-minimal
