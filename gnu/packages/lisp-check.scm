@@ -11,6 +11,7 @@
 ;;; Copyright © 2022, 2025 jgart <jgart@dismail.de>
 ;;; Copyright © 2022, 2023 André A. Gomes <andremegafone@gmail.com>
 ;;; Copyright © 2023 Cage <cage-dev@twistfold.it>
+;;; Copyright © 2026 Roman Scherer <roman@burningswell.com>
 ;;;
 ;;; This file is part of GNU Guix.
 ;;;
@@ -36,6 +37,7 @@
   #:use-module ((guix licenses) #:prefix license:)
   #:use-module (gnu packages lisp-xyz)
   #:use-module (guix packages)
+  #:use-module (guix gexp)
   #:use-module (guix git-download)
   #:use-module (guix build-system asdf))
 
@@ -728,6 +730,64 @@ by Chris Riesbeck.")
 
 (define-public ecl-lisp-unit2
   (sbcl-package->ecl-package sbcl-lisp-unit2))
+
+(define-public mallet
+  (package
+    (name "mallet")
+    (version "0.9.3")
+    (source
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+             (url "https://github.com/fukamachi/mallet")
+             (commit version)))
+       (file-name (git-file-name name version))
+       (sha256
+        (base32 "15zgjifbvmbzkg98rr7xpx1wzqiaf202q8ni9jr0brmw6c8mrlps"))
+       (modules '((guix build utils)))
+       (snippet
+        ;; Remove the bundle bundled libraries and use the dumped binary in
+        ;; the tests.
+        '(begin
+           (delete-file-recursively ".bundle-libs")
+           (substitute* "tests/format-stream-separation-test.lisp"
+             (("\"bin/mallet\"") "\"mallet\""))))))
+    (build-system asdf-build-system/sbcl)
+    (arguments
+     (list
+      #:phases
+      #~(modify-phases %standard-phases
+          (add-after 'build 'build-executable
+            (lambda _
+              (lisp-eval-program
+               `((require :asdf)
+                 (asdf:load-asd ,(string-append (getcwd) "/mallet.asd"))
+                 (asdf:make "mallet/executable")))
+              (install-file (string-append (getcwd) "/mallet")
+                            (string-append #$output "/bin"))))
+          (replace 'check
+            (lambda* (#:key tests? #:allow-other-keys)
+              (when tests?
+                ;; Run tests like the Makefile does, test-op invoked from our
+                ;; build system doesn't seem to run them all.
+                (lisp-eval-program
+                 `((require :asdf)
+                   (asdf:load-asd ,(string-append (getcwd) "/mallet.asd"))
+                   (asdf:load-system "mallet/tests")
+                   (or (rove:run :mallet/tests) (uiop:quit -1))))))))))
+    (inputs (list sbcl-alexandria
+                  sbcl-cl-interpol
+                  sbcl-cl-ppcre
+                  sbcl-eclector
+                  sbcl-flexi-streams
+                  sbcl-trivial-glob))
+    (native-inputs (list sbcl-rove sbcl-yason))
+    (home-page "https://github.com/fukamachi/mallet")
+    (synopsis "Common Lisp linter")
+    (description
+     "Mallet is a linter for Common Lisp source code focused on catching real
+mistakes without enforcing subjective style preferences.")
+    (license license:expat)))
 
 (define-public sbcl-nst
   (let ((commit "6c0990f594abcf5887e8d80f1035e3b60454b61b")
