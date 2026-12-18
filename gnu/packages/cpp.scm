@@ -1493,7 +1493,7 @@ keys.")
 (define-public glaze
   (package
     (name "glaze")
-    (version "7.0.1")
+    (version "7.9.1")
     (source (origin
               (method git-fetch)
               (uri (git-reference
@@ -1502,7 +1502,7 @@ keys.")
               (file-name (git-file-name name version))
               (sha256
                (base32
-                "1plzxrpk470yqm0pzdw5ghc39jvcafn2xj90hk4gpy7r82wvwfhs"))))
+                "1c18yjyym67naj3s4lzyi6rg6hphp5x64pjbbd7zxnc5q7j6l51m"))))
     (build-system cmake-build-system)
     (arguments
       (list #:tests? #f
