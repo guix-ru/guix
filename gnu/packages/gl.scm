@@ -283,7 +283,8 @@ also known as DXTn or DXTC) for Mesa.")
                   (string-append "ftp://ftp.freedesktop.org/pub/mesa/"
                                  "mesa-" version ".tar.xz")))
        (sha256
-        (base32 "14hsng7zqvz60ninf62ymk3bfsjrj17qip1392ynzrwb38z6nhxr"))))
+        (base32 "14hsng7zqvz60ninf62ymk3bfsjrj17qip1392ynzrwb38z6nhxr"))
+       (patches (search-patches "mesa-crocus-out-of-bound-fix.patch"))))
     (build-system meson-build-system)
     (propagated-inputs
      ;; The following are in the Requires.private field of gl.pc.
