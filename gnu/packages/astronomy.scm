@@ -7889,7 +7889,7 @@ quantification of galaxies, quasar-host galaxy decomposition and much more.")
 (define-public python-lephare
   (package
     (name "python-lephare")
-    (version "0.3.3")
+    (version "1.1.3")
     (source
      (origin
        (method git-fetch)
@@ -7898,15 +7898,33 @@ quantification of galaxies, quasar-host galaxy decomposition and much more.")
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0z2q0ccxws02hz94di9zvps0g4ixa0gksg2b9jwa0l7qifg95x9j"))))
+        (base32 "19miajl2y1bhirkvjhlx47pcc5n5zy6gn2qx0a2h3ascbn980y96"))))
     (build-system pyproject-build-system)
     (arguments
      (list
+      ;; tests: 220 passed, 18 deselected, 2 warnings
       #:test-flags
       ;; Network access is required to reach <http://svo2.cab.inta-csic.es>.
-      #~(list (string-append "--deselect=tests/lephare/test_data_retrieval.py"
-                             "::test_get_auxiliary_data")
-              "--deselect=tests/lephare/test_filter.py::test_filtersvc")
+      #~(map (lambda (test) (string-append "--deselect=tests/lephare/" test))
+             (list "test_data_retrieval.py::test_get_auxiliary_data"
+                   "test_emissionlines.py::test_emlines"
+                   "test_externalz.py::test_read_externalz"
+                   "test_externalz.py::test_read_externalz_none_is_a_noop"
+                   "test_fit_onesource.py::test_fit_fir"
+                   "test_fit_onesource.py::test_photoz_cosmos"
+                   "test_fit_onesource.py::test_photoz_galametz"
+                   "test_fit_onesource.py::test_physicalpara_bc03"
+                   "test_fit_onesource.py::test_rm_discrepant"
+                   "test_method_z.py::test_z_method_best_uses_chi2_minimum"
+                   (string-append "test_method_z.py::test_z_method_med_"
+                                  "and_best_give_different_consiz")
+                   "test_method_z.py::test_z_method_med_uses_pdf_median"
+                   "test_mw_extinction.py::test_mw_classic"
+                   "test_mw_extinction.py::test_mw_galametz_multiple_ebv"
+                   "test_mw_extinction.py::test_mw_galametz_single_ebv"
+                   "test_opa.py::test_opa"
+                   "test_sed.py::test_sumspectra"
+                   "test_several_onesource.py::test_photoz_cosmos"))
       #:phases
       #~(modify-phases %standard-phases
           (add-before 'build 'symlink-pybind11
@@ -7919,7 +7937,7 @@ quantification of galaxies, quasar-host galaxy decomposition and much more.")
             (lambda _ (setenv "HOME" "/tmp"))))))
     (native-inputs
      (list cmake-minimal
-           pybind11
+           pybind11-2
            python-pytest
            python-setuptools
            python-setuptools-scm))
