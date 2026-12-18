@@ -11943,13 +11943,13 @@ in the wild.
 (define-public python-specutils
   (package
     (name "python-specutils")
-    (version "2.4.0")
+    (version "2.5.0")
     (source
      (origin
        (method url-fetch)
        (uri (pypi-uri "specutils" version))
        (sha256
-        (base32 "132hsjka0k0gkv2ikrps0l2zsy2md71r7gq5sxsjvsdygiwarqnv"))))
+        (base32 "1s8l2p8akmy3fzr88v81zqfl0silrz2lh6lclk3vzjby1jiai0n6"))))
     (build-system pyproject-build-system)
     (arguments
      (list
