@@ -2430,7 +2430,7 @@ patch submissions and topic branches.
 
 @menu
 * The Issue Tracker::           The official bug and patch tracker.
-* Managing Patches and Branches::  How changes to Guix are managed.
+* Managing Pull Requests::  How changes to Guix are managed.
 * Cuirass Build Notifications::  Be alerted of any breakage via RSS feeds.
 @end menu
 
@@ -2441,8 +2441,8 @@ Bug reports (@dfn{issues}) and patch submissions (@dfn{pull requests})
 are currently tracked at the @uref{https://codeberg.org/guix/guix,
 project's home at Codeberg}.
 
-@node Managing Patches and Branches
-@subsection Managing Patches and Branches
+@node Managing Pull Requests
+@subsection Managing Pull Requests
 @cindex branching strategy
 @cindex rebuild scheduling strategy
 
@@ -2600,8 +2600,8 @@ accordance with other project rules such as seeking consensus
 As an example, the Python team is responsible for core Python packaging
 matters; it can decide to upgrade core Python packages in a dedicated
 @code{python-team} branch, in collaboration with any team whose scope is
-directly dependent on Python---e.g., the Science team---and following
-branching rules (@pxref{Managing Patches and Branches}).  The
+directly dependent on Python---e.g., the Science team--- following
+the usual processes (@pxref{Managing Pull Requests}).  The
 Documentation team helps review changes to the documentation and can
 initiate overarching documentation changes.  The Translations team
 organizes translation of Guix and its manual and coordinates efforts in
@@ -2836,7 +2836,7 @@ If you get commit access, please make sure to follow the policy below
 @email{guix-devel@@gnu.org}).
 
 Ensure you're aware of how the changes should be handled
-(@pxref{Managing Patches and Branches}) prior to being pushed to the
+(@pxref{Managing Pull Requests}) prior to being pushed to the
 repository, especially for the @code{master} branch.
 
 If you're committing and pushing your own changes, try and wait at least
