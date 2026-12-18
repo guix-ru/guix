@@ -9343,7 +9343,7 @@ and the Generalized Lomb-Scargle periodogram
 (define-public python-pycpl
   (package
     (name "python-pycpl")
-    (version "1.0.4")
+    (version "1.0.5")
     (source
      (origin
        (method url-fetch)
@@ -9351,7 +9351,7 @@ and the Generalized Lomb-Scargle periodogram
              "https://ftp.eso.org/pub/dfs/pipelines/libraries/pycpl/pycpl-"
              version ".tar.gz"))
        (sha256
-        (base32 "1i598snc9dkmdgk8f5dky1a7qz5lzh5q9kkvwi5yqnqd19sx7rc5"))))
+        (base32 "09vjxd84k9g55yjc62iarnb0qwwyl37czldhdmggrdpbc3qm1ahb"))))
     (build-system pyproject-build-system)
     (native-inputs
      (list cmake-minimal
