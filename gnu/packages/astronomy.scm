@@ -11627,7 +11627,7 @@ but has evolved to support other missions as well.")
 (define-public python-space-dolphin
   (package
     (name "python-space-dolphin")
-    (version "1.5.0")
+    (version "1.6.0")
     (source
      (origin
        (method git-fetch)
@@ -11636,11 +11636,11 @@ but has evolved to support other missions as well.")
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0h4x7kd48slzpa64abj0slfvc422jvzig3wb4ybli8ryjaf85ma4"))))
+        (base32 "0mymd55paxy5af13gwz9cz4cw3vx854k8bkjh9n592qfxsdv8fy6"))))
     (build-system pyproject-build-system)
     (arguments
      (list
-      ;; tests: 118 passed, 8 deselected, 2707 warnings
+      ;; tests: 148 passed, 8 deselected, 2860 warnings
       #:test-flags
       #~(list "--ignore=test/test_ai/test_modeler.py"
               "--ignore=test/test_ai/test_vision.py"
