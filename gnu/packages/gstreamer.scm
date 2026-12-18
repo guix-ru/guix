@@ -843,7 +843,12 @@ model to base your own plug-in on, here it is.")
                   ;; no element "vulkanupload"
                   ((".*elements/vkcolorconvert\\.c.*") "")
                   ((".*elements/vkupload\\.c.*") "")
-                  ((".*elements/vkdownload\\.c.*") "")))))
+                  ((".*elements/vkdownload\\.c.*") "")
+
+                  ;; The libs_vkwindow may time out non-deterministically
+                  ;; (see:
+                  ;; <https://gitlab.freedesktop.org/gstreamer/gstreamer/-/work_items/5561>).
+                  ((".*'libs/vkwindow.c'.*") "")))))
           (add-before 'check 'pre-check
             (lambda _
               ;; Tests require a running X server.
