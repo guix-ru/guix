@@ -9912,7 +9912,7 @@ N-Chilada and RAMSES AMR outputs.")
 (define-public python-pypeit
   (package
     (name "python-pypeit")
-    (version "3.0.0")
+    (version "3.0.1")
     (source
      (origin
        (method git-fetch)
@@ -9921,7 +9921,7 @@ N-Chilada and RAMSES AMR outputs.")
               (commit version)))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1mbip92q4fl49yjryk3w8ny2s7gmjf0whz4m647z4czgasmybr84"))))
+        (base32 "0rpn1gl8gplwlaik8i2cly1mzr6f14g56002kghjyz96aaj3k5x7"))))
     (build-system pyproject-build-system)
     (arguments
      (list
