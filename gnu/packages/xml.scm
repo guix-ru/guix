@@ -1166,14 +1166,14 @@ parsing/saving.")
   (package
     (inherit pugixml)
     (name "pugixml-next")
-    (version "1.15")
+    (version "1.16")
     (source
      (origin
       (method url-fetch)
       (uri (string-append "https://github.com/zeux/pugixml/releases/download/v"
                           version "/pugixml-" version ".tar.gz"))
       (sha256
-       (base32 "06ji1pcm74y7i0gxs5fl8nqxsjq6nl9h36pbq8hv8gvhz9bxwnk5"))))))
+       (base32 "0jqbxiwb498l184y3qf62s1z4hfx7d7q41vs9h7ig5fkmaj1rvjc"))))))
 
 (define-public python-pyxb-x
   (package
