@@ -11084,7 +11084,7 @@ observations from the Nancy Grace Roman Space Telescope.")
 (define-public python-romanisim
   (package
     (name "python-romanisim")
-    (version "0.16.0")
+    (version "0.16.1")
     (source
      (origin
        (method git-fetch)
@@ -11093,11 +11093,11 @@ observations from the Nancy Grace Roman Space Telescope.")
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1mfc9v0n55np376mbbn2aqmd09mbwcyi8vyvbr9w7s1b0ghywz4v"))))
+        (base32 "1rcq5hpxz7x2gmmc8i35krvk1zbama5mp0q98z0x6fiak8xq7xxx"))))
     (build-system pyproject-build-system)
     (arguments
      (list
-      ;; tests: 113 passed, 2 skipped, 8 deselected, 4 warnings
+      ;; tests: 125 passed, 2 skipped, 9 deselected, 7 warnings
       #:test-flags
       #~(list "--pyargs" "romanisim"
               ;; TODO: python-stpsf needs to be packaged with test data:
@@ -11111,6 +11111,7 @@ observations from the Nancy Grace Roman Space Telescope.")
               ;; Network access is required.
               "-k" (string-join
                     (list "not test_exptime_array"
+                          "test_inject_sources_into_mosaic"
                           "test_inverse_then_linearity"
                           "test_make_dummy_catalog"
                           "test_make_gaia_stars"
