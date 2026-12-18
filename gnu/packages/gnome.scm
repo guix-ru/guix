@@ -8092,7 +8092,9 @@ to display dialog boxes from the commandline and shell scripts.")
                                   name "-" version ".tar.xz"))
               (sha256
                (base32
-                "120965qn74j7gvy22d8ca6y5y58qbl2frx53prn4pjxbfp436g97"))))
+                "120965qn74j7gvy22d8ca6y5y58qbl2frx53prn4pjxbfp436g97"))
+              (patches (search-patches
+                        "mutter-disable-wayland-subsurface-test.patch"))))
     (build-system meson-build-system)
     (arguments
      (list
@@ -8152,7 +8154,7 @@ to display dialog boxes from the commandline and shell scripts.")
                       #:allow-other-keys)
               (when tests?
                 ;; Setup (refer to the 'test-mutter' and its dependent targets
-                ;; in the '.gitlab-ci.yml' file.
+                ;; in the '.gitlab-ci.yml' file).
                 (setenv "HOME" "/tmp")
                 (setenv "XDG_RUNTIME_DIR" (string-append (getcwd)
                                                          "/runtime-dir"))

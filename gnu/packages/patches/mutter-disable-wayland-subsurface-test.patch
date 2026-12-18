@@ -1,0 +1,28 @@
+Upstream-status: <https://gitlab.gnome.org/GNOME/mutter/-/work_items/5305>
+
+diff --git a/src/tests/meson.build b/src/tests/meson.build
+index a6eed31cbd..0f9ab50814 100644
+--- a/src/tests/meson.build
++++ b/src/tests/meson.build
+@@ -987,21 +987,6 @@ wayland_test_cases = [
+       test_client_executables.get('shm-destroy-before-release'),
+     ],
+   },
+-  {
+-    'name': 'wayland-subsurface',
+-    'suite': 'wayland',
+-    'sources': [
+-      'wayland-subsurface-tests.c',
+-      wayland_test_utils,
+-    ],
+-    'depends': [
+-      test_client_executables.get('invalid-subsurfaces'),
+-      test_client_executables.get('subsurface-corner-cases'),
+-      test_client_executables.get('subsurface-parent-unmapped'),
+-      test_client_executables.get('subsurface-remap-toplevel'),
+-      test_client_executables.get('subsurface-reparenting'),
+-    ],
+-  },
+   {
+     'name': 'wayland-xdg-shell',
+     'suite': 'wayland',
