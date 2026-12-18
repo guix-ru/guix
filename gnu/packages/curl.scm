@@ -443,7 +443,7 @@ sugar and output formatting inspired from @code{httpie}.")
 (define-public trurl
   (package
     (name "trurl")
-    (version "0.16.1")
+    (version "0.16.2")
     (source
      (origin
        (method git-fetch)
@@ -452,16 +452,7 @@ sugar and output formatting inspired from @code{httpie}.")
              (commit (string-append name "-" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1zdq81smm9ddqcmvwpcm01nf812fr8p4g6i2raxv3s0rd3hi68sl"))
-       (patches
-        ;; Some tests are failing due to case sensitivity in curl 8.20+:
-        ;; <https://github.com/curl/trurl/issues/440>
-        ;;
-        ;; Those patches are from Debian:
-        ;; <https://salsa.debian.org/debian/trurl/-/tree/debian/latest/debian/patches>
-        (search-patches "trurl-fix-hex-expected-case.patch"
-                        "trurl-fix-tests-for-newer-libcurl.patch"
-                        "trurl-mark-additional-tests-case-sensitive.patch"))))
+        (base32 "1mq3nn4kbbvf5xzjg1bps41mcqqhcbyhmmjl9s3ndn1vfg254g17"))))
     (build-system gnu-build-system)
     (arguments
      (list
