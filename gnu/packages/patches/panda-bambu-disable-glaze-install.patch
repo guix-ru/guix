@@ -1,0 +1,27 @@
+From a1dcd5845d320755ee5b1a299450af2826f2e0f0 Mon Sep 17 00:00:00 2001
+Message-ID: <a1dcd5845d320755ee5b1a299450af2826f2e0f0.1797677414.git.csantosb@disroot.org>
+From: Cayetano Santos <csantosb@disroot.org>
+Date: Sat, 19 Dec 2026 11:49:55 +0100
+Subject: [PATCH] disable glaze install
+
+---
+ ext/CMakeLists.txt | 3 ---
+ 1 file changed, 3 deletions(-)
+
+diff --git a/ext/CMakeLists.txt b/ext/CMakeLists.txt
+index faf30509c..345ac8a4b 100644
+--- a/ext/CMakeLists.txt
++++ b/ext/CMakeLists.txt
+@@ -54,9 +54,6 @@ add_library(panda_ext_glaze INTERFACE)
+ target_include_directories(panda_ext_glaze SYSTEM INTERFACE
+    "${CMAKE_CURRENT_SOURCE_DIR}/glaze/include"
+ )
+-install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/glaze/LICENSE"
+-        DESTINATION "${PANDA_LICENSING_INSTALLDIR_REL}/glaze"
+-        RENAME LICENSE)
+ 
+ # BuDDy packaged build
+ add_library(panda_ext_buddy INTERFACE)
+--
+2.55.0
+
