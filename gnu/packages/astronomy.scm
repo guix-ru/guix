@@ -11433,7 +11433,7 @@ framework of lens modelling software lenstronomy.")
 (define-public python-sncosmo
   (package
     (name "python-sncosmo")
-    (version "2.13.1")
+    (version "2.13.3")
     (source
      (origin
        (method git-fetch)
@@ -11442,7 +11442,7 @@ framework of lens modelling software lenstronomy.")
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "16l3lizbya9b2mm10qb3yvjwf94shz3lx5ym0lic5adxxhnclykv"))))
+        (base32 "0znfq1ay02vyxjqby2vxrmf1aixrgblmvdgmr681zng2j90cawcg"))))
     (build-system pyproject-build-system)
     (arguments
      (list
