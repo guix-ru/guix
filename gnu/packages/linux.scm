@@ -6955,7 +6955,7 @@ SBC.")))
 (define-public bluez
   (package
     (name "bluez")
-    (version "5.79")
+    (version "5.88")
     (source (origin
               (method url-fetch)
               (uri (string-append
@@ -6963,7 +6963,7 @@ SBC.")))
                     version ".tar.xz"))
               (sha256
                (base32
-                "12pal1m4xlr8k7kxb6isv5lbaca2wc5zcgy0907wfwcz78qaar21"))))
+                "18rvcnhxjja81xjcm5yx2321ggh3zyyb62n55iqyxc7qnngc6lk9"))))
     (build-system gnu-build-system)
     (arguments
      (list
@@ -6977,9 +6977,18 @@ SBC.")))
               "--enable-hid2hci"
               ;; Install dbus/udev files to the correct location.
               (string-append "--with-dbusconfdir=" #$output "/etc")
+              (string-append "--with-dbussessionbusdir=" #$output
+                             "/share/dbus-1/services")
               (string-append "--with-udevdir=" #$output "/lib/udev"))
       #:phases
       #~(modify-phases %standard-phases
+          (add-after 'unpack 'patch-commands
+            (lambda* (#:key inputs #:allow-other-keys)
+              (substitute* "tools/hid2hci.rules"
+                (("hid2hci --method")
+                 (string-append #$output "/lib/udev/hid2hci --method"))
+                (("/sbin/udevadm")
+                 (search-input-file inputs "/bin/udevadm")))))
           ;; Test unit/test-gatt fails unpredictably. Seems to be a timing
           ;; issue (discussion on upstream mailing list:
           ;; https://marc.info/?t=149578476300002&r=1&w=2)
@@ -6998,25 +7007,7 @@ SBC.")))
                                          (string-append "localstatedir="
                                                         #$output "/var"))))
               (apply (assoc-ref %standard-phases 'install)
-                     (append args (list #:make-flags make-flags*)))))
-          (add-after 'install 'post-install
-            (lambda* (#:key inputs outputs #:allow-other-keys)
-              (let* ((servicedir (string-append #$output
-                                                "/share/dbus-1/services"))
-                     (service    "obexd/src/org.bluez.obex.service")
-                     (rule       (string-append
-                                  #$output "/lib/udev/rules.d/97-hid2hci.rules")))
-                ;; Install the obex dbus service file.
-                (substitute* service
-                  (("/bin/false")
-                   (string-append #$output "/libexec/bluetooth/obexd")))
-                (install-file service servicedir)
-                ;; Fix paths in the udev rule.
-                (substitute* rule
-                  (("hid2hci --method")
-                   (string-append #$output "/lib/udev/hid2hci --method"))
-                  (("/sbin/udevadm")
-                   (search-input-file inputs "/bin/udevadm")))))))))
+                     (append args (list #:make-flags make-flags*))))))))
     (native-inputs
      (list gettext-minimal
            pkg-config
