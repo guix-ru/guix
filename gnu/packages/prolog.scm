@@ -239,7 +239,7 @@ it.")
 (define-public trealla
   (package
     (name "trealla")
-    (version "4.1.24")
+    (version "4.1.32")
     (source
      (origin
        (method git-fetch)
@@ -248,7 +248,7 @@ it.")
           (url "https://github.com/trealla-prolog/trealla")
           (commit (string-append "v" version))))
        (sha256
-        (base32 "16jmd7wqrb57x9sd38fkxmp9b6ab9qs1bpm8z3vp1ijahnx7kc3j"))
+        (base32 "1k2k474pmn7ld93rc2p9lgsif0qngczhamvls255kqgiz8lr7jmb"))
        (file-name (git-file-name name version))))
     (build-system gnu-build-system)
     (inputs
