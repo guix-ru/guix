@@ -10419,7 +10419,7 @@ memory usage, improving performance and run in parallel with MPI.")
 (define-public python-pyspedas
   (package
     (name "python-pyspedas")
-    (version "2.2.2")
+    (version "2.3.0")
     (source
      (origin
        (method git-fetch)
@@ -10428,7 +10428,7 @@ memory usage, improving performance and run in parallel with MPI.")
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1hibibixzkglw9xb4sxj5l11k0pv6b1ch1wxrgq7py2cp8j4q64z"))))
+        (base32 "0xfij0jq5bzab9kvy38v916pgznz1f0cmii6nsp0by4dj2idw77g"))))
     (build-system pyproject-build-system)
     (arguments
      (list
