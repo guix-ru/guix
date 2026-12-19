@@ -14322,40 +14322,30 @@ crowded star fields.")
     (license license:gpl3+)))
 
 (define-public sgp4
-  ;; Version tag v1.0 is dated to <2021-01-11>, use the latest commit instead.
-  (let ((commit "6a448b4850e5fbf8c1ca03bb5f6013a9fdc1fd91")
-        (revision "2"))
-    (package
-      (name "sgp4")
-      (version (git-version "1.0" revision commit))
-      (source
-       (origin
-         (method git-fetch)
-         (uri (git-reference
-               (url "https://github.com/dnwrnr/sgp4")
-               (commit commit)))
-         (file-name (git-file-name name version))
-         (sha256
-          (base32 "15q8sain87cbppmzq66y6gp6bvm3kdd1bcchrl59rcvjp0w51wl1"))))
-      (build-system cmake-build-system)
-      (arguments
-       (list
-        ;; FIXME: Tests evaluated via runtest binary, but it's failing even
-        ;; when SGP4-VER.TLE file was copied next to it during install phase.
-        ;;
-        ;; There are 2 more binaries are created after build phase -
-        ;; passpredict and sattrack which are failing to execute after
-        ;; install, strace output:
-        ;;
-        ;; strace: exec: Exec format error
-        ;;
-        #:tests? #f))
-      (home-page "https://github.com/dnwrnr/sgp4")
-      (synopsis "Simplified perturbations models library")
-      (description
-       "This is a library implementing the simplified perturbations model.
-It can be used to calculate the trajectory of satellites.")
-      (license license:asl2.0))))
+  (package
+    (name "sgp4")
+    (version "3.0")
+    (source
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+              (url "https://github.com/dnwrnr/sgp4")
+              (commit (string-append "v" version))))
+       (file-name (git-file-name name version))
+       (sha256
+        (base32 "02dimaa5a8zrbz0wvdcl78yq048szqwy5qs9f8v02clh7p7dyvg1"))
+       (patches
+        ;; See: <https://github.com/dnwrnr/sgp4/pull/48>
+        (search-patches "sgp4-skip-googletest-installation-conditio.patch"))))
+    (build-system cmake-build-system)
+    (native-inputs
+     (list googletest))
+    (home-page "https://github.com/dnwrnr/sgp4")
+    (synopsis "Simplified perturbations models library")
+    (description
+     "This is a library implementing the simplified perturbations model.  It
+can be used to calculate the trajectory of satellites.")
+    (license license:asl2.0)))
 
 (define-public siril
   (package
