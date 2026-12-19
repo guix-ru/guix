@@ -13385,7 +13385,7 @@ almost perfectly compatible with ruby 1.9's.")
                          "'(^(?!.*(" (string-join skippedtests "|") ")).*)'")))
                 (invoke "rspec")))))))
     (native-inputs
-     (list ruby-coveralls ruby-rspec))
+     (list ruby-rspec))
     (synopsis "Control external programs running in the background, in Ruby")
     (description "@code{childprocess} provides a gem to control external
 programs running in the background, in Ruby.")
