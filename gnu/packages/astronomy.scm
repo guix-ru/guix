@@ -13908,6 +13908,59 @@ It also provides a collection of MPI parallel algorithms which can be useful
 for dealing with particle data and a few related utility functions.")
     (license license:gpl3)))
 
+(define-public python-webbpsf-ext
+  (package
+    (name "python-webbpsf-ext")
+    (version "2.0.1")
+    (source
+     (origin
+       (method url-fetch)
+       (uri (pypi-uri "webbpsf_ext" version))
+       (sha256
+        (base32 "1xw5zzjv70j8ipaybqpf5kf7lxjn2vkd0gwhiasxgr5vrib61gy4"))))
+    (build-system pyproject-build-system)
+    (arguments
+     (list
+      ;; XXX: STPSF requires several data files to operate.  These files could
+      ;; not be located automatically at this time, or this version of the
+      ;; software requires a newer set of reference files than you have
+      ;; installed.  For more details, see:
+      ;; <https://stpsf.readthedocs.io/en/stable/installation.html>.
+      #:tests? #f
+      #:phases
+      #~(modify-phases %standard-phases
+          ;; XXX: See:
+          ;; <https://stpsf.readthedocs.io/en/stable/installation.html>,
+          ;; <https://github.com/spacetelescope/stpsf/issues/76>.
+          (delete 'sanity-check)
+          (add-after 'unpack 'fix-version
+            (lambda _
+              (substitute* "setup.py"
+                (("from git_helpers import get_git_devstr") "")
+                (("get_git_devstr.*") "''")))))))
+    (native-inputs
+     (list python-setuptools))
+    (propagated-inputs
+     (list python-matplotlib
+           python-poppy
+           python-pysiaf
+           python-scikit-image
+           python-stpsf
+           python-stsynphot
+           python-synphot
+           python-tqdm))
+    (home-page "https://github.com/JarronL/webbpsf_ext")
+    (synopsis "WebbPSF Extension Tools")
+    (description
+     "@code{webbpsf_ext} provides some enhancements to the
+@url{https://stpsf.readthedocs.io/, STPSF} package for PSF creation.  This
+follows the @url{https://github.com/JarronL/pynrc, pyNRC} implementation for
+storing and retrieving JWST PSFs.  In particular, this module generates and
+saves polynomial coefficients to quickly create unique instrument PSFs as a
+function of wavelength, focal plane position, and wavefront error drift from
+thermal distortions.")
+    (license license:expat)))
+
 (define-public python-wiimatch
   (package
     (name "python-wiimatch")
