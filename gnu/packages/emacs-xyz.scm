@@ -21539,7 +21539,7 @@ ack, ag, helm and pt.")
 (define-public emacs-helm
   (package
     (name "emacs-helm")
-    (version "4.0.7")
+    (version "4.0.9")
     (source
      (origin
        (method git-fetch)
@@ -21548,7 +21548,7 @@ ack, ag, helm and pt.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1yihrb2gsl4p24xwwpdapgmnv64sd0pmbfzgpcp8nypyvs5g7kb3"))))
+        (base32 "1mphz1mjc9l08qnkxkb5vzhx9wa6nvpwkqlaimlxm8swxl4nlfl4"))))
     (build-system emacs-build-system)
     (arguments (list #:tests? #f))      ; no test suite
     (propagated-inputs
