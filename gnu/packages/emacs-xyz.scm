@@ -29404,7 +29404,7 @@ Features:
 (define-public emacs-evil-matchit
   (package
     (name "emacs-evil-matchit")
-    (version "4.1.0")
+    (version "5.0.7")
     (source
      (origin
        (method git-fetch)
@@ -29413,7 +29413,7 @@ Features:
              (commit version)))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "13pkx03h9qip09dfyngl7r54mjmd7lxxkqzjzggqrp7kyx7ngsrw"))))
+        (base32 "0z76lyw2hxcl3dbmn3nha7h0l8axv6lsbxfgschqbhvz324xz7wb"))))
     (build-system emacs-build-system)
     (arguments (list #:test-command #~(list "make" "test")
                      #:phases
