@@ -8303,6 +8303,51 @@ on:
 @end itemize")
     (license license:bsd-2)))
 
+(define-public python-mocapy
+  ;; No PyPI releases or Git tats.
+  (let ((commit "59a64b7329f1ec7e737622f6fede380756e3f7e9")
+        (revision "0"))
+    (package
+      (name "python-mocapy")
+      (version (git-version "0.0.0" revision commit))
+      (source
+       (origin
+         (method git-fetch)
+         (uri (git-reference
+                (url "https://github.com/jgagneastro/mocapy")
+                (commit commit)))
+         (file-name (git-file-name name version))
+         (sha256
+          (base32 "0sfdrw527s5dbn1bqs1yd95lrljlczyrv0gds20np5b8s7a2b52p"))))
+      (build-system pyproject-build-system)
+      (arguments
+       (list
+        #:tests? #f    ;no tests
+        #:phases
+        #~(modify-phases %standard-phases
+            (add-after 'unpack 'relax-requirements
+              (lambda _
+                (substitute* "requirements.txt"
+                  ;; UUID is available in Python std lib.
+                  (("uuid.*") ""))
+                (substitute* "setup.py"
+                  (("\"uuid>=1.30\",") "")))))))
+      (native-inputs
+       (list python-setuptools))
+      (propagated-inputs
+       (list python-matplotlib
+             python-numpy
+             python-pandas
+             python-pymysql
+             python-sqlalchemy))
+      (home-page "https://github.com/jgagneastro/mocapy")
+      (synopsis "Montreal Open Clusters and Associations Python client")
+      (description
+       "mocapy is a Python package to interact with the Montreal Open Clusters
+and Associations (MOCA) database and can be used to obtain pandas DataFrames
+from raw SQL queries.")
+      (license license:expat))))
+
 (define-public python-mocpy
   (package
     (name "python-mocpy")
