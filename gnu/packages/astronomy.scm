@@ -5342,7 +5342,7 @@ help you search, obtain and use DKIST data as part of your Python software.")
 (define-public python-drizzle
   (package
     (name "python-drizzle")
-    (version "3.0.0")
+    (version "3.1.0")
     (source
      (origin
        (method git-fetch)
@@ -5351,7 +5351,7 @@ help you search, obtain and use DKIST data as part of your Python software.")
               (commit version)))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1d5qkzr7l1ghbc2fqdrzl44a6wncgfziy6qlbii4s8s3vkpkm21q"))))
+        (base32 "1ay5nafnswxba699j00zqkh2a0pgxzwyrkdj6qvx2vhg6gpnczs3"))))
     (build-system pyproject-build-system)
     (arguments
      (list
