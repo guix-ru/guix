@@ -9793,6 +9793,53 @@ dimensionless black hole spins up to +/- 0.9997.  Currently, only spin weights
 of @code{s=-2} are supported.")
     (license license:gpl3)))
 
+(define-public python-pyklip
+  (package
+    (name "python-pyklip")
+    (version "2.10.1")
+    (source
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+              (url "https://github.com/semaphoreP/pyklip")
+              (commit (string-append "v" version))))
+       (file-name (git-file-name name version))
+       (sha256
+        (base32 "1xyqqr9zpk3zilf9jpmxhww0fg31kycmr25ywmmb52fvfa6j6g31"))))
+    (build-system pyproject-build-system)
+    (arguments
+     (list
+      #:test-flags
+      ;; OSError: No SIMPLE card found, this file does not appear to be a
+      ;; valid FITS file. If this is really a FITS file, try with
+      ;; ignore_missing_simple=True
+      #~(list "--deselect=tests/test_p1640_tutorial.py::test_p1640_tutorial")))
+    (native-inputs
+     (list python-pytest python-setuptools))
+    (propagated-inputs
+     (list python-astropy
+           python-astroquery
+           python-corner
+           python-emcee
+           python-matplotlib
+           python-numpy
+           python-scipy
+           python-tqdm
+           ;; [optional]
+           python-photutils))
+    (home-page "https://github.com/semaphoreP/pyklip")
+    (synopsis "PSF Subtraction for Exoplanets and Disks")
+    (description
+     "This package provides a Python library for PSF subtraction for both
+exoplanet and disk imaging.  It uses a parallelized and optimzied
+implmentation of @url{http://arxiv.org/abs/1207.4197, KLIP} that supports
+@acronym{ADI, Angular Differential Imaging}, @acronym{SDI, Spectral
+Differential Imaging}, and @acronym{RDI, Reference-star Differential Imaging}
+with a variety of tunable parameters.  For characterization, forward modelling
+tools include a suite of tools built off @url{http://arxiv.org/abs/1604.06097,
+KLIP-FM} for astrometry, spectroscopy, planet detection, and disk modelling.")
+    (license license:bsd-3)))
+
 (define-public python-pymcfost
   (package
     (name "python-pymcfost")
