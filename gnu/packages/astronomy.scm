@@ -11546,20 +11546,20 @@ undertaken by the developers.")
     (license license:gpl3+)))
 
 (define-public python-so-noise-models
-  (let ((commit "fac881eb5ee012673d8994443caa3c6ad7fac2b6")
+  (let ((commit "aebcb627a72cccc0bcaa7bbdbda2b63a5f37b2ee")
         (revision "0"))
     (package
       (name "python-so-noise-models")
-      (version (git-version "0.0.0" revision commit))
+      (version (git-version "3.1.1" revision commit))
       (source
        (origin
-         (method git-fetch) ; no release on PyPI
+         (method git-fetch)
          (uri (git-reference
-               (url "https://github.com/simonsobs/so_noise_models")
-               (commit commit)))
+                (url "https://github.com/simonsobs/so_noise_models")
+                (commit commit)))
          (file-name (git-file-name name version))
          (sha256
-          (base32 "02ridxr3a8dx2nwsv386fxin4qs5f7h6q5sk28n9jprgnmgzzsfa"))))
+          (base32 "1cxfk0h60zcnxa7j19gcg23pz1zbqyi4qqs7c15prap1ngggl7kl"))))
       (build-system pyproject-build-system)
       (arguments
        (list
