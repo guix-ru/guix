@@ -72,7 +72,7 @@
            python-wrapper
            tzdata-for-tests))
     (inputs
-     (list cadical gmp libuv llvm))
+     (list cadical-2.2 gmp libuv llvm))
     (arguments
      (list
       #:make-flags

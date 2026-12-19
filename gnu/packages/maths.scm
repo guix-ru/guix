@@ -10271,9 +10271,26 @@ also included.")
 clause learning.")
     (license license:expat)))
 
+(define-public cadical-2.2
+  (package/inherit cadical
+    (name "cadical")
+    (version "2.2.1")
+    (source
+      (origin
+        (inherit (package-source cadical))
+        (uri (git-reference
+              (url "https://github.com/arminbiere/cadical")
+              (commit (string-append "rel-" version))))
+        (file-name (git-file-name name version))
+        (sha256
+          (base32 "09p4nm8jyvhnsgpmbawzlk8b932k33s922a2rxm77sy8s31mm13m"))))
+    (arguments (substitute-keyword-arguments (package-arguments cadical)
+                 ((#:phases phases)
+                  #~(modify-phases #$phases
+                      (delete 'set-cc)))))))
+
 (define-public cadical-2.1
-  (package
-    (inherit cadical)
+  (package/inherit cadical-2.2
     (name "cadical")
     (version "2.1.3")
     (source (origin
