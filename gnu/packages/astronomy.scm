@@ -7531,6 +7531,7 @@ milliarcsecond).")
            (lambda _
              (substitute* "pyproject.toml"
                (("asdf>=5.1,<6") "asdf")
+               (("stdatamodels>=6.0.0,<6.1") "stdatamodels")
                (("stpipe>=1.0.0,<2") "stpipe")))))))
     (native-inputs
      (list python-ci-watson
