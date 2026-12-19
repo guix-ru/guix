@@ -11045,7 +11045,13 @@ Coronagraph technology demonstration (Coronagraph).")
     (arguments
      (list
       ;; Tests fail during collection, requiring access to CRDS server.
-      #:tests? #f))
+      #:tests? #f
+      #:phases
+      #~(modify-phases %standard-phases
+          (add-after 'unpack 'relax-requirements
+            (lambda _
+              (substitute* "pyproject.toml"
+                (("drizzle>=3.0.0,<3.1.0") "drizzle")))))))
     (native-inputs
      (list python-setuptools
            python-setuptools-scm))
