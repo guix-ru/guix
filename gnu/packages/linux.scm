@@ -594,17 +594,17 @@ GEXP)."
     (sha256 hash)))
 
 ;; The current "mainline" kernel.
-(define-public linux-libre-7.3-version "7.3.9")
+(define-public linux-libre-7.3-version "7.3.10")
 (define-public linux-libre-7.3-gnu-revision "gnu")
 (define deblob-scripts-7.3
   (linux-libre-deblob-scripts
    linux-libre-7.3-version
    linux-libre-7.3-gnu-revision
    (base32 "0ipal3cdm64pv6cgm4fsm5qywaglvq152mchbvlr1k48adx7hjq7")
-   (base32 "11hrv0q1xjl9n6a6x3wsrqzq22bky9ik25xdlyvm61qrmhqa70ns")))
+   (base32 "1hgfwnnihh0k5719x877bzpj1mwszqqypmlmjcrjcvqqpxxr0c9k")))
 (define-public linux-libre-7.3-pristine-source
   (let ((version linux-libre-7.3-version)
-        (hash (base32 "1bilrifim72hz5ilsydi8xfvy3q6c0bmwmz4zs2zxp38zapkckhb")))
+        (hash (base32 "189h22bd8xph6iqr2ds9d74m2xaf3jknjarpiywpgwvkfmxfkl22")))
    (make-linux-libre-source version
                             (%upstream-linux-source version hash)
                             deblob-scripts-7.3)))
@@ -2031,7 +2031,6 @@ DFSDG}.")
                              "0094-arm64-dts-qcom-sm8750-qrd-Enable-Adreno-830-GPU.patch"
                              "0095-drm-msm-dpu-add-the-missing-GC-block-to-the-SM8750-D.patch"
                              "0096-arm64-dts-qcom-sm8750-Add-GPU-clock-IOMMU-nodes.patch"
-                             "0097-misc-fastrpc-fix-NULL-rpdev-dereference-when-session.patch"
                              "0098-dts-cq8750s-mnt-quasar.dtsi-fix-memory-regions-i2c-g.patch"
                              "0099-ufs-qcom-add-qcom-sm8750-ufshc-compat.patch"
                              "0100-dts-mnt-quasar-update-clean-all-qcs6490-and-cq8750s-.patch"
