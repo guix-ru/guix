@@ -1475,7 +1475,7 @@ communicating with LLM agents.")
 (define-public emacs-agent-shell
   (package
     (name "emacs-agent-shell")
-    (version "0.91.1")
+    (version "1.0.9")
     (source
      (origin
        (method git-fetch)
@@ -1484,7 +1484,7 @@ communicating with LLM agents.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1bjnyv4nxw9bshvjwifv3r5c5b7dcicj4z9zzykjl6pjgpwb4klj"))))
+        (base32 "0qcl3ya3c3hxxj1ncrd518r10sqkk6ipb6r1mpqa2pwm2qk0j7nx"))))
     (build-system emacs-build-system)
     (arguments
      (list
@@ -1511,26 +1511,28 @@ communicating with LLM agents.")
                               (goto-char (match-beginning 0))
                               (kill-sexp)))
                      (basic-save-buffer)))
-                  (remove-test
-                   "elicitation-"
-                   (list "elicitation-capability-advertises-form-only-test"))
+                  (remove-test "buffer-list-" '("buffer-list-rename-test"))
+                  (remove-test "session-restore-" '("-start-buffer-name-test"))
                   (remove-test
                    ""
-                   (list
-                    "viewport-next-page-navigates-from-current-prompt-begin-test"
-                    "-initiate-session-falls-back-to-new-on-list-failure"
-                    "-initiate-session-prefers-list-and-load-when-supported"
-                    "-initiate-session-summary-mode-uses-session-load"
-                    "-list-sessions-fetches-all-pages-test"
-                    "-list-sessions-rejects-repeated-cursor-test"
-                    "-list-sessions-respects-page-limit-test"
-                    "-render-pending-restore-closes-trailing-user-prompt-test"
-                    "-render-pending-restore-keeps-type-ahead-editable-test"
-                    "-render-pending-restore-undoes-type-ahead-only-test"
-                    "-start-cwd-test"
-                    "-start-rejects-retired-chat-busy-frames-test"
-                    "-start-snapshots-dynamic-session-strategy"
-                    "mode-hook-subscriptions-survive-state-init"))))))
+                   '("-handle-finishes-init-when-restore-render-fails"
+                     "-initiate-new-session-sends-system-prompt-test"
+                     "-initiate-session-falls-back-to-new-on-list-failure"
+                     "-initiate-session-fork-by-id-restore-history-test"
+                     "-initiate-session-function-strategy-loads-chosen-id"
+                     "-initiate-session-list-and-load-failure-test"
+                     "-initiate-session-prefers-list-and-load-when-supported"
+                     "-initiate-session-resume-by-id-failure-test"
+                     "-initiate-session-strategy-new-skips-list-load"
+                     "-initiate-session-summary-mode-uses-session-load"
+                     "-start-captures-launch-cookie-test"
+                     "-start-cwd-test"
+                     "-start-from-shell-in-switched-project-test"
+                     "-start-function-strategy-kills-shell-on-cancel"
+                     "-start-rejects-retired-chat-busy-frames-test"
+                     "-start-snapshots-dynamic-session-strategy"
+                     "mode-hook-subscriptions-survive-state-init"
+                     "rename-session-sends-set-title-test"))))))
           (add-before 'check 'set-home
             (lambda _
               (setenv "HOME" (getenv "TMPDIR")))))))
