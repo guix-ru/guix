@@ -13554,7 +13554,7 @@ for forward-modeling hydrodynamic results from end to end.")
 (define-public python-synphot
   (package
     (name "python-synphot")
-    (version "1.7.0")
+    (version "1.9.0")
     (source
      (origin
        (method git-fetch)
@@ -13563,7 +13563,7 @@ for forward-modeling hydrodynamic results from end to end.")
               (commit version)))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0dxfwhxv8wnnksj3hgh0k4rqzqwvjndwncbqfzp234hqg9isyz0q"))))
+        (base32 "0azqk2xjdgxz86ksl1mlhqw888hkmk5j56jdz8gfrwf2dbdwf5iq"))))
     (build-system pyproject-build-system)
     (arguments
      (list
