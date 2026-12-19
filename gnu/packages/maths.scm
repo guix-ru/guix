@@ -484,7 +484,7 @@ programming languages.")
 (define-public cvc5
   (package
     (name "cvc5")
-    (version "1.4.2")
+    (version "1.5.0")
     (source
      (origin
        (method git-fetch)
@@ -493,14 +493,14 @@ programming languages.")
              (commit (string-append "cvc5-" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1g0zy3vn5bj2lz3f2yi8fqansr195zdcn5rs29znilp76rhrh6hs"))))
+        (base32 "1k2ry8k29pgrj0xvdpi3rnk00wk3v9qc2qxm6hh6z8ci20vnysxc"))))
     (build-system cmake-build-system)
     (arguments
      (list
       #:build-type "Production"
       #:configure-flags
       ;; Keep the flags in sync with the options set by `./configure --best`.
-      ;; See <https://github.com/cvc5/cvc5/blob/cvc5-1.3.3/configure.sh#L216-L222>.
+      ;; See <https://github.com/cvc5/cvc5/blob/cvc5-1.5.0/configure.sh#L226-L233>.
       #~(list "-DBUILD_SHARED_LIBS=1"
               "-DENABLE_GPL=ON"
               "-DUSE_EDITLINE=ON"
@@ -527,7 +527,7 @@ programming languages.")
                   gmp
                   libedit
                   libpoly
-                  symfpu))
+                  symfpu-for-cvc5))
     (native-inputs (list pkg-config
                          python-minimal
                          python-tomli
