@@ -13585,7 +13585,7 @@ of the old packages.")
 (define-public python-tables-io
   (package
     (name "python-tables-io")
-    (version "1.1.3")
+    (version "1.2.0")
     (source
      (origin
        (method git-fetch)
@@ -13594,7 +13594,7 @@ of the old packages.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0x9dlvj4qwb5w6klgvlyax8854rawpr2pdar12kkgwrvdfrihjpr"))))
+        (base32 "114rh5nzqpz007mmzi7bl42x92mz72bbjprcbr9gx7psrgikk9ah"))))
     (build-system pyproject-build-system)
     (arguments
      (list
