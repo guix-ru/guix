@@ -661,8 +661,8 @@ accurately in real time at any rate desired.")
 
 (define-public celestia-content
   ;; No releases or version tags.
-  (let ((commit "457e4eebf1b37ca428d5719178c49408fb3282bf")
-        (revision "12"))
+  (let ((commit "85134337e37480251055615bc1a3ead763c64312")
+        (revision "13"))
     (package
       (name "celestia-content")
       (version (git-version "0.0.0" revision commit))
@@ -674,7 +674,7 @@ accurately in real time at any rate desired.")
                 (commit commit)))
          (file-name (git-file-name name version))
          (sha256
-          (base32 "13zrs7ap25zp8rx9xmnfiyqnpipvd51briqy4pmg3ji46d2krzbk"))))
+          (base32 "0pq4g7k783a563iygby7hzmkms73a80w500ry4kq2am8hayvd8d9"))))
       (build-system cmake-build-system)
       (arguments
        (list
