@@ -957,7 +957,7 @@ eye-candy, customizable, and reasonably lightweight.")
 (define-public foot
   (package
     (name "foot")
-    (version "1.28.0")
+    (version "1.29.0")
     (home-page "https://codeberg.org/dnkl/foot")
     (source
      (origin
@@ -967,7 +967,7 @@ eye-candy, customizable, and reasonably lightweight.")
              (commit version)))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0vwqg07jvhqxd3f5zrnabs8p5c38qf9r92vbflzwz33rxd15p689"))))
+        (base32 "1bcjv8y1k7k9bgl03y8arh8q5mljy980lxf2zji8r30vhvn59iml"))))
     (build-system meson-build-system)
     (arguments
      (list
