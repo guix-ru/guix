@@ -4702,11 +4702,11 @@ directly in the image.")
 (define-public python-colossus
   ;; There is no source distribution in PyPI and no version tags, use the
   ;; latest commit from the master HEAD.
-  (let ((commit "b4811875b49006d258dac9ad23682917bcece102")
+  (let ((commit "2ad051685801205c209d719294cac5953b0a647c")
         (revision "0"))
     (package
       (name "python-colossus")
-      (version (git-version "1.4.0" revision commit))
+      (version (git-version "1.4.1" revision commit))
       (source
        (origin
          (method git-fetch)
@@ -4715,11 +4715,10 @@ directly in the image.")
                (commit commit)))
          (file-name (git-file-name name version))
          (sha256
-          (base32 "1x0c5amnqf7aa98a7l79y5xx4fsirjln6fzi5b7lhc95k22q1sc0"))))
+          (base32 "0cdk9v2sp616qjf1hlan5lharvavdl0jlff52ysdz39z1dw1v1wi"))))
       (build-system pyproject-build-system)
       (arguments
        (list
-        ;; tests: 178 passed, 5 warnings
         #:phases
         #~(modify-phases %standard-phases
             (add-before 'check 'pre-check
