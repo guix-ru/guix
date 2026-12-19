@@ -3140,7 +3140,7 @@ models in the STL and OFF file formats.")
   (package
     (inherit openscad)
     (name "pythonscad")
-    (version "1.1.2")
+    (version "1.2.2")
     (source
      (origin
        (method git-fetch)
@@ -3152,7 +3152,7 @@ models in the STL and OFF file formats.")
              ;; deleted in the patch-source build phase.
              (recursive? #t)))
        (sha256
-        (base32 "13qyz7136mzd37p2jgz2qp7cxgl4fdi2n08jklrxy3a5vm3dc8bd"))
+        (base32 "01zrvnx0d48vn8n0r2q6l0z206rb64did3d2dxgjl3lg7qly04rj"))
        (modules '((guix build utils)))
        (snippet #~(begin
                     ;; Delete all unbundled libraries to replace them with
@@ -3194,7 +3194,17 @@ models in the STL and OFF file formats.")
                   ;; Use the system sanitizers-cmake module.
                   (("\\$\\{CMAKE_SOURCE_DIR\\}/submodules/sanitizers-cmake/cmake")
                    (string-append (assoc-ref inputs "sanitizers-cmake")
-                                  "/share/sanitizers-cmake/cmake")))))))))
+                                  "/share/sanitizers-cmake/cmake")))))))
+       ;; These tests write stub programs with #!/usr/bin/env and #!/bin/sh
+       ;; shebangs.  Neither path exists in the build sandbox. And those
+       ;; tests aren't relevant to local Linux builds at all.
+       ((#:test-exclude _ "")
+        (string-append "("
+                       (string-join '("release-smoke-dispatch"
+                                      "release-smoke-run-lookup"
+                                      "windows-python-packaging")
+                                    "|")
+                       ")"))))
     (inputs (modify-inputs inputs
               (append curl libfive)))
     (synopsis "Script-based 3D modeling app with Python support")
