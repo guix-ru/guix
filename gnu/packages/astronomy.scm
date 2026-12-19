@@ -11206,8 +11206,7 @@ to produce realistic WFI images.")
            python-photutils
            ;; python-pyoorb     ;not packed yet in Guix
            python-pyyaml
-           python-scipy
-           python-synphot))
+           python-scipy))
     (home-page "https://sbpy.org")
     (synopsis "Python module for small-body planetary astronomy")
     (description
