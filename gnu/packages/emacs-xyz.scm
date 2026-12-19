@@ -19081,7 +19081,7 @@ Clojure projects from templates.")
 (define-public emacs-clj-refactor
   (package
     (name "emacs-clj-refactor")
-    (version "3.12.0")
+    (version "4.2.0")
     (source
      (origin
        (method git-fetch)
@@ -19090,7 +19090,7 @@ Clojure projects from templates.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0mha1wqn5hd9g8y0fp35qkhlnxlrwli62x7mbifman279h16gaml"))))
+        (base32 "09msl667h1qlnbzlvplpm8fd2z54rz129nsyla88my2yz67ysspy"))))
     (build-system emacs-build-system)
     (arguments
      (list #:test-command #~(list "buttercup" "-L" "." "-L" "test")
