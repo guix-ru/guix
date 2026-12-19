@@ -4456,7 +4456,7 @@ G-codes to binary and vice versa.")
 (define-public prusa-slicer
   (package
     (name "prusa-slicer")
-    (version "2.9.6")
+    (version "2.9.8")
     (source
      (origin
        (method git-fetch)
@@ -4465,7 +4465,7 @@ G-codes to binary and vice versa.")
          (url "https://github.com/prusa3d/PrusaSlicer")
          (commit (string-append "version_" version))))
        (file-name (git-file-name name version))
-       (sha256 (base32 "1gi0pqdk9xrjaig3ylpx1030ysyz9jczwg57clxgb76w1744hws9"))
+       (sha256 (base32 "0d1p82p5vjwf1lswfvgcfcd641khagjalfhygg3lvq2r3zrsshig"))
        (patches (search-patches "prusa-slicer-add-cmake-module.patch"
                                 "prusa-slicer-boost-1.87.patch"
                                 "prusa-slicer-boost-1.88.patch"
