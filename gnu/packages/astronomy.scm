@@ -12111,7 +12111,7 @@ radio astronomy, e.g. getting total electron content and rotation measure.")
 (define-public python-spisea
   (package
     (name "python-spisea")
-    (version "2.5")
+    (version "3.1.0")
     (source
      (origin
        (method git-fetch)
@@ -12120,7 +12120,7 @@ radio astronomy, e.g. getting total electron content and rotation measure.")
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0pb6xf851vc9js7wb8hh9cf7xk7fmzn66f1rxd55zyhbpkcvphyw"))))
+        (base32 "183yc2bw1xin285dj7qkfb2c34b4zz0ydb5sbbqhspfy4fnfcpj6"))))
     (build-system pyproject-build-system)
     (arguments
      (list
@@ -12140,8 +12140,10 @@ radio astronomy, e.g. getting total electron content and rotation measure.")
      (list python-astropy
            python-matplotlib
            python-numpy
-           python-pysynphot
-           python-scipy))
+           python-pandas
+           python-scipy
+           python-stsynphot
+           python-synphot))
     (home-page "https://spisea.readthedocs.io/en/stable/index.html")
     (synopsis "Stellar Population Synthesis Modeling")
     (description
