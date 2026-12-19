@@ -12220,6 +12220,10 @@ and CAS statistics), as well as fitting 2D Sérsic profiles.")
               "tests")
       #:phases
       #~(modify-phases %standard-phases
+          (add-after 'unpack 'relax-requirements
+            (lambda _
+              (substitute* "pyproject.toml"
+                (("drizzle>=2.2.0,<3.1.0") "drizzle"))))
           (add-before 'check 'pre-check
             (lambda _
               (setenv "PYTHONPATH" ".")
