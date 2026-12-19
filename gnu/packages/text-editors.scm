@@ -1046,13 +1046,13 @@ Windows.
 (define-public nano
   (package
     (name "nano")
-    (version "9.3")
+    (version "9.4")
     (source
      (origin
       (method url-fetch)
       (uri (string-append "mirror://gnu/nano/nano-" version ".tar.xz"))
       (sha256
-       (base32 "03fbjxcg9pxhv7gk7mw33lifnddjq2rwxm6d5dlf0vjrr59grbx9"))))
+       (base32 "1glr1i445kvyxc0640x75plmyh6pval004pazincsn3l1psqidpk"))))
     (build-system gnu-build-system)
     (arguments
      (if (%current-target-system)
