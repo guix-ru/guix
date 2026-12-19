@@ -467,9 +467,6 @@ AUX_FILES =						\
   gnu/packages/aux-files/linux-libre/7.2-arm64.conf	\
   gnu/packages/aux-files/linux-libre/7.2-riscv.conf	\
   gnu/packages/aux-files/linux-libre/7.2-x86_64.conf	\
-  gnu/packages/aux-files/linux-libre/7.1-arm64.conf	\
-  gnu/packages/aux-files/linux-libre/7.1-riscv.conf	\
-  gnu/packages/aux-files/linux-libre/7.1-x86_64.conf	\
   gnu/packages/aux-files/linux-libre/6.18-arm64.conf	\
   gnu/packages/aux-files/linux-libre/6.18-i686.conf	\
   gnu/packages/aux-files/linux-libre/6.18-riscv.conf	\
