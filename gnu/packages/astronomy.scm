@@ -11823,6 +11823,34 @@ situational awareness services and information with international satellite
 owners/operators, academia and other entities.")
     (license license:expat)))
 
+(define-public python-speclite
+  (package
+    (name "python-speclite")
+    (version "1.0.0")
+    (source
+     (origin
+       (method url-fetch)
+       (uri (pypi-uri "speclite" version))
+       (sha256
+        (base32 "090dfgy1b435fkj1mydwirg510wvdw2rwvk9nhf6gr84c1kzzkai"))))
+    (build-system pyproject-build-system)
+    (native-inputs
+     (list python-pytest-astropy
+           python-pytest-mock
+           python-setuptools
+           python-setuptools-scm))
+    (propagated-inputs
+     (list python-astropy
+           python-matplotlib
+           python-pyyaml
+           python-scipy))
+    (home-page "https://speclite.readthedocs.io/")
+    (synopsis "Lightweight utilities for working with spectroscopic data")
+    (description
+     "This package provides a set of lightweight utilities for working with
+spectroscopic data in astronomy.")
+    (license license:bsd-3)))
+
 (define-public python-specreduce
   (package
     (name "python-specreduce")
