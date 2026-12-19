@@ -479,10 +479,6 @@ AUX_FILES =						\
   gnu/packages/aux-files/linux-libre/6.12-i686.conf	\
   gnu/packages/aux-files/linux-libre/6.12-x86_64.conf	\
   gnu/packages/aux-files/linux-libre/6.12-riscv.conf	\
-  gnu/packages/aux-files/linux-libre/6.6-arm.conf	\
-  gnu/packages/aux-files/linux-libre/6.6-arm64.conf	\
-  gnu/packages/aux-files/linux-libre/6.6-i686.conf	\
-  gnu/packages/aux-files/linux-libre/6.6-x86_64.conf	\
   gnu/packages/aux-files/ovmf/51-edk2-ovmf-2m-raw-x64-nosb.json	\
   gnu/packages/aux-files/pack-audit.c			\
   gnu/packages/aux-files/python/pytest_guix.py		\
