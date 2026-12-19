@@ -12811,8 +12811,8 @@ Telescope, HST}).")
 
 (define-public python-sunkit-dem
   ;; It is not released and has no git tags either.
-  (let ((commit "5fa50b206b89310a1caf9999d61b854ce5bff70f")
-        (revision "1"))
+  (let ((commit "0499526f3cfae546b6ef8a26ea9877ec1588ab9f")
+        (revision "2"))
     (package
       (name "python-sunkit-dem")
       (version (git-version "0.0.0" revision commit))
@@ -12824,7 +12824,7 @@ Telescope, HST}).")
                 (commit commit)))
          (file-name (git-file-name name version))
          (sha256
-          (base32 "0x7jx24bk2nckvfa3ygcpi5hbiv0s7gfvrg43qw8pjp7h75wq2a0"))))
+          (base32 "0rrrjmsv96b52diz4v66v06idqwkqiz5fvjc2c9h6cav6rckdnnq"))))
       (build-system pyproject-build-system)
       (arguments
        (list
