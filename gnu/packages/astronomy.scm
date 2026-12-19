@@ -13836,7 +13836,7 @@ includes tools to help create both publication-ready and quick figures.")
 (define-public python-viresclient
   (package
     (name "python-viresclient")
-    (version "0.16.0")
+    (version "0.17.0")
     (source
      (origin
        (method git-fetch)
@@ -13845,12 +13845,10 @@ includes tools to help create both publication-ready and quick figures.")
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1plnjb6x8221q5ivnzjrvqvig7lb54rdvywzcg04msc3v3kwmdk6"))))
+        (base32 "0lr3jlphcn6yz06hrdarp2px859v0daldkww97s8hsyncnl1pxp9"))))
     (build-system pyproject-build-system)
-    ;; tests: 9 passed
     (native-inputs
-     (list python-flit-core
-           python-pytest))
+     (list python-flit-core python-pytest))
     (propagated-inputs
      (list python-cdflib
            python-h5py
