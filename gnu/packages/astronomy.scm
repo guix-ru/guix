@@ -12255,7 +12255,7 @@ and CAS statistics), as well as fitting 2D Sérsic profiles.")
 (define-public python-stdatamodels
   (package
     (name "python-stdatamodels")
-    (version "6.0.0")
+    (version "6.1.1")
     (source
      (origin
        (method git-fetch)
@@ -12264,7 +12264,7 @@ and CAS statistics), as well as fitting 2D Sérsic profiles.")
               (commit version)))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1d4iml3v20aba5fcicnd1dw6s028bbqxx4isfpjvksq5mq52l53i"))))
+        (base32 "1hkd09z6gbn0l8s7y7bqs37g2mpsiy5q50yrv1b8v9lmg2ngsayf"))))
     (build-system pyproject-build-system)
     (arguments
      (list
@@ -12275,14 +12275,7 @@ and CAS statistics), as well as fitting 2D Sérsic profiles.")
               ;; ~500MiB of data.
               (string-append "--deselect=tests/jwst/datamodels/"
                              "test_schema_against_crds.py"
-                             "::test_crds_selectors_vs_datamodel")
-              ;; asdf.exceptions.AsdfFutureWarning: In the future failed node
-              ;; conversion will by default generate a warning instead of an
-              ;; error. Set AsdfConfig.warn_on_failed_conversion to True to
-              ;; opt-in to the new behavior, or to False to silence this
-              ;; warning.
-              (string-append "--deselect=tests/jwst/transforms/"
-                             "test_unsupported.py::test_load_unsupported"))
+                             "::test_crds_selectors_vs_datamodel"))
       #:phases
       #~(modify-phases %standard-phases
           (add-after 'unpack 'patch-manifest.in
