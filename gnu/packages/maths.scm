@@ -10216,7 +10216,7 @@ also included.")
 (define-public cadical
   (package
     (name "cadical")
-    (version "2.2.1")
+    (version "3.1.1")
     (source (origin
               (method git-fetch)
               (uri (git-reference
@@ -10224,7 +10224,7 @@ also included.")
                     (commit (string-append "rel-" version))))
               (file-name (git-file-name name version))
               (sha256
-               (base32 "09p4nm8jyvhnsgpmbawzlk8b932k33s922a2rxm77sy8s31mm13m"))))
+               (base32 "0zdwjwfc1gfcy56f559yxaq07g3gzjr3lvx0yjp525w2cfiam33g"))))
     (build-system gnu-build-system)
     (arguments
      (list #:test-target "test"
@@ -10247,6 +10247,10 @@ also included.")
                  (lambda _
                    (substitute* "scripts/make-build-header.sh"
                      (("\\[ x\"\\$DATE\" = x\" \" \\]") "true"))))
+               (add-after 'unpack 'set-cc
+                 (lambda _
+                   (substitute* "test/cnf/run.sh"
+                     (("cc") "gcc"))))
                (replace 'configure
                  (lambda* (#:key configure-flags #:allow-other-keys)
                    (apply invoke "./configure" configure-flags)))
