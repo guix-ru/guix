@@ -2254,7 +2254,7 @@ the XDG Autostart specification.")
 (define-public fnott
   (package
     (name "fnott")
-    (version "1.8.0")
+    (version "1.9.0")
     (source (origin
               (method git-fetch)
               (uri (git-reference
@@ -2263,7 +2263,7 @@ the XDG Autostart specification.")
               (file-name (git-file-name name version))
               (sha256
                (base32
-                "00b1dcq48lq7wbihvnvydy58b52nn8ka2mdxhcbzrfdq7s51z3r0"))))
+                "0m5g8ym1hyyw0hhprgrcihq6443v5lrv64nnhc48j7hbbs4ff0hx"))))
     (build-system meson-build-system)
     (arguments `(#:build-type "release"
                  #:phases
