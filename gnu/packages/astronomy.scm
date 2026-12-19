@@ -11819,6 +11819,67 @@ Computing Cluster, HPCC}
 @end itemize")
     (license license:bsd-3)))
 
+(define-public python-spaceklip
+  (package
+    (name "python-spaceklip")
+    (version "2.2.0")
+    (source
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+              (url "https://github.com/spacetelescope/spaceKLIP")
+              (commit (string-append "v" version))))
+       (file-name (git-file-name name version))
+       (sha256
+        (base32 "0dx4qgjmwnzpzvzqyy85w3vd43zwy6kvpj8j779iz294k23casch"))))
+    (build-system pyproject-build-system)
+    (arguments
+     (list
+      ;; XXX: STPSF requires several data files to operate.  These files could
+      ;; not be located automatically at this time, or this version of the
+      ;; software requires a newer set of reference files than you have
+      ;; installed.  For more details, see:
+      ;; <https://stpsf.readthedocs.io/en/stable/installation.html>.
+      #:tests? #f
+      #:phases
+      #~(modify-phases %standard-phases
+          ;; XXX: See:
+          ;; <https://stpsf.readthedocs.io/en/stable/installation.html>,
+          ;; <https://github.com/spacetelescope/stpsf/issues/76>.
+          (delete 'sanity-check)
+          (add-after 'unpack 'relax-requirements
+            (lambda _
+              (substitute* "requirements.txt"
+                (("ipywidgets>=8.1.5") "ipywidgets")
+                (("numpy<2") "numpy")))))))
+    (native-inputs
+     (list python-pytest python-setuptools python-setuptools-scm))
+    (propagated-inputs
+     (list python-astropy
+           python-astroquery
+           python-ipywidgets
+           python-jwst
+           python-lmfit
+           python-matplotlib
+           python-mocapy
+           python-numpy
+           python-pyklip
+           python-scipy
+           python-stpsf
+           python-stsci-stimage
+           python-stsynphot
+           python-synphot
+           python-tqdm
+           python-webbpsf-ext))
+    (home-page "https://github.com/spacetelescope/spaceKLIP")
+    (synopsis "Pipeline for reducing JWST high-contrast imaging data")
+    (description
+     "SpaceKLIP is a data reduction pipeline for @acronym{JWST, James Webb
+Space Telescope} high-contrast imaging, tested with @acronym{NIRCam,
+Near-InfraRed Camera}, and @acronym{MIRI, Mid-Infrared Instrument}
+coronagraphy data.")
+    (license license:expat)))
+
 (define-public python-spacepy
   (package
     (name "python-spacepy")
