@@ -6630,12 +6630,17 @@ you to merge elements inside a hash together recursively.")
                      (("require 'action_mailer'") ""))
                    (substitute* "delayed_job.gemspec"
                      (("\"spec/performable_mailer_spec.rb\".freeze, ") ""))
-                   (delete-file "spec/performable_mailer_spec.rb"))))))
+                   (delete-file "spec/performable_mailer_spec.rb")))
+               (add-after 'extract-gemspec 'remove-dependency-on-simplecovs
+                 (lambda _
+                   (substitute* "spec/helper.rb"
+                     (("require 'simplecov(-lcov)?'") "")
+                     (("SimpleCov::Formatter::.*") "proc do\n")
+                     (("SimpleCov\\.formatters .*") "<<')'\n")
+                     (("SimpleCov\\.start") "proc")))))))
     (native-inputs
      (list ruby-activerecord
            ruby-rspec
-           ruby-simplecov
-           ruby-simplecov-lcov
            ruby-zeitwerk
            ruby-mini-portile-2))
     (propagated-inputs
