@@ -15071,13 +15071,13 @@ over many adapters.")
             (lambda _
               (substitute* "spec/spec_helper.rb"
                 ((".*coveralls.*") "")
-                ((", Coveralls::SimpleCov::Formatter") "")))))))
+                (("require 'simplecov'") "")
+                (("SimpleCov\\.formatters .*") "")
+                (("SimpleCov\\.start") "proc")
+                (("require 'pry'") "")))))))
     (native-inputs
-     (list ruby-coveralls
-           ruby-pry
-           ruby-rack
+     (list ruby-rack
            ruby-rspec
-           ruby-simplecov
            ruby-webmock))
     ;; Propagate faraday-net-http as this is the default adapter used, and
     ;; many Ruby projects assumes it is available.
