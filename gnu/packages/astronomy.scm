@@ -12722,7 +12722,7 @@ Institute, STScI} utility functions.")
 (define-public python-stsynphot
   (package
     (name "python-stsynphot")
-    (version "1.7.0")
+    (version "1.8.0")
     (source
      (origin
        (method git-fetch)
@@ -12731,7 +12731,7 @@ Institute, STScI} utility functions.")
               (commit version)))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "141rni1iji8imkc8yx9ppvmniszc41i1gxr0i1k051b5pxbzmdlb"))))
+        (base32 "14zncf8lqpynzkf4c8zsqsyh30h97lpqa84pd5a4ra3s2k5p178b"))))
     (build-system pyproject-build-system)
     (arguments
      (list
