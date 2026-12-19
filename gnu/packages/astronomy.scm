@@ -12202,7 +12202,7 @@ and CAS statistics), as well as fitting 2D Sérsic profiles.")
 (define-public python-stcal
   (package
     (name "python-stcal")
-    (version "1.21.0")
+    (version "1.22.1")
     (source
      (origin
        (method git-fetch)
@@ -12211,7 +12211,7 @@ and CAS statistics), as well as fitting 2D Sérsic profiles.")
               (commit version)))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0b5pxakbn830gpxhzdb934lmvljv1a9cf04xxa9npvizphdi6703"))))
+        (base32 "0iq4l5xj6bsl5cyh738nv2dpa3b0fdmia2fd2wfbifkgkmq9480d"))))
     (build-system pyproject-build-system)
     (arguments
      (list
@@ -12226,10 +12226,6 @@ and CAS statistics), as well as fitting 2D Sérsic profiles.")
               "tests")
       #:phases
       #~(modify-phases %standard-phases
-          (add-after 'unpack 'relax-requirements
-            (lambda _
-              (substitute* "pyproject.toml"
-                (("drizzle>=2.2.0,<3.1.0") "drizzle"))))
           (add-before 'check 'pre-check
             (lambda _
               (setenv "PYTHONPATH" ".")
