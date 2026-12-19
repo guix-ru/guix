@@ -14546,7 +14546,7 @@ YAML.load suitable for accepting user input in Ruby applications.")
                (when tests?
                  (invoke "rspec")))))))
       (native-inputs
-       (list ruby-coveralls ruby-rspec ruby-simplecov))
+       (list ruby-rspec))
       (synopsis "Simple YAML check tool")
       (description
        "@code{yaml-lint} will simply try to load the YAML file with the built-in
