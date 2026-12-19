@@ -5013,7 +5013,7 @@ models (DL3, etc), which are more complex.")
 (define-public python-ctapipe
   (package
     (name "python-ctapipe")
-    (version "0.32.0")
+    (version "0.33.0")
     (source
      (origin
        (method git-fetch)
@@ -5022,16 +5022,15 @@ models (DL3, etc), which are more complex.")
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0ddyxhqavsb6p1pnmhah213dsdglarshn0l3rd9bak4cz3r2d4kq"))))
+        (base32 "0jcb8p9vpza0w7ix6wmg3cpg9l03q7wzw8lb2apddibcjrwqqlbl"))))
     (build-system pyproject-build-system)
     (arguments
      (list
-      ;; tests: 180 passed, 14 warnings
+      ;; tests: 272 passed, 15 warnings
       #:test-flags
       #~(list "--numprocesses" (number->string (min 8 (parallel-job-count)))
               "--pyargs" "ctapipe"
-              "-m" "not vizier"
-              "--durations=20")
+              "-m" "not vizier")
       #:phases
       #~(modify-phases %standard-phases
           (add-after 'unpack 'remove-test-files
@@ -5041,8 +5040,8 @@ models (DL3, etc), which are more complex.")
             (lambda _
               (with-directory-excursion "src/ctapipe"
                 (for-each delete-file
-                          (list "coordinates/tests/test_coordinates.py"
-                                "calib/camera/tests/test_calibrator.py"
+                          (list "calib/camera/tests/test_calibrator.py"
+                                "coordinates/tests/test_coordinates.py"
                                 "coordinates/tests/test_impact_distance.py"
                                 "coordinates/tests/test_utils.py"
                                 "core/tests/test_component.py"
@@ -5071,18 +5070,21 @@ models (DL3, etc), which are more complex.")
                                 "instrument/camera/tests/test_geometry.py"
                                 "instrument/camera/tests/test_image_conversion.py"
                                 "instrument/camera/tests/test_readout.py"
+                                "instrument/tests/test_MirrorDescription.py"
                                 "instrument/tests/test_optics.py"
                                 "instrument/tests/test_psf_model.py"
                                 "instrument/tests/test_subarray.py"
                                 "instrument/tests/test_telescope.py"
                                 "instrument/tests/test_trigger.py"
                                 "io/tests/test_datawriter.py"
+                                "io/tests/test_event_preprocessor.py"
                                 "io/tests/test_event_source.py"
                                 "io/tests/test_eventseeker.py"
                                 "io/tests/test_hdf5.py"
                                 "io/tests/test_hdf5eventsource.py"
                                 "io/tests/test_hdf5monitoringsource.py"
                                 "io/tests/test_merge.py"
+                                "io/tests/test_models.py"
                                 "io/tests/test_plugin.py"
                                 "io/tests/test_preprocessing.py"
                                 "io/tests/test_prod2.py"
@@ -5115,15 +5117,16 @@ models (DL3, etc), which are more complex.")
                                 "tools/tests/test_process_ml.py"
                                 "tools/tests/test_tools.py"
                                 "tools/tests/test_train.py"
+                                "utils/tests/test_datasets.py"
                                 "visualization/tests/test_bokeh.py"
-                                "visualization/tests/test_mpl.py"
-                                "utils/tests/test_datasets.py")))))
+                                "visualization/tests/test_mpl.py")))))
           (add-before 'check 'pre-check
             (lambda _
               (setenv "HOME" "/tmp")
               (delete-file-recursively "src"))))))
     (native-inputs
      (list nss-certs-for-test
+           python-bagit
            python-h5py
            python-pytest
            python-pytest-astropy-header
@@ -5133,8 +5136,8 @@ models (DL3, etc), which are more complex.")
            python-tomli))
     (propagated-inputs
      (list python-astropy
+           python-ctao-datamodel
            python-docutils
-           python-hist
            python-joblib
            python-numba
            python-numpy
@@ -5150,9 +5153,11 @@ models (DL3, etc), which are more complex.")
            ;; [optional]
            python-bokeh
            python-eventio
+           python-hist
            python-iminuit
            python-matplotlib
-           python-pyirf))
+           python-pyirf
+           python-zernike))
     (home-page "https://github.com/cta-observatory/ctapipe/")
     (synopsis "Low-level data processing pipeline software for CTAO")
     (description
