@@ -1,0 +1,32 @@
+Taken from https://github.com/cvc5/cvc5/blob/cvc5-1.5.0/cmake/deps-utils/symfpu-0004-fix-convert-float-to-sbv-precondition.patch
+
+--- a/core/convert.h
++++ b/core/convert.h
+@@ -537,9 +537,15 @@
+ 			valueOverflows);
+ 
+    
++   // Not conditionalNegate(), which requires that the minimum signed value is
++   // not negated. Negating it is required for -2^{n-1} (see above) and yields
++   // the correct result. Further, both branches of the ITE are computed, and
++   // the rounded significand is meaningless if the result is undefined, e.g.,
++   // it may be 2^{n-1} for -2^n.
++   sbv roundedSigned(rounded.significand.toSigned());
+    sbv result(ITE(undefinedResult,
+ 		  undefValue,
+-		  conditionalNegate<t,sbv,prop>(input.getSign(), rounded.significand.toSigned())));
++		  sbv(ITE(input.getSign(), -roundedSigned, roundedSigned))));
+ 
+    POSTCONDITION(result.getWidth() == targetWidth);
+    return result;
+--- a/core/unpackedFloat.h
++++ b/core/unpackedFloat.h
+@@ -33,7 +33,7 @@
+ 
+ // Defined by the cvc5 patches in cmake/deps-utils/symfpu-*.patch, which
+ // cvc5 requires. Increment when adding a patch.
+-#define SYMFPU_CVC5_PATCH_LEVEL 3
++#define SYMFPU_CVC5_PATCH_LEVEL 4
+ 
+ namespace symfpu {
+ 

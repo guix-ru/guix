@@ -1,0 +1,15 @@
+Taken from https://github.com/cvc5/cvc5/blob/cvc5-1.5.0/cmake/deps-utils/symfpu-0003-define-cvc5-patch-level.patch
+
+--- a/core/unpackedFloat.h
++++ b/core/unpackedFloat.h
+@@ -31,6 +31,10 @@
+ #ifndef SYMFPU_UNPACKED_FLOAT
+ #define SYMFPU_UNPACKED_FLOAT
+ 
++// Defined by the cvc5 patches in cmake/deps-utils/symfpu-*.patch, which
++// cvc5 requires. Increment when adding a patch.
++#define SYMFPU_CVC5_PATCH_LEVEL 3
++
+ namespace symfpu {
+ 
+   template<class t>

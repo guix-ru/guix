@@ -8593,6 +8593,22 @@ erations.")
     (home-page "https://github.com/martin-cs/symfpu")
     (license (list license:bsd-3 license:gpl3+))))
 
+;; Starting with CVC5 >= 1.5.0, CVC5 needs a patched symfpu version.
+;; See <https://github.com/cvc5/cvc5/pull/13135>.
+(define-public symfpu-for-cvc5
+  (package/inherit symfpu
+    (name "symfpu-for-cvc5")
+    (source
+     (origin
+       (inherit (package-source symfpu))
+       (patches (append
+                  (search-patches
+                    "symfpu-for-cvc5-fix-conversions-for-experimental-formats.patch"
+                    "symfpu-for-cvc5-unpacked-exponent-width-for-small-formats.patch"
+                    "symfpu-for-cvc5-define-cvc5-patch-level.patch"
+                    "symfpu-for-cvc5-fix-convert-float-to-sbv-precondition.patch")
+                  (origin-patches (package-source symfpu))))))))
+
 (define-public bitwuzla
   (package
     (name "bitwuzla")
