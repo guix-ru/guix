@@ -10127,16 +10127,8 @@ services library.")
           (add-after 'unpack 'sanitize-dependencies
             (lambda _
               (substitute* "fog-xml.gemspec"
-                ((".*coveralls.*") ""))))
-          ;; Run tests via bundler so rake picks up the minitest gem from
-          ;; native-inputs, not the one installed otherwise.  This is required
-          ;; since turn@0.9.7 needs minitest@4 and can not be upgraded to
-          ;; minitest@5.
-          (replace 'check
-           (lambda* (#:key tests? #:allow-other-keys)
-             (when tests?
-               (invoke "bundle" "exec" "rake")))))))
-    (native-inputs (list ruby-minitest ruby-pry ruby-coveralls))
+                ((".*coveralls.*") "")))))))
+    (native-inputs (list ruby-minitest))
     (propagated-inputs (list ruby-fog-core ruby-nokogiri))
     (synopsis "XML parsing tools used by @code{fog} providers")
     (description "This package containse the XML parsing tools shared between
