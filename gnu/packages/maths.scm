@@ -8612,7 +8612,7 @@ erations.")
 (define-public bitwuzla
   (package
     (name "bitwuzla")
-    (version "0.9.1")
+    (version "0.11.1")
     (source
      (origin
        (method git-fetch)
@@ -8621,13 +8621,13 @@ erations.")
              (commit version)))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "085cph4vdr8j64wmia88bmrd84vgs51rkpismdh7b1f5s0nsvr6y"))))
+        (base32 "168yfi1m6w66yhrkmzgm5rn97z0lmsfwa0jvgzml7125fa2yb0mp"))))
     (build-system meson-build-system)
     (arguments
      `(#:configure-flags '("-Dtesting=enabled" "-Ddefault_library=shared"
                            "-Dkissat=true")))
     (native-inputs (list googletest pkg-config))
-    (inputs (list cadical-2.1
+    (inputs (list cadical
                   gmp
                   kissat
                   mpfr
