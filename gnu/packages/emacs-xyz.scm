@@ -12588,7 +12588,7 @@ the speedbar window.")
 (define-public emacs-shx
   (package
     (name "emacs-shx")
-    (version "1.5.2")
+    (version "2.0.0")
     (source (origin
               (method git-fetch)
               (uri (git-reference
@@ -12597,7 +12597,7 @@ the speedbar window.")
               (file-name (git-file-name name version))
               (sha256
                (base32
-                "1f137fj5gcpnwk9a0rp92lvg2rpzdxb0dh4l25hr35lghbj2bcpw"))))
+                "0l91cl1zgf7bdz5vpffscs3m23agmwn1znn6ldnm3hdizri7s6y5"))))
     (build-system emacs-build-system)
     (arguments
      (list
