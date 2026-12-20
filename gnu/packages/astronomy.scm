@@ -13853,7 +13853,7 @@ files through one convenient interface.")
 (define-public python-tweakwcs
   (package
     (name "python-tweakwcs")
-    (version "0.9.3")
+    (version "0.9.4")
     (source
      (origin
        (method git-fetch)
@@ -13862,7 +13862,7 @@ files through one convenient interface.")
               (commit version)))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0jhn9mnh5lckdd6xpi7l4w0kc8pfiirh3fflcvqcbvlnhxlivc81"))))
+        (base32 "1k4zr4hvdg3p50qbl96wd1pcvvas3v82b9pnnha24hz6lcv1m3bs"))))
     (build-system pyproject-build-system)
     (native-inputs
      (list python-pytest
