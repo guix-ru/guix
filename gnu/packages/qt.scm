@@ -3928,9 +3928,8 @@ and binaries removed, and adds modular support for using system libraries.")
     (source
      (origin
        (method url-fetch)
-       ;https://download.qt.io/official_releases/qtwebengine/6.140/6.140.1/src/qtwebengine-everywhere-src-6.140.1.tar.xz
        (uri (string-append
-             "https://download.qt.io/official_releases/qtwebengine/"
+             "mirror://qt/" name "/"
              (version-major+minor version) "/" version "/src/"
              name "-everywhere-src-" version ".tar.xz"))
        (sha256
