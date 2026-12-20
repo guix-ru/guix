@@ -4892,7 +4892,7 @@ application-facing EGL functions.")
 (define-public egl-wayland
   (package
     (name "egl-wayland")
-    (version "1.1.21")
+    (version "1.1.24")
     (source
      (origin
        (method git-fetch)
@@ -4901,7 +4901,7 @@ application-facing EGL functions.")
              (commit version)))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0c2f4y03ls2sggfb8ddjpi1vagbqrdghliwx5kjs06y2dk707pvb"))))
+        (base32 "1lxg66h35xz6giqp7qn51caaga1z35p4pdganxmsp3b1h5hg300n"))))
     (build-system meson-build-system)
     (arguments
      (list
