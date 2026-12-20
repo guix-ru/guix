@@ -7488,6 +7488,8 @@ fighting over what remains.")
     (name "warzone2100")
     ;; Always keep in sync with warzone2100-* family
     ;; of packages and launchinfo.
+    ;; Remove warzone2100-replace-deprecated-vulkan-enum-value.patch
+    ;; on update.
     (version "4.7.0")
     (source
      (origin
@@ -7511,7 +7513,9 @@ fighting over what remains.")
                                 "warzone2100-unbundle-sqlitecpp.patch"
                                 "warzone2100-unbundle-utfcpp.patch"
                                 ;; Makes autorevision work with configure flags.
-                                "warzone2100-pass-vcs-configure-flags-to-autorevision.patch"))
+                                "warzone2100-pass-vcs-configure-flags-to-autorevision.patch"
+                                ;; XXX: https://codeberg.org/guix/guix/issues/13259.
+                                "warzone2100-replace-deprecated-vulkan-enum-value.patch"))
        (sha256
         (base32
          "04vdqfmxav0cls3jn5jjpjq514r27kj5pc63pwlsszx00wfz9a4r"))))
