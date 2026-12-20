@@ -3349,6 +3349,9 @@ implementation of OAuth and OAuth2 authenticathon methods for Qt.")
     (build-system cmake-build-system)
     (arguments
      (list
+      ;; The test suite fails when run in parallel (see:
+      ;; <https://qt-project.atlassian.net/browse/QTBUG-154001>).
+      #:parallel-tests? #f
       #:test-exclude (format
                       #f "(~{~a~^|~})"
                       ;; This test fails with "invalid index", but could
