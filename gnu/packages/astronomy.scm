@@ -14195,7 +14195,7 @@ using (multivariate) polynomials.")
 (define-public python-xrtpy
   (package
     (name "python-xrtpy")
-    (version "0.5.1")
+    (version "0.6.0")
     (source
      (origin
        (method git-fetch)
@@ -14204,14 +14204,15 @@ using (multivariate) polynomials.")
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0mqqp4jnypnjiblcf658i27j38wdf6cqmggpsnnhpr07brngy40c"))))
+        (base32 "023a9qywzm5y9vfx1544kyb9ffwlvvbdzjhdyajricg3p9jgkwhd"))))
     (build-system pyproject-build-system)
     (arguments
      (list
       ;; tests: 818 passed, 2 skipped, 995 deselected
       #:test-flags
       ;; Remote data is required to run these tests.
-      #~(list "-k" (string-join
+      #~(list "--ignore=xrtpy/xrt_dem_iterative/tests/test_dem_solver.py"
+              "-k" (string-join
                     (list "not test_EffectiveArea_contamination_on_CCD"
                           "test_EffectiveArea_contamination_on_filter1"
                           "test_EffectiveArea_contamination_on_filter2"
@@ -14221,6 +14222,7 @@ using (multivariate) polynomials.")
                           "test_ccd_contam_data_loads"
                           "test_deconvolve"
                           "test_effective_area_compare_idl"
+                          "test_expmap_with_binfac_matches_scalar_exptime"
                           "test_lightleak"
                           "test_response_length_matches_filters"
                           "test_responses_for_different_abundance_models"
@@ -14235,12 +14237,10 @@ using (multivariate) polynomials.")
             (lambda _
               (setenv "HOME" "/tmp"))))))
     (native-inputs
-     (list python-pytest
-           python-pytest-astropy
-           python-setuptools
-           python-setuptools-scm))
+     (list python-pytest python-pytest-astropy python-uv-build))
     (propagated-inputs
      (list python-astropy
+           python-lmfit
            python-matplotlib
            python-numpy
            python-scikit-image
