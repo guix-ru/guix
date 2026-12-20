@@ -3146,7 +3146,7 @@ simulated Astronomical data in Python.")
 (define-public python-astromartini
   (package
     (name "python-astromartini")
-    (version "3.0.1")
+    (version "4.0.0")
     (source
      (origin
        (method git-fetch)
@@ -3155,14 +3155,14 @@ simulated Astronomical data in Python.")
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0i9qj6a3ravx6ibbxg04chlv5rjcpkg9zqgpj4l6aa3595d67xp8"))))
+        (base32 "0dvd2szihcgf26k1hyvj9bgkgm86ds9224cfkzwcflvx6fb9izav"))))
     (build-system pyproject-build-system)
     (arguments
      (list
-      ;; Tests are not thread save, see
-      ;; <https://github.com/kyleaoman/martini/issues/98>.
-      ;;
-      ;; tests: 2786 passed, 6 skipped, 4 xfailed
+      ;; tests: 1788 passed, 9 skipped, 15 deselected, 3 xfailed
+      #:test-flags
+      ;; Network acces iss required.
+      #~(list "-k" "not TestSWIFTGalaxySource")
       #:phases
       #~(modify-phases %standard-phases
           (add-before 'check 'pre-check
@@ -3170,7 +3170,8 @@ simulated Astronomical data in Python.")
               ;; If the secret isn't available (e.g. github workflow on fork)
               ;; then skip: see
               ;; <tests/test_sources.py::TestTNGSource::test_tng_notebook>.
-              (setenv "TNG_API_KEY" ""))))))
+              (setenv "TNG_API_KEY" "")
+              (setenv "NUMBA_CACHE_DIR" "/tmp"))))))
     (native-inputs
      (list python-pytest
            python-setuptools))
@@ -3186,6 +3187,7 @@ simulated Astronomical data in Python.")
            python-h5py
            python-halo-analysis
            python-hdecompose
+           ;; python-illustris-python     ;not packaged yet in Guix
            python-matplotlib
            python-numba
            python-pyread-eagle
