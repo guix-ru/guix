@@ -14609,7 +14609,7 @@ can be used to calculate the trajectory of satellites.")
 (define-public siril
   (package
     (name "siril")
-    (version "1.4.5")
+    (version "1.4.6")
     (source
      (origin
        (method git-fetch)
@@ -14617,7 +14617,7 @@ can be used to calculate the trajectory of satellites.")
              (url "https://gitlab.com/free-astro/siril")
              (commit version)))
        (sha256
-        (base32 "0fyngx46i5cd0n8n091irg82mh1df5mw01ah0ad9vr3qdq73bydl"))
+        (base32 "17kyzy2pikj84g5lh3vrcdypfr6n9zzpm8kcmmn6f22k6rsjjc1g"))
        (file-name (git-file-name name version))
        (modules '((guix build utils)))
        (snippet
