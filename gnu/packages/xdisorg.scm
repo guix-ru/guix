@@ -3938,7 +3938,7 @@ using @command{dmenu}.")
 (define-public fuzzel
   (package
     (name "fuzzel")
-    (version "1.15.0")
+    (version "1.15.1")
     (home-page "https://codeberg.org/dnkl/fuzzel")
     (source (origin
               (method git-fetch)
@@ -3946,7 +3946,7 @@ using @command{dmenu}.")
               (file-name (git-file-name name version))
               (sha256
                (base32
-                "0plgypisiwb486ngwvbnyrpjqixbl90qcclnlwg14nmzids43fcj"))))
+                "08xpr1jy57q8qwcg7a4sb5z0775si42l4szmq0xwn70ddg1kkl06"))))
     (build-system meson-build-system)
     (arguments
      (list #:build-type "release"
