@@ -3924,16 +3924,18 @@ and binaries removed, and adds modular support for using system libraries.")
 (define-public qtwebengine
   (package
     (name "qtwebengine")
-    (version "6.140.0-beta2")           ;no release yet
+    (version "6.140.1")
     (source
      (origin
        (method url-fetch)
+       ;https://download.qt.io/official_releases/qtwebengine/6.140/6.140.1/src/qtwebengine-everywhere-src-6.140.1.tar.xz
        (uri (string-append
-             "https://download.qt.io/development_releases/qtwebengine/"
-             version "/" name "-everywhere-src-" version ".tar.xz"))
+             "https://download.qt.io/official_releases/qtwebengine/"
+             (version-major+minor version) "/" version "/src/"
+             name "-everywhere-src-" version ".tar.xz"))
        (sha256
         (base32
-         "11xspfaqiiaw6pazbrk3b855n58jzpkl3yialrx6zspm71y1n7jn"))
+         "1lzrwss6q1ddsv5c0bw7jaj28ld4a357waw5wqrjsp3wq188w5s1"))
        (modules '((ice-9 ftw)
                   (ice-9 match)
                   (srfi srfi-1)
@@ -4049,15 +4051,7 @@ web-vitals"                             ;ASL2.0
                      "third_party/emoji-segmenter"
                      "third_party/fast_float" ;Expat (or ASL2.0 or Boost)
                      "third_party/fdlibm"
-                     "third_party/ffmpeg/libavcodec/avcodec.h"
-                     "third_party/ffmpeg/libavcodec/packet.h"
-                     "third_party/ffmpeg/libavformat/avformat.h"
-                     "third_party/ffmpeg/libavformat/avio.h"
-                     "third_party/ffmpeg/libavutil/avutil.h"
-                     "third_party/ffmpeg/libavutil/imgutils.h"
-                     "third_party/ffmpeg/libavutil/log.h"
-                     "third_party/ffmpeg/libavutil/mathematics.h"
-                     "third_party/ffmpeg/libavutil/opt.h"
+                     "third_party/ffmpeg" ; LGPL2.1+, GPL2.0+, Expat and BSD
                      "third_party/fft2d"
                      "third_party/flatbuffers"
                      "third_party/fp16" ;Expat
@@ -4276,7 +4270,10 @@ linux/libcurl_wrapper.h"
 
               ;; Use system libraries where possible (see src/core/CMakeLists.txt).
               "-DQT_FEATURE_webengine_system_alsa=ON"
-              "-DQT_FEATURE_webengine_system_ffmpeg=ON"
+              ;; Cannot use system ffmpeg without custom patches: "ERROR:
+              ;; QtWebEngine/Chromium is only compatible with specially
+              ;; patched versions of FFMPEG's libavformat"
+              "-DQT_FEATURE_webengine_system_ffmpeg=OFF"
               "-DQT_FEATURE_webengine_system_freetype=ON"
               "-DQT_FEATURE_webengine_system_gbm=ON"
               "-DQT_FEATURE_webengine_system_harfbuzz=ON"
@@ -4392,11 +4389,10 @@ libdrm/BUILD.gn"
            curl
            dbus
            eudev
-           ffmpeg-6
            fontconfig
            fxdiv
            harfbuzz
-           icu4c
+           icu4c-78
            jsoncpp
            lcms
            libcap
@@ -4404,7 +4400,9 @@ libdrm/BUILD.gn"
            libevent
            libgcrypt
            libjpeg-turbo
+           libtiff
            libva
+           libvpx
            libwebp
            libx11
            libxcb
