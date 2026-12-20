@@ -5161,6 +5161,26 @@ Telescopes developed for @acronym{CTAO, Cherenkov Telescope Array
 Observatory}.")
     (license license:bsd-3)))
 
+;; For python-ctapipe-io-magic@0.5.8,
+;; see: <https://github.com/cta-observatory/ctapipe_io_magic/issues/112>.
+(define-public python-ctapipe-0.32
+  (hidden-package
+   (package
+     (inherit python-ctapipe)
+     (name "python-ctapipe")
+     (version "0.32.0")
+     (source
+      (origin
+        (method git-fetch)
+        (uri (git-reference
+               (url "https://github.com/cta-observatory/ctapipe/")
+               (commit (string-append "v" version))))
+        (file-name (git-file-name name version))
+        (sha256
+         (base32 "0ddyxhqavsb6p1pnmhah213dsdglarshn0l3rd9bak4cz3r2d4kq"))))
+     (arguments
+      (list #:tests? #f)))))
+
 (define-public python-ctapipe-io-magic
   (package
     (name "python-ctapipe-io-magic")
@@ -5186,15 +5206,15 @@ Observatory}.")
            python-setuptools-scm))
     (propagated-inputs
      (list python-astropy
-           python-ctapipe
+           python-ctapipe-0.32
            python-numpy
            python-scipy
            python-uproot))
     (home-page "https://github.com/cta-observatory/ctapipe_io_magic")
     (synopsis "Ctapipe plugin for reading calibrated MAGIC files")
     (description
-     "This package provides a EventSource plugin for ctapipe, needed to read the
- calibrated data of the MAGIC telescope system.")
+     "This package provides a EventSource plugin for ctapipe, needed to read
+the calibrated data of the MAGIC telescope system.")
     (license license:bsd-3)))
 
 (define-public python-ctaplot
