@@ -26041,49 +26041,40 @@ package attempts to address the shortcomings of @code{isodate}.")
 (define-public python-isort
   (package
     (name "python-isort")
-    (version "9.0.1")
+    (version "9.0.2")
     (source
      (origin
-       (method git-fetch)       ;no tests in PyPI archive
+       (method git-fetch)
        (uri (git-reference
               (url "https://github.com/PyCQA/isort")
               (commit version)))
        (file-name (git-file-name name version))
-       (modules '((guix build utils)))
-       (snippet '(for-each delete-file (find-files "." "\\.whl$")))
        (sha256
-        (base32 "0xrhrk245v7wqrh6ql1ysnfb1v6sh0mrzbvyaxq36hddvxdx7f45"))))
+        (base32 "01bbrl5ynf2h9p639ds8m3b1c5k4m42p9v15qg3mls9pwpc22ifb"))))
     (build-system pyproject-build-system)
     (arguments
      (list
+      ;; tests: 664 passed, 1 skipped, 4 deselected
       #:test-flags
       ;; Ignore benchmark and integration to reduce closure size.
       #~(list "--ignore=tests/benchmark/"
               "--ignore=tests/integration/"
+              "--ignore=tests/integration/test_hypothesmith.py"
               "--ignore=tests/unit/profiles/test_black.py"
-              "-k" (string-join
-                    (list "not test_gitignore"
-                          "test_isort_supports_shared_profiles_issue_970"
-                          "test_requirements_dir"
-                          "test_requirements_finder"
-                          "test_sort_configurable_sort_issue_1732"
-                          "test_sort_imports_error_handling")
-                    " and not "))))
-      ;; TODO: Package example plugins separately, available in PyPI:
-      ;; - example_isort_formatting_plugin
-      ;; - example_isort_sorting_plugin
-      ;; - example_shared_isort_profile
+              ;; Test needs git.
+              "--deselect=tests/unit/test_main.py::test_gitignore"
+              ;; Test needs black.
+              (string-append "--deselect=tests/unit/test_regressions.py"
+                             "::test_sort_reexports_output_is_"
+                             "black_stable_issue_2280")
+              ;; Specified profile of example does not exist.
+              (string-append "--deselect=tests/unit/test_ticketed_features.py"
+                             "::test_isort_supports_shared_profiles_issue_970")
+              (string-append "--deselect=tests/unit/test_ticketed_features.py"
+                             "::test_sort_configurable_sort_issue_1732"))))
     (native-inputs
-     (list python-black
-           python-colorama
-           python-hatch-vcs
-           python-hatchling
-           python-hypothesis
-           python-pylama
-           python-pytest))
+     (list python-colorama python-hatch-vcs python-hatchling python-pytest))
     (propagated-inputs
-     ;; XXX: python-mypy-extensions can be dropped when
-     ;; https://github.com/PyCQA/isort/issues/2629 is fixed.
      (list python-mypy-extensions))
     (home-page "https://github.com/PyCQA/isort")
     (synopsis "Python utility/library to sort python imports")
