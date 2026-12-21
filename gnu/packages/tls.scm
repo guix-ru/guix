@@ -789,13 +789,13 @@ netcat implementation that supports TLS.")
   (package
     (name "python-acme")
     ;; Remember to update the hash of certbot when updating python-acme.
-    (version "4.2.0")
+    (version "5.7.0")
     (source
      (origin
        (method url-fetch)
        (uri (pypi-uri "acme" version))
        (sha256
-        (base32 "0h8ckyal5j8lkm24fd52dajy38mxa76zh4q022i28f6b3878rxhd"))))
+        (base32 "0gb50phmb9fwq9isq31qv3axk177x0y238azsy43k740ydngxr2b"))))
     (build-system pyproject-build-system)
     (arguments
      (list
@@ -803,8 +803,8 @@ netcat implementation that supports TLS.")
       #~(modify-phases %standard-phases
           (add-after 'unpack 'relax-requirements
             (lambda _
-              (substitute* "setup.py"
-                (("'PyOpenSSL.*',")
+              (substitute* "pyproject.toml"
+                (("\"PyOpenSSL.*\",")
                  "'PyOpenSSL',"))))
           (add-after 'build 'build-documentation
             (lambda _
@@ -819,7 +819,6 @@ netcat implementation that supports TLS.")
      (list python-pytest
            python-pytest-xdist
            python-setuptools
-           python-wheel
            ;; For documentation
            python-sphinx
            python-sphinxcontrib-programoutput
@@ -847,7 +846,7 @@ netcat implementation that supports TLS.")
        (method url-fetch)
        (uri (pypi-uri "certbot" version))
        (sha256
-        (base32 "0yy287h1sjdkm5cj4wazq316igwwla856yqcmi4yqaq7ib55c7pv"))))
+        (base32 "153vwalfbksd5fi437vmp249m21lb55a5m0280s1xyp17yma15n8"))))
     (build-system pyproject-build-system)
     (arguments
      (substitute-keyword-arguments (package-arguments python-acme)
@@ -868,7 +867,6 @@ netcat implementation that supports TLS.")
      (list python-mock
            python-pytest
            python-setuptools
-           python-wheel
            ;; For documentation
            python-sphinx
            python-sphinx-rtd-theme
@@ -877,16 +875,13 @@ netcat implementation that supports TLS.")
            texinfo))
     (propagated-inputs
      (list python-acme
-           python-cryptography
-           python-pyrfc3339
-           python-pyopenssl
-           python-configobj
            python-configargparse
+           python-configobj
+           python-cryptography
            python-distro
+           python-josepy
            python-parsedatetime
-           python-psutil
-           python-requests
-           python-pytz))
+           python-pyrfc3339))
     (synopsis "Let's Encrypt client by the Electronic Frontier Foundation")
     (description
      "Certbot automatically receives and installs X.509 certificates to enable
