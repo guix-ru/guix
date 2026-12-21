@@ -7022,6 +7022,81 @@ SBC.")))
 is flexible, efficient and uses a modular implementation.")
     (license license:gpl2+)))
 
+(define-public bluez-switch2
+  (package
+    (inherit bluez)
+    (name "bluez-switch2")
+    (version "0.1.0")
+    (source (origin
+              (method git-fetch)
+              (uri (git-reference
+                     (url "https://github.com/novakpetya/bluez-switch2")
+                     (commit (string-append "v" version))))
+              (file-name (git-file-name name version))
+              (sha256
+               (base32
+                "08gp3l6qqd4bhg8rxr9v90ly9vqzdq551qjhjlkk2cschfvnmj3d"))))
+    (arguments
+     (substitute-keyword-arguments arguments
+       ((#:phases phases '%standard-phases)
+        ;; Instead of letting the Makefile handle the bluez build, adding an
+        ;; unnecessary layer, we minimally invoke its needed targets.
+        #~(modify-phases #$phases
+            (add-after 'unpack 'prepare-sources
+              (lambda* (#:key native-inputs inputs #:allow-other-keys)
+                (substitute* "Makefile"
+                  (("/bin/sh") (which "sh"))
+                  (("check: build") "check:"))
+                (mkdir-p ".build/bluez")
+                (invoke "tar" "-C" ".build/bluez" "--strip-components=1"
+                        "-vxf" #+(package-source bluez))
+                (invoke "touch" ".build/bluez/.switch2-fetched")
+                (invoke "make" "prepare")
+                (chdir ".build/bluez")
+                (delete-file "configure"))) ;regenerate build system
+            (add-after 'check 'extra-checks
+              (lambda _
+                (invoke "make" "-C" "../.." "check")))))))
+    (native-inputs (modify-inputs native-inputs
+                     (append autoconf automake libtool)))
+    (home-page "https://github.com/novakpetya/bluez-switch2")
+    (synopsis "BlueZ with support for Nintendo Joy-Con 2 controllers")
+    (description "This package provides BlueZ with a built-in Joy-Con 2
+@acronym{Generic Attribute Profile, GATT} transport plugin that adds
+@acronym{BLE, Bluetooth Low Energy} transport support for Nintendo Switch 2
+Joy-Con controllers.  It is intended to be used with the @code{linux-switch2}
+kernel driver, which owns controller initialization, protocol handling,
+calibration, input decoding, motion, rumble, and controller frontend creation.
+Communication between the BlueZ plugin and kernel driver uses
+@file{/dev/switch2-gatt}.  The plugin:
+@itemize
+@item recognizes Joy-Con 2 Left (057e:2067) and Right (057e:2066) controllers;
+@item provides the fixed GATT layout required for reliable connection;
+@item configures the known-good BLE connection parameters;
+@item enables automatic reconnection after discovery;
+@item forwards controller commands and replies between BlueZ and the kernel;
+@item forwards native side input reports (0x07 Left / 0x08 Right);
+@item switches to the common 0x05 input path after initialization;
+@item forwards rumble output to the appropriate BLE characteristic.
+@end itemize
+
+To use it, adjust the following example in your @code{operating-system}
+declaration.  You will also need to install and load the @code{linux-switch2}
+driver (see the package description for an example).
+
+@example
+(use-package-modules linux)
+(use-service-modules desktop)
+
+(operating-system
+ ...
+ (services (cons (service bluetooth-service-type
+                          (bluetooth-configuration
+                           (bluez bluez-switch2))
+                 %desktop-services)))
+@end example")
+    (license license:gpl2+)))
+
 (define-public fuse-exfat
   (package
     (name "fuse-exfat")
