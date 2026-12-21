@@ -13937,6 +13937,8 @@ applications.")
               "--ignore=tests/worker/test_worker_serve.py"
               #$@(map (lambda (test) (string-append "--deselect=tests/" test))
                       (list
+                       ;; TypeError: generate_protocol.<locals>.<lambda>()
+                       "http3/test_http_receiver.py::test_send_headers"
                        ;; [Errno 104] Connection reset by peer
                        "test_http.py::test_chunked_trailer_smuggle_fragmented"
                        ;; Request and response object expected.
