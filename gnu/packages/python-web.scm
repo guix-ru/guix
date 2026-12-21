@@ -6107,7 +6107,7 @@ and storing OIDC refresh tokens using the
 (define-public python-httpcore2
   (package
     (name "python-httpcore2")
-    (version "2.4.0")
+    (version "2.18.1")
     (source
      (origin
        (method git-fetch)
@@ -6116,7 +6116,7 @@ and storing OIDC refresh tokens using the
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "05mql79icxigldzw01hs77jpgihvzjahvniwncb7ji2rqzhjr42g"))))
+        (base32 "12w1l3yjs99zxnhzzy5m06zramc0y46q8iylzwgf71qj1lw2vnn9"))))
     (build-system pyproject-build-system)
     (arguments
      (list
