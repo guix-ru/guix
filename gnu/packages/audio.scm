@@ -8098,19 +8098,8 @@ digital radio.")
     (home-page "https://www.rowetel.com/?page_id=452")
     (license license:lgpl2.1)))
 
-(define-public codec2-1
-  (package
-    (inherit codec2)
-    (version "1.2.0")
-    (source
-     (origin
-       (method git-fetch)
-       (uri (git-reference
-             (url "https://github.com/drowe67/codec2")
-             (commit version)))
-       (file-name (git-file-name "codec2" version))
-       (sha256
-        (base32 "00rx0p8b01ycb6lgp859cp1x165zf65qpnm72ry5z0fcipi2klzb"))))))
+;; Deprecated on <2026-12-21>.
+(define-public codec2-1 codec2)
 
 (define-public mbelib
   ;; No release since 2016, use commit directly.
