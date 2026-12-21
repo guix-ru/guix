@@ -12852,17 +12852,16 @@ files.")
 (define-public python-websockets
   (package
     (name "python-websockets")
-    (version "16.0")
+    (version "16.1.1")
     (source
      (origin
        (method git-fetch)
        (uri (git-reference
-             (url "https://github.com/aaugustin/websockets")
-             (commit version)))
+              (url "https://github.com/aaugustin/websockets")
+              (commit version)))
        (file-name (git-file-name name version))
        (sha256
-        (base32
-         "1f71siwmjxn8b671x8lkkxx56q3xm99f2kmjqpzfcv3air9n94gg"))))
+        (base32 "12r2mnrm9glimb3i443i745rnsrrz369zi0lrg7pkyjvz64wkr8b"))))
     (build-system pyproject-build-system)
     (arguments
      (list #:test-backend #~'unittest
@@ -12873,7 +12872,7 @@ files.")
                    ;; Some architectures need an even longer timeout.  Make it
                    ;; long enough that it should never fail due to timeout.
                    #$@(if (target-riscv64?)
-                          #~((setenv "WEBSOCKETS_TESTS_TIMEOUT_FACTOR" "100"))
+                          #~((setenv "WEBSOCKETS_TESTS_TIMEOUT_ bsFACTOR" "100"))
                           #~((setenv "WEBSOCKETS_TESTS_TIMEOUT_FACTOR" "10"))))))))
     (native-inputs
      (list python-setuptools))
