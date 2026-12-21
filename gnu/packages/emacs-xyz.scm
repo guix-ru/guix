@@ -45632,24 +45632,24 @@ including per-buffer environment shadowing and eshell integration.")
 
 (define-public emacs-sdcv
   ;; No tagged version upstream.
-  (let ((commit "943ae3e90cc9a0a88a37cc710acd7424fd4defc4" )
+  (let ((commit "f0dd10f1ecdca7fc20a95fb05fb4b0d5a3fae579")
         (revision "0"))
     (package
       (name "emacs-sdcv")
-      (version (git-version "1.5.2" revision commit))
+      (version (git-version "20220210" revision commit))
       (source
        (origin
          (method git-fetch)
          (uri (git-reference
-               (url "https://github.com/stardiviner/sdcv.el")
+               (url "https://repo.or.cz/sdcv.el.git")
                (commit commit)))
          (file-name (git-file-name name version))
          (sha256
-          (base32 "0i1ylvw7p46pkf3yyyzcdmdhsspzymnnnvx8s0i7vynngr5x0vzh"))))
+          (base32 "0v7lczz21mjyv2x28wysjib537qb30shq3121kkcgwhdl0dagmbs"))))
       (build-system emacs-build-system)
       (propagated-inputs
        (list emacs-popup emacs-pos-tip emacs-showtip))
-      (home-page "https://www.emacswiki.org/emacs/download/sdcv.el")
+      (home-page "https://repo.or.cz/sdcv.el.git")
       (synopsis "Emacs interface for @code{sdcv}")
       (description
        "This plugin translates words with @code{sdcv}, and displays
