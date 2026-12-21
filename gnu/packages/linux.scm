@@ -3115,6 +3115,18 @@ deviation, and minimum and maximum values.  It can show a nice histogram too.")
                                   "ts_init_subtest ioctl\n\n"
                                   "ts_skip \"unexplained failure on powerpc\"\n"))))))
                       #~())
+               #$@(if (target-ppc64le?)
+                      #~((add-before 'check 'disable-fincore-count-test
+                           (lambda _
+                             ;; This test fails on systems with 64 KiB pages.
+                             ;; See <https://codeberg.org/guix/guix/issues/13282>
+                             ;; and <https://github.com/util-linux/util-linux/issues/4729>.
+                             (substitute* "tests/ts/fincore/count"
+                               (("^ts_init(.*)" _ tail)
+                                (string-append
+                                 "ts_init" tail "\n"
+                                 "ts_skip \"fails for large page sizes\"\n"))))))
+                      #~())
                (add-after 'install 'move-static-libraries
                  (lambda _
                    (let ((lib    #$output:lib)
