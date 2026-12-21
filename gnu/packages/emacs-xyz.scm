@@ -31648,21 +31648,23 @@ schema validation.")
     (license license:gpl3+)))
 
 (define-public emacs-rainbow-blocks
-  (let ((commit "dd435d7bb34ff6f162a5f315df308b90b7e9f842"))
+  (let ((commit "83c4d6e77a1e25d3d2d124a4e90d5b084f3e15a5")
+        (revision "2"))
     (package
       (name "emacs-rainbow-blocks")
-      (version (git-version "1.0.0" "1" commit))
+      (version (git-version "1.0.0" revision commit))
       (source (origin
                 (method git-fetch)
                 (uri (git-reference
-                      (url "https://github.com/istib/rainbow-blocks")
+                      (url "https://github.com/emacsattic/rainbow-blocks")
                       (commit commit)))
                 (file-name (git-file-name name version))
                 (sha256
                  (base32
-                  "06yfb3i7wzvqrhkb61zib9xvpb5i00s4frizkzff66im05k0n795"))))
+                  "1v583d6mh69cz1adl295pd7axlqk3m1qs94558n84d1sh7syxcdg"))))
       (build-system emacs-build-system)
-      (home-page "https://github.com/istib/rainbow-blocks")
+      (arguments '(#:tests? #f))        ;no tests
+      (home-page "https://github.com/emacsattic/rainbow-blocks")
       (synopsis "Highlight sexp blocks")
       (description "Rainbow-blocks is an Emacs mode that highlights blocks
 made of parentheses, brackets, and braces according to their depth.  Each
