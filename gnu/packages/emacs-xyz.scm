@@ -6975,15 +6975,18 @@ and @code{while-let*}, and the original @code{cond-let}, @code{cond-let*},
 (define-public emacs-coterm
   (package
     (name "emacs-coterm")
-    (version "1.6")
+    (version "1.7")
     (source
      (origin
-       (method url-fetch)
-       (uri (string-append "https://elpa.gnu.org/packages/coterm-"
-                           version ".tar"))
+       (method git-fetch)
+       (uri (git-reference
+              (url "https://repo.or.cz/emacs-coterm.git")
+              (commit version)))
+       (file-name (git-file-name name version))
        (sha256
-        (base32 "0ikfm1acdsckflv1hcy9lmssyac2099x2yybhvb6vkghcgy99p00"))))
+        (base32 "03czizjswb0jdv5axlg53539ix0yhn68ngd9fxk5plmx2gw7g2nr"))))
     (build-system emacs-build-system)
+    (arguments (list #:tests? #f))      ;no tests
     (propagated-inputs (list emacs-compat))
     (home-page "https://repo.or.cz/emacs-coterm.git")
     (synopsis "Terminal emulation for comint")
