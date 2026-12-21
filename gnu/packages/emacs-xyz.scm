@@ -8508,37 +8508,37 @@ form feeds at the beginning of the line.")
       (license license:gpl3+))))
 
 (define-public emacs-xcscope
-  (let ((commit "d228d7593d762e457340f678d14b663ef66d7cee")
-        (revision "0"))
-    (package
-      (name "emacs-xcscope")
-      (version (git-version "1.5" revision commit))
-      (source (origin
-                (method git-fetch)
-                (uri (git-reference
-                      (url "https://github.com/dkogan/xcscope.el")
-                      (commit commit)))
-                (file-name (git-file-name name version))
-                (sha256
-                 (base32
-                  "0pr85ywp585imjzswm04647nb4iqqvg8jgmbcs5210qmr9kh0z8d"))))
-      (build-system emacs-build-system)
-      (inputs (list cscope))
-      (arguments
-       (list
-        #:phases
-        #~(modify-phases %standard-phases
-            (add-after 'unpack 'substitute-cscope-path
-              (lambda* (#:key inputs #:allow-other-keys)
-                (emacs-substitute-variables "xcscope.el"
-                  ("cscope-program"
-                   (search-input-file inputs "/bin/cscope"))))))))
-      (home-page "https://github.com/dkogan/xcscope.el")
-      (synopsis "Interface to the source cross-referencing tool Cscope")
-      (description
-       "Xcscope is an Emacs interface to Cscope, the source cross-referencing
+  (package
+    (name "emacs-xcscope")
+    (version "1.6")
+    (source
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+              (url "https://github.com/dkogan/xcscope.el")
+              (commit (string-append "v" version))))
+       (file-name (git-file-name name version))
+       (sha256
+        (base32
+         "1xsp601jm2jwixnq57czdb7gw89x9831zy69kdjqy58sx4clpin4"))))
+    (build-system emacs-build-system)
+    (arguments
+     (list
+      #:tests? #f                       ;no tests
+      #:phases
+      #~(modify-phases %standard-phases
+          (add-after 'unpack 'substitute-cscope-path
+            (lambda* (#:key inputs #:allow-other-keys)
+              (emacs-substitute-variables "xcscope.el"
+                ("cscope-program"
+                 (search-input-file inputs "/bin/cscope"))))))))
+    (inputs (list cscope))
+    (home-page "https://github.com/dkogan/xcscope.el")
+    (synopsis "Interface to the source cross-referencing tool Cscope")
+    (description
+     "Xcscope is an Emacs interface to Cscope, the source cross-referencing
 tool.")
-      (license license:gpl2+))))
+    (license license:gpl2+)))
 
 (define-public emacs-ggtags
   (let ((commit "4e3630c30fb836872b5d8f2ae3e5d5ae003365d8")
