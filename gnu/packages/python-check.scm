@@ -1339,9 +1339,7 @@ providing hints about what deprecated methods should be replaced with.")
         (base32 "1cmhpiaj9bgh64mg4y93hcbsifvqa2lriz3la0iy8cbn95akqfqk"))))
     (build-system pyproject-build-system)
     (native-inputs
-     (list python-setuptools
-           python-pytest
-           python-pylama))
+     (list python-setuptools python-pytest))
     (propagated-inputs
      (list python-pycodestyle))
     (home-page "https://github.com/PyCQA/flake8-import-order")
