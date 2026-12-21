@@ -596,7 +596,7 @@ data.  It is geared towards dealing with data streams.")
 (define-public python-pylsqpack
   (package
     (name "python-pylsqpack")
-    (version "0.3.24")
+    (version "1.2.0")
     (source
      (origin
        (method git-fetch)
@@ -605,7 +605,7 @@ data.  It is geared towards dealing with data streams.")
               (commit version)))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1mv48f6n2cflibjbkxx8cig6rblfdbpj969h5wm2s2nb1zbjmc54"))
+        (base32 "13kd9iyvvcx18fybd4fw7q6gzvwdr88jz0g79967kdq9bn57qk76"))
        (modules '((guix build utils)))
        (snippet
         #~(begin
