@@ -1658,8 +1658,8 @@ transactions from C or Python.")
     (license license:gpl2+)))
 
 (define-public bffe
-  (let ((commit "acf2b80c4925ae26fbc52c6a1d0c33b7e6fae307")
-        (revision "24"))
+  (let ((commit "93f46316af851e8326edb6819c5b31cd95d8dc77")
+        (revision "25"))
     (package
       (name "bffe")
       (version (git-version "0" revision commit))
@@ -1670,7 +1670,7 @@ transactions from C or Python.")
                       (commit commit)))
                 (sha256
                  (base32
-                  "0ahp0gj4qkw4l07q7x0fjpsxlrh0ig3dvcb9pqhyx53yr73gdzv2"))
+                  "0xg5gww95wq5hin1lmqzgnpgwqx3m3ky4pz3x1hjzppflhl4nngw"))
                 (file-name (string-append name "-" version "-checkout"))))
       (build-system gnu-build-system)
       (native-inputs
