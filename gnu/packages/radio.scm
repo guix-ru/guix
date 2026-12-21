@@ -3186,8 +3186,9 @@ various hardware.")
     (license license:gpl3+)))
 
 (define-public sdr++
-  (let ((commit "b89fdba433cf6aa0dab424a06974a0b45abf6c4a")
-        (revision "1"))
+  ;; Project stopped tagging releases.
+  (let ((commit "cd06c7d19214b6c5250d9d46c21d5294f8d89fa0")
+        (revision "2"))
     (package
       (name "sdr++")
       (version (git-version "1.1.0" revision commit))
@@ -3199,7 +3200,7 @@ various hardware.")
                (commit commit)))
          (file-name (git-file-name name version))
          (sha256
-          (base32 "11l1ja3dwxa67rp09x4rr5pd6rh6amn48z5vv6dygspq64w63hp2"))))
+          (base32 "155qh61a5xhrhgz8xmikprbzpkahz1g9vydq70vw9af0s5k864zg"))))
       (build-system cmake-build-system)
       (native-inputs
        (list pkg-config))
