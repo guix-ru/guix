@@ -982,7 +982,7 @@ of ID was not found.  ID must be the 64-bit key ID of the key, an integer."
 (define (lookup-key-by-fingerprint keyring fingerprint)
   "Return two values: the key with FINGERPRINT in KEYRING, and a list of
 associated packets (user IDs, signatures, etc.).  Return #f and the empty list
-of FINGERPRINT was not found.  FINGERPRINT must be a bytevector."
+if FINGERPRINT was not found.  FINGERPRINT must be a bytevector."
   (match (vhash-assoc fingerprint (openpgp-keyring-fingerprints keyring))
     ((_ key packets ...) (values key packets))
     (#f (values #f '()))))
