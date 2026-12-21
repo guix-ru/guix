@@ -1170,7 +1170,7 @@ and Game Boy Color games.")
 (define-public sameboy
   (package
     (name "sameboy")
-    (version "1.0.4")
+    (version "1.0.5")
     (source
      (origin
        (method git-fetch)
@@ -1179,7 +1179,7 @@ and Game Boy Color games.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1jmh0r9v8cgw2z37niazdhhlmvdambpi5wd35225c5rjvrqbqd5h"))))
+        (base32 "0kwc3af248f9yh6n7v1q8f9qc6prbw04qxwf2hpczf72icvfngv3"))))
     (build-system gnu-build-system)
     (native-inputs
      (list rgbds pkg-config))
