@@ -12557,3 +12557,49 @@ DualSense controller.  It has to be already connected via USB or connected
 via Bluetooth.")
     (home-page "https://github.com/nowrep/dualsensectl")
     (license license:gpl2)))
+
+(define-public linux-switch2
+  (let ((commit "8b2611dab6e7db853264930749967a5b2bde6896")
+        (revision "0"))
+    (package
+      (name "linux-switch2")
+      (version (git-version "0.0.0" revision commit))
+      (source (origin
+                (method git-fetch)
+                (uri (git-reference
+                       (url "https://github.com/novakpetya/linux-switch2")
+                       (commit commit)))
+                (file-name (git-file-name name version))
+                (sha256
+                 (base32
+                  "0n72df9b282xaq04laq9w50ff1k84la83d3hzm6a98kx2chjhqv6"))))
+      (build-system linux-module-build-system)
+      (arguments (list #:tests? #f))    ;no test suite
+      (home-page "https://github.com/novakpetya/linux-switch2")
+      (synopsis "Linux kernel drivers for Nintendo Switch 2 controllers")
+      (description "This package provides two kernel modules:
+@table @code
+@item hid_switch2
+shared controller protocol, HID/input handling, BLE GATT transport endpoint,
+motion, calibration, rumble, and compatibility frontends
+@item switch2_usb
+native USB transport.
+@end table
+
+To use it, you need the following in you @code{operating-system} declaration:
+@example
+(use-package-modules linux)
+(use-service-modules linux)
+
+(operating-system
+ (kernel-loadable-modules (list linux-switch2))
+ ...
+ (services (cons (service kernel-module-loader-service-type
+                          '(\"hid_switch2\"))
+                 %desktop-services)))
+@end example
+
+The Bluetooth Joy-Con 2 support additionally requires the use of
+@code{bluez-switch2} instead of @code{bluez}; see the description of the
+@code{bluez-switch2} package to learn how to use it.")
+      (license license:gpl2+))))
