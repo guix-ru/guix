@@ -20969,7 +20969,7 @@ names, e.g., @samp{#0000ff} is displayed in white with a blue background.")
 (define-public emacs-colorful-mode
   (package
     (name "emacs-colorful-mode")
-    (version "1.2.5")
+    (version "1.3.0")
     (source
      (origin
        (method git-fetch)
@@ -20978,7 +20978,7 @@ names, e.g., @samp{#0000ff} is displayed in white with a blue background.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0d85wpvh56l8v0k8174g9dpniibc4k7j5nzszsk8ix1l42fsbi8i"))))
+        (base32 "0kjip0hxkcph4zvbyyih30jg1v2q2xy8hqbcj81zc0l9npka4q6i"))))
     (build-system emacs-build-system)
     ;; No automated tests.  The test directory contains sample files for
     ;; visual inspection.
