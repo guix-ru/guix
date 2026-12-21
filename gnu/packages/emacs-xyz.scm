@@ -30467,22 +30467,22 @@ object @code{nil} corresponds 1:1 with @code{NULL} in the database.")
 (define-public emacs-closql
   (package
     (name "emacs-closql")
-    (version "2.4.1")
+    (version "2.5.0")
     (source
      (origin
        (method git-fetch)
        (uri (git-reference
-             (url "https://github.com/emacscollective/closql")
+             (url "https://github.com/magit/closql")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
         (base32
-         "0jh5qkcxxmdql7jfizqfkiix6ikwli8qgk5z5k9sxn4kpniisvjk"))))
+         "11m079jgph01l4ad408jx88c4h0k377n8zq17113jh76w998mgp4"))))
     (build-system emacs-build-system)
     (arguments (list #:tests? #f))      ; no tests
     (propagated-inputs
      (list emacs-compat emacs-cond-let emacs-emacsql emacs-llama))
-    (home-page "https://github.com/emacscollective/closql")
+    (home-page "https://github.com/magit/closql")
     (synopsis "Store EIEIO objects using EmacSQL")
     (description
      "This package stores uniform EIEIO objects in an EmacSQL
