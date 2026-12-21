@@ -102,7 +102,7 @@
 (define-public transmission
   (package
     (name "transmission")
-    (version "4.1.4")
+    (version "4.1.5")
     (source (origin
               (method git-fetch)
               (uri (git-reference
@@ -114,7 +114,7 @@
               (file-name (git-file-name name version))
               (sha256
                (base32
-                "1fyad7yac6z0lgx2p5dzwbi366j6cncnm3041581hm4rbwgg8il2"))
+                "07a18b4f3x2q6f1kjbfhaz5f2vzngcw0klqgp1gq06a287am290g"))
               (modules '((guix build utils)))
               (snippet
                #~(begin
