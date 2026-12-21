@@ -1033,7 +1033,7 @@ Python.")
 (define-public python-josepy
   (package
     (name "python-josepy")
-    (version "2.1.0")
+    (version "2.4.0")
     (source
      (origin
        (method git-fetch)
@@ -1042,7 +1042,7 @@ Python.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1zplnfrmc4nps9lgl3fz434ja7lmi9v8waydflzvpi75kf5fqxc1"))))
+        (base32 "0j7js0s38jhnw7w6l2csq0fn5l54lgxj4v4yh8zwg4s9x5882yqc"))))
     (build-system pyproject-build-system)
     (native-inputs (list python-poetry-core python-pytest))
     (propagated-inputs (list python-cryptography))
