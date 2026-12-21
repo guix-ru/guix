@@ -8074,28 +8074,23 @@ currently operate on IEEE-754 single-precision floating-point numbers.")
 (define-public codec2
   (package
     (name "codec2")
-    (version "0.9.2")
+    (version "1.3.0")
     (source
      (origin
        (method git-fetch)
        (uri (git-reference
-             (url "https://github.com/drowe67/codec2")
-             (commit (string-append "v" version))))
+              (url "https://github.com/drowe67/codec2")
+              (commit version)))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1jpvr7bra8srz8jvnlbmhf8andbaavq5v01qjnp2f61za93rzwba"))))
+        (base32 "0ww6s5ky8dh92g56r9scz1hnzb80vhlbj8jhi10bzf3zazc6g01i"))))
     (build-system cmake-build-system)
+    (arguments
+     ;; XXX: Tests may be built with -DUNITTEST but need CML library.
+     (list #:tests? #f))
     (native-inputs
      (list bc octave valgrind/pinned))
-    (arguments
-     `(#:tests? #f ; TODO: Fix tests (paths, graphic toolkit, octave modules).
-       #:phases
-       (modify-phases %standard-phases
-         (add-before 'check 'set-test-environment
-           (lambda _
-             (setenv "HOME" "/tmp")
-             #t)))))
-    (synopsis "Speech codec")
+    (synopsis "Communications quality speech codec")
     (description
      "Codec 2 is a speech codec designed for communications quality speech
 between 700 and 3200 bit/s.  The main application is low bandwidth HF/VHF
