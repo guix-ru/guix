@@ -3281,8 +3281,8 @@ language known as SASS.")
     (properties '((hidden? . #t)))))
 
 (define-public guile-safsaf
-  (let ((commit "8b354103ee2b7182bebcc944c36741469ddf4fb8")
-        (revision "1"))
+  (let ((commit "5343db84a77a1a97b6730284c93c098494f44abe")
+        (revision "2"))
     (package
     (name "guile-safsaf")
     (version (git-version "0.5" revision commit))
@@ -3293,7 +3293,7 @@ language known as SASS.")
                     (commit commit)))
               (sha256
                (base32
-                "0pw09cw0d52xhjbqj76c4bl44qnmw53ppg6hnhkliv9ssbrlccar"))
+                "19in7528iqgbpqfs94aa419787bfdfcj49xrsg11qphjldzd3209"))
               (file-name (git-file-name name version))))
     (build-system gnu-build-system)
     (native-inputs
