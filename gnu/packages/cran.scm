@@ -28910,19 +28910,27 @@ results to the user.")
     (license license:gpl2)))
 
 (define-public r-hdf5r
+  ;; The latest changes provide compatibility with HDF5 1.14.0+, revert back
+  ;; to CRAN archive when released, see:
+  ;; <https://github.com/hhoeflin/hdf5r/issues/246>.
+  (let ((commit "b2f4fa1cbfc520b15ce0356b6db52095ff658b36")
+        (revision "0"))
   (package
     (name "r-hdf5r")
-    (version "1.3.12")
+    (version (git-version "1.3.15" revision commit))
     (source
      (origin
-       (method url-fetch)
-       (uri (cran-uri "hdf5r" version))
+       (method git-fetch)
+       (uri (git-reference
+              (url "https://github.com/hhoeflin/hdf5r")
+              (commit commit)))
+       (file-name (git-file-name name version))
        (sha256
         (base32
-         "0r7z2gf6406f88s9ipsp2x1kf3ia3ksbprri7sn1dx9pd2v3drz2"))))
+         "0b4cj40v9jqihra7zdrwk5h65xnkbsy5ylyqyw8wmp3wv10633yp"))))
     (build-system r-build-system)
     (inputs
-     (list hdf5-1.10 zlib))
+     (list hdf5 zlib))
     (propagated-inputs
      (list r-bit64 r-r6))
     (native-inputs
@@ -28935,7 +28943,7 @@ large amounts of data.  This package provides a nearly feature complete,
 object oriented wrapper for the HDF5 API using R6 classes.  Additionally,
 functionality is added so that HDF5 objects behave very similar to their
 corresponding R counterparts.")
-    (license license:asl2.0)))
+    (license license:asl2.0))))
 
 (define-public r-hdf5r-extra
   (package
