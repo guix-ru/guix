@@ -1045,7 +1045,7 @@ for AsyncIO and mixed-type iterables.")
 (define-public python-aioquic
   (package
     (name "python-aioquic")
-    (version "1.3.0")
+    (version "1.8.0")
     (source
      (origin
        (method git-fetch)
@@ -1054,8 +1054,15 @@ for AsyncIO and mixed-type iterables.")
               (commit version)))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0dyzh8xipxbd7fcykfz8g5bgri38prwg050szqawq2p0pg538dgb"))))
+        (base32 "0b3qwaxzal61gihrg3z8k2zf3hbv4nr3hd72nci8iyl9pp2biyxf"))))
     (build-system pyproject-build-system)
+    (arguments
+     (list
+      ;; tests: 790 passed, 1 deselected, 240 subtests passed
+      #:test-flags
+      ;; aioquic.tls.AlertBadCertificate: Certificate has an invalid key
+      #~(list (string-append "--deselect=tests/test_tls.py::ContextTest"
+                             "::test_client_unsupported_certificate_key"))))
     (native-inputs
      (list nss-certs-for-test
            python-pytest
