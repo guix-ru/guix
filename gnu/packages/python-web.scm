@@ -6224,7 +6224,7 @@ Some things HTTP Core does do:
 (define-public python-httpx2
   (package
     (name "python-httpx2")
-    (version "2.4.0")
+    (version "2.18.1")
     (source
      (origin
        (method git-fetch)
@@ -6233,37 +6233,11 @@ Some things HTTP Core does do:
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "05mql79icxigldzw01hs77jpgihvzjahvniwncb7ji2rqzhjr42g"))))
+        (base32 "12w1l3yjs99zxnhzzy5m06zramc0y46q8iylzwgf71qj1lw2vnn9"))))
     (arguments
      (list
-      ;; tests: 1227 passed, 200 deselected
       #:test-flags
-      ;; Networking tests.
-      #~(list "-k" (string-join
-                    (list "not test_async_proxy_close[asyncio]"
-                          "test_async_proxy_close[trio]"
-                          "test_auth"
-                          "test_binary"
-                          "test_client_decode_text_using_autodetect"
-                          "test_client_decode_text_using_explicit_encoding"
-                          "test_follow_redirects"
-                          "test_get"
-                          "test_idna_url[http_with_custom_port]"
-                          "test_idna_url[http_with_port]"
-                          "test_idna_url[https_with_custom_port]"
-                          "test_idna_url[https_with_port]"
-                          "test_idna_url[https_without_port]"
-                          "test_idna_url[idna_label_after_ascii_label]"
-                          "test_idna_url[unicode_tr46_compat]"
-                          "test_json"
-                          "test_post"
-                          "test_redirects"
-                          "test_response_decode_text_using_autodetect"
-                          "test_sync_proxy_close"
-                          "test_url_malformed_idna_label_after_ascii_label"
-                          "test_url_mixed_valid_and_malformed_idna_labels"
-                          "test_verbose")
-                    " and not "))
+      #~(list "-m" "not network and not benchmark")
       #:phases
       #~(modify-phases %standard-phases
           (add-after 'unpack 'preparation
@@ -6287,7 +6261,9 @@ Some things HTTP Core does do:
            python-hatchling
            python-pytest
            python-trustme
-           python-uvicorn-minimal))
+           python-websockets
+           python-uvicorn-minimal
+           python-starlette-minimal))
     (propagated-inputs
      (list python-anyio
            python-httpcore2
@@ -6296,12 +6272,14 @@ Some things HTTP Core does do:
            python-typing-extensions    ;Python version < 3.13
            ;; [optional]
            python-brotli
+           python-brotlicffi
            python-click
            python-h2
            python-pygments
            python-rich
            python-socksio
-           python-zstandard))
+           python-wsproto
+           python-backports-zstd))
     (home-page "https://github.com/pydantic/httpx2")
     (synopsis "The next generation HTTP client")
     (description
