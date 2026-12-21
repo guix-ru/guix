@@ -4610,7 +4610,7 @@ organizing remote Go repository clones.")
 (define-public emacs-ghub
   (package
     (name "emacs-ghub")
-    (version "5.3.2")
+    (version "5.4.0")
     (source
      (origin
        (method git-fetch)
@@ -4619,7 +4619,7 @@ organizing remote Go repository clones.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "17sm0ikxc054aia6f6d9zrq2cjgrl92rfcmn56ib1ifj9wznf35v"))))
+        (base32 "0zgqp2awg5647d8fv5d0qgr9i1kcfh28m7kkb2j52b9nn0h638c9"))))
     (build-system emacs-build-system)
     (arguments
      (list
