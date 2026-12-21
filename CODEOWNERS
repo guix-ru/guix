@@ -30,10 +30,7 @@ gnu/packages/mes\.scm                              @guix/bootstrap
 
 gnu/packages/assembly\.scm                         @guix/build-tools
 gnu/packages/autogen\.scm                          @guix/build-tools
-gnu/packages/autotools\.scm                        @guix/build-tools
-gnu/packages/bison\.scm                            @guix/build-tools
 gnu/packages/compiler-tools\.scm                   @guix/build-tools
-gnu/packages/m4\.scm                               @guix/build-tools
 gnu/packages/oyacc\.scm                            @guix/build-tools
 gnu/packages/re2c\.scm                             @guix/build-tools
 
@@ -136,13 +133,16 @@ guix/scripts/.*                                    @guix/core
 guix/store/.*                                      @guix/core
 nix/.*                                             @guix/core
 
+gnu/packages/autotools\.scm                        @guix/core-packages
 gnu/packages/base\.scm                             @guix/core-packages
+gnu/packages/bison\.scm                            @guix/core-packages
 gnu/packages/bootstrap\.scm                        @guix/core-packages
 gnu/packages/commencement\.scm                     @guix/core-packages
 gnu/packages/cross-base\.scm                       @guix/core-packages
 gnu/packages/gcc\.scm                              @guix/core-packages
 gnu/packages/guile\.scm                            @guix/core-packages
 gnu/packages/ld-wrapper\.in                        @guix/core-packages
+gnu/packages/m4\.scm                               @guix/core-packages
 gnu/packages/make-bootstrap\.scm                   @guix/core-packages
 gnu/packages/multiprecision\.scm                   @guix/core-packages
 guix/build/gnu-build-system\.scm                   @guix/core-packages
