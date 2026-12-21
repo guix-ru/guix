@@ -120,13 +120,13 @@ is in the public domain.")
 (define-public sqlite-next
   (package
     (inherit sqlite)
-    (version "3.53.4")
+    (version "3.54.1")
     (source (origin
               (method url-fetch)
               (uri (sqlite-uri version 2026))
               (sha256
                (base32
-                "177b2saql7f8b8m59gnmgwgsci8143wnpla8zpl5vkcj1s88750f"))))
+                "0knnyvs8gjahvpd1qkjab4jnn1zc7qkh26810rpbygxrxb9zhvlj"))))
     (arguments
      (substitute-keyword-arguments arguments
        ((#:tests? _ #f)
