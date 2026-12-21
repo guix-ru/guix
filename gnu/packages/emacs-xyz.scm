@@ -20342,7 +20342,7 @@ with Elfeed.")
 (define-public emacs-elfeed-score
   (package
     (name "emacs-elfeed-score")
-    (version "1.2.12")
+    (version "1.3.0")
     (source
      (origin
        (method git-fetch)
@@ -20351,7 +20351,7 @@ with Elfeed.")
              (commit version)))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "05wgqmcdhfq4qmsil2sagzxv43cqf6skn5mfq0n76rf4n6slngns"))))
+        (base32 "0isjw6cq1ckd602fzvh261c8665ld2ad5qhksv644bgk23l9061k"))))
     (build-system emacs-build-system)
     (arguments
      (list
