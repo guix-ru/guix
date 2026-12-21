@@ -3074,7 +3074,7 @@ voice formats.")
 (define-public sdrangel
   (package
     (name "sdrangel")
-    (version "7.26.1")
+    (version "8.3.0")
     (source
      (origin
        (method git-fetch)
@@ -3083,7 +3083,7 @@ voice formats.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "065i3n0nswp0jmxyqimwmjwy09ch5vr027ahp1kd1ah65idna66g"))))
+        (base32 "06n6z6959zjlvafv5rliylmcqnklixkagi83nrx4whhvphqq47cz"))))
     (build-system qt-build-system)
     (native-inputs
      (list doxygen graphviz pkg-config))
@@ -3095,7 +3095,7 @@ voice formats.")
            bladerf
            boost
            cm256cc
-           codec2-1
+           codec2
            dsdcc
            faad2
            ffmpeg
@@ -3129,7 +3129,8 @@ voice formats.")
            serialdv
            soapysdr
            sgp4
-           zlib))
+           zlib
+           (list zstd "lib")))
     (arguments
      (list
       #:tests? #f ;No test suite.
