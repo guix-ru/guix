@@ -7578,7 +7578,7 @@ searches.  Unlike @code{emacs-wiki.el}, it can be combined with any format.")
 (define-public emacs-mediawiki
   (package
     (name "emacs-mediawiki")
-    (version "4.0.1")
+    (version "v4.5.1")
     (source
      (origin
        (method git-fetch)
@@ -7587,7 +7587,7 @@ searches.  Unlike @code{emacs-wiki.el}, it can be combined with any format.")
              (commit version)))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "021gxmx8492gz9zi9535s09z1rhwgh6fprxw6q231nx5cdrfbi1a"))))
+        (base32 "0irb0svdmvr1bqqsg9x2bi4pss68kc2fk4vjqfbn97ag9mhw8hcx"))))
     (build-system emacs-build-system)
     (arguments
      (list
