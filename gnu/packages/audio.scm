@@ -2104,7 +2104,7 @@ envelope follower, distortion effects, tape effects and more.")
 
 (define-public omins-lv2
   (let ((commit "058f341053067b69a84d4081107fda5058290ff9")
-	(revision "1"))
+        (revision "1"))
     (package
       (name "omins-lv2")
       ;; No release despite being perfectly usable. 0.0.0 seems to be the only
@@ -2112,13 +2112,13 @@ envelope follower, distortion effects, tape effects and more.")
       (version (git-version "0.0.0" revision commit))
       (source
        (origin (method git-fetch)
-	       (uri
-	        (git-reference
-	         (url "https://git.drobilla.net/cgit.cgi/omins.lv2.git/")
-	         (commit commit)))
-	       (file-name (git-file-name name version))
-	       (sha256
-	        (base32
+               (uri
+                (git-reference
+                 (url "https://git.drobilla.net/cgit.cgi/omins.lv2.git/")
+                 (commit commit)))
+               (file-name (git-file-name name version))
+               (sha256
+                (base32
                  "01hnx4hhbz3ap3bw15s42q4q1mw1mhdjwygq4550wvjfg6k4ga8w"))))
       (build-system waf-build-system)
       (arguments
