@@ -2865,8 +2865,8 @@ environments.")
                   "153bgcjqw6jp0yl0vj0k67k9c8lw82vac6b0cnacrjrcb24lcpdq")))))))
 
 (define-public guix-build-coordinator
-  (let ((commit "e37ae163f135cae1c8d3672a3bebbf4800050553")
-        (revision "146"))
+  (let ((commit "15e891aa9a0f4938d549f3595f737b3f63ab1719")
+        (revision "147"))
     (package
       (name "guix-build-coordinator")
       (version (git-version "0" revision commit))
@@ -2877,7 +2877,7 @@ environments.")
                       (commit commit)))
                 (sha256
                  (base32
-                  "1jka7v3cm81lyp3rkqka9an4p31j5mr7p2sjjfi5x7wmzf1r3ky0"))
+                  "0dk5ark814gcnxpb0vncv4pz44jhw5vwqhacg3gr9mgg93bqk9bl"))
                 (file-name (string-append name "-" version "-checkout"))))
       (build-system gnu-build-system)
       (arguments
