@@ -1114,7 +1114,7 @@ coolers, fan controllers and other devices.")
 (define-public memtest86+
   (package
     (name "memtest86+")
-    (version "7.20")
+    (version "9.20")
     (source
      (origin
        (method git-fetch)
@@ -1123,7 +1123,7 @@ coolers, fan controllers and other devices.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0ifly0jbq4xy81mc6k621a8rr0ipjzn7783v2b535s1s55xrz7i5"))
+        (base32 "1fzpiyvf2crl6gk6igf3fkjhfd5c46spd90bmvnifrmfgz75birr"))
        (patches
         (search-patches "memtest86+-build-reproducibly.patch"))))
     (build-system gnu-build-system)
@@ -1134,44 +1134,64 @@ coolers, fan controllers and other devices.")
       #~(modify-phases %standard-phases
           (add-after 'unpack 'patch-broken-Makefiles
             (lambda _
-              (substitute* (list "build32/Makefile"
-                                 "build64/Makefile")
+              (substitute* (list "build/i586/Makefile"
+                                 "build/aarch64/Makefile"
+                                 "build/loongarch64/Makefile"
+                                 "build/x86_64/Makefile")
                 (("/sbin/(mkdosfs)" _ command)
                  command))))
           (delete 'configure)           ; no configure script
           (add-before 'build 'enter-build-directory
             (lambda _
-              (chdir #$(if (target-x86-32?)
-                           "build32"
-                           "build64"))))
+              (chdir #$(cond ((target-aarch64?) "build/aarch64")
+                             ((target-loongarch64?) "build/loongarch64")
+                             ((target-x86-32?) "build/i586")
+                             ((target-x86-64?) "build/x86_64")
+                             (else (error "unsupported target architecture"
+                                          (or (%current-target-system)
+                                              (%current-system))))))))
           (replace 'build
             (lambda* (#:key inputs make-flags #:allow-other-keys)
               (apply invoke
-                     "make" "all" "grub-iso" ; more options than memtest.iso
-                     (string-append "GRUB_FONT_DIR="
-                                    (search-input-directory inputs
-                                                            "share/grub"))
-                     (string-append "GRUB_LIB_DIR="
-                                    (search-input-directory inputs
-                                                            "lib/grub"))
-                     make-flags)))
+                     "make"
+                     #$@(cond ((target-aarch64?) '("all" "iso"))
+                              ((target-loongarch64?) '("all" "iso"))
+                              (else '("all" "grub-iso"))) ; more options than memtest.iso
+                     (string-append "AS=" #$(as-for-target))
+                     (string-append "CC=" #$(cc-for-target))
+                     (string-append "LD=" #$(ld-for-target))
+                     (string-append "OBJCOPY="
+                                    #$(if (%current-target-system)
+                                          (string-append (%current-target-system)
+                                                         "-objcopy")
+                                          "objcopy"))
+                     (append #$(if (or (target-x86-32?) (target-x86-64?))
+                                   #~(list (string-append "GRUB_FONT_DIR="
+                                                          (search-input-directory
+                                                           inputs "share/grub"))
+                                           (string-append "GRUB_LIB_DIR="
+                                                          (search-input-directory
+                                                           inputs "lib/grub")))
+                                   #~'()) make-flags))))
           (replace 'install
             (lambda* (#:key outputs #:allow-other-keys)
               (let* ((out (assoc-ref outputs "out"))
                      (lib (string-append out "/lib/memtest86+"))
                      (doc (string-append out "/share/doc/memtest86+-"
                                          #$version)))
-                (for-each
-                 (lambda (file)
-                   (install-file file lib))
-                 (list "grub-memtest.iso"
-                       "memtest.bin"
-                       "memtest.efi"))
-                (chdir "..")
+                (for-each (lambda (file)
+                            (when (file-exists? file)
+                              (install-file file lib)))
+                          (list "grub-memtest.iso" "memtest.iso" "mt86plus"))
+                (chdir "../..")
                 (install-file "README.md" doc)))))))
-    (native-inputs
-     (list dosfstools grub-hybrid mtools xorriso))
-    (supported-systems (list "i686-linux" "x86_64-linux"))
+    (native-inputs (append (list dosfstools mtools xorriso)
+                           (if (or (target-x86-32?)
+                                   (target-x86-64?))
+                               (list grub-hybrid)
+                               '())))
+    (supported-systems (list "i686-linux" "x86_64-linux" "aarch64-linux"
+                             "loongarch64-linux"))
     (home-page "https://www.memtest.org/")
     (synopsis "Thorough real-mode memory tester")
     (description
