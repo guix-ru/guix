@@ -617,7 +617,7 @@ GEXP)."
 ;; Here are the support timelines:
 ;; <https://www.kernel.org/category/releases.html>
 
-(define-public linux-libre-6.18-version "6.18.68")
+(define-public linux-libre-6.18-version "6.18.70")
 (define-public linux-libre-6.18-gnu-revision "gnu")
 (define deblob-scripts-6.18
   (linux-libre-deblob-scripts
@@ -627,7 +627,7 @@ GEXP)."
    (base32 "0windyz1la5fj2g8cb22m7wmw7s37akmpm7dyfxlx73ar4wsrzdh")))
 (define-public linux-libre-6.18-pristine-source
   (let ((version linux-libre-6.18-version)
-        (hash (base32 "02rl3rcwd6hhly4gf3m0nkgraa3n773f6gaqncjd6r6ya9470zwx")))
+        (hash (base32 "0763lkmxsxfrkyxssf6apg2jl0sdv622z13i1sjr5fxfna0628lj")))
    (make-linux-libre-source version
                             (%upstream-linux-source version hash)
                             deblob-scripts-6.18)))
