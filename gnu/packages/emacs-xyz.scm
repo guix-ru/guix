@@ -16260,25 +16260,24 @@ a RPG style habit tracker and todo list.")
       (license license:gpl3+))))
 
 (define-public emacs-atom-one-dark-theme
-  (let ((commit "1f1185bf667a38d3d0d180ce85fd4c131818aae2")
-        (revision "0"))
-    (package
-     (name "emacs-atom-one-dark-theme")
-     (version (git-version "0.4.0" revision commit))
-     (source (origin
-              (method git-fetch)
-              (uri (git-reference
-                    (url "https://github.com/jonathanchu/atom-one-dark-theme")
-                    (commit commit)))
-              (sha256
-               (base32
-                "1alma16hg3mfjly8a9s3mrswkjjx4lrpdnf43869hn2ibkn7zx9z"))
-              (file-name (git-file-name name version))))
-     (build-system emacs-build-system)
-     (home-page "https://github.com/jonathanchu/atom-one-dark-theme")
-     (synopsis "Atom One Dark color theme for Emacs")
-     (description "An Emacs port of the Atom One Dark theme from Atom.io.")
-     (license license:gpl3+))))
+  (package
+    (name "emacs-atom-one-dark-theme")
+    (version "0.4.1")
+    (source
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+              (url "https://github.com/jonathanchu/atom-one-dark-theme")
+              (commit version)))
+       (sha256
+        (base32 "18nxf7ym4892r4834jpk2jfqm0hqq9cpgbw5h0ab9q6wi9j2k5kk"))
+       (file-name (git-file-name name version))))
+    (build-system emacs-build-system)
+    (arguments (list #:tests? #f))      ;no tests
+    (home-page "https://github.com/jonathanchu/atom-one-dark-theme")
+    (synopsis "Atom One Dark color theme for Emacs")
+    (description "An Emacs port of the Atom One Dark theme from Atom.io.")
+    (license license:gpl3+)))
 
 (define-public emacs-atomic-chrome
   (let ((commit "072a137a19d7e6a300ca3e87c0e142a7f4ccb5fb")
