@@ -2710,7 +2710,7 @@ for Python.")
 (define-public python-materialyoucolor
   (package
     (name "python-materialyoucolor")
-    (version "3.0.2")
+    (version "3.1.0")
     (source
      (origin
        (method git-fetch)
@@ -2719,7 +2719,7 @@ for Python.")
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1yxz05g681zpvxzfcvp4dwayq8hjvw773n4lixkhgxkvvan5hah8"))))
+        (base32 "15gal1cv6sr3rv4mnda6g7vhzx5czq937rc6dgb65a376cxmnwqy"))))
     (build-system pyproject-build-system)
     (arguments
      (list #:test-backend #~'custom
