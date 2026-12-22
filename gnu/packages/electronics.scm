@@ -2368,7 +2368,7 @@ versus schematic} tests and can assist with automatic routing.")
 (define-public mcy
   (package
     (name "mcy")
-    (version "0.69")
+    (version "0.72")
     (source
      (origin
        (method git-fetch)
