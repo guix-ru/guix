@@ -37160,6 +37160,10 @@ fn main() {
   (crate-source "thiserror" "2.0.18"
                 "1i7vcmw9900bvsmay7mww04ahahab7wmr8s925xc083rpjybb222"))
 
+(define rust-thiserror-2.0.19
+  (crate-source "thiserror" "2.0.19"
+                "1ngwxsjsa64v1n7vb90h2b0i3fqk1piwaf0z6fqdacqfhjc3b909"))
+
 (define rust-thiserror-2.0.20
   (crate-source "thiserror" "2.0.20"
                 "0kxs6p295jffxhzaxpxv1dwaaf5iqlm6sx8h0djp6ancbxgj71pc"))
@@ -37199,6 +37203,10 @@ fn main() {
 (define rust-thiserror-impl-2.0.18
   (crate-source "thiserror-impl" "2.0.18"
                 "1mf1vrbbimj1g6dvhdgzjmn6q09yflz2b92zs1j9n3k7cxzyxi7b"))
+
+(define rust-thiserror-impl-2.0.19
+  (crate-source "thiserror-impl" "2.0.19"
+                "1ka10pqy1g8zy5al9m8yadg30jp8hx0q80j8awmd8131yw6gxjs3"))
 
 (define rust-thiserror-impl-2.0.20
   (crate-source "thiserror-impl" "2.0.20"
@@ -41054,6 +41062,10 @@ fn main() {
 (define rust-vlq-0.5.1
   (crate-source "vlq" "0.5.1"
                 "1zygijgl47gasi0zx34ak1jq2n4qmk0cx2zpn13shba157npxpb5"))
+
+(define rust-vodozemac-0.10.0
+  (crate-source "vodozemac" "0.10.0"
+                "0nxff4aqjhqvfids1rb3c6cjhjdl0x5ijbq1p1sng5lj14ygi2xr"))
 
 (define rust-vodozemac-0.11.1
   ;; Affected by: RUSTSEC-2026-0445, RUSTSEC-2026-0451, RUSTSEC-2026-0510
@@ -45368,6 +45380,10 @@ fn main() {
   (crate-source "zerocopy" "0.8.54"
                 "06cxymy8i9q9a93xdins9ayakx9b1nc2arb7qdfd03ssf05brjxp"))
 
+(define rust-zerocopy-0.8.55
+  (crate-source "zerocopy" "0.8.55"
+                "1swncvj53zi9yr08b9ddhfrcmlrmh6ijxzxcr3p6w3qlgg6hb8dm"))
+
 (define rust-zerocopy-0.8.56
   (crate-source "zerocopy" "0.8.56"
                 "1svmifchgdk0sm7v24lfwhhxis57gwa2lg21ingmmd5dhgjn8rsm"))
@@ -45483,6 +45499,10 @@ fn main() {
 (define rust-zerocopy-derive-0.8.54
   (crate-source "zerocopy-derive" "0.8.54"
                 "1xb292dhgb0d4fs05cdj2s0v3srmk7bajv94sdc7631dnnvigs72"))
+
+(define rust-zerocopy-derive-0.8.55
+  (crate-source "zerocopy-derive" "0.8.55"
+                "1sr8w9zc62lxmw7v6n89nxvqlki48b0nyfpyri6dd367f3xpds8g"))
 
 (define rust-zerocopy-derive-0.8.56
   (crate-source "zerocopy-derive" "0.8.56"
@@ -93549,6 +93569,99 @@ vulnerabilities in crates."
                         rust-syn-2.0.117
                         rust-target-lexicon-0.13.5
                         rust-unicode-ident-1.0.24))
+ (python-vodozemac =>
+                   (list rust-aead-0.5.2
+                         rust-aes-0.8.4
+                         rust-anyhow-1.0.104
+                         rust-arrayvec-0.7.8
+                         rust-base64-0.22.1
+                         rust-base64ct-1.8.3
+                         rust-block-buffer-0.10.4
+                         rust-block-padding-0.3.3
+                         rust-bytes-1.12.1
+                         rust-cbc-0.1.2
+                         rust-cfg-if-1.0.4
+                         rust-chacha20-0.9.1
+                         rust-chacha20poly1305-0.10.1
+                         rust-cipher-0.4.4
+                         rust-const-oid-0.9.6
+                         rust-cpufeatures-0.2.17
+                         rust-crypto-common-0.1.7
+                         rust-curve25519-dalek-4.1.3
+                         rust-curve25519-dalek-derive-0.1.1
+                         rust-der-0.7.10
+                         rust-digest-0.10.7
+                         rust-ed25519-2.2.3
+                         rust-ed25519-dalek-2.2.0
+                         rust-either-1.16.0
+                         rust-equivalent-1.0.2
+                         rust-fiat-crypto-0.2.9
+                         rust-generic-array-0.14.7
+                         rust-getrandom-0.2.17
+                         rust-hashbrown-0.17.1
+                         rust-heck-0.5.0
+                         rust-hkdf-0.12.4
+                         rust-hmac-0.12.1
+                         rust-indexmap-2.14.0
+                         rust-inout-0.1.4
+                         rust-itertools-0.14.0
+                         rust-itoa-1.0.18
+                         rust-libc-0.2.189
+                         rust-matrix-pickle-0.2.3
+                         rust-matrix-pickle-derive-0.2.3
+                         rust-memchr-2.8.3
+                         rust-once-cell-1.21.4
+                         rust-opaque-debug-0.3.1
+                         rust-paste-1.0.15
+                         rust-pkcs8-0.10.2
+                         rust-poly1305-0.8.0
+                         rust-portable-atomic-1.14.0
+                         rust-ppv-lite86-0.2.21
+                         rust-proc-macro-crate-3.5.0
+                         rust-proc-macro2-1.0.107
+                         rust-prost-0.14.4
+                         rust-prost-derive-0.14.4
+                         rust-pyo3-0.29.0
+                         rust-pyo3-build-config-0.29.0
+                         rust-pyo3-ffi-0.29.0
+                         rust-pyo3-macros-0.29.0
+                         rust-pyo3-macros-backend-0.29.0
+                         rust-quote-1.0.47
+                         rust-rand-0.8.7
+                         rust-rand-chacha-0.3.1
+                         rust-rand-core-0.6.4
+                         rust-rustc-version-0.4.1
+                         rust-semver-1.0.28
+                         rust-serde-1.0.229
+                         rust-serde-bytes-0.11.19
+                         rust-serde-core-1.0.229
+                         rust-serde-derive-1.0.229
+                         rust-serde-json-1.0.151
+                         rust-sha2-0.10.9
+                         rust-signature-2.2.0
+                         rust-spki-0.7.3
+                         rust-subtle-2.6.1
+                         rust-syn-2.0.119
+                         rust-syn-3.0.3
+                         rust-target-lexicon-0.13.5
+                         rust-thiserror-2.0.19
+                         rust-thiserror-impl-2.0.19
+                         rust-toml-datetime-1.1.1+spec-1.1.0
+                         rust-toml-edit-0.25.13+spec-1.1.0
+                         rust-toml-parser-1.1.2+spec-1.1.0
+                         rust-typenum-1.20.1
+                         rust-unicode-ident-1.0.24
+                         rust-universal-hash-0.5.1
+                         rust-version-check-0.9.5
+                         rust-vodozemac-0.10.0
+                         rust-wasi-0.11.1+wasi-snapshot-preview1
+                         rust-winnow-1.0.4
+                         rust-x25519-dalek-2.0.1
+                         rust-zerocopy-0.8.55
+                         rust-zerocopy-derive-0.8.55
+                         rust-zeroize-1.9.0
+                         rust-zeroize-derive-1.5.0
+                         rust-zmij-1.0.23))
  (python-watchfiles =>
                     (list rust-autocfg-1.3.0
                           rust-bitflags-1.3.2
