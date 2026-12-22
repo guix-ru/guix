@@ -32190,12 +32190,12 @@ within Emacs.")
       (license license:gpl3+))))
 
 (define-public emacs-svg-lib
-  ;; XXX: Upstream does not tag releases.  The commit hash below corresponds
-  ;; to the version bump.
-  (let ((commit "f62279a4edbe2f67faf573d09b211653acea9668"))
+  ;; Last version bump is from 2024.
+  (let ((commit "925ed4a0215c197ba836e7810a93905b34bea777")
+        (revision "0"))
     (package
       (name "emacs-svg-lib")
-      (version "0.3")
+      (version (git-version "0.3" revision commit))
       (source
        (origin
          (method git-fetch)
@@ -32204,7 +32204,7 @@ within Emacs.")
                (commit commit)))
          (file-name (git-file-name name version))
          (sha256
-          (base32 "09l1hkif5pc4yskr1by5s4kmgx0k0ximk5p5fvcdvryrh687gwm4"))))
+          (base32 "0n1wyw59hnkmrnz8lb2p24wngiqpv6bg1xhhf177ahp331rdyy8v"))))
       (build-system emacs-build-system)
       (arguments (list #:tests? #f)) ;no tests
       (home-page "https://github.com/rougier/svg-lib")
