@@ -1819,7 +1819,7 @@ an embedded event driven algorithm.")
 (define-public librelane
   (package
     (name "librelane")
-    (version "3.0.17")
+    (version "3.0.19")
     (source (origin
               (method git-fetch)
               (uri (git-reference
@@ -1828,7 +1828,7 @@ an embedded event driven algorithm.")
               (file-name (git-file-name name version))
               (sha256
                (base32
-                "0wkb5iykfp86wzg8kxmlcrg9xbpr5nwczlwpva6ils3d421p7wpy"))))
+                "09nim17jrl6kzf04cm0xbasrpfkbcvih9r68jydliakzmpwqjgrd"))))
     (build-system pyproject-build-system)
     (arguments
      (list
