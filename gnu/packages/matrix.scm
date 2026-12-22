@@ -32,6 +32,7 @@
 (define-module (gnu packages matrix)
   #:use-module ((guix licenses) #:prefix license:)
   #:use-module (gnu packages base)
+  #:use-module (gnu packages build-tools)
   #:use-module (gnu packages check)
   #:use-module (gnu packages crypto)
   #:use-module (gnu packages databases)
@@ -453,6 +454,58 @@ an LDAP server.")
      "This package implements a storage provider for Synapse, enabling it to
 fetch and store media in Amazon S3.")
     (license license:asl2.0)))
+
+(define-public python-vodozemac
+  (package
+    (name "python-vodozemac")
+    (version "0.10.0")
+    (source
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+             (url "https://github.com/matrix-nio/vodozemac-python")
+             (commit version)))
+       (file-name (git-file-name name version))
+       (sha256
+        (base32 "1hn8r1bb7p9mc7z69dlcnkls3263dz6ch4g1c0j1rkj96jq8jjfb"))))
+    (build-system pyproject-build-system)
+    (arguments
+     (list
+      #:imported-modules (append %cargo-build-system-modules
+                                 %pyproject-build-system-modules)
+      #:modules '(((guix build cargo-build-system) #:prefix cargo:)
+                  (guix build pyproject-build-system)
+                  (guix build utils))
+      #:phases
+      #~(modify-phases %standard-phases
+          (add-after 'unpack 'prepare-cargo-build-system
+            (lambda args
+              (for-each (lambda (phase)
+                          (format #t "Running cargo phase: ~a~%" phase)
+                          (apply (assoc-ref cargo:%standard-phases phase)
+                                 #:cargo-target #$(cargo-triplet)
+                                 args))
+                        '(unpack-rust-crates
+                          configure
+                          check-for-pregenerated-files
+                          patch-cargo-checksums)))))))
+    (native-inputs
+     (append
+      (list maturin
+            python-pytest
+            rust
+            (list rust "cargo"))
+      (or (and=> (%current-target-system)
+                 (compose list make-rust-sysroot))
+          '())))
+    (inputs
+     (cargo-inputs 'python-vodozemac))
+    (home-page "https://github.com/matrix-nio/vodozemac-python")
+    (synopsis "Python bindings for vodozemac")
+    (description
+     "This package provides Python bindings for
+@url{https://github.com/matrix-org/vodozemac, vodozemac}.")
+    (license license:expat)))
 
 (define-public synapse
   (package
