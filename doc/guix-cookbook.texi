@@ -1412,7 +1412,8 @@ this:
   (let ((bash-directory (assoc-ref inputs "bash"))
         (output-directory (assoc-ref outputs "out"))
         (doc-directory (assoc-ref outputs "doc")))
-    ;; ... ))
+    ;; @dots{}
+    ))
 @end lisp
 
 Its return value is ignored.
