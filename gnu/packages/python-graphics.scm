@@ -267,21 +267,16 @@ many far from the implicit surface.")
 (define-public python-kivy
   (package
     (name "python-kivy")
-    ;; 2.3.1 (2024-12-26), to suport Python 3.12+ and Cython 3+.
-    (properties '((commit . "92d2cc2f56453c55ae7913e1a64809df6cc61ae5")
-                  (revision . "1")))
-    (version (git-version "2.3.1"
-                          (assoc-ref properties 'revision)
-                          (assoc-ref properties 'commit)))
+    (version "2.3.2")
     (source
      (origin
        (method git-fetch)
        (uri (git-reference
               (url "https://github.com/kivy/kivy")
-              (commit (assoc-ref properties 'commit))))
+              (commit version)))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "19fk1l061kjmnhm2yl4vym323s53x1p4jfb1armfd4ly5h0ik0m0"))))
+        (base32 "0hqgr093j04brnawn8g4wdb5aif2idv4c7cqa5a0shh1802hlj1m"))))
     (build-system pyproject-build-system)
     (arguments
      `(#:tests? #f              ; Tests require many optional packages
