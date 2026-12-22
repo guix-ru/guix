@@ -5637,7 +5637,7 @@ parallel computing platforms.  It also supports serial execution.")
 (define-public yosys
   (package
     (name "yosys")
-    (version "0.69")
+    (version "0.72")
     (source
      (origin
        (method git-fetch)
@@ -5646,16 +5646,9 @@ parallel computing platforms.  It also supports serial execution.")
               (commit (string-append "v" version))
               ;; Deeply related vendored dependencies.
               (recursive? #t)))
-       (sha256
-        (base32 "1gi07v3py1zfpdl2b933kiy1f1sri9246vbf2d275hhalgls8g2n"))
        (file-name (git-file-name name version))
-       (snippet
-        #~(begin
-            (use-modules (guix build utils)
-                         (srfi srfi-26))
-            (delete-file-recursively "libs/dlfcn-win32")
-            (substitute* "libs/CMakeLists.txt"
-              (("add_subdirectory\\(dlfcn-win32\\)") ""))))))
+       (sha256
+        (base32 "1bbfbb65wp6d46rc0yp66qmw0055nz61gl6i6mwd02fhvq5zg038"))))
     (build-system cmake-build-system)
     (outputs '("out" "config"))
     (properties
@@ -5683,6 +5676,26 @@ parallel computing platforms.  It also supports serial execution.")
                              "/site-packages"))
       #:phases
       #~(modify-phases %standard-phases
+          (add-after 'unpack 'delete-win
+            (lambda _
+              (delete-file-recursively "libs/dlfcn-win32")
+              (substitute* "libs/CMakeLists.txt"
+                (("add_subdirectory\\(dlfcn-win32\\)") ""))))
+          ;; Unbundle tomlplusplus 3.4.0
+          (add-after 'unpack 'fix-tomlplusplus
+            (lambda _
+              (delete-file-recursively "libs/tomlplusplus")))
+          ;; Fix Boost
+          (add-after 'unpack 'fix-boost
+            (lambda _
+              (substitute* "libs/CMakeLists.txt"
+                (("Boost 1.87.0") "Boost 1.88.0"))))
+          ;; Unbundle fmt 12.2.0
+          (add-after 'unpack 'unbundle-fmt
+            (lambda _
+              (delete-file-recursively "libs/fmt")
+              (substitute* "libs/CMakeLists.txt"
+                (("fmt 12.2") "fmt 12.1"))))
           (add-after 'unpack 'reduce-closure
             (lambda _
               (substitute* "cmake/YosysVersion.cmake"
@@ -5732,6 +5745,7 @@ parallel computing platforms.  It also supports serial execution.")
            iverilog ;for the tests
            perl
            pkg-config
+           pybind11
            python-pytest
            texinfo))
     ;; Optional dependencies increase considerably package closure.
@@ -5739,14 +5753,16 @@ parallel computing platforms.  It also supports serial execution.")
     ;; - graphviz, xdot: used by ‘show’ command to display schematics.
     (inputs
      (list bash-minimal
+           boost-1.88
+           fmt-12
            libffi
            psmisc
-           pybind11
            python-wrapper
            python-click
            python-cxxheaderparser
            readline
            tcl
+           tomlplusplus
            yices
            z3
            zlib))
