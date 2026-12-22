@@ -514,6 +514,31 @@ triangulation, but attempts to always produce acceptable results for practical
 data like geographical shapes.")
     (license license:isc)))
 
+(define-public python-materialshapes
+  (package
+    (name "python-materialshapes")
+    (version "0.3")
+    (source
+     (origin
+       (method url-fetch)
+       (uri (pypi-uri "materialshapes" version))
+       (sha256
+        (base32 "0s38zsfni8g1paf540qbx6yi33kym3chay0lp2g3f8j1mzm4q78l"))))
+    (build-system pyproject-build-system)
+    (arguments '(#:tests? #f))    ;no tests
+    (native-inputs (list python-setuptools))
+    (propagated-inputs (list python-kivy python-pillow python-pycairo))
+    (home-page "https://github.com/T-Dynamos/materialshapes-python")
+    (synopsis "Material shapes in pure Python")
+    (description
+     "This package provides a complete Python port of the official Material
+Design 3 shape system from Android.  It includes rounded polygon generation,
+shape morphing, and smooth transitions based on Google's original Java source.
+
+It uses @code{pycairo} for 2D graphics rendering and can be used with Python
+GUI libraries.  A Kivy widget is already included.")
+    (license license:expat)))
+
 (define-public python-moderngl
   (package
     (name "python-moderngl")
