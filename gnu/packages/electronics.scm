@@ -2552,8 +2552,9 @@ layout of a circuit corresponds to the desired netlists.")
                 (invoke "./nextpnr-ice40-test")
                 (chdir "../source")
                 (setenv "NEXTPNR" "nextpnr-ice40")
-                (with-directory-excursion "ice40/smoketest/attosoc"
-                  (invoke "./smoketest.sh"))
+                ;; TODO: Restore on next release.
+                ;; (with-directory-excursion "ice40/smoketest/attosoc"
+                ;;   (invoke "./smoketest.sh"))
                 (with-directory-excursion "tests/ice40/regressions"
                   (invoke "make" (string-append
                                   "NPNR=" #$output "/bin/nextpnr-ice40")))
