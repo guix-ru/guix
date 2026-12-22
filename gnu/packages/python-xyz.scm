@@ -28369,7 +28369,8 @@ path components.")
          (add-after 'unpack 'relax-requirements
            (lambda _
              (substitute* "setup.py"
-               (("matplotlib <3.1") "matplotlib")))))))
+               (("matplotlib <3.1") "matplotlib")
+               (("sqlalchemy >=1.4.7, <2.0") "sqlalchemy")))))))
     (native-inputs
      (list python-pytest
            python-setuptools))
