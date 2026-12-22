@@ -5653,7 +5653,6 @@ parallel computing platforms.  It also supports serial execution.")
         #~(begin
             (use-modules (guix build utils)
                          (srfi srfi-26))
-            (delete-file-recursively "abc")
             (delete-file-recursively "libs/dlfcn-win32")
             (substitute* "libs/CMakeLists.txt"
               (("add_subdirectory\\(dlfcn-win32\\)") ""))))))
@@ -5665,13 +5664,12 @@ parallel computing platforms.  It also supports serial execution.")
      (list
       #:configure-flags
       #~(list "-DYOSYS_ENABLE_FUNCTIONAL_TESTS=ON"
+              "-DYOSYS_SKIP_ABC_SUBMODULE_CHECK=ON"
               (string-append "-DYOSYS_CHECKOUT_INFO=" #$version)
               "-DYOSYS_WITHOUT_EDITLINE=ON"
               "-DYOSYS_ENABLE_READLINE=ON"
               "-DCMAKE_C_COMPILER=clang"
               "-DCMAKE_CXX_COMPILER=clang++"
-              (string-append "-DYOSYS_ABC_EXECUTABLE="
-                             #$(this-package-input "abc-yosyshq") "/bin/abc")
               "-DYOSYS_INSTALL_DRIVER=ON"
               "-DYOSYS_INSTALL_LIBRARY=ON"
               "-DYOSYS_INSTALL_PYTHON=ON"
@@ -5706,14 +5704,6 @@ parallel computing platforms.  It also supports serial execution.")
               (substitute* '("passes/cmds/show.cc" "passes/cmds/viz.cc")
                 (("fuser")
                  (search-input-file inputs "bin/fuser")))))
-          (add-after 'install 'add-symbolic-link
-            (lambda* (#:key inputs #:allow-other-keys)
-              ;; Previously this package provided a copy of the "abc"
-              ;; executable in its output, named "yosys-abc".  Create a
-              ;; symbolic link so any external uses of that name continue to
-              ;; work.
-              (symlink (search-input-file inputs "/bin/abc")
-                       (string-append #$output "/bin/yosys-abc"))))
           (add-after 'install 'wrap
             (lambda* (#:key inputs #:allow-other-keys)
               (wrap-program (string-append #$output "/bin/yosys-witness")
@@ -5763,8 +5753,7 @@ parallel computing platforms.  It also supports serial execution.")
     ;; - gtkwave: required only for vcd2fst binary, used by ‘sim’ command.
     ;; - graphviz, xdot: used by ‘show’ command to display schematics.
     (inputs
-     (list abc-yosyshq
-           bash-minimal
+     (list bash-minimal
            libffi
            psmisc
            pybind11
