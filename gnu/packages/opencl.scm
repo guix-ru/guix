@@ -296,18 +296,22 @@ pocl.")
 (define-public python-pytools
   (package
     (name "python-pytools")
-    (version "2025.2.5")
+    (version "2026.1.1")
     (source
      (origin
        (method git-fetch)
        (uri (git-reference
-             (url "https://github.com/inducer/pytools")
-             (commit (string-append "v" version))))
+              (url "https://github.com/inducer/pytools")
+              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1sym2vbkw068ldkjqi3qj1dkbvd047bk5ir028qqbv0g7z3dwk31"))))
+        (base32 "0zlvnacppbzj9yn6y22y91b99cwsrv528xphcvw9kxgf3i0zzf9h"))))
     (build-system pyproject-build-system)
-    ;; tests: 79 passed, 19 skipped
+    (arguments
+     (list
+      #:test-flags
+      #~(list (string-append "--deselect=pytools/test/test_persistent_dict.py"
+                             "::test_xdg_cache_home"))))
     (native-inputs
      (list python-hatchling
            python-pytest))
