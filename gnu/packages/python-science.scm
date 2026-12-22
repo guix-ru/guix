@@ -6542,24 +6542,20 @@ of regular expressions from text data and automatic test generation.")
 (define-public python-traittypes
   (package
     (name "python-traittypes")
-    (version "0.2.1")
+    (version "0.2.3")
     (source
      (origin
        (method url-fetch)
        (uri (pypi-uri "traittypes" version))
        (sha256
-        (base32 "1mlv93irdrgxrhnhq3ksi9585d55bpi4mv9dha4p8gkkjiia4vxy"))))
+        (base32 "11kc64qyd2410w11rf8m77r8w53w6k9pi2vn90k7fvanip9ywbr1"))))
     (build-system pyproject-build-system)
     (arguments
      (list
-      ;; This one test fails because it doesn't raise an expected exception.
-      #:test-flags '(list "-k" "not test_bad_values")
-      #:phases
-      '(modify-phases %standard-phases
-         (add-after 'unpack 'numpy-compatibility
-           (lambda _
-             (substitute* "traittypes/tests/test_traittypes.py"
-               (("np\\.int") "int")))))))
+      ;; tests: 21 passed, 5 deselected
+      #:test-flags
+      ;; See: <https://github.com/jupyter-widgets/traittypes/issues/55>.
+      #~(list "-k" "not test_initial_values")))
     (propagated-inputs (list python-traitlets))
     (native-inputs
      (list python-numpy
