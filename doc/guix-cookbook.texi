@@ -2066,7 +2066,8 @@ this initially:
               (base32
                "09nsxd211mly8r1ys2lq6ia4jxgb980h1axrbgw748r0knfbbj7n"))))
    (build-system cargo-build-system)
-...
+   ;; @dots{}
+   ))
 @end lisp
 
 We start by running the usual @command{guix refresh -u niri}.
@@ -2091,7 +2092,8 @@ The package definition will then look like this:
               (base32
                "0752qm245wc2gak0jhp0fnr0rdj3z54m2h97k3cxbjym9pcn658n"))))
    (build-system cargo-build-system)
-...
+   ;; @dots{}
+   ))
 @end lisp
 
 This means the source field was updated successfully, thus we can now proceed to
