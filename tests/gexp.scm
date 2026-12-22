@@ -545,6 +545,32 @@
                    (not first-evaluated)
                    evaluated)))))
 
+;; FIXME: The test below fails due to incorrect caching in
+;; 'lower+expand-object'.
+#;
+(test-assert "delayed-object expander"
+  ;; Make sure the expander of the object wrapped by 'delayed-object' is the
+  ;; one that gets called.  Use a fresh store session to have a fresh object
+  ;; cache and thus no interference from earlier tests.
+  (with-store store
+    (run-with-store store
+      (mlet* %store-monad ((guile (package->derivation %bootstrap-guile))
+                           (file (lower-object
+                                  (computed-file
+                                   "delayed"
+                                   #~(symlink
+                                      #$(delayed-object
+                                         (file-append %bootstrap-guile
+                                                      "/bin/guile"))
+                                      #$output)
+                                   #:guile %bootstrap-guile))))
+        (mbegin %store-monad
+          (built-derivations (list file))
+          (return (string=? (readlink (derivation->output-path file))
+                            (string-append
+                             (derivation->output-path guile)
+                             "/bin/guile"))))))))
+
 (test-assert "with-parameters + file-append"
   (let* ((system (match (%current-system)
                    ("aarch64-linux" "x86_64-linux")

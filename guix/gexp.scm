@@ -851,10 +851,13 @@ x86_64-linux when COREUTILS is lowered."
   "Delays the evaluation of BODY to lowering time of the return object."
   (%delayed-object (delay (begin body ...))))
 
-(define-gexp-compiler (delayed-object-compiler (object <delayed-object>)
-                                               system target)
-  (with-monad %store-monad
-    (return (force (delayed-object-promise object)))))
+(define-gexp-compiler delayed-object-compiler <delayed-object>
+  compiler => (lambda (object system target)
+                (with-monad %store-monad
+                  (return (force (delayed-object-promise object)))))
+
+  ;; Delegate to the expander of the wrapped object.
+  expander => #f)
 
 
 ;;;
