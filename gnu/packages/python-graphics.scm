@@ -109,7 +109,7 @@ requiring an event loop, useful for creative responsive GUIs.")
 (define-public python-asynckivy
   (package
     (name "python-asynckivy")
-    (version "0.11.0")
+    (version "0.12.2")
     (source
      (origin
        (method git-fetch)
@@ -118,16 +118,19 @@ requiring an event loop, useful for creative responsive GUIs.")
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0jxij58ax5lpnhhmhvvbf3sa1mdrbpq6kxab9r25lzgsbqjxj62z"))))
+        (base32 "0h3a748agq29k0wzbcnyr44lfdxsy76f8sg1iw0qm4d7p3driblv"))))
     (build-system pyproject-build-system)
     (arguments
      (list
-      #:build-backend "poetry.core.masonry.api"
-      ;; XXX: Tests need some setup: AttributeError: 'NoneType' object has no
-      ;; attribute 'create_window'.
-      #:tests? #f))
+      #:phases
+      #~(modify-phases %standard-phases
+          (add-before 'check 'pre-check
+            (lambda _
+              (system "Xvfb :99 -screen 0 1280x720x24 -ac +extension GLX &")
+              (setenv "DISPLAY" ":1")
+              (setenv "HOME" "/tmp"))))))
     (native-inputs
-     (list python-poetry-core))
+     (list python-kivy python-pytest python-uv-build xorg-server-for-tests))
     (propagated-inputs
      (list python-asyncgui))
     (home-page "https://github.com/asyncgui/asynckivy")
