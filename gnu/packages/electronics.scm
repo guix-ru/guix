@@ -5657,7 +5657,7 @@ parallel computing platforms.  It also supports serial execution.")
             (substitute* "libs/CMakeLists.txt"
               (("add_subdirectory\\(dlfcn-win32\\)") ""))))))
     (build-system cmake-build-system)
-    (outputs '("out" "doc" "config"))
+    (outputs '("out" "config"))
     (properties
      `((output-synopsis "config" "Yosys configuration file")))
     (arguments
@@ -5715,19 +5715,6 @@ parallel computing platforms.  It also supports serial execution.")
               (rename-file
                (string-append #$output "/bin/yosys-config")
                (string-append #$output:config "/bin/yosys-config"))))
-          (add-before 'build 'build-info
-            (lambda _
-              (with-directory-excursion "../source/docs"
-                (substitute* "Makefile"
-                  (("SPHINXOPTS    = -W --keep-going")
-                   "SPHINXOPTS    = --keep-going"))
-                (invoke "make" "info")
-                (install-file "build/texinfo/yosyshqyosys.info"
-                              (string-append #$output:doc "/share/info"))
-                (copy-recursively
-                 "build/texinfo/yosyshqyosys-figures"
-                 (string-append
-                  #$output:doc "/share/info/yosyshqyosys-figures")))))
           (replace 'check
             (lambda* (#:key tests? (parallel-tests? #t) #:allow-other-keys)
               (when tests?
@@ -5746,8 +5733,6 @@ parallel computing platforms.  It also supports serial execution.")
            perl
            pkg-config
            python-pytest
-           python-sphinxcontrib-bibtex
-           python-sphinx-inline-tabs
            texinfo))
     ;; Optional dependencies increase considerably package closure.
     ;; - gtkwave: required only for vcd2fst binary, used by ‘sim’ command.
