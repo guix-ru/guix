@@ -10601,56 +10601,54 @@ tools:
     (license license:gpl3+)))
 
 (define-public offpunk
-  (let ((commit "947f813de43d07590a7b60e760cd3df85223af52")
-        (revision "1"))
-    (package
-      (name "offpunk")
-      (version (git-version "3.0" revision commit))
-      (source
-       (origin
-         (method git-fetch)
-         (uri (git-reference
-               (url "https://git.sr.ht/~lioploum/offpunk/")
-               (commit commit)))
-         (file-name (git-file-name name version))
-         (sha256
-          (base32 "0jvxqw53f670d4ky99pdq24ljmya49bx02lc26gd1a3avcwfhisc"))))
-      (build-system pyproject-build-system)
-      (arguments
-       (list
-        #:phases
-        #~(modify-phases %standard-phases
-            (add-after 'unpack 'patch-external-programs
-              (lambda* (#:key inputs #:allow-other-keys)
-                (substitute* "offutils.py"
-                  ((": \"\\b(grep|xdg-open|less|chafa|file)\\b\"" _ program)
-                   (string-append ": \""
-                                  (search-input-file inputs
-                                                     (format #f "bin/~a"
-                                                             program)) "\""))))))))
-      (native-inputs (list gettext-minimal python-hatchling python-pytest
-                           python-pytest-mock python-hatch-requirements-txt))
-      (inputs (list python-beautifulsoup4
-                    python-chardet
-                    python-cryptography
-                    python-feedparser
-                    python-readability-lxml
-                    python-requests
-                    python-setproctitle
-                    chafa
-                    file
-                    grep
-                    less
-                    xdg-utils))
-      (synopsis "Offline first command-line browser for the smolnet")
-      (description
-       "A command-line and offline-first smolnet browser/feed reader
+  (package
+    (name "offpunk")
+    (version "3.2")
+    (source
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+              (url "https://git.sr.ht/~lioploum/offpunk/")
+              (commit (string-append "v" version))))
+       (file-name (git-file-name name version))
+       (sha256
+        (base32 "0lzymzah03syic3474zfxwrc0v05972ayrr79whxkq3psrz24bym"))))
+    (build-system pyproject-build-system)
+    (arguments
+     (list
+      #:phases
+      #~(modify-phases %standard-phases
+          (add-after 'unpack 'patch-external-programs
+            (lambda* (#:key inputs #:allow-other-keys)
+              (substitute* "offutils.py"
+                ((": \"\\b(grep|xdg-open|less|chafa|file|curl)\\b\"" _ program)
+                 (string-append ": \""
+                                (search-input-file inputs
+                                                   (format #f "bin/~a"
+                                                           program)) "\""))))))))
+    (native-inputs (list gettext-minimal python-hatchling python-pytest
+                         python-pytest-mock python-hatch-requirements-txt))
+    (inputs (list python-beautifulsoup4
+                  python-charset-normalizer
+                  python-cryptography
+                  python-feedparser
+                  python-readability-lxml
+                  python-setproctitle
+                  chafa
+                  file
+                  grep
+                  less
+                  xdg-utils
+                  curl))
+    (synopsis "Offline first command-line browser for the smolnet")
+    (description
+     "A command-line and offline-first smolnet browser/feed reader
 for Gemini, Gopher, Spartan and Web.
 
 The goal of Offpunk is to be able to synchronise your content once (a day, a
 week, a month) and then browse/organise it while staying disconnected.")
-      (home-page "https://offpunk.net/")
-      (license license:agpl3+))))
+    (home-page "https://offpunk.net/")
+    (license license:agpl3+)))
 
 (define-public uriparser
   (package
