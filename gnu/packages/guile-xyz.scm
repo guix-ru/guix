@@ -137,6 +137,7 @@
   #:use-module (gnu packages perl)
   #:use-module (gnu packages pkg-config)
   #:use-module (gnu packages python)
+  #:use-module (gnu packages python-crypto)
   #:use-module (gnu packages readline)
   #:use-module (gnu packages rsync)
   #:use-module (gnu packages sdl)
@@ -8525,6 +8526,32 @@ bytevectors.")
        "Jaro is a just another resource opener.  It runs the appropriate
 application to open a given file or URL based on given configurations.")
       (license license:gpl3))))
+
+(define-public guile-noise
+  (package
+    (name "guile-noise")
+    (version "0.1.0")
+    (source (origin
+              (method git-fetch)
+              (uri (git-reference
+                     (url "https://codeberg.org/spritely/guile-noise.git")
+                     (commit (string-append "v" version))))
+              (sha256
+               (base32
+                "0dsg2dmb0vzig0cazjjfi07miwmjrhsdrzrvas003xlbaramj2ry"))
+              (file-name (git-file-name name version))))
+    (build-system gnu-build-system)
+    (native-inputs
+     (list autoconf automake pkg-config
+           ;; Only used by the test suite.
+           node python python-cryptography))
+    (inputs (list guile-3.0 guile-hoot))
+    (propagated-inputs (list guile-gnutls))
+    (synopsis "Guile implementation of the Noise Protocol")
+    (description "Guile-noise is an implementation of the Noise Protocol, a
+framework for building cryptographic protocols.")
+    (home-page "https://codeberg.org/spritely/guile-noise")
+    (license license:asl2.0)))
 
 (define-public guile-goblins
   (package
