@@ -8556,23 +8556,46 @@ framework for building cryptographic protocols.")
 (define-public guile-goblins
   (package
     (name "guile-goblins")
-    (version "0.18.0")
+    (version "0.19.0")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "https://files.spritely.institute/releases"
                            "/guile-goblins/guile-goblins-" version ".tar.gz"))
        (sha256
-        (base32 "0gj5018wmq97ln1z7x03a13z3p35xc8762id9bl9fgkxwm01df1a"))))
+        (base32 "0bxpn2bzc1df6pq9r50ya7y5qd5jdfh0j7krjvbd094qakxng25p"))))
     (build-system gnu-build-system)
     (arguments
      (list
-      #:make-flags
-      #~(list "GUILE_AUTO_COMPILE=0")))
+      #:modules `(((guix build guile-build-system)
+                   #:select (target-guile-effective-version))
+                  ,@%default-gnu-modules)
+      #:imported-modules `((guix build guile-build-system)
+                           ,@%default-gnu-imported-modules)
+      #:phases
+      #~(modify-phases %standard-phases
+          (add-after 'install 'wrap-program
+            (lambda _
+              (let* ((version (target-guile-effective-version))
+                     (scm (string-append "/share/guile/site/" version))
+                     (go (string-append "/lib/guile/" version
+                                        "/site-ccache"))
+                     (deps (list #$output
+                                 #$(this-package-input "guile-bstructs")
+                                 #$(this-package-input "guile-fibers")
+                                 #$(this-package-input "guile-gnutls")
+                                 #$(this-package-input "guile-noise")
+                                 #$(this-package-input "guile-websocket"))))
+                (wrap-program (string-append #$output "/bin/goblins")
+                  `("GUILE_LOAD_PATH" prefix
+                    ,(map (lambda (dep) (string-append dep scm)) deps))
+                  `("GUILE_LOAD_COMPILED_PATH" prefix
+                    ,(map (lambda (dep) (string-append dep go)) deps)))))))))
     (native-inputs (list pkg-config texinfo))
-    (inputs (list guile-3.0))
+    (inputs (list bash-minimal guile-3.0-latest))
     (propagated-inputs
-     (list guile-bstructs guile-fibers guile-gnutls guile-websocket))
+     (list guile-bstructs guile-fibers guile-gnutls guile-noise
+           guile-websocket))
     (home-page "https://spritely.institute/goblins")
     (synopsis "Distributed programming environment for Guile")
     (description
