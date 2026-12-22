@@ -90,6 +90,7 @@
   #:use-module (gnu packages maths)
   #:use-module (gnu packages multiprecision)
   #:use-module (gnu packages ncurses)
+  #:use-module (gnu packages nss)
   #:use-module (gnu packages ocaml)
   #:use-module (gnu packages oneapi)
   #:use-module (gnu packages pcre)
@@ -2380,61 +2381,98 @@ statistical summary in arrays and enumerables.")
 (define-public python-pgmpy
   (package
     (name "python-pgmpy")
-    (version "1.0.0")
+    (version "1.1.2")
     (source
      (origin
-       (method git-fetch)  ;pypi package does not include test data
+       (method git-fetch)
        (uri (git-reference
-             (url "https://github.com/pgmpy/pgmpy")
-             (commit (string-append "v" version))))
+              (url "https://github.com/pgmpy/pgmpy")
+              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
         (base32
-         "1hg6wrg3jcac71zn4gknni1wrn38wa86ka3sgp2bndz59mx6sr2s"))))
+         "1av1572hbm9qm4qjy5f0ry62k826b9ajys11a9bapcci8rwk56m9"))))
     (build-system pyproject-build-system)
     (arguments
      (list
+      ;; tests: 1436 passed, 27 skipped, 9 deselected, 4 xfailed, 4513 warnings
       #:test-flags
-      #~(list "--numprocesses" (number->string (min 8 (parallel-job-count)))
-              "-k" (string-join
-                    ;; AssertionError: False is not true
-                    (list "not test_query_evidence"
-                          ;; ValueError: Experimental support for categorical
-                          ;; data is not implemented for current tree method
-                          ;; yet.
-                          "test_pillai"
-                          "test_estimate_with_cache_no_llm_calls"
-                          "test_estimate_with_orientations"
-                          ;; _flapack.error: (liwork>=max(1,10*n)||liwork==-1)
-                          ;; failed for 10th keyword liwork: dsyevr:liwork=1
-                          "test_estimate"
-                          "test_score_bnlearn"
-                          "test_score_manual"
-                          ;; FileNotFoundError in tearDown: removes missing
-                          ;; 'dog_problem.xml'.
-                          "test_get_edges"
-                          "test_get_parents"
-                          ;; flaky test
-                          "test_gcm")
-                    " and not "))))
-    (propagated-inputs (list python-daft
-                             python-joblib
-                             python-networkx
-                             python-numpy
-                             python-opt-einsum
-                             python-pandas
-                             python-pyparsing
-                             python-pytorch
-                             python-scikit-learn
-                             python-scipy
-                             python-statsmodels
-                             python-tqdm))
-    (native-inputs (list python-mock
-                         python-pyro-ppl
-                         python-pytest
-                         python-pytest-xdist
-                         python-setuptools
-                         python-xgboost))
+      #~(list #$@(map (lambda (test) (string-append "--ignore=pgmpy/tests/"
+                                                    test))
+                      ;; They try to access huggingface.
+                      (list "test_base/test_DAG.py"
+                            "test_causal_discovery/test_HillClimbSearch.py"
+                            "test_causal_discovery/test_PC.py"
+                            "test_datasets/test_datasets.py"
+                            "test_devtools/test_lgbn_schema.py"
+                            "test_estimators/test_EM.py"
+                            "test_estimators/test_GES.py"
+                            "test_estimators/test_PC.py"
+                            "test_estimators/test_TreeSearch.py"
+                            "test_example_models/test_example_models.py"
+                            "test_factors/test_discrete/test_Factor.py"
+                            "test_inference/test_ApproxInference.py"
+                            "test_inference/test_ExactInference.py"
+                            "test_metrics/test_correlation_score.py"
+                            "test_metrics/test_fisher_c.py"
+                            "test_metrics/test_implied_cis.py"
+                            "test_metrics/test_structure_score.py"
+                            "test_models/test_DiscreteBayesianNetwork.py"
+                            "test_models/test_FunctionalBayesianNetwork.py"
+                            "test_models/test_LinearGaussianBayesianNetwork.py"
+                            "test_parameter_estimator/test_EM.py"
+                            "test_readwrite/test_NET.py"
+                            "test_readwrite/test_xdsl.py"))
+              #$@(map (lambda (ls) (string-append "--deselect=pgmpy/tests/"
+                                                    (string-join ls "::")))
+                      ;; NumPy numerical precision issues.
+                      '(("test_ci_tests/test_hotelling_lawley.py"
+                         "test_hotelling_indep")
+                        ("test_ci_tests/test_pillai_trace.py"
+                         "test_pillai_indep")
+                        ("test_ci_tests/test_roys_largest_root.py"
+                         "test_roys_dependent")
+                        ("test_ci_tests/test_roys_largest_root.py"
+                         "test_roys_indep")
+                        ("test_ci_tests/test_wilks_lambda.py"
+                         "test_wilks_indep")
+                        ("test_estimators/test_CITests.py"
+                         "TestResidualMethods" "test_gcm")
+                        ("test_estimators/test_CITests.py"
+                         "TestResidualMethods" "test_pillai_dependent")
+                        ("test_estimators/test_CITests.py"
+                         "TestResidualMethods" "test_pillai_indep")
+                        ("test_estimators/test_CITests.py"
+                         "TestResidualMethods" "test_pillai_no_cond"))))))
+    (propagated-inputs
+     (list python-huggingface-hub
+           python-joblib
+           python-networkx
+           python-numpy
+           python-opt-einsum
+           python-pandas
+           python-pyparsing
+           python-scikit-base
+           python-scikit-learn
+           python-scipy
+           python-statsmodels
+           python-tqdm
+           ;; [optional]
+           ;; python-daft-pgm                      ;not packaged yet in Guix
+           ;; python-litellm                       ;not packaged yet in Guix
+           ;; python-pygraphviz                    ;not packaged yet in Guix
+           python-pyro-ppl
+           python-pytorch
+           python-xgboost))
+    (native-inputs
+     (list nss-certs-for-test
+           python-jsonschema
+           python-mock
+           python-pyro-ppl
+           python-pytest
+           python-pytest-xdist
+           python-setuptools
+           python-xgboost))
     (home-page "https://github.com/pgmpy/pgmpy")
     (synopsis "Probabilistic Graphical Models library")
     (description
