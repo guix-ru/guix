@@ -325,37 +325,26 @@ multitouch applications.")
 (define-public python-kivymd
   (package
     (name "python-kivymd")
-    (version "1.1.1")
+    (version "2.0.0")
     (source
      (origin
-       (method git-fetch)               ; no tests in PyPI release
+       (method git-fetch)
        (uri (git-reference
-             (url "https://github.com/kivymd/KivyMD")
-             (commit version)))
+              (url "https://github.com/kivymd/KivyMD")
+              (commit version)))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1nprldcm54qybbwf7zlb32fkmz375j8i3k3g41d6ykc6vasq3w5j"))))
+        (base32 "04kpbasdxib061aw8dm3lb7n0aizp7kc3mhl54w788mfiq2wpaqb"))))
     (build-system pyproject-build-system)
     (arguments
      (list
+      ;; tests: 39 passed, 1 deselected
       #:test-flags
       ;; <https://github.com/pyinstaller/pyinstaller> is not packaged yet in
       ;; Guix.
-      #~(list "--ignore=kivymd/tests/pyinstaller"
-              "-k" (string-join
-                    ;; FIXME: Only some tests passed, the most fail with err:
-                    ;; ValueError: KivyMD: App object must be initialized
-                    ;; before loading root widget.
-                    (list "not test_backdrop_raw_app"
-                          "test_bottom_navigation_m3_style_raw_app"
-                          "test_card_m3_style_raw_app"
-                          "test_chip_raw_app"
-                          "test_imagelist_raw_app"
-                          "test_list_raw_app"
-                          "test_navigationdrawer_raw_app"
-                          "test_tab_raw_app"
-                          "test_textfield_raw_app")
-                    " and not "))
+      #~(list (string-append "--deselect=kivymd/tests/pyinstaller/"
+                             "test_pyinstaller_packaging.py"
+                             "::test_pyinstaller_packaging.py"))
       #:phases
       #~(modify-phases %standard-phases
           (add-after 'unpack 'fix-modules
@@ -363,26 +352,22 @@ multitouch applications.")
               (substitute* "setup.py"
                 ;; If excluded, sanity check fails with error:
                 ;; ModuleNotFoundError: No module named 'kivymd.tools.release'
-                (("\"kivymd.tools.release\"") ""))
-              ;; Check phase fails struggling to find tests module.
-              (with-output-to-file "kivymd/tests/__init__.py"
-                (lambda _ (display "")))))
+                (("\"kivymd.tools.release\"") ""))))
+          (add-after 'unpack 'relax-requirements
+            (lambda _
+              (substitute* "setup.py"
+                (("asynckivy>=0.6,<0.7") "asynckivy"))))
           (add-before 'build 'set-home
             (lambda _
-              ;; FileNotFoundError: [Errno 2] No such file or directory:
-              ;; '/homeless-shelter/.kivy'
               (setenv "HOME" "/tmp"))))))
     (native-inputs
-     (list python-docutils
-           python-pytest
-           python-pytest-asyncio
-           python-setuptools
-           python-wheel))
+     (list python-pytest python-pytest-asyncio python-setuptools))
     (propagated-inputs
-     (list python-kivy
-           python-pillow
-           python-pygments
-           python-kivy-garden))
+     (list python-asynckivy
+           python-kivy
+           python-materialshapes
+           python-materialyoucolor
+           python-pillow))
     (home-page "https://github.com/kivymd/KivyMD")
     (synopsis "Material Design compliant widgets for use with Kivy")
     (description
