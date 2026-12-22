@@ -87,11 +87,11 @@
                 (("datetime") "")
                 (("uuid") ""))))
           (replace 'check
-	    (lambda* (#:key tests? #:allow-other-keys)
-	      (when tests?
-	        ;; The other tests expect a Matrix server to connect
-	        ;; to, see <.github/workflows/run-tests.yml>.
-	        (invoke "./tests/test-version.sh")))))))
+            (lambda* (#:key tests? #:allow-other-keys)
+              (when tests?
+                ;; The other tests expect a Matrix server to connect
+                ;; to, see <.github/workflows/run-tests.yml>.
+                (invoke "./tests/test-version.sh")))))))
     (native-inputs
      (list python-pytest
            python-setuptools))
