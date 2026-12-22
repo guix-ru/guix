@@ -6939,11 +6939,11 @@ the service:
 (define-configuration home-goimapnotify-configuration
   (goimapnotify
    (file-like goimapnotify)
-   "The @code{goimapnotify} package to use."
+   "The @@code@{goimapnotify@} package to use."
    empty-serializer)
   (configurations
    (list-of-goimapnotify-configurations)
-   "A list of @code{goimapnotify-configuration} records which contain
+   "A list of @@code@{goimapnotify-configuration@} records which contain
 information about all your accounts configurations."))
 @end lisp
 
