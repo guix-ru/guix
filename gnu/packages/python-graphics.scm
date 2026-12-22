@@ -86,7 +86,7 @@
 (define-public python-asyncgui
   (package
     (name "python-asyncgui")
-    (version "0.11.1")
+    (version "1.0.0")
     (source
      (origin
        (method git-fetch)
@@ -95,14 +95,10 @@
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0fcd4gshygwcfpmxb3sas9awp15rv3m3m1gcxdbf2vrbdchdqhgf"))))
+        (base32 "17y7q3mjmfbmafymjc7p2drp692mnsi6qq9fg18x3xwfm0mswd9z"))))
     (build-system pyproject-build-system)
-    (arguments
-     (list
-      #:build-backend "poetry.core.masonry.api"))
     (native-inputs
-     (list python-poetry-core
-           python-pytest))
+     (list python-pytest python-uv-build))
     (home-page "https://github.com/asyncgui/asyncgui")
     (synopsis "Enables async/await without an event loop")
     (description
