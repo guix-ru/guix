@@ -845,7 +845,11 @@ a multi-paradigm automated test framework for C++ and Objective-C.")
                 "1dm8pdvkyfa8dsbz9bpq7wwgixjij4sii9bbn5sgvqjm5ljdik7h"))))
     (build-system cmake-build-system)
     (arguments
-     `(#:tests? #f))                    ; no test target
+     (list
+      #:configure-flags (if (target-hurd?)
+                            #~'("-DCMAKE_C_FLAGS=-DPATH_MAX=4096")
+                            #~'())
+      #:tests? #f))                    ; no test target
     (home-page "https://cmocka.org/")
     (synopsis "Unit testing framework for C")
     (description "Cmocka is a unit testing framework for C with support for
