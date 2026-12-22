@@ -7050,7 +7050,7 @@ respect to others:
     (extensions
      (list (service-extension home-shepherd-service-type
                               home-goimapnotify-shepherd-service)))
-    (description "Configures the @code{goimapnotify} IMAP Mailbox notifier.")))
+    (description "Configures the @@code@{goimapnotify@} IMAP Mailbox notifier.")))
 @end lisp
 
 That concludes the definition of a complex configuration and the
