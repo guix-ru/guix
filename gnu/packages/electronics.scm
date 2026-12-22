@@ -4987,7 +4987,7 @@ them usable as simple logic analyzer and/or oscilloscope hardware.")
 (define-public sby
   (package
     (name "sby")
-    (version "0.69")
+    (version "0.72")
     (source
      (origin
        (method git-fetch)
@@ -4996,7 +4996,7 @@ them usable as simple logic analyzer and/or oscilloscope hardware.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "153mhnbrxkk9zam758j20xjkc85bhd9hbzcga34snbrlfvqzpp7k"))))
+        (base32 "134gk21zsk1wrmm023jzignyj0f699kf2nhl76q7gfbhwkwypi5m"))))
     (build-system gnu-build-system)
     (arguments
      (list
