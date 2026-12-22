@@ -626,7 +626,7 @@ individual low-level driver modules.")
 (define-public eqy
   (package
     (name "eqy")
-    (version "0.69")
+    (version "0.72")
     (source
      (origin
        (method git-fetch)
@@ -635,7 +635,7 @@ individual low-level driver modules.")
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1zfhqr3ga7x63yx7p51wdqm2zj4ai3fdx95ma3r9virzwc7la07y"))))
+        (base32 "134hpb7852jqvv8mmpqfwwjx7b8yydbp5ridzcamm67pld7ra49v"))))
     (build-system gnu-build-system)
     (arguments
      (list
