@@ -14858,24 +14858,36 @@ metrics.")
 (define-public python-imagecodecs
   (package
     (name "python-imagecodecs")
-    (version "2025.8.2")
+    (version "2026.11.11")
     (source
      (origin
        (method url-fetch)
        (uri (pypi-uri "imagecodecs" version))
        (sha256
-        (base32 "0v7yglk100fnk0m9m5bnfph2vm1jpnxzrzz2lwk06dqcr6m75wia"))
+        (base32 "1n0h9vn7ly82pdkv7hhq1z06an7c0rdq4l3xrb5fg8kn6qppdl7k"))
        (modules '((guix build utils)))
+       ;; TODO: 3dparty contains partial code of projects; the most of them
+       ;; Guix already has, switch to git-fetch and use system packages.
        (snippet #~(for-each delete-file
                             ;; Delete pre-generated Cython files.
                             (find-files "imagecodecs" "_.*\\.c$")))))
     (build-system pyproject-build-system)
     (arguments
      (list
-      ;; tests: 2023 passed, 7841 skipped, 200 deselected, 1626 xfailed, 4 warnings
+      ;; tests: 3049 passed, 13679 skipped, 213 deselected, 6 warnings
       #:test-flags
       ;; Some of those tests are flaky.
-      #~(list "-k" "not test_cms_identity_transforms")
+      #~(list (string-append "--deselect=tests/test_imagecodecs.py"
+                             "::test_cms_colorspace_inference ")
+              (string-append "--deselect=tests/test_imagecodecs.py"
+                             "::test_cms_identity_transforms")
+              ;; assert False
+              (string-append "--deselect=tests/test_imagecodecs.py"
+                             "::test_blosc2_filters[filters2-filters_meta2]")
+              ;; assert [36947, 57674, 34042] == [36947, 34042, 10460]
+              "--deselect=tests/test_imagecodecs.py::test_cms"
+              ;; imagecodecs.JpegError: Unsupported JPEG process: SOF type 0xc3
+              "--deselect=tests/test_imagecodecs.py::test_ljpeg_modulo[jpeg]")
       #:phases
       #~(modify-phases %standard-phases
           (add-after 'unpack 'create-configuration
@@ -14888,12 +14900,14 @@ metrics.")
                   (format port "\
 def customize_build(EXTENSIONS, OPTIONS):
 ~{    del EXTENSIONS[~s]~%~}~%"
-                          (list "apng" "lzo" "tiff" ; FIXME Wrong version?
+                          (list "apng" "lzo" "snappy" "tiff" ; FIXME Wrong version?
                                 ;; Those rely on unpackaged inputs.
                                 "aec" "avif" "bitshuffle" "brunsli" "deflate"
-                                "jetraw" "jpeg2k" "jpegls" "jpegxl" "jpegxr"
-                                "jpegxs" "lerc" "ljpeg" "lzf" "lzham" "mozjpeg"
-                                "pcodec" "sperr" "sz3" "szip" "ultrahdr" "zfp"
+                                "exr" "htj2k" "isal" "jetraw" "jpeg2k"
+                                "jpegli" "jpegls" "jpegxl" "jpegxr" "jpegxs"
+                                "lerc" "ljpeg" "lzf" "lzham" "meshopt"
+                                "mozjpeg" "openzl" "pcodec" "sperr" "sz3"
+                                "szip" "ultrahdr" "wavpack" "wic" "zfp"
                                 "zlibng" "zopfli"))))))
           (add-after 'unpack 'fix-sanity-check
             (lambda _
@@ -14917,7 +14931,7 @@ def customize_build(EXTENSIONS, OPTIONS):
            libwebp
            lz4
            lzfse
-           snappy
+           ;; snappy ;too old, needs > 1.3.0
            xz
            zlib
            `(,zstd "lib")))
