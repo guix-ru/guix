@@ -846,7 +846,7 @@ Callback Hell.
 (define-public python-aiohttp-client-cache
   (package
     (name "python-aiohttp-client-cache")
-    (version "0.14.3")
+    (version "0.15.2")
     (source
      (origin
        (method git-fetch)
@@ -856,7 +856,7 @@ Callback Hell.
        (file-name (git-file-name name version))
        (sha256
         (base32
-         "13xbmjjvcbzh3yh5z92mc0gwicwfjfq2av5jbqv09sbfzhggs92y"))))
+         "1bvsw9ms82nk6825scqsagjia41yas48p8127f4xqpzgy9gbfvca"))))
     (build-system pyproject-build-system)
     (arguments
      (list
