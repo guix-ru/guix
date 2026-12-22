@@ -319,41 +319,25 @@ clients inside of pantalaimon.")
 (define-public python-matrix-nio
   (package
     (name "python-matrix-nio")
-    (version "0.25.2")
+    (version "0.26.0")
     (source
      (origin
        (method git-fetch)
        (uri (git-reference
-             (url "https://github.com/poljar/matrix-nio.git")
-             (commit version)))
+              (url "https://github.com/matrix-nio/matrix-nio")
+              (commit version)))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "07prfdnkr13d0pvzhnicwnpn562fwq9zx05d6wza230s7vj0mmk4"))))
+        (base32 "01wa27n8xfkr40j0kbi21fjnq0ha6ynpnqw69ckyadrba02lyakg"))))
     (build-system pyproject-build-system)
     (arguments
      (list
+      ;; tests: 429 passed, 3 skipped, 1 deselected
       #:test-flags
-      #~(list "tests"
-              "-k" (string-join
-                    ;; This test requires an Internet connection
-                    (list "not test_connect_wrapper"
-                          ;; XXX: fixture 'event_loop' not found
-                          "test_sync_forever"
-                          "test_stop_sync_forever")
-                    " and not "))
-      #:phases
-      #~(modify-phases %standard-phases
-          (add-after 'unpack 'relax-requirements
-            (lambda _
-              (substitute* "pyproject.toml"
-                (("\"cachetools~=.*\"")
-                 "\"cachetools\""))))
-          (add-after 'unpack 'fix-tests
-            (lambda _
-              (substitute* "tests/helpers.py"
-                (("from nio.crypto import OlmAccount, OlmDevice")
-                 "from nio.crypto.device import OlmDevice
-from nio.crypto.sessions import OlmAccount")))))))
+      ;; aiohttp.client_exceptions.ClientConnectorDNSError: Cannot connect to
+      ;; host example.org:443 ssl:default [Could not contact DNS servers]
+      #~(list (string-append "--deselect=tests/async_client_test.py"
+                             "::TestClass::test_connect_wrapper"))))
     (native-inputs
      (list python-aioresponses
            python-faker
@@ -369,16 +353,17 @@ from nio.crypto.sessions import OlmAccount")))))))
      (list python-aiofiles
            python-aiohttp
            python-aiohttp-socks
-           python-atomicwrites
-           python-cachetools
            python-h11
            python-h2
            python-jsonschema
-           python-olm
-           python-peewee
            python-pycryptodome
-           python-unpaddedbase64))
-    (home-page "https://github.com/poljar/matrix-nio")
+           python-unpaddedbase64
+           ;; [optional]
+           python-atomicwrites
+           python-cachetools
+           python-peewee
+           python-vodozemac))
+    (home-page "https://github.com/matrix-nio/matrix-nio")
     (synopsis
      "Python Matrix client library, designed according to sans I/O principles")
     (description
