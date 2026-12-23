@@ -3369,33 +3369,34 @@ convention of suggesting best recommended practices for using
 (define-public python-pandera
   (package
     (name "python-pandera")
-    (version "0.31.1")
+    (version "0.37.1")
     (source
      (origin
        ;; XXX: Sanity-check fails to load when switched to git-fetch.
        (method url-fetch)
        (uri (pypi-uri "pandera" version))
        (sha256
-        (base32 "04qgmcfvw78ccfnmidhy3zw1i99nyjkz3b0klsd4ypgiia3a6nn7"))))
+        (base32 "1vyf81zgarmkfg0l0wipfx5bl61pxcfsqq72igh4rr5cpny94d2s"))))
     (build-system pyproject-build-system)
     (arguments
      (list
-      ;; tests: 3810 passed, 22 skipped, 21 xfailed, 5923 warnings
+      ;; tests: 6174 passed, 64 skipped, 21 xfailed, 1672 warnings
       #:test-flags
       ;; With higher threads count tests randomly fail during collection.
       #~(list "--numprocesses" (number->string (min 2 (parallel-job-count)))
-              ;; TODO: Ignore tests for not packaged python-ibis-framework,
-              ;; and python-pyspark.
-              "--ignore=tests/ibis"
-              "--ignore=tests/pyspark"
-              ;; Not compatible with Pandas 3 yet.
-              "--ignore=tests/modin"
-              ;; Tests fail to connect to 127.0.0.1:52245, connection refused.
-              "--deselect=tests/fastapi/test_app.py::test_items_endpoint"
-              "--deselect=tests/fastapi/test_app.py::test_transactions_endpoint"
-              "--deselect=tests/fastapi/test_app.py::test_upload_file_endpoint"
-              ;; frictionless is not packaged yet.
-              "-k" "not test_frictionless_schema_")))
+              ;; TODO: Ignore tests for packages that are not yet available.
+              "--ignore=tests/common/test_builtin_checks.py"  ;they need ibis
+              "--ignore=tests/datafusion/"
+              "--ignore=tests/ibis/"
+              "--ignore=tests/modin/"         ;see: guix/guix!13003
+              "--ignore=tests/narwhals/"      ;they need ibis as well
+              "--ignore=tests/pyspark/"
+              "--ignore=tests/tensordict/"
+              "-k" (string-join
+                    (list "not test_frictionless_schema_"
+                          "test_pyspark_pandas_does_not_route_to_pyspark_sql"
+                          "test_ty_polars_typing_field_type_no_plugin")
+                    " and not "))))
     (native-inputs
      (list python-joblib
            python-black         ;some tets depent on it
@@ -3417,17 +3418,30 @@ convention of suggesting best recommended practices for using
      ;; and python-frictionless.
      (list python-dask
            python-distributed
+           python-faker
+           python-fastapi
+           ;; python-frictionless                   ;not packaged yet in Guix
            python-geopandas
            python-hypothesis
-           ;; python-ibis-framework ;missing from Guix
-           ;; python-modin          ;blocked by guix/guix#9336
+           ;; python-ibis-framework                 ;not packaged yet in Guix
+           ;; python-modin                          ;see: guix/guix!13003
+           python-narwhals
+           ;; python-narwhals-datafusion            ;not packaged yet in Guix
            python-numpy
            python-pandas
+           python-petl
            python-polars
-           ;; python-pyspark        ;missing from Guix
-           ;; python-ray            ;missing from Guix
+           python-pyarrow
+           ;; python-pyspark                        ;not packaged yet in Guix
+           python-pytorch
+           python-pyyaml
+           ;; python-ray                            ;not packaged yet in Guix
+           python-rich
            python-scipy
-           python-shapely))
+           python-shapely
+           ;; python-tensordict                     ;not packaged yet in Guix
+           python-typer
+           python-xarray))
     (propagated-inputs
      (list python-packaging
            python-pydantic
