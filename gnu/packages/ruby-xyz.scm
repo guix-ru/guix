@@ -7206,15 +7206,30 @@ across multiple CPU cores.")
     (version "3.3.7.0")
     (source
      (origin
-       (method url-fetch)
-       (uri (rubygems-uri "parser" version))
+       (method git-fetch) ;for tests
+       (uri (git-reference
+             (url "https://github.com/whitequark/parser")
+             (commit (string-append "v" version))))
+       (file-name (git-file-name name version))
        (sha256
         (base32
-         "16qi2qhpszm842awxghmsp64yvvawafq96w5jw98irz3f4bh2jbl"))))
+         "1lsl9hv1yhwagjw0qli8h9hprl0sgxp85phycd38ij1lqlx778h3"))))
     (build-system ruby-build-system)
-    (arguments '(#:tests? #f))          ; tests not included in gem
-    (native-inputs (list bundler ruby-cliver ruby-simplecov))
-    (inputs (list ragel))
+    (arguments
+     (list
+      #:phases
+      #~(modify-phases %standard-phases
+          (add-before 'build 'compile
+            (lambda _
+              (substitute* "Rakefile"
+                (("require 'cliver'") "")
+                (("Cliver\\.assert.*") ""))
+              (invoke "rake" "generate_release")))
+          (add-before 'check 'drop-unneeded-gems
+            (lambda _
+              (substitute* "test/helper.rb"
+                (("require 'simplecov'") "")))))))
+    (native-inputs (list ragel))
     (propagated-inputs (list ruby-ast ruby-racc))
     (synopsis "Ruby parser written in pure Ruby")
     (description
