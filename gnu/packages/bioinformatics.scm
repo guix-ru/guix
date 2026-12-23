@@ -2488,66 +2488,52 @@ efficiently.")
     (license license:asl2.0)))
 
 (define-public python-bulkvis
-  (let ((commit "00a82a90c7e748a34af896e779d27e78a2c82b5e")
-        (revision "2"))
+  (let ((commit "37d88db2b84ddcfa357a0c56148756ef14d3f837")
+        (revision "0"))
     (package
       (name "python-bulkvis")
-      (version (git-version "2.0.0" revision commit))
-      (source (origin
-                (method git-fetch)
-                (uri (git-reference
-                      (url "https://github.com/LooseLab/bulkVis")
-                      (commit commit)))
-                (file-name (git-file-name name version))
-                (sha256
-                 (base32
-                  "02blai158xyyqcg0ljzkmfa6ci05m4awrl4njvp9nwfp717xq8n0"))
-                (modules '((guix build utils)))
-                (snippet
-                 '(substitute* '("requirements.txt"
-                                 "setup.py")
-                    (("tqdm~=4.46.1") "tqdm")
-                    (("tornado~=6.0.4") "tornado")
-                    (("pandas~=1.0.5") "pandas")
-                    (("h5py~=2.10.0") "h5py")
-                    ;; See below for com
-                    (("bokeh~=2.1.0") "bokeh")))))
+      (version (git-version "2.0.1" revision commit))
+      (source
+       (origin
+         (method git-fetch)
+         (uri (git-reference
+                (url "https://github.com/LooseLab/bulkVis")
+                (commit commit)))
+         (file-name (git-file-name name version))
+         (sha256
+          (base32 "1yzikq3scf0bk06hjn0vwxn252mp3imfs2dcng5mhxy3zywxk2n0"))))
       (build-system pyproject-build-system)
       (arguments
        (list #:tests? #f                ;There are no tests
              #:phases
-             '(modify-phases %standard-phases
-                ;; See https://github.com/LooseLab/bulkvis/issues/58
-                (add-after 'unpack 'bokeh-compatibility
-                  (lambda _
-                    (substitute* "bulkvis/bulkvis.py"
-                      (("import importlib" m)
-                       (string-append m "
+             #~(modify-phases %standard-phases
+                 (add-after 'unpack 'relax-requirements
+                   (lambda _
+                     (substitute* "setup.py"
+                       (("bokeh>=2.1.0,<2.4.0") "bokeh")
+                       (("pandas>1.0,<2.0") "pandas"))))
+                 ;; See: <https://github.com/LooseLab/bulkvis/issues/58>.
+                 (add-after 'unpack 'bokeh-compatibility
+                   (lambda _
+                     (substitute* "bulkvis/bulkvis.py"
+                       (("import importlib" m)
+                        (string-append m "
 from bokeh.command.subcommand import Argument
 from bokeh.util.dataclasses import entries\n"))
-                      (("( *)_parser.add_argument" m indent)
-                       (string-append
-                        (string-join (list "if isinstance(opts, Argument):\n"
-                                           "  opts = dict(entries(opts))\n")
-                                     indent 'prefix)
-                        m))))))))
-      (propagated-inputs (list python-bokeh
-                               python-dill
-                               python-h5py
-                               python-joblib
-                               python-matplotlib
-                               python-numpy
-                               python-pandas
-                               python-plotly
-                               python-readpaf
-                               python-scikit-learn
-                               python-scikit-image
-                               python-scipy
-                               python-seaborn
-                               python-tornado
-                               python-tqdm
-                               python-umap-learn))
-      (native-inputs (list python-pytest python-setuptools))
+                       (("( *)_parser.add_argument" m indent)
+                        (string-append
+                         (string-join (list "if isinstance(opts, Argument):\n"
+                                            "  opts = dict(entries(opts))\n")
+                                      indent 'prefix)
+                         m))))))))
+      (propagated-inputs
+       (list python-bokeh
+             python-h5py
+             python-pandas
+             python-tornado
+             python-tqdm
+             python-readpaf))
+      (native-inputs (list python-setuptools))
       (home-page "https://github.com/LooseLab/bulkVis")
       (synopsis "Interactive visualization of bulk RNA-seq data")
       (description
