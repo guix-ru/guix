@@ -2179,7 +2179,12 @@ libretro API, based on Mupen64Plus.  It incorporates the following projects:
 @item @url{https://github.com/cxd4/rsp, cxd4}
 @item @url{https://github.com/Themaister/parallel-rsp, parallel-rsp}
 @item @url{https://github.com/ata4/angrylion-rdp-plus, angrylion-rdp-plus}
-@end itemize")
+@end itemize
+
+A reasonably modern GPU implementing OpenGL 3.3 or newer is required for this
+core to work.  For older hardware, you can try using
+@code{libretro-parallel-n64} instead, with one of its older graphics
+plugin (see the package description for more information).")
       (license license:gpl2+))))
 
 (define-public retroarch-assets
