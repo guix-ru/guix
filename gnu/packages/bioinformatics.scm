@@ -19644,7 +19644,7 @@ set.")
 (define-public instrain
   (package
     (name "instrain")
-    (version "1.12.0")
+    (version "1.12.2")
     (source
      (origin
        (method git-fetch)
@@ -19653,7 +19653,7 @@ set.")
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1gjzkvm8qm136s9929qgvkhi1vi2k4wsb2w258qnlx9sa83f1dyq"))))
+        (base32 "1k23czx2dil0z9m7vj53kjp54r350fgw3fyzyia3yd2801w0z7yn"))))
     (build-system pyproject-build-system)
     (arguments
      (list
@@ -19662,7 +19662,9 @@ set.")
       ;; FileNotFoundError, tests fail to find relative data.
       #~(list "--deselect=test/tests/test_quick_profile.py::test_quick_profile_0"
               "--deselect=test/tests/test_quick_profile.py::test_quick_profile_1"
-              "--deselect=test/tests/test_quick_profile.py::test_quick_profile_2")
+              "--deselect=test/tests/test_quick_profile.py::test_quick_profile_2"
+              (string-append "--deselect=test/tests/test_quick_profile.py"
+                             "::test_quick_profile_shell_metachars"))
       #:phases
       #~(modify-phases %standard-phases
           (add-after 'unpack 'relax-requirements
