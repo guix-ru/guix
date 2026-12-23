@@ -2127,8 +2127,8 @@ as RetroArch.")
 (define-public libretro-mupen64plus-nx
   ;; There are no proper release; use the latest commit of the master branch
   ;; (their stable branch).
-  (let ((commit "3a676196500545b637b83cb19fb393d2359e1f9d")
-        (revision "1"))
+  (let ((commit "6752836de8b224febfd5708444755b77712ac939")
+        (revision "2"))
     (package
       (name "libretro-mupen64plus-nx")
       (version (git-version "0" revision commit))
@@ -2140,7 +2140,7 @@ as RetroArch.")
                 (file-name (git-file-name name version))
                 (sha256
                  (base32
-                  "0al0z52idssmvpn6400cmjlxg5qkp7wdb97i6yywip230xpjwlb8"))))
+                  "0smaiqpgplkd1m53ixwmmw987nrqr4kpwqbzijmgry322rj70l2b"))))
       (build-system gnu-build-system)
       (arguments
        (list
