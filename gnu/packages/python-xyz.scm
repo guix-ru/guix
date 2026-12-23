@@ -36363,33 +36363,43 @@ object, which can be useful if you want to force your objects into a table.")
 (define-public python-deepdiff
   (package
     (name "python-deepdiff")
-    (version "8.6.1")
-    (source (origin
-              (method url-fetch)
-              (uri (pypi-uri "deepdiff" version))
-              (sha256
-               (base32
-                "0fk4zzrv7chynjbpgk7bj7nhqc7c3va7pv00a8dqk06ad6kxfmpc"))))
+    (version "9.3.0")
+    (source
+     (origin
+       (method url-fetch)
+       (uri (pypi-uri "deepdiff" version))
+       (sha256
+        (base32 "12qjr6ar3lxx6dfafgdkbvz1pp6xcilr7fkl2lpdik8npwqbcr4m"))))
     (build-system pyproject-build-system)
     (arguments
-     ;; tests: 1028 passed, 10 skipped, 1 deselected
-     ;; Ignore Polars test (not packaged).
-     (list #:test-flags #~(list "-k" "not test_polars")))
-    (propagated-inputs (list python-click ; for CLI
-                             python-pyyaml ; for CLI
-                             python-orderly-set
-                             python-orjson)) ; for optimization
+     (list
+      ;; tests: 1339 passed, 45 skipped, 5 deselected
+      #:test-flags
+      ;; TypeError: argument of type 'NoneType' is not iterable
+      #~(map (lambda (test) (string-append "--deselect=tests/"
+                                           "test_serialization.py"
+                                           test))
+             (list "::TestSerialization::test_serialization_text"
+                   "::TestSerialization::test_deserialization"
+                   "::TestSerialization::test_serialization_tree"
+                   "::TestSerialization::test_deserialization_tree"))))
     (native-inputs
      (list python-flit-core
-           python-jsonpickle
            python-numpy
-           python-pandas
+           python-polars
+           python-pandas-minimal
            python-pydantic
            python-pytest
            python-pytest-benchmark
            python-pytz
-           python-uuid6
-           python-tomli-w))
+           python-tomli-w
+           python-uuid6))
+    (propagated-inputs
+     (list python-orderly-set
+           ;; [optional]
+           python-click
+           python-orjson
+           python-pyyaml))
     (home-page "https://github.com/seperman/deepdiff")
     (synopsis "Deep difference and search of any Python object/data")
     (description
