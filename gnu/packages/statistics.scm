@@ -273,48 +273,65 @@ be output in text, PostScript, PDF or HTML.")
 (define-public python-altair
   (package
     (name "python-altair")
-    (version "5.3.0")
-    (source (origin
-              (method git-fetch)        ; no tests in PyPI
-              (uri (git-reference
-                    (url "https://github.com/altair-viz/altair")
-                    (commit (string-append "v" version))))
-              (file-name (git-file-name name version))
-              (sha256
-               (base32
-                "1lx3pkphi36pljns6jjxhyn9fbrana8f1y6gcg4yca48nvwlfssl"))))
+    (version "6.4.0")
+    (source
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+              (url "https://github.com/vega/altair")
+              (commit (string-append "v" version))))
+       (file-name (git-file-name name version))
+       (sha256
+        (base32 "1gbppxmmyhi89iz9cap55rnqg4g9jhzl4v7yc8d20d87wgm9p0qm"))))
     (build-system pyproject-build-system)
     (arguments
-     (list #:test-flags
-           ;; XXX: This test file requires hard to package python-anywidgets.
-           #~(list "--ignore=tests/test_jupyter_chart.py"
-                   "-k" (string-join
-                         (list
-                          ;; these tests open an external connection.
-                          "not test_from_and_to_json_roundtrip"
-                          "test_render_examples_to_chart"
-                          ;; introduces a circular dependency on altair-viewer.
-                          "not test_save_html"
-                          ;; these tests require the vl-convert vega compiler
-                          "test_vegalite_compiler"
-                          "test_to_dict_with_format_vega"
-                          "test_to_json_with_format_vega"
-                          "test_to_url"
-                          "test_renderer_with_none_embed_options"
-                          "test_jupyter_renderer_mimetype")
-                         " and not "))))
-    (propagated-inputs (list python-jinja2
-                             python-jsonschema
-                             python-numpy
-                             python-pandas
-                             python-setuptools
-                             python-toolz
-                             python-typing-extensions))
-    (native-inputs (list python-black
-                         python-hatchling
-                         python-ipython
-                         python-pytest
-                         python-vega-datasets))
+     (list
+      ;; tests: 761 passed, 159 skipped, 4 xfailed, 1 warning
+      #:test-flags
+      #~(list "--numprocesses" (number->string (min 8 (parallel-job-count)))
+              ;; Network access is required.
+              "--ignore=tests/test_datasets.py"
+              "--ignore=tests/test_examples.py"
+              "--ignore=tests/utils/test_schemapi.py"
+              "--ignore=tests/vegalite/v6/test_theme.py"
+              "--ignore=tests/vegalite/v6/test_renderers.py"
+              ;; They need python-vl-convert
+              "--ignore=tests/test_datasets_generation.py"
+              "--ignore=tests/test_jupyter_chart.py"
+              "--ignore=tests/test_toplevel.py"
+              "--ignore=tests/test_vega_expr.py"
+              "tests")
+      #:phases
+      #~(modify-phases %standard-phases
+          (add-after 'unpack 'set-version
+            (lambda _
+              (substitute* "pyproject.toml"
+                (("source = \"versioningit\"")
+                 "
+path = \"altair/_version.py\"")
+                ((", \"versioningit\"")
+                 ""))
+              (call-with-output-file "altair/_version.py"
+                (lambda (port)
+                  (format port "__version__ = \"~a\"~%" #$version)))))
+          (add-before 'check 'set-HOME
+            (lambda _
+              (setenv "HOME" "/tmp"))))))
+    (native-inputs
+     (list python-hatchling python-pytest python-pytest-xdist))
+    (propagated-inputs
+     (list python-jinja2
+           python-jsonschema
+           python-narwhals
+           python-packaging
+           python-typing-extensions
+           ;; [optional]
+           ;; python-altair-tiles                   ;not packaged yet in Guix
+           ;; python-anywidget                      ;not packaged yet in Guix
+           python-numpy
+           python-pandas
+           ;; python-vegafusion                     ;not packaged yet in Guix
+           #;python-vl-convert))                    ;not packaged yet in Guix
     (home-page "https://altair-viz.github.io/")
     (synopsis "Declarative statistical visualization library for Python")
     (description
