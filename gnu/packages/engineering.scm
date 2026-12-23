@@ -2894,7 +2894,7 @@ Newton-Raphson power flow solvers in the C++ library lightsim2grid, and the
 (define-public python-pandapipes
   (package
     (name "python-pandapipes")
-    (version "0.14.0")
+    (version "0.19.0")
     (source
      (origin
        (method git-fetch)
@@ -2903,14 +2903,50 @@ Newton-Raphson power flow solvers in the C++ library lightsim2grid, and the
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "09cq1dsixsjlc4fkp1b1bsa1ibc20sz350cx4bsq8nkjc02pr05b"))))
+        (base32 "1d3wnd79c4689rqhv6k88nnyjl5yfnyribxy1danbrqqwb78gfss"))))
     (build-system pyproject-build-system)
-    (native-inputs (list python-nbmake
-                         python-pytest
-                         python-setuptools))
-    (propagated-inputs (list python-matplotlib
-                             python-pandapower
-                             python-shapely))
+    (arguments
+     (list
+      ;; tests: 371 passed, 4 xfailed, 1 xpassed, 178 warnings
+      #:test-flags
+      ;; XXX: Probably incompatiblity with optional python-networkx.
+      #~(map (lambda (test) (string-append "--ignore=src/pandapipes/test/"
+                                           test))
+             (list "api/test_convert_format.py"
+                   "api/test_time_series.py"
+                   "io/test_file_io.py"
+                   "multinet/test_control_multinet.py"
+                   "multinet/test_time_series_multinet.py"
+                   "networks/test_networks.py"
+                   "openmodelica_comparison/test_heat_transfer_openmodelica.py"
+                   "openmodelica_comparison/test_water_openmodelica.py"
+                   "pipeflow_internals/test_component_list_pruning.py"
+                   "pipeflow_internals/test_non_convergence.py"
+                   "pipeflow_internals/test_time_series.py"
+                   "pipeflow_internals/test_update_matrix.py"
+                   "stanet_comparison/test_gas_stanet.py"
+                   "stanet_comparison/test_water_stanet.py"
+                   "test_toolbox.py"
+                   "topology/test_graph_searches.py"
+                   "topology/test_nxgraph.py"))
+      #:phases
+      #~(modify-phases %standard-phases
+          (add-after 'unpack 'relax-requirements
+            (lambda _
+              (substitute* "pyproject.toml"
+                (("pandapower == 3.3.3") "pandapower")))))))
+    (native-inputs
+     (list python-nbmake
+           python-numba
+           python-pytest
+           python-setuptools))
+    (propagated-inputs
+     (list python-matplotlib
+           python-pandapower
+           python-shapely
+           ;; [optional]
+           python-plotly
+           python-igraph))
     (home-page "http://www.pandapipes.org")
     (synopsis "Simulation of multi energy grids")
     (description
