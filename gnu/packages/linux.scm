@@ -594,7 +594,11 @@ GEXP)."
     (sha256 hash)))
 
 ;; The current "mainline" kernel.
-(define-public linux-libre-7.3-version "7.3.10")
+
+;; The current "stable" kernels. That is, the most recently released major
+;; versions that are still supported upstream.
+
+(define-public linux-libre-7.3-version "7.3.11")
 (define-public linux-libre-7.3-gnu-revision "gnu")
 (define deblob-scripts-7.3
   (linux-libre-deblob-scripts
@@ -604,14 +608,10 @@ GEXP)."
    (base32 "1hgfwnnihh0k5719x877bzpj1mwszqqypmlmjcrjcvqqpxxr0c9k")))
 (define-public linux-libre-7.3-pristine-source
   (let ((version linux-libre-7.3-version)
-        (hash (base32 "189h22bd8xph6iqr2ds9d74m2xaf3jknjarpiywpgwvkfmxfkl22")))
+        (hash (base32 "0pn6rzv3zjjn0fy9n7lw9n3z7mrsddk5qkhk7ql73fgk80nv44w1")))
    (make-linux-libre-source version
                             (%upstream-linux-source version hash)
                             deblob-scripts-7.3)))
-
-;; The current "stable" kernels. That is, the most recently released major
-;; versions that are still supported upstream.
-
 
 ;; The "longterm" kernels — the older releases with long-term upstream support.
 ;; Here are the support timelines:
