@@ -13150,7 +13150,7 @@ changed the process is restarted.")
 (define-public python-pyowm
   (package
     (name "python-pyowm")
-    (version "3.3.0")
+    (version "3.5.0")
     (source
      (origin
        (method git-fetch)
@@ -13160,12 +13160,12 @@ changed the process is restarted.")
        (file-name (git-file-name name version))
        (sha256
         (base32
-         "1ha4pp96y3jk33qnyir5851cnj4dc06q6wqn1b0w54l3fsds28vi"))))
+         "038fh1dn5jaj060pp2prm1a2r26r9cs6wzj40cm8a458wpgaal0g"))))
     (build-system pyproject-build-system)
     (arguments (list #:test-flags #~(list "tests/unit")))
-    (native-inputs (list python-pytest python-setuptools python-wheel))
+    (native-inputs (list python-pytest python-setuptools))
     (propagated-inputs
-     (list python-geojson-for-pyowm
+     (list python-geojson
            python-pysocks
            python-requests))
     (home-page "https://github.com/csparpa/pyowm")
