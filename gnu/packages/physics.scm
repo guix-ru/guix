@@ -551,7 +551,7 @@ not a GUI application.")
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1ycjxgvhqrn6qsjamxsyi8madinc49x2y5725k1k51qv24icbhr6"))))
+        (base32 "1pgdfp6a5da55v0846x264d9ssf7hlvbxspz0w0wwawvip7ai6sa"))))
     (build-system pyproject-build-system)
     (arguments
      (list
