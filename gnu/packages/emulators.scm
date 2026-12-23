@@ -4355,6 +4355,62 @@ emulator, that can be used with RetroArch.  It requires a @acronym{GPU,
 Graphics Processing Unit} that minimally supports OpenGL 4.5 or Vulkan 1.2.")
       (license license:mpl2.0))))
 
+(define-public libretro-parallel-n64
+  (let ((commit "8c8bb5a0a7f50a76481886080e99670bb7eec475")
+        (revision "0"))
+    (package
+      (name "libretro-parallel-n64")
+      (version (git-version "0.0.0" revision commit))
+      (source (origin
+                (method git-fetch)
+                (uri (git-reference
+                       (url "https://github.com/libretro/parallel-n64")
+                       (commit commit)))
+                (file-name (git-file-name name version))
+                (sha256
+                 (base32
+                  "0i4f1504a0zsncm3f8232hnvzcvhajp28jvgc0nwg7jw4ypnm93i"))))
+      (build-system gnu-build-system)
+      (arguments
+       (list
+        #:tests? #f                     ;no test suite
+        #:make-flags
+        #~(list (string-append "CC=" #$(cc-for-target))
+                (string-append "GIT_VERSION=" #$version)
+                (string-append "PREFIX=" #$output))
+        #:phases
+        #~(modify-phases %standard-phases
+            (delete 'configure)
+            (replace 'install
+              (lambda _
+                (install-file "parallel_n64_libretro.so"
+                              (string-append #$output "/lib/libretro/")))))))
+      (native-inputs (list nasm))
+      (inputs (list mesa))
+      (home-page "https://github.com/libretro/parallel-n64")
+      (synopsis "Nintendo 64 emulator for libretro")
+      (description "This package provides a fork of ParallelN64 that adds the
+GLideN64 graphics plugin and some additional settings and features, some of
+which are:
+@itemize
+@item Black border fix for ParaLLEl
+@item Black border fix for NTSC roms in GLideN64
+@item Raw gamecube controller support
+@item Support for ROMs larger than 64 MiB
+@item Support for changing the time on the RTC
+@item Support for storing the RTC state in savestates
+@end itemize
+
+The default graphics plugin is GLideN64, which requires OpenGL 4.3.  If you
+have older hardware, you can try an older plugin such as the original Glide64
+one, by setting the @code{parallel-n64-gfxplugin} option of the
+@file{$XDG_CONFIG_HOME/retroarch/config/ParaLLEl N64/ParaLLEl N64.opt} to
+@code{\"glide64\"}.")
+      ;; This project combines multiple components having various licenses
+      ;; like as gpl2+, expat, cc0, etc; gpl2+ is the overall license used for
+      ;; the combined work.
+      (license license:gpl2+))))
+
 (define-public jg-api
   (package
     (name "jg-api")
