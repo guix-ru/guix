@@ -13461,13 +13461,16 @@ all known public suffixes.")
 (define-public ruby-addressable
   (package
     (name "ruby-addressable")
-    (version "2.8.1")
+    (version "2.8.10")
     (source (origin
-              (method url-fetch)
-              (uri (rubygems-uri "addressable" version))
+              (method git-fetch) ;for tests
+              (uri (git-reference
+                     (url "https://github.com/sporkmonger/addressable")
+                     (commit (string-append "addressable-" version))))
+              (file-name (git-file-name name version))
               (sha256
                (base32
-                "1ypdmpdn20hxp5vwxz3zc04r5xcwqc25qszdlg41h8ghdqbllwmw"))))
+                "17vjvaqs0h1hwkpb460v5pjn8vykyc8qczgcybjh68n3n83afa87"))))
     (build-system ruby-build-system)
     (arguments
      '(#:test-target "spec"
@@ -13477,19 +13480,11 @@ all known public suffixes.")
            (lambda _
              (substitute* "spec/spec_helper.rb"
                (("require 'bundler/setup'") ""))))
-         (add-after 'unpack 'remove-unnecessary-dependencies-from-Gemfile
-           (lambda _
-             (substitute* "Gemfile"
-               (("git: 'https://github.com/sporkmonger/rack-mount.git',") "")
-               ((".*launchy.*") "")
-               ((".*rake.*") "gem 'rake'\n")
-               ((".*redcarpet.*") ""))))
          (add-before 'check 'delete-network-dependent-test
            (lambda _
              (delete-file "spec/addressable/net_http_compat_spec.rb"))))))
     (native-inputs
-     (list bundler
-           ruby-idn-ruby
+     (list ruby-idn-ruby
            ruby-rspec
            ruby-rspec-its-minimal
            ruby-simplecov
