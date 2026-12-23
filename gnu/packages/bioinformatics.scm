@@ -7150,14 +7150,14 @@ with Python.")
 (define-public deacon
   (package
     (name "deacon")
-    (version "0.18.0")
+    (version "0.20.0")
     (source
      (origin
        (method url-fetch)
        (uri (crate-uri "deacon" version))
        (file-name (string-append name "-" version ".tar.gz"))
        (sha256
-        (base32 "1m7r864mr30m2bpaax3l2hz14r8imbqyhj8iz9m2q362dh19xygm"))
+        (base32 "19vxl525g53pcf2dzr6q7mazlnkvk55sa1xnrgrzlb9qy4sqpb3s"))
        (snippet
          #~(begin (use-modules (guix build utils))
                   ;; Don't try to use a static xz.
