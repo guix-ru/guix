@@ -142,6 +142,7 @@
   #:use-module (gnu packages golang-vcs)
   #:use-module (gnu packages golang-web)
   #:use-module (gnu packages golang-xyz)
+  #:use-module (gnu packages graph)
   #:use-module (gnu packages graphics)
   #:use-module (gnu packages graphviz)
   #:use-module (gnu packages groff)
@@ -2824,51 +2825,59 @@ some well developed, easy to deploy and cross platform libraries.")
 (define-public python-pandapower
   (package
     (name "python-pandapower")
-    (version "3.3.3")
+    (version "3.5.6")
     (source
      (origin
        (method git-fetch)
        (uri (git-reference
-             (url "https://github.com/e2nIEE/pandapower")
-             (commit (string-append "v" version))))
+              (url "https://github.com/e2nIEE/pandapower")
+              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1rryjz5qf33vsa0dvpvpbvc65kv5kj9qwzrs4ql7gz6mamwpkj5k"))))
+        (base32 "0205g4q774h5x6r35yw9pwfm40nalj8gmzd7d8kbilj32l5x5vi6"))))
     (build-system pyproject-build-system)
     (arguments
      (list
-      ;; tests: 1161 passed, 140 skipped, 23 xfailed, 11 xpassed, 4529 warnings
+      ;; tests: 1657 passed, 167 skipped, 23 xfailed, 11 xpassed, 3462 warnings
       #:test-flags
-      #~(list "--numprocesses" (number->string (min 8 (parallel-job-count))))
-      #:phases
-      #~(modify-phases %standard-phases
-          (add-after 'unpack 'relax-requirements
-            (lambda _
-              (substitute* "pyproject.toml"
-                (("pandera~=0.26.1") "pandera~=0.27.1")))))))
+      #~(list "--numprocesses" (number->string (min 8 (parallel-job-count))))))
     (native-inputs
      (list python-nbmake
            python-pytest
+           python-pytest-timeout
            python-pytest-xdist
-           python-setuptools))
+           python-setuptools
+           python-simplejson))
     (propagated-inputs
-     (list python-deepdiff
+     (list python-colorama
+           python-deepdiff
            python-geojson
            python-networkx
            python-numpy
            python-packaging
-           python-pandas
+           python-pandas-2
            python-pandera
            python-scipy
            python-tqdm
            python-typing-extensions
            ;; [optional]
+           python-cryptography
            python-geopandas
+           python-igraph
+           ;; python-lightsim2grid                  ;not packaged yet in Guix
            python-lxml
            python-matplotlib
+           ;; python-matpowercaseframes             ;not packaged yet in Guix
+           python-numba
+           ;; python-opendssdirect-py               ;not packaged yet in Guix
            python-openpyxl
-           python-pyproj
-           python-shapely))
+           ;; python-ortools
+           python-plotly
+           ;; python-power-grid-model-io            ;not packaged yet in Guix
+           python-psycopg
+           ;; python-pypowsybl                      ;not packaged yet in Guix
+           python-shapely
+           python-xlsxwriter))
     (home-page "https://www.pandapower.org/")
     (synopsis "Power system modelling and analysis")
     (description "@code{pandapower} is an easy to use network calculation
