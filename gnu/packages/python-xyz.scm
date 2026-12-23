@@ -40071,26 +40071,22 @@ algorithm.")
 (define-public python-tqdm
   (package
     (name "python-tqdm")
-    (version "4.67.1")
+    (version "4.70.2")
     (source
       (origin
         (method url-fetch)
         (uri (pypi-uri "tqdm" version))
          (sha256
-           (base32 "1wi7cql2fc76b5z9v1sr96ix2gxcb974z8qfydjkmh885k2zkbpq"))))
+           (base32 "1707747m2pg94piil25y0jjbpq8i71m6viaamsbmpb9anh16rrmd"))))
     (build-system pyproject-build-system)
     (arguments
-     (list #:test-flags
-           '(list "-o" "asyncio_mode=auto"
-                  "-k" "not perf and not test_rlock_creation")))
+     (list #:test-flags #~(list "-o" "asyncio_mode=auto")))
     (native-inputs
      (list python-pytest
            python-pytest-asyncio
            python-pytest-timeout
            python-setuptools
-           python-setuptools-scm
-           python-toml
-           python-wheel))
+           python-setuptools-scm))
     (home-page "https://github.com/tqdm/tqdm")
     (synopsis "Fast, extensible progress meter")
     (description
