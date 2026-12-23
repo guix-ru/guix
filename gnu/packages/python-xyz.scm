@@ -19204,13 +19204,13 @@ supports multiple async I/O packages, like Trio, and asyncio.")
 (define-public python-geojson
   (package
     (name "python-geojson")
-    (version "3.2.0")
+    (version "3.3.0")
     (source
      (origin
        (method url-fetch)
        (uri (pypi-uri "geojson" version))
        (sha256
-        (base32 "00s9h22vs4ppncwg3a0gh90czb2dd6d99qznypw72vwc3sxblq5q"))))
+        (base32 "1zbiif5rndj47hakbww5j749y7q35advn1qj5ys5193qnff3ps4j"))))
     (build-system pyproject-build-system)
     (native-inputs (list python-pytest python-setuptools))
     (home-page "https://github.com/jazzband/geojson")
