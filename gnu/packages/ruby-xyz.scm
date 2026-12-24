@@ -17547,7 +17547,7 @@ export/conversion to formats such as YAML, JSON, CSL, and XML (BibTeXML).")
 (define-public ruby-bigdecimal
   (package
     (name "ruby-bigdecimal")
-    (version "4.1.2")
+    (version "4.1.4")
     (source
      (origin
        (method git-fetch) ;for tests
@@ -17556,7 +17556,7 @@ export/conversion to formats such as YAML, JSON, CSL, and XML (BibTeXML).")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0dw7c9pjqxb9p5r2y79f1r5w5i1y96r5f0ppd6p39ghg5476dx43"))))
+        (base32 "0nis2p3lmg661k4ipz2mcbl2sbc9ziifygdmdc54d00dshmmcmiw"))))
     (build-system ruby-build-system)
     (native-inputs (list ruby-rake-compiler ruby-test-unit-ruby-core))
     (synopsis "Arbitrary precision decimal floating point number for Ruby")
