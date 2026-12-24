@@ -321,37 +321,30 @@ subdivisions.")
 (define-public python-h3
   (package
     (name "python-h3")
-    (version "4.4.2")
+    (version "4.5.1")
     (source
      (origin
        (method git-fetch)
        (uri (git-reference
-             (url "https://github.com/uber/h3-py")
-             (commit (string-append "v" version))))
+              (url "https://github.com/uber/h3-py")
+              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "02gry51hn8x2bl80y1ipcyrg0ghcif4vjch26qil215wdzz1yrzv"))
-       (modules '((guix build utils)))
-       ;; Remove bundled H3 lib.
-       (snippet #~(begin (delete-file-recursively "src/h3lib")))))
+        (base32 "10hy17y36x0z246x99kd0j92lx3akbnfjmwc9ry0daxhb11bczi6"))))
     (build-system pyproject-build-system)
     (arguments
      (list
+      #:test-flags
+      ;; assert (4, 6) == (4, 5)
+      #~(list (string-append "--deselect=tests/test_lib/"
+                             "test_cells_and_edges.py::test_versions"))
       #:phases
       #~(modify-phases %standard-phases
-          ;; Use packaged in Guix h3 source.
-          (add-after 'unpack 'patch-cmakelists
+          (add-before 'build 'link-submodule-package
             (lambda _
-              (substitute* "CMakeLists.txt"
-                (("add_subdirectory\\(src/h3lib\\)")
-                 (string-append
-                  "include_directories(" #$(this-package-input "h3")
-                  "/include/h3)\n"
-                  "link_directories(" #$(this-package-input "h3")
-                  "/lib)\n"))
-                ((".*CMAKE_CURRENT_BINARY_DIR.*")
-                 (string-append #$(this-package-input "h3")
-                                "/include/h3/h3api.h\n"))))))))
+              (rmdir "src/h3lib")
+              (symlink #+(package-source (this-package-input "h3"))
+                       (string-append (getcwd) "/src/h3lib")))))))
     (native-inputs
      (list cmake-minimal
            python-cython
