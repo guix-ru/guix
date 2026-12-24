@@ -16886,21 +16886,41 @@ and maintainable web applications in ruby.")
 (define-public ruby-nori
   (package
     (name "ruby-nori")
-    (version "2.6.0")
+    (version "2.9.1")
     (source
       (origin
-        (method url-fetch)
-        (uri (rubygems-uri "nori" version))
+        (method git-fetch)
+        (uri (git-reference (url "https://github.com/savonrb/nori")
+                            (commit (string-append "v" version))))
+        (file-name (git-file-name name version))
         (sha256
-          (base32 "066wc774a2zp4vrq3k7k8p0fhv30ymqmxma1jj7yg5735zls8agn"))))
+          (base32 "01gy1wc3yc915iwi4cmbrrhrxbxzg45drk7sh36j2xpf3ik666a8"))))
     (build-system ruby-build-system)
     (arguments
-     ;; Tests require too old version of rspec
-     `(#:tests? #f))
+     `(#:phases (modify-phases %standard-phases
+        (add-after 'replace-git-ls-files 'replace-another-git-ls-files
+         (lambda args
+          (substitute* "nori.gemspec"
+           (("`git ls-files.*]")
+            "`find lib CHANGELOG.md LICENSE README.md -type f | sort`.split\n"))))
+        (add-after 'unpack 'disable-bundler
+         (lambda _
+          (delete-file "Gemfile")
+          (substitute* "spec/spec_helper.rb"
+           (("require \"simplecov\"") "")
+           (("SimpleCov\\.start") "[].each")
+           (("require \"bundler\"") "require \"nori\"")
+           (("Bundler.*") ""))))
+        (replace 'check ; update to work without bundler
+         (lambda* (#:key tests? #:allow-other-keys)
+          (when tests?
+           (apply invoke "rspec" "-Ilib" "-Ispec"
+            (find-files "spec" "_spec\\.rb$"))))))))
     (native-inputs
      (list ruby-nokogiri
             ruby-rake
             ruby-rspec))
+    (propagated-inputs (list ruby-bigdecimal ruby-stringio))
     (home-page "https://github.com/savonrb/nori")
     (synopsis "XML to Hash translator")
     (description "Nori is a simple XML parsing ripped from Crack which in-turn
