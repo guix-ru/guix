@@ -12085,7 +12085,7 @@ high level API for making HTTP requests when using Twisted.")
 (define-public python-slowapi
   (package
     (name "python-slowapi")
-    (version "0.1.9")
+    (version "0.1.10")
     (source
      (origin
        (method git-fetch)
@@ -12094,22 +12094,22 @@ high level API for making HTTP requests when using Twisted.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1lc1n6lvh01dhhrc507qri9rz1w72l2riii03ixh7n7n1gwjpws7"))))
+        (base32 "0fq8arj6nzxia9ipdkn7v2bfimfyayi8c3583406jziwzg2zzlk0"))))
     (build-system pyproject-build-system)
     (arguments
      (list
       #:test-flags
-      ;; These tests fail because the timestamp contains more decimal points
-      ;; than expected, so a simple equality comparison fails.
-      '(list "-k" (string-append "not test_headers_no_breach"
-                                 " and not test_headers_breach"))))
+      ;; AttributeError: 'Starlette' object has no attribute 'route'.
+      #~(list "--ignore=tests/test_starlette_extension.py")))
     (propagated-inputs (list python-limits python-redis))
     (native-inputs
-     (list python-fastapi
-           python-hiro
+     (list python-hiro
            python-mock
            python-poetry-core
-           python-pytest))
+           python-pytest
+           ;; Test with minimal variants of Web frameworks.
+           python-fastapi-minimal
+           python-httpx-minimal))
     (home-page "https://github.com/laurents/slowapi")
     (synopsis "Rate limiting extension for Starlette and Fastapi")
     (description
