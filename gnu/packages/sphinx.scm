@@ -1154,47 +1154,36 @@ text support to Sphinx.")
 (define-public python-sphinx-gallery
   (package
     (name "python-sphinx-gallery")
-    (version "0.20.0")
+    (version "0.22.1")
     (source
      (origin
        (method url-fetch)
        (uri (pypi-uri "sphinx_gallery" version))
        (sha256
-        (base32 "0dfp12zjasnidh7l21zjjfkwamgmrh2p15cm6lnq2g8qqq81aa3h"))))
+        (base32 "1ahqxd2yc5an4l7caxybdnnxv9yvqswbrqv49j9a9d605m60lmhm"))))
     (build-system pyproject-build-system)
     (arguments
      (list
+      ;; tests: 343 passed, 17 skipped, 1 deselected, 2 warnings
       #:test-flags
-      #~(list "-k" (string-join
-                    ;; sphinx.errors.ConfigError: 'matplotlib_animations'
-                    ;; specifies file format: mp4; this requires the
-                    ;; sphinxcontrib.video package.
-                    (list "not test_dummy_image"
-                          ;; urllib.error.URLError: <urlopen error [Errno -3]
-                          ;; Temporary failure in name resolution>
-                          "test_embed_code_links_get_data")
-                    " and not "))))
+      ;; To prevent using python-jupyterlite-sphinx.
+      #~(list (string-append "--deselect=sphinx_gallery/tests/"
+                             "test_full_noexec.py::test_dummy_image"))
+      #:phases
+      #~(modify-phases %standard-phases
+          (add-after 'unpack 'fix-pytest-config
+            (lambda _
+              (substitute* "pyproject.toml"
+                (("\"--dist=loadgroup\",") "")
+                (("\"--junit-xml=junit-results.xml\",") "")))))))
     (native-inputs
-     (list python-absl-py
-           python-graphviz
-           ;;python-intersphinx-registry TODO: package me!
-           python-ipython
-           python-joblib
-           python-jupyterlite-sphinx
-           python-lxml
+     (list python-lxml
            python-matplotlib
            python-numpy
            python-packaging
-           python-plotly
-           python-pydata-sphinx-theme
-           python-pytest
-           python-seaborn
+           python-pytest-8
            python-setuptools
-           python-setuptools-scm
-           python-sphinxcontrib-video
-           python-sphinx-design
-           python-statsmodels
-           python-wheel))
+           python-setuptools-scm))
     (propagated-inputs
      ;; Propagate joblib as it's needed when building Sphinx doc in parallel
      ;; (otherwise the error "joblib must be importable when parallel mode is
