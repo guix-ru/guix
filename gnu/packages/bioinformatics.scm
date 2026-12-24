@@ -23430,7 +23430,7 @@ aligner.")
 (define-public python-scvelo
   (package
     (name "python-scvelo")
-    (version "0.3.3")
+    (version "0.3.4")
     (source
      (origin
        (method git-fetch)
@@ -23439,15 +23439,20 @@ aligner.")
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0xsi0bdsk24mf7zifizshlc3arc6fn2blmvjzbl21k66hc2xd2z9"))))
+        (base32 "1x5mpkyg1cdk5d3050mc7ddnd71gbqs7wj8b5xdhph3w2wwx4wk9"))))
     (build-system pyproject-build-system)
     (arguments
      (list
-      ;; tests: 173 passed, 1707 warnings
+      ;; tests: 251 passed, 8 skipped, 32 warnings
       #:test-flags
-      ;; Run only core tests as other fail a lot in: datasets, preprocessing
-      ;; and tools.
-      #~(list "tests/core")
+      ;; XXX: Check compatibility issues with anndata.
+      #~(list "--ignore=tests/core/test_anndata.py"
+              "--ignore=tests/core/test_base.py"
+              "--ignore=tests/datasets/test_simulate.py"
+              "--ignore=tests/preprocessing/test_neighbors.py"
+              "--ignore=tests/preprocessing/test_utils.py"
+              "--ignore=tests/test_basic.py"
+              "--ignore=tests/tools/test_steady_state_model.py")
       #:phases
       #~(modify-phases %standard-phases
           ;; Numba needs a writable dir to cache functions.
@@ -23470,7 +23475,7 @@ aligner.")
            python-scipy
            python-umap-learn
            ;; [optional]
-           pybind11-2
+           pybind11
            python-hnswlib
            python-igraph
            python-louvain))
