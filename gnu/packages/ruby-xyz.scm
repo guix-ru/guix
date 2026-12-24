@@ -12421,7 +12421,7 @@ ruby with support for changing priority using pairing heap data structure")
 (define-public ruby-ae
   (package
     (name "ruby-ae")
-    (version "1.8.2")
+    (version "1.9.1")
     (source
      (origin
        (method git-fetch)
@@ -12432,7 +12432,7 @@ ruby with support for changing priority using pairing heap data structure")
        (file-name (git-file-name name version))
        (sha256
         (base32
-         "11299jj5ma8mi7b4majkyjy70y6zlqpgl8aql1c5lvfjavlpwmlp"))))
+         "19m2f41i4h83nvyvyrg2i81jfqyzkf7l5l32w7xni696ybnkg0a7"))))
     (build-system ruby-build-system)
     (arguments
      `(#:phases
@@ -12440,17 +12440,7 @@ ruby with support for changing priority using pairing heap data structure")
          (replace 'check
            (lambda* (#:key tests? #:allow-other-keys)
              (when tests?
-               (invoke "qed"))))
-         (add-before 'validate-runpath 'replace-broken-symlink
-           (lambda* (#:key outputs #:allow-other-keys)
-             (let* ((out (assoc-ref outputs "out"))
-                    (file (string-append
-                           out "/lib/ruby/vendor_ruby/gems/ae-"
-                           ,version "/lib/ae.yml")))
-               ;; XXX: This symlink is broken since ruby 2.4.
-               ;; https://lists.gnu.org/archive/html/guix-devel/2017-06/msg00034.html
-               (delete-file file)
-               (symlink "../.index" file)))))))
+               (invoke "qed")))))))
     (propagated-inputs
      (list ruby-ansi))
     (native-inputs
