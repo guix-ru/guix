@@ -12259,14 +12259,14 @@ detail to ease debugging.")
 (define-public ruby-rubytest
   (package
     (name "ruby-rubytest")
-    (version "0.8.1")
+    (version "0.11.1")
     (source
      (origin
        (method url-fetch)
        (uri (rubygems-uri "rubytest" version))
        (sha256
         (base32
-         "19jydsdnkl81i9dhdcr4dc34j0ilm68ff2ngnka1hi38xiw4p5qz"))))
+         "0cgwwwhgai0k8vxr1c3hzb5rsl2f78rzmq04vjy1yrxwflj0dfss"))))
     (build-system ruby-build-system)
     (arguments
      ;; Disable regular testing to break the cycle rubytest, qed, brass,
@@ -12275,8 +12275,9 @@ detail to ease debugging.")
      `(#:phases
        (modify-phases %standard-phases
          (replace 'check
-           (lambda _
-             (invoke "ruby" "-Ilib" "-r" "rubytest"))))))
+           (lambda* (#:key tests? #:allow-other-keys)
+             (when tests?
+               (invoke "ruby" "-Ilib" "-r" "rubytest")))))))
     (propagated-inputs
      (list ruby-ansi))
     (synopsis "Universal test harness for Ruby")
@@ -12284,7 +12285,7 @@ detail to ease debugging.")
      "Rubytest is a testing meta-framework for Ruby.  It can handle any
 compliant test framework and can run tests from multiple frameworks in a
 single pass.")
-    (home-page "https://rubyworks.github.io/rubytest")
+    (home-page "https://rubyworks.github.io/rubytest/")
     (license license:bsd-2)))
 
 (define-public ruby-brass
