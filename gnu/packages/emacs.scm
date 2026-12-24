@@ -312,12 +312,12 @@
       #:make-flags
       #~(list (string-append "SELECTOR=" #$%emacs-selector)
               (let ((release-date "2026-08-24 10:35:47"))
-                (string-append "RUN_TEMACS= "
+                ;; Reduce closure size by cleaning the environment of the
+                ;; emacs dumper.  Also use faketime for reproducibility.
+                (string-append "RUN_TEMACS= env -i "
                                #$(this-package-native-input "libfaketime")
                                "/bin/faketime -m -f '" release-date "'"
-                               ;; Reduce closure size by cleaning the
-                               ;; environment of the emacs dumper
-                               " env -i ./temacs")))
+                               " ./temacs")))
       #:parallel-build? #f
       #:phases
       #~(modify-phases %standard-phases
@@ -327,7 +327,7 @@
                 (("libsystemd") "libelogind"))
               (when (file-exists? "configure")
                 (delete-file "configure"))))
-          (add-after 'unpack 'avoid-sysinfo-call-at-build-time
+          (add-after 'unpack 'avoid-sysinfo-at-build-time
             (lambda _
               ;; This is a useful trick for reproducibility: when we configured
               ;; with --disable-build-details, (system-name) is nil at build
@@ -336,7 +336,13 @@
               (substitute* "lisp/jit-lock.el"
                 (("\\(condition-case nil \\(load-average\\) \\(error\\)\\)"
                   all)
-                 (format #f "(and (system-name) ~a)" all)))))
+                 (format #f "(and (system-name) ~a)" all)))
+              ;; Avoid recording the release of the build machine's kernel in
+              ;; the dump file.  'init_editfns' runs again at startup, so
+              ;; 'operating-system-release' is still set at run time.
+              (substitute* "src/editfns.c"
+                (("build_string \\(uts\\.release\\)" all)
+                 (string-append "will_dump_p () ? Qnil : " all)))))
           (add-after 'unpack 'patch-program-file-names
             (lambda* (#:key inputs #:allow-other-keys)
               ;; Substitute "sh" command.
