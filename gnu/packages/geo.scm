@@ -199,16 +199,16 @@ polygons.")
 (define-public libaec
   (package
     (name "libaec")
-    (version "1.0.6")
+    (version "1.1.8")
     (source
      (origin
        (method git-fetch)
        (uri (git-reference
-             (url "https://gitlab.dkrz.de/k202009/libaec")
-             (commit (string-append "v" version))))
+              (url "https://gitlab.dkrz.de/k202009/libaec")
+              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "14myrmmiz9z6wgxqywf3a63cq514vrzsd6z4zvpwigvawlk30iip"))))
+        (base32 "1ni76gaprzsc5f8rki44cvy2k299g046gws8ycad0561l4ha1w61"))))
     (build-system cmake-build-system)
     (home-page "https://gitlab.dkrz.de/k202009/libaec")
     (synopsis "Adaptive Entropy Coding library")
