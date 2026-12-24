@@ -12291,14 +12291,14 @@ single pass.")
 (define-public ruby-brass
   (package
     (name "ruby-brass")
-    (version "1.2.1")
+    (version "1.3.0")
     (source
      (origin
        (method url-fetch)
        (uri (rubygems-uri "brass" version))
        (sha256
         (base32
-         "154lp8rp1vmg60ri1j4cb8hqlw37z7bn575h899v8hzxwi11sxka"))))
+         "0gb28jb3f3q0halgbb10yq9fxii02gxinsyk9plbnhvp4fjlhapf"))))
     (build-system ruby-build-system)
     (arguments
      ;; Disable tests to break the cycle brass, lemon, ae, qed, brass.
@@ -12314,7 +12314,7 @@ single pass.")
      "BRASS (Bare-Metal Ruby Assertion System Standard) is a basic
 foundational assertions framework for other assertion and test frameworks to
 make use of.")
-    (home-page "https://rubyworks.github.io/brass")
+    (home-page "https://rubyworks.github.io/brass/")
     (license license:bsd-2)))
 
 (define-public ruby-qed
