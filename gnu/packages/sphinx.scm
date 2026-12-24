@@ -1764,6 +1764,7 @@ executed during the Sphinx build process.")
     (license license:expat)))
 
 (define-public python-jupyter-sphinx
+  ;; TODO: Move to (gnu packages jupyter)
   (package
     (name "python-jupyter-sphinx")
     (version "0.5.3")
