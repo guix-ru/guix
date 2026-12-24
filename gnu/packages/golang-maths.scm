@@ -1,6 +1,6 @@
 ;;; GNU Guix --- Functional package management for GNU
 ;;; Copyright © 2024 Rodion Goritskov <rodion.goritskov@gmail.com>
-;;; Copyright © 2024 Sharlatan Hellseher <sharlatanus@gmail.com>
+;;; Copyright © 2024-2025 Sharlatan Hellseher <sharlatanus@gmail.com>
 ;;; Copyright © 2025 IliaLuetin <antonstimmer@gmx.de>
 ;;; Copyright © 2026 Carlos Durán Domínguez <wurt@wurt.eu>
 ;;; Copyright © 2026 Orahcio Felício de Sousa <orahcio@gmail.com>
@@ -722,6 +722,31 @@ Features:
 @item JSON and XML serialization/deserialization
 @end itemize")
     (license license:expat)))
+
+(define-public go-github-com-uber-h3-go-v4
+  (package
+    (name "go-github-com-uber-h3-go-v4")
+    (version "4.6.0")
+    (source
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+              (url "https://github.com/uber/h3-go")
+              (commit (string-append "v" version))))
+       (file-name (git-file-name name version))
+       (sha256
+        (base32 "0bdkb3gz01y1923b2fryfg91fjc0lrggq2fhdcfbrh7f8sx6mgcx"))))
+    (build-system go-build-system)
+    (arguments
+     (list
+      #:import-path "github.com/uber/h3-go/v4"))
+    (home-page "https://uber.github.io/h3/")
+    (synopsis "Go bindings for H3")
+    (description
+     "This package provides a library of pure-Go implementation of the
+@url{https://github.com/uber/h3, H3 Core Library}.  It needs no C toolchain
+and no @code{cgo}.")
+    (license license:asl2.0)))
 
 (define-public go-github-com-x448-float16
   (package
