@@ -1533,19 +1533,24 @@ for authoring custom addons.")
 (define-public python-jupyterlite-sphinx
   (package
     (name "python-jupyterlite-sphinx")
-    (version "0.9.3")
+    (version "0.23.0")
     (source
      (origin
        (method url-fetch)
        (uri (pypi-uri "jupyterlite_sphinx" version))
        (sha256
-        (base32 "05h7zrvsx0xzxlddsqfz1fxdgld66yhn6nxfp4jz20wbx6csrr4v"))))
+        (base32 "1bvrf2r5lphqcyg66p54idy53qqh88z38kmp53bjmdx5ppsllzdc"))))
     (build-system pyproject-build-system)
     (arguments (list #:tests? #false))  ;there are none
-    (propagated-inputs (list python-docutils python-jupyter-server
-                             python-jupyterlab-server python-jupyterlite-core
-                             python-sphinx))
-    (native-inputs (list python-hatchling))
+    (native-inputs
+     (list python-hatchling))
+    (propagated-inputs
+     (list python-docutils
+           python-jupyter-server
+           python-jupyterlab-server
+           python-jupyterlite-core
+           python-nbformat
+           python-sphinx))
     (home-page "https://github.com/jupyterlite/jupyterlite")
     (synopsis "Sphinx extension for deploying JupyterLite")
     (description "This package provides a Sphinx extension for deploying
