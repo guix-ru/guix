@@ -12553,24 +12553,25 @@ Rubytest-based test frameworks.  It provides the @code{rubytest} executable.")
 (define-public ruby-hashery
   (package
     (name "ruby-hashery")
-    (version "2.1.2")
+    (version "2.2.2")
     (source
      (origin
        (method url-fetch)
        (uri (rubygems-uri "hashery" version))
        (sha256
         (base32
-         "0qj8815bf7q6q7llm5rzdz279gzmpqmqqicxnzv066a020iwqffj"))))
+         "1r8rbxcbnrnzs3c0vbx72z48fsh1xqbcjzachnm9r26bivcn8svq"))))
     (build-system ruby-build-system)
     (arguments
      `(#:phases
        (modify-phases %standard-phases
          (replace 'check
-           (lambda _
-             (invoke "qed")
-             (invoke "rubytest" "-Ilib" "-Itest" "test/"))))))
+           (lambda* (#:key tests? #:allow-other-keys)
+             (when tests?
+               (invoke "qed")
+               (invoke "rubytest" "-Ilib" "-Itest" "test/")))))))
     (native-inputs
-     (list ruby-rubytest-cli ruby-qed ruby-lemon))
+     (list ruby-ae ruby-rubytest ruby-qed ruby-lemon))
     (synopsis "Hash-like classes with extra features")
     (description
      "The Hashery is a tight collection of @code{Hash}-like classes.
@@ -12580,7 +12581,7 @@ Included are the auto-sorting @code{Dictionary} class, the efficient
 defines a CRUD (Create, Read, Update and Delete) model on top of Ruby's
 standard @code{Hash} making it possible to subclass and augment to fit any
 specific use case.")
-    (home-page "https://rubyworks.github.io/hashery")
+    (home-page "https://rubyworks.github.io/hashery/")
     (license license:bsd-2)))
 
 (define-public ruby-rc4
