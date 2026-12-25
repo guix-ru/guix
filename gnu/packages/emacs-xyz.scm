@@ -12234,11 +12234,11 @@ with Emacs.")
 
 (define-public emacs-verilog-mode
   ;; No releases, nor tags.
-  (let ((commit "0743d33546eabc8309afc006a9bf19acfefb6d46")
+  (let ((commit "56f03fcb231f37c595b2e09269869dbbf4532255")
         (revision "0"))
     (package
       (name "emacs-verilog-mode")
-      (version (git-version "2026.11.28" revision commit))
+      (version (git-version "2026.12.06" revision commit))
       (source
        (origin
          (method git-fetch)
@@ -12247,20 +12247,26 @@ with Emacs.")
                 (commit commit)))
          (file-name (git-file-name name version))
          (sha256
-          (base32 "1kwr6rk3hbr3znbqcii35ibnhmk1gp6272rpzc71gvrdsafw9xqn"))))
+          (base32 "18g66378n2zi98jqrayb466gppclmky4ffq5afkfbhm8i9c68z3q"))))
       (build-system emacs-build-system)
       (arguments
        (list
         #:tests? #f                     ;requires XEmacs
-        #:test-command #~(list "make" "test")
         #:exclude #~(list "^batch_prof.el$" "^0test.el$" "^batch_test.el$")
         #:phases
         #~(modify-phases %standard-phases
+            (add-after 'unpack 'set-version
+              (lambda _
+                (emacs-substitute-variables "verilog-mode.el"
+                  ("verilog-mode-version" #$version))
+                (substitute* "verilog-mode.el"
+                  ((".*Version: .*")
+                   (string-append ";; Version: " #$version)))))
             (add-before 'install 'install-doc
               (lambda _
                 (invoke "make" "verilog.info"))))))
       (native-inputs
-       (list perl texinfo))
+       (list texinfo))
       (home-page "https://github.com/veripool/verilog-mode/")
       (synopsis "Major mode for Verilog programming language")
       (description
