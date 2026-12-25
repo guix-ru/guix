@@ -16888,38 +16888,38 @@ and maintainable web applications in ruby.")
     (name "ruby-nori")
     (version "2.9.1")
     (source
-      (origin
-        (method git-fetch)
-        (uri (git-reference (url "https://github.com/savonrb/nori")
-                            (commit (string-append "v" version))))
-        (file-name (git-file-name name version))
-        (sha256
-          (base32 "01gy1wc3yc915iwi4cmbrrhrxbxzg45drk7sh36j2xpf3ik666a8"))))
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+             (url "https://github.com/savonrb/nori")
+             (commit (string-append "v" version))))
+       (file-name (git-file-name name version))
+       (sha256
+        (base32 "01gy1wc3yc915iwi4cmbrrhrxbxzg45drk7sh36j2xpf3ik666a8"))))
     (build-system ruby-build-system)
     (arguments
-     `(#:phases (modify-phases %standard-phases
-        (add-after 'replace-git-ls-files 'replace-another-git-ls-files
-         (lambda args
-          (substitute* "nori.gemspec"
-           (("`git ls-files.*]")
-            "`find lib CHANGELOG.md LICENSE README.md -type f | sort`.split\n"))))
-        (add-after 'unpack 'disable-bundler
-         (lambda _
-          (delete-file "Gemfile")
-          (substitute* "spec/spec_helper.rb"
-           (("require \"simplecov\"") "")
-           (("SimpleCov\\.start") "[].each")
-           (("require \"bundler\"") "require \"nori\"")
-           (("Bundler.*") ""))))
-        (replace 'check ; update to work without bundler
-         (lambda* (#:key tests? #:allow-other-keys)
-          (when tests?
-           (apply invoke "rspec" "-Ilib" "-Ispec"
-            (find-files "spec" "_spec\\.rb$"))))))))
-    (native-inputs
-     (list ruby-nokogiri
-            ruby-rake
-            ruby-rspec))
+     (list
+      #:phases
+      #~(modify-phases %standard-phases
+          (add-after 'replace-git-ls-files 'replace-another-git-ls-files
+            (lambda args
+              (substitute* "nori.gemspec"
+                (("`git ls-files.*]")
+                 "`find lib CHANGELOG.md LICENSE README.md -type f | sort`.split"))))
+          (add-after 'unpack 'disable-bundler
+            (lambda _
+              (delete-file "Gemfile")
+              (substitute* "spec/spec_helper.rb"
+                (("require \"simplecov\"") "")
+                (("SimpleCov\\.start") "[].each")
+                (("require \"bundler\"") "require \"nori\"")
+                (("Bundler.*") ""))))
+          (replace 'check ; update to work without bundler
+            (lambda* (#:key tests? #:allow-other-keys)
+              (when tests?
+                (apply invoke "rspec" "-Ilib" "-Ispec"
+                       (find-files "spec" "_spec\\.rb$"))))))))
+    (native-inputs (list ruby-nokogiri ruby-rake ruby-rspec))
     (propagated-inputs (list ruby-bigdecimal ruby-stringio))
     (home-page "https://github.com/savonrb/nori")
     (synopsis "XML to Hash translator")
