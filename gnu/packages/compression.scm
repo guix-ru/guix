@@ -33,7 +33,7 @@
 ;;; Copyright © 2021 Antoine Côté <antoine.cote@posteo.net>
 ;;; Copyright © 2021 Vincent Legoll <vincent.legoll@gmail.com>
 ;;; Copyright © 2021 Simon Tournier <zimon.toutoune@gmail.com>
-;;; Copyright © 2021, 2024-2025 Maxim Cournoyer <maxim@guixotic.coop>
+;;; Copyright © 2021, 2024-2026 Maxim Cournoyer <maxim.cournoyer@gmail.com>
 ;;; Copyright © 2021, 2026 Ahmad Jarara <ajarara@fastmail.com>
 ;;; Copyright © 2022 Greg Hogan <code@greghogan.com>
 ;;; Copyright © 2022 Zhu Zihao <all_but_last@163.com>
@@ -3385,6 +3385,60 @@ exported by the zlib library.")
 ratio at the cost of high CPU/memory usage.")
     (home-page "https://github.com/byronknoll/cmix")
     (license license:gpl3)))
+
+(define-public zarchive
+  ;; The latest release is 4 years old, lacks some fixes needed by its main
+  ;; user, libretro-cemu.
+  (let ((commit "965b66c8d67b6b7e30fd63b3b75aa91a99ff303b")
+        (revision "0"))
+    (package
+      (name "zarchive")
+      (version (git-version "0.1.2" revision commit))
+      (source (origin
+                (method git-fetch)
+                (uri (git-reference
+                       (url "https://github.com/Exzap/ZArchive")
+                       (commit commit)))
+                (file-name (git-file-name name version))
+                (sha256
+                 (base32
+                  "0qkgzazmrq0308xa1dkg2ixprmgbwax4dcz23h5rqy3lcjiib1ir"))))
+      (build-system cmake-build-system)
+      (arguments (list #:tests? #f      ;no tests
+                       #:configure-flags #~(list "-DBUILD_SHARED_LIBS=ON")))
+      (native-inputs (list pkg-config))
+      (inputs (list `(,zstd "lib")))
+      (home-page "https://github.com/Exzap/ZArchive")
+      (synopsis "Library for creating and reading zstd-compressed file archives")
+      (description "ZArchive is a file archive format allowing random-access
+reads and supporting compression.  Among its features are:
+@itemize
+@item
+Supports random-access reads within stored files
+
+@item
+Uses zstd compression (64KiB blocks)
+
+@item
+Scales reasonably well up to multiple terabytes with millions of files
+
+@item
+The theoretical size limit per-file is 2^48-1 (256 Terabyte)
+
+@item
+The encoding for paths within the archive is Windows-1252 (case-insensitive)
+
+@item
+Contains a SHA256 hash of the whole archive for integrity checks
+
+@item
+Endian-independent.  The format always uses big-endian internally
+
+@item
+Stateless file and directory iterator handles which don't require memory
+allocation
+@end itemize")
+      (license license:expat-0))))
 
 (define-public zlib-ng
   (package
