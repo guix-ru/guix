@@ -526,41 +526,37 @@ only provides @code{MPI_THREAD_FUNNELED}.")))
 (define-public python-mpi4py
   (package
     (name "python-mpi4py")
-    (version "4.1.0")
+    (version "4.1.2")
     (source
      (origin
        (method git-fetch)
        (uri (git-reference
-             (url "https://github.com/mpi4py/mpi4py")
-             (commit version)))
+              (url "https://github.com/mpi4py/mpi4py")
+              (commit version)))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1r4n2d3nacpa6sq18jp0xk4a81ha0iipgvlsdv0bhfmdvgpv2vqy"))))
+        (base32 "0x85jllv38cav8zq0xr4r89lpqh06zn93kzsasf9z6jbxjpmkm47"))))
     (build-system pyproject-build-system)
     (arguments
      (list
-      #:test-flags
-      #~(list ;; MPI errors are unrecoverable.
-         "--ignore=test/test_spawn.py"
-         "--ignore=test/test_util_pool.py"
-         "--ignore=demo/futures/test_futures.py")
+      ;; FIXME: Package has a known issue to load library,
+      ;; See: guix/guix#10676.
       #:phases
       #~(modify-phases %standard-phases
-          (add-after 'build 'mpi-setup #$%openmpi-setup)
-          (add-before 'check 'pre-check
+          (add-before 'build 'cythonize
             (lambda _
-              ;; Skip BaseTestSpawn class (causes error 'ompi_dpm_dyn_init()
-              ;; failed --> Returned "Unreachable"' in chroot environment).
-              (substitute* "test/test_spawn.py"
-                (("unittest.skipMPI\\('openmpi\\(<3.0.0\\)'\\)")
-                 "unittest.skipMPI('openmpi')"))))
+              (setenv "MPI4PY_BUILD_MPIABI" "1")
+              (invoke "python" "setup.py" "build_src")))
+          (add-after 'build 'mpi-setup #$%openmpi-setup)
           (replace 'check
-            (lambda* (#:key tests? test-flags #:allow-other-keys)
-              (if tests?
-                  (apply invoke "mpiexec" "pytest" "-vv" test-flags)
-                  (format #t "test suite not run~%")))))))
+            (lambda* (#:key tests? #:allow-other-keys)
+              (when tests?
+                (setenv "MPI4PY_TEST_SPAWN" "0")
+                (format #t "Runing mpi4py tests with n=1...~%")
+                (invoke "mpiexec" "-n" "1" "pytest" "-v")))))))
     (native-inputs (list python-cython python-pytest python-setuptools))
     (inputs (list openmpi))
+    (propagated-inputs (list python-numpy))
     (properties '((updater-extra-inputs "openmpi")))
     (home-page "https://github.com/mpi4py/mpi4py")
     (synopsis "Python bindings for the Message Passing Interface standard")
