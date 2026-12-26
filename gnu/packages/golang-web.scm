@@ -18903,7 +18903,7 @@ it like any library.  The quickest way to get started is to look at the
   (package
     (inherit go-github-com-pion-turn-v4)
     (name "go-github-com-pion-turn-v5")
-    (version "5.0.2")
+    (version "5.1.5")
     (source
      (origin
        (method git-fetch)
@@ -18912,16 +18912,17 @@ it like any library.  The quickest way to get started is to look at the
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1vllx7iyi32acbdph7pcqwxhzfrcb2zap4jvwl0kny5jy5h023sy"))))
+        (base32 "1x8l2wmqr7f3g1jkh43n2lxkkplkgqpagk6cy8f9iza15jrsf8i0"))))
     (arguments
-     (substitute-keyword-arguments (package-arguments
-                                    go-github-com-pion-turn-v4)
+     (substitute-keyword-arguments arguments
        ((#:import-path _) "github.com/pion/turn/v5")))
+    (native-inputs
+     (list go-github-com-stretchr-testify))
     (propagated-inputs
      (list go-github-com-pion-logging
            go-github-com-pion-randutil
-           go-github-com-pion-stun-v3
-           go-github-com-pion-transport-v4
+           go-github-com-pion-stun-v4
+           go-github-com-pion-transport-v5
            go-golang-org-x-sys
            go-golang-org-x-time))))
 
