@@ -5142,7 +5142,7 @@ code{yosys}-based formal hardware verification flows.")
 (define-public surelog
   (package
     (name "surelog")
-    (version "2.0")
+    (version "2.3")                     ;keep in sync with uhdm
     (source
      (origin
        (method git-fetch)
@@ -5152,7 +5152,7 @@ code{yosys}-based formal hardware verification flows.")
               ;; Custom verion of the antlr4; see third_party/README.
               (recursive? #t)))
        (file-name (git-file-name name version))
-       (sha256 (base32 "12iqqw9y3ld1cmxgmizn6hqmax5f47lx37j4mpjxs6ifhdjdhnk9"))
+       (sha256 (base32 "155r0zbgxjg9gjxmljq0ypb5j60fcjjz214sn88szdpkgmcnj2w5"))
        (modules '((guix build utils)))
        (snippet #~(delete-all-but "third_party"
                     "antlr4" "antlr4_bin" "tests" "UVM" "IEEE"))))
