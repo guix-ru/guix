@@ -4278,6 +4278,83 @@ turn into actual gradients (without influencing the sharpness of the artwork).
                               (string-append #$output "/lib/libretro/"))))))))
     (synopsis "Libretro port of bsnes-hd")))
 
+(define imgui-sources-for-libretro-cemu
+  ;; Note to updaters: use the commit corresponding to the imgui submodule as
+  ;; seen at
+  ;; <https://github.com/WizzardSK/cemu-libretro/tree/libretro/dependencies>.
+  (let* ((name "imgui")
+         (commit "f65bcf481ab34cd07d3909aab1479f409fa79f2f")
+         (version (git-version "1.91.1" "0" commit)))
+    (origin
+      (method git-fetch)
+      (uri (git-reference
+             (url "https://github.com/ocornut/imgui")
+             (commit "f65bcf481ab34cd07d3909aab1479f409fa79f2f")))
+      (file-name (git-file-name name version))
+      (sha256
+       (base32
+        "0hwvr1ih665a6gr5frymfrh010fkxhh6cyjqj4zgbhm53lkp24as")))))
+
+(define-public libretro-cemu
+  ;; No releases; use the latest commit.
+  (let ((commit "36993c08bc45b10f6b09147a55e6259024c95085")
+        (revision "0"))
+    (package
+      (name "libretro-cemu")
+      ;; The 2.6 base version is that of the Cemu sources used; see
+      ;; 'display_version' in the cemu_libretro.info file.
+      (version (git-version "2.6" revision commit))
+      (source (origin
+                (method git-fetch)
+                (uri (git-reference
+                       (url "https://github.com/WizzardSK/cemu-libretro")
+                       (commit commit)))
+                (file-name (git-file-name name version))
+                (sha256
+                 (base32
+                  "1vqdlz5ai3cl8nql408xldhrf08pzcx911jmcn82ph64yyxr1ayb"))))
+      (build-system cmake-build-system)
+      (arguments
+       (list #:tests? #f                  ;no test suite
+             #:build-type "release"
+             #:generator "Ninja"        ;reduces build time by a third
+             #:configure-flags
+             #~(list "-DENABLE_LIBRETRO=ON"
+                     "-DENABLE_VCPKG=OFF")
+             #:phases
+             #~(modify-phases %standard-phases
+                 (add-after 'unpack 'copy-imgui-sources
+                   (lambda _
+                     (copy-recursively #+imgui-sources-for-libretro-cemu
+                                       "dependencies/imgui"))))))
+      (native-inputs (list pkg-config ninja))
+      (inputs
+       (list bluez
+             boost
+             curl
+             fmt
+             gamemode
+             glm
+             glslang
+             libpng
+             libusb
+             libzip
+             openssl
+             pugixml
+             rapidjson
+             sdl3
+             wayland-protocols
+             vulkan-headers
+             zarchive
+             zlib
+             `(,zstd "lib")))
+      (home-page "https://github.com/WizzardSK/cemu-libretro")
+      (synopsis "Cemu (Wii U emulator) as a libretro core for RetroArch")
+      (description "This package provides a libretro core for Cemu, the Wii U
+emulator, that can be used with RetroArch.  It requires a @acronym{GPU,
+Graphics Processing Unit} that minimally supports OpenGL 4.5 or Vulkan 1.2.")
+      (license license:mpl2.0))))
+
 (define-public jg-api
   (package
     (name "jg-api")
