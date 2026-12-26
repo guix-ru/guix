@@ -5337,7 +5337,7 @@ using different abstraction levels.")
 (define-public uhdm
   (package
     (name "uhdm")
-    (version "2.0")
+    (version "2.3")                     ;keep in sync with surelog
     (source
      (origin
        (method git-fetch)
@@ -5346,15 +5346,14 @@ using different abstraction levels.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1s3hspl7pw6wmvk453a5ikf1yqkmm0y6r5rlad835q7w6b0lgn83"))))
+        (base32 "035vgd4z1hikgn6l3s9nv1gsdnf43h27i8rnfy0irgy7hb67b7q7"))))
     (build-system cmake-build-system)
     (arguments
      (list
       #:configure-flags
       #~(list "-DUHDM_USE_HOST_CAPNP=ON"
-              "-DCMAKE_CXX_FLAGS=-fPIC"
-              "-DCMAKE_C_FLAGS=-fPIC"
-              "-DUHDM_USE_HOST_GTEST=ON")))
+              "-DUHDM_USE_HOST_GTEST=ON"
+              "-DBUILD_SHARED_LIBS=ON")))
     (native-inputs
      (list googletest python-minimal-wrapper))
     (inputs
