@@ -18728,6 +18728,37 @@ throughout the @url{https://github.com/pion, Pion} modules.")
      (modify-inputs propagated-inputs
        (prepend go-golang-org-x-time)))))
 
+(define-public go-github-com-pion-transport-v5
+  (package
+    (inherit go-github-com-pion-transport-v4)
+    (name "go-github-com-pion-transport-v5")
+    (version "5.1.7")
+    (source
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+              (url "https://github.com/pion/transport")
+              (commit (string-append "v" version))))
+       (file-name (git-file-name name version))
+       (sha256
+        (base32 "0i7zcl8a1k4m0jvxa79kd5vsc6vkgi9nh9iaicl183akj2brvrxd"))))
+    (build-system go-build-system)
+    (arguments
+     (list
+      #:import-path "github.com/pion/transport/v5"
+      #:phases
+      #~(modify-phases %standard-phases
+          (add-before 'check 'pre-check
+            (lambda* (#:key tests? #:allow-other-keys)
+              (when tests?
+                (setenv "GODEBUG" "asynctimerchan=0")))))))
+    (propagated-inputs
+     (list go-github-com-pion-logging
+           go-github-com-wlynxg-anet
+           go-golang-org-x-net
+           go-golang-org-x-sys
+           go-golang-org-x-time))))
+
 (define-public go-github-com-pion-turn-v2
   (package
     (name "go-github-com-pion-turn-v2")
