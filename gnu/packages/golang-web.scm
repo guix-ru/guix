@@ -18359,25 +18359,50 @@ interceptors are then run sequentially.")
 
 (define-public go-github-com-pion-mdns-v2
   (package
-    (inherit go-github-com-pion-mdns)
     (name "go-github-com-pion-mdns-v2")
-    (version "2.1.0")
+    (version "2.2.2")
     (source
      (origin
        (method git-fetch)
        (uri (git-reference
-             (url "https://github.com/pion/mdns/")
-             (commit (string-append "v" version))))
+              (url "https://github.com/pion/mdns/")
+              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0aiisfldvrj71icnpzkyfjcm853bvcjw93cx98d4pcl66gs0rg7n"))))
+        (base32 "0pillh0mdyz1657ylg7qm99sg0lbyx85qwgpgblzfnfvsinsw3i3"))))
+    (build-system go-build-system)
     (arguments
-     (substitute-keyword-arguments (package-arguments
-                                    go-github-com-pion-mdns)
-       ((#:unpack-path flags ''())
-        "github.com/pion/mdns/v2")
-       ((#:import-path flags ''())
-        "github.com/pion/mdns/v2")))))
+     (list
+      #:import-path "github.com/pion/mdns/v2"
+      #:test-flags
+      #~(list "-skip" (string-join
+                       ;; No usable interfaces found for mDNS.
+                       (list "TestBrowse"
+                             "TestCommunicationCaseInsensitivity"
+                             "TestDynamicRegisterAndBrowse"
+                             "TestEnumerateServiceTypesEndToEnd"
+                             "TestIPToBytes"
+                             "TestLegacyServerAPI"
+                             "TestLocalNameCaseInsensitivity"
+                             "TestMultipleClose"
+                             "TestQuery"
+                             "TestResource"
+                             "TestResourceParsingWithoutEchoedQuery"
+                             "TestValidCommunication")
+                       "|")
+                      "-vet=off")))
+    (native-inputs
+     (list go-github-com-stretchr-testify))
+    (propagated-inputs
+     (list go-github-com-pion-logging
+           go-github-com-pion-transport-v5
+           go-golang-org-x-net))
+    (home-page "https://github.com/pion/mdns/")
+    (synopsis "Pure Go implementation of Multicast DNS")
+    (description
+     "This package implements a mDNS (multicast DNS) used by
+@url{https://github.com/pion, Pion}.")
+    (license license:expat)))
 
 (define-public go-github-com-pion-rtcp
   (package
