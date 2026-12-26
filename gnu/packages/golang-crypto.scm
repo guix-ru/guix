@@ -3724,7 +3724,7 @@ networks where it would otherwise be blocked or heavily throttled.")
 (define-public go-github-com-pjbgf-sha1cd
   (package
     (name "go-github-com-pjbgf-sha1cd")
-    (version "0.3.0")
+    (version "0.8.0")
     (source
      (origin
        (method git-fetch)
@@ -3733,18 +3733,18 @@ networks where it would otherwise be blocked or heavily throttled.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1g07kp07kvbsmpdrrv0r805vw4rr1mp77vx06m31nxvnp1s42zwi"))))
+        (base32 "0yvnx3arm6gkdcwvv7ihhq11hv4nfdnxl2pc6587l0j11fhgmn5x"))))
     (build-system go-build-system)
     (arguments
      (list
       #:import-path "github.com/pjbgf/sha1cd"))
     (home-page "https://github.com/pjbgf/sha1cd")
-    (synopsis "sha1cd")
+    (synopsis "SHA1 implementation with collision detection")
     (description
      "Package sha1cd implements collision detection based on the whitepaper
 Counter-cryptanalysis from Marc Stevens.  The original ubc implementation was
 done by Marc Stevens and Dan Shumow, and can be found at:
-@@url{https://github.com/cr-marcstevens/sha1collisiondetection,https://github.com/cr-marcstevens/sha1collisiondetection}.")
+@url{https://github.com/cr-marcstevens/sha1collisiondetection}.")
     (license license:asl2.0)))
 
 (define-public go-github-com-pkg-sftp
