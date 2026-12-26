@@ -1429,7 +1429,7 @@ be solved.")
 (define-public libcerf
   (package
     (name "libcerf")
-    (version "1.14")
+    (version "3.10")
     (source
      (origin
        (method git-fetch)
@@ -1438,7 +1438,7 @@ be solved.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1ic2q7kvxpqmgxlishygvx8d00i4wn51vkq4fyac44ahhf6c3kwd"))))
+        (base32 "1fradvs27y3g7ass0v8l4klyg06wryzyg2fs88wfvi3frdzgq83b"))))
     (build-system cmake-build-system)
     (native-inputs
      (list perl))
