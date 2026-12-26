@@ -18628,6 +18628,30 @@ Protocol,SCTP} as specified in
            go-github-com-pion-logging
            go-github-com-pion-transport-v4))))
 
+(define-public go-github-com-pion-stun-v4
+  (package
+    (inherit go-github-com-pion-stun-v3)
+    (name "go-github-com-pion-stun-v4")
+    (version "4.0.1")
+    (source
+     (origin
+       (inherit (package-source go-github-com-pion-stun))
+       (uri (git-reference
+              (url "https://github.com/pion/stun")
+              (commit (string-append "v" version))))
+       (file-name (git-file-name name version))
+       (sha256
+        (base32 "12p90219k62y7d91a0b3a1y39x1jk4ql1mwclq6g324zhch9jf1s"))))
+    (arguments
+     (list
+      #:import-path "github.com/pion/stun/v4"))
+    (native-inputs
+     (list go-github-com-stretchr-testify))
+    (propagated-inputs
+     (list go-github-com-pion-dtls-v3
+           go-github-com-pion-logging
+           go-github-com-pion-transport-v5))))
+
 (define-public go-github-com-pion-transport
   (package
     (name "go-github-com-pion-transport")
