@@ -2743,29 +2743,23 @@ aggregated sum and more.")
 (define-public python-openpmd-api
   (package
     (name "python-openpmd-api")
-    ;; This can be removed when version 0.17.1 is released.
-    (properties '((commit . "ec8251eaa80ecc7182f83de2180d020f42978046")
-                  (revision . "0")))
-    (version (git-version "0.17.0"
-                          (assoc-ref properties 'revision)
-                          (assoc-ref properties 'commit)))
+    (version "0.17.1")
     (source
      (origin
        (method git-fetch)
        (uri (git-reference
               (url "https://github.com/openPMD/openPMD-api")
-              (commit (assoc-ref properties 'commit))))
+              (commit version)))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1y9jz1igjwcrxh5w31q0dmzb9hpizbmg4yzma14ca3pcs0na4mqc"))))
+        (base32 "0gny8bfqic7wyjz9j8ybqbj5yn4kz33rh083l6801w1l4k8biyfv"))))
     (build-system cmake-build-system)
     (arguments
      (list
       #:configure-flags
       #~(list "-DopenPMD_SUPERBUILD=OFF")))
     (native-inputs
-     (list catch2-2
-           python-numpy))
+     (list catch2 python-numpy))
     (inputs
      (list hdf5
            nlohmann-json
