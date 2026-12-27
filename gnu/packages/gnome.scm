@@ -7818,34 +7818,35 @@ such as gzip tarballs.")
                             '("/lib/guile/3.0/site-ccache")
                             inputs)
                            ":"))))
+      #:modules '((ice-9 ftw)
+                  (guix build meson-build-system)
+                  (guix build utils))
       #:phases
-      #~(begin
-          (use-modules (ice-9 ftw))
-          (modify-phases %standard-phases
-            (add-after 'install 'wrap-scripts
-              (lambda* (#:key inputs #:allow-other-keys)
-                (let ((bin (string-append #$output "/bin")))
-                  (for-each
-                   (lambda (script)
-                     (format #t "Wrapping ~a~%" script)
-                     (wrap-program (string-append bin "/" script)
-                       `("GUILE_LOAD_PATH" ":" prefix
-                         ,(list (string-append #$output "/share/guile/site/3.0")))
-                       `("GUILE_LOAD_COMPILED_PATH" ":" prefix
-                         ,(list (string-append #$output "/lib/guile/3.0/site-ccache")))
-                       `("GI_TYPELIB_PATH" ":" = ;FIXME “prefix” or “=”?
-                         (,(getenv "GI_TYPELIB_PATH")))
-                       ;; TODO: this is not good, because it means starting
-                       ;; unwanted services/apps in GDM.
-                       `("XDG_CONFIG_DIRS" suffix
-                         ("/run/current-system/profile/etc/xdg")))
-                     ;; Not needed since the wrapper points directly to
-                     ;; #$output/share/guile/site/3.0/…
-                     (delete-file (string-append bin "/." script "-real")))
-                   '("gnome-session" "gnome-session-leader" "gherd")))))
-            ;; Fails on Guile object files, because DT_RUNPATH is unset. See
-            ;; <https://codeberg.org/guix/guix/pulls/7535>.
-            (delete 'shrink-runpath)))))
+      #~(modify-phases %standard-phases
+          (add-after 'install 'wrap-scripts
+            (lambda* (#:key inputs #:allow-other-keys)
+              (let ((bin (string-append #$output "/bin")))
+                (for-each
+                 (lambda (script)
+                   (format #t "Wrapping ~a~%" script)
+                   (wrap-program (string-append bin "/" script)
+                     `("GUILE_LOAD_PATH" ":" prefix
+                       ,(list (string-append #$output "/share/guile/site/3.0")))
+                     `("GUILE_LOAD_COMPILED_PATH" ":" prefix
+                       ,(list (string-append #$output "/lib/guile/3.0/site-ccache")))
+                     `("GI_TYPELIB_PATH" ":" = ;FIXME “prefix” or “=”?
+                       (,(getenv "GI_TYPELIB_PATH")))
+                     ;; TODO: this is not good, because it means starting
+                     ;; unwanted services/apps in GDM.
+                     `("XDG_CONFIG_DIRS" suffix
+                       ("/run/current-system/profile/etc/xdg")))
+                   ;; Not needed since the wrapper points directly to
+                   ;; #$output/share/guile/site/3.0/…
+                   (delete-file (string-append bin "/." script "-real")))
+                 '("gnome-session" "gnome-session-leader" "gherd")))))
+          ;; Fails on Guile object files, because DT_RUNPATH is unset. See
+          ;; <https://codeberg.org/guix/guix/pulls/7535>.
+          (delete 'shrink-runpath))))
     (native-inputs
      (list guile-3.0
            (lookup-package-propagated-input shepherd-1.0 "guile-fibers")
