@@ -992,7 +992,11 @@ ARCH and optionally VARIANT, or #f if there is no such configuration."
     ;; Provide modules for wireguard and netfilter support
     ("CONFIG_WIREGUARD" . m)
     ("CONFIG_IP_NF_FILTER" . m)
-    ("CONFIG_NETFILTER_XT_MATCH_ADDRTYPE" . m)))
+    ("CONFIG_NETFILTER_XT_MATCH_ADDRTYPE" . m)
+    ;; Uses fq_codel as default qdisc (bufferbloat mitigation)
+    ("CONFIG_NET_SCH_FQ_CODEL" . #t)
+    ("CONFIG_NET_SCH_DEFAULT" . #t)
+    ("CONFIG_DEFAULT_FQ_CODEL" . #t)))
 
 (define (config->string options)
   (string-join (map (match-lambda
