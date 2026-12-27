@@ -7834,6 +7834,12 @@ such as gzip tarballs.")
                        ,(list (string-append #$output "/share/guile/site/3.0")))
                      `("GUILE_LOAD_COMPILED_PATH" ":" prefix
                        ,(list (string-append #$output "/lib/guile/3.0/site-ccache")))
+
+                     ;; Allow it to find its own extensions such as
+                     ;; libgsm-exported-manager.so.
+                     `("GUILE_EXTENSIONS_PATH" ":" prefix
+                       ,(list (string-append #$output "/lib/guile/3.0/extensions")))
+
                      `("GI_TYPELIB_PATH" ":" = ;FIXME “prefix” or “=”?
                        (,(getenv "GI_TYPELIB_PATH")))
                      ;; TODO: this is not good, because it means starting
