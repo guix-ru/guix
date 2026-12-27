@@ -5690,16 +5690,24 @@ and SDDL (Security Descriptor Definition Language) string formats.")
 (define-public go-github-com-cncf-xds-go
   (package
     (name "go-github-com-cncf-xds-go")
-    (version "0.0.0-20250501225837-2ac532fd4443")
+    (properties '((commit . "4d933fe32d2f72a919861d907d11184ca90a9b37")
+                  (revision . "0")
+                  (go-pseudo-version . "0.0.0-20261218164300-4d933fe32d2f")))
+    (version (git-version "0.0.0"
+                          (assoc-ref properties 'revision)
+                          (assoc-ref properties 'commit)))
     (source
      (origin
        (method git-fetch)
        (uri (git-reference
               (url "https://github.com/cncf/xds")
-              (commit (go-version->git-ref version #:subdir "go"))))
+             (commit (assoc-ref properties 'commit))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0snccl7rrx2f07131s0n8z3d1p5v2nvcg7v3dhq1a5sl46b1x78b"))))
+        (base32 "0klmr0l25cfzh078ipddqhl0wnnplszgfs4i80ylg6mlgbnnfhkk"))
+       (snippet
+        #~(begin (use-modules (guix build utils))
+                 (delete-all-but "." "go")))))
     (build-system go-build-system)
     (arguments
      (list
@@ -5707,10 +5715,11 @@ and SDDL (Security Descriptor Definition Language) string formats.")
       #:import-path "github.com/cncf/xds/go"
       #:unpack-path "github.com/cncf/xds"))
     (propagated-inputs
-     (list go-cel-dev-expr
+     (list go-buf-build-gen-go-bufbuild-protovalidate-protocolbuffers-go
+           go-cel-dev-expr
            go-github-com-envoyproxy-protoc-gen-validate
            go-google-golang-org-genproto-googleapis-api
-           go-google-golang-org-grpc
+           go-google-golang-org-grpc-bootstrap
            go-google-golang-org-protobuf))
     (home-page "https://github.com/cncf/xds")
     (synopsis "Universal data-plane API using the xDS protocol in Golang")
