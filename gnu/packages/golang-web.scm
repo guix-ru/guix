@@ -7753,7 +7753,7 @@ implements the discovery service APIs defined in
 (define-public go-github-com-envoyproxy-go-control-plane-envoy
   (package
     (name "go-github-com-envoyproxy-go-control-plane-envoy")
-    (version "1.37.0")
+    (version "1.40.0")
     (source
      (origin
        (method git-fetch)
@@ -7762,7 +7762,7 @@ implements the discovery service APIs defined in
               (commit (go-version->git-ref version #:subdir "envoy"))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0ysssv13sykny7x8ajqlm0wyz7r0wplam94gnrjz4xw1jxvqvwpv"))
+        (base32 "0hcsgfhpzzlr37giwv3x5jbwq3ljx389rhmvlf5zf55fybvh2w1r"))
        (modules '((guix build utils)))
        (snippet #~(delete-all-but "." "envoy"))))
     (build-system go-build-system)
@@ -7779,7 +7779,7 @@ implements the discovery service APIs defined in
            go-go-opentelemetry-io-proto-otlp
            go-google-golang-org-genproto-googleapis-api
            go-google-golang-org-genproto-googleapis-rpc
-           go-google-golang-org-grpc
+           go-google-golang-org-grpc-bootstrap
            go-google-golang-org-protobuf))
     (home-page "https://github.com/envoyproxy/go-control-plane")
     (synopsis "Edge and service proxy")
