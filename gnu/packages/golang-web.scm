@@ -27231,6 +27231,19 @@ Google Cloud Platform}.")
      "Package grpc implements an RPC system called @code{gRPC}.")
     (license license:asl2.0)))
 
+(define-public go-google-golang-org-grpc-bootstrap
+  (hidden-package
+   (package/inherit go-google-golang-org-grpc
+     (name "go-google-golang-org-grpc-bootstrap")
+     (arguments
+      (list #:skip-build? #t
+            #:tests? #f
+            #:import-path "google.golang.org/grpc"))
+     (propagated-inputs
+      (list go-golang-org-x-net
+            go-golang-org-x-sys
+            go-google-golang-org-genproto-googleapis-rpc)))))
+
 (define-public go-google-golang-org-grpc-cmd-protoc-gen-go-grpc
   (package
     (name "go-google-golang-org-grpc-cmd-protoc-gen-go-grpc")
