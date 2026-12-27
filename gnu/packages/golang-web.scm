@@ -26533,17 +26533,19 @@ OpenTelemetry API.")))
 (define-public go-go-opentelemetry-io-proto-otlp
   (package
     (name "go-go-opentelemetry-io-proto-otlp")
-    (version "1.7.0")
+    (version "1.12.0")
     (source
      (origin
        (method git-fetch)
        (uri (git-reference
               (url "https://github.com/open-telemetry/opentelemetry-proto-go")
-              (commit (go-version->git-ref version
-                                           #:subdir "otlp"))))
+              (commit (go-version->git-ref version #:subdir "otlp"))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0k7g5p1qhw17szyzxr08aixi5d0d2ixlb3sp4dksgz45v0dy5cds"))))
+        (base32 "0yzz9fkrcjxr6glqyd7f8fj2djdics2vkls9ldsfr19lj1awvy66"))
+       (snippet
+        #~(begin (use-modules (guix build utils))
+                 (delete-all-but "." "otlp")))))
     (build-system go-build-system)
     (arguments
      (list
@@ -26552,7 +26554,7 @@ OpenTelemetry API.")))
       #:unpack-path "go.opentelemetry.io/proto"))
     (propagated-inputs
      (list go-github-com-grpc-ecosystem-grpc-gateway-v2
-           go-google-golang-org-grpc
+           go-google-golang-org-grpc-bootstrap
            go-google-golang-org-protobuf))
     (home-page "https://go.opentelemetry.io/proto")
     (synopsis "OpenTelemetry protobuf data model")
