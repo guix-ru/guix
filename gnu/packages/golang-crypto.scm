@@ -2932,8 +2932,8 @@ ECDSA curve used in Bitcoin.")
     (arguments
      (list
       #:skip-build? #t
-      #:tests? #f ;they require local cert setup, see test.sh.
-      #:import-path "github.com/letsencrypt/pkcs11key/v4"))
+      #:import-path "github.com/letsencrypt/pkcs11key/v4"
+      #:unpack-path "github.com/letsencrypt/pkcs11key"))
     (propagated-inputs
      (list go-github-com-miekg-pkcs11))
     (home-page "https://github.com/letsencrypt/pkcs11key")
