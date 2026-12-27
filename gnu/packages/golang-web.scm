@@ -7801,6 +7801,40 @@ implements the discovery service APIs defined in
                       go-github-com-envoyproxy-go-control-plane-envoy)
         (delete "go-github-com-envoyproxy-go-control-plane"))))))
 
+(define-public go-github-com-envoyproxy-go-control-plane-ratelimit
+  ;; XXX: Generated from proto files hosted in
+  ;; <https://github.com/envoyproxy/ratelimit>, try to generate with pprotoc.
+  (package
+    (name "go-github-com-envoyproxy-go-control-plane-ratelimit")
+    (version "0.1.0")
+    (source
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+              (url "https://github.com/envoyproxy/go-control-plane")
+              (commit (go-version->git-ref version #:subdir "ratelimit"))))
+       (file-name (git-file-name name version))
+       (sha256
+        (base32 "1kkiqa1r8l95v49hsc5imal67jqfpf3617gncwddk1lq7vvbr0zz"))
+       (modules '((guix build utils)))
+       (snippet #~(delete-all-but "." "ratelimit"))))
+    (build-system go-build-system)
+    (arguments
+     (list
+      #:skip-build? #t
+      #:import-path "github.com/envoyproxy/go-control-plane/ratelimit"
+      #:unpack-path "github.com/envoyproxy/go-control-plane"))
+    (native-inputs
+     (list go-github-com-envoyproxy-go-control-plane-envoy-bootstrap))
+    (propagated-inputs
+     (list go-google-golang-org-grpc-bootstrap
+           go-google-golang-org-protobuf))
+    (home-page "https://github.com/envoyproxy/go-control-plane")
+    (synopsis "Envoy rate limit service")
+    (description
+     "This package provides a Go module for envoy @acronym{RLS, Rate Limit
+Service}.")
+    (license license:asl2.0)))
 
 (define-public go-github-com-evanphx-json-patch
   (package
