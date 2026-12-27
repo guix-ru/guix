@@ -3140,7 +3140,7 @@ the Go standard library's TLS 1.3 implementation.")
 (define-public go-github-com-miekg-pkcs11
   (package
     (name "go-github-com-miekg-pkcs11")
-    (version "1.1.1")
+    (version "1.1.2")
     (source
      (origin
        (method git-fetch)
@@ -3149,7 +3149,7 @@ the Go standard library's TLS 1.3 implementation.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1w403kmqxf8w25aap4901nrm7wj0wf95lrwwv1nvdjnwi8jjgapz"))))
+        (base32 "1cwc9lqznxigishnsyak7k0415cq1djjhl4242pb00hxkxpsv50w"))))
     (build-system go-build-system)
     (arguments
      (list
