@@ -8305,7 +8305,7 @@ embedded into C/C++ applications or used as a standalone web server.")
 (define-public copyparty
   (package
     (name "copyparty")
-    (version "1.20.16")
+    (version "1.20.29")
     (source
      (origin
        (method git-fetch)
@@ -8313,7 +8313,7 @@ embedded into C/C++ applications or used as a standalone web server.")
               (url "https://github.com/9001/copyparty")
               (commit (string-append "v" version))))
        (sha256
-        (base32 "01jhj8kb6xh50401qfrcgbyvq6xyngjnqxaj0f6hi1vmy78kq9j4"))
+        (base32 "0yk8qjpvww742qid0jidq6sck31ldkiznjgya1qaz4iysznqjdz8"))
        (modules '((guix build utils)))
        (snippet
         ;; The modules in this directory are meant to be de-vendorable.
