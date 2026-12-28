@@ -177,13 +177,11 @@ error if it failed or did not run within TIMEOUT seconds."
             (make-marionette (list #$vm) #:timeout 60))
           (define out-dir "/tmp")
 
+          #$%wait-for-one-shot-service
+
           (test-runner-current (system-test-runner #$output))
           (test-begin "rootless-podman")
-          (marionette-eval
-           '(begin
-              (use-modules (gnu services herd))
-              (wait-for-service 'file-system-/sys/fs/cgroup))
-           marionette)
+          (wait-for-one-shot-service 'cgroups2-fs-owner)
 
           (test-assert "services started successfully and /sys/fs/cgroup has correct permissions"
             (marionette-eval
