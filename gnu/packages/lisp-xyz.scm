@@ -29907,7 +29907,7 @@ library are feedforward neural networks trained using backpropagation.")
 (define-public sbcl-simple-optimization
   (package
     (name "sbcl-simple-optimization")
-    (version "2.0")
+    (version "3.0")
     (source
      (origin
        (method git-fetch)
@@ -29916,7 +29916,7 @@ library are feedforward neural networks trained using backpropagation.")
              (commit (string-append "v" version))))
        (file-name (git-file-name "cl-simple-optimization" version))
        (sha256
-        (base32 "0hfqz960vj510cbx8p7g677mqbabzf6s9l8mzd0cp6f2gaz0dm00"))))
+        (base32 "13sq2karry5j6qfdxc1hx7d857xcm5d10qd2srrk1yjjsiccmgwa"))))
     (build-system asdf-build-system/sbcl)
     (native-inputs (list sbcl-fiveam))
     (inputs (list sbcl-simple-matrix))
