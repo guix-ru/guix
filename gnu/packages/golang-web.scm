@@ -18267,9 +18267,8 @@ part of @url{https://github.com/pion, Pion} WebRTC implementation.")
 
 (define-public go-github-com-pion-ice-v4
   (package
-    (inherit go-github-com-pion-ice-v3)
     (name "go-github-com-pion-ice-v4")
-    (version "4.2.0")
+    (version "4.4.11")
     (source
      (origin
        (method git-fetch)
@@ -18278,16 +18277,61 @@ part of @url{https://github.com/pion, Pion} WebRTC implementation.")
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "18xys90qh2i88wfsr6gsvkivbhl0fypcgf3ffcacsc5jfrk235sm"))))
+        (base32 "0wg36iv5ii89h4h54d14xsgqslv8hyfc5ddphkhbmq7idan2152n"))))
+    (build-system go-build-system)
     (arguments
      (list
-      #:tests? #f ;Tests require network access.
-      #:import-path "github.com/pion/ice/v4"))
+      #:import-path "github.com/pion/ice/v4"
+      #:test-flags
+      #~(list "-skip" (string-join
+                       ;; Skip tests which require network setup.
+                       (list "TestActiveTCP"
+                             "Test.*ConnectionState"
+                             "TestAgent"
+                             "TestBindingRequestHandler"
+                             "TestConnStats"
+                             "TestConn_GetCandidatePairsInfo"
+                             "TestConn_GetCandidatePairsInfo"
+                             "TestConn_WriteToPair_Success"
+                             "TestContinualGatheringPolicy"
+                             "TestListenUDP"
+                             "TestLiteLifecycle"
+                             "TestLiteMode_FullToLite_Integration"
+                             "TestMultiTCPMuxUsage"
+                             "TestMulticastDNS"
+                             "TestMuxAgent"
+                             "TestReadClosed"
+                             "TestRoleConflict"
+                             "TestRunTaskInSelectedCandidatePairChangeCallback"
+                             "TestStressDuplex"
+                             "TestTimeout"
+                             "TestUDPMuxSharedCandidateKeepaliveAfterRenomination"
+                             "TestUDPMuxWriteWatchdogIdleClose"
+                             "TestUDPMuxWriteWatchdogIdleClose"
+                             "TestUDPMux_Agent_Restart")
+                       "|")
+              "-vet=off")))
+    (native-inputs
+     (list go-github-com-stretchr-testify))
     (propagated-inputs
-     (modify-inputs propagated-inputs
-       (replace "go-github-com-pion-dtls-v2" go-github-com-pion-dtls-v3)
-       (replace "go-github-com-pion-stun-v2" go-github-com-pion-stun-v3)
-       (replace "go-github-com-pion-turn-v3" go-github-com-pion-turn-v4)))))
+     (list go-github-com-google-uuid
+           go-github-com-pion-dtls-v3
+           go-github-com-pion-logging
+           go-github-com-pion-mdns-v2
+           go-github-com-pion-randutil
+           go-github-com-pion-stun-v4
+           go-github-com-pion-transport-v5
+           go-github-com-pion-turn-v5
+           go-golang-org-x-net
+           go-golang-org-x-sys))
+    (home-page "https://github.com/pion/ice/")
+    (synopsis "Go implementation of ICE")
+    (description
+     "This package provides an implementation of @acronym{ICE, Interactive
+Connectivity Establishment protocol}, specified in
+@url{https://datatracker.ietf.org/doc/html/rfc8445, RFC8445}.  It is used as a
+part of @url{https://github.com/pion, Pion} WebRTC implementation.")
+    (license license:expat)))
 
 (define-public go-github-com-pion-interceptor
   (package
