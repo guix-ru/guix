@@ -7696,7 +7696,7 @@ protocol definition.")
 (define-public go-github-com-envoyproxy-go-control-plane
   (package
     (name "go-github-com-envoyproxy-go-control-plane")
-    (version "0.14.0")
+    (version "0.15.0")
     (source
      (origin
        (method git-fetch)
@@ -7705,39 +7705,28 @@ protocol definition.")
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "153z0jdbyhbcadiipl5631vnsg74m0fx7h1dmak4mqfjgdahxdvk"))
-       (modules '((guix build utils)))
+        (base32 "07fkghjnacyp51nqjjg8m9mhb6ldnfgnk223dmda50k4p543nfm1"))
        (snippet
-        #~(begin
-            ;; Submodules with their own go.mod files and packaged separately:
-            ;;
-            ;; - github.com/envoyproxy/go-control-plane/contrib
-            ;; - github.com/envoyproxy/go-control-plane/envoy
-            ;; - github.com/envoyproxy/go-control-plane/examples/dyplomat
-            ;; - github.com/envoyproxy/go-control-plane/internal/tools
-            ;; - github.com/envoyproxy/go-control-plane/ratelimit
-            ;; - github.com/envoyproxy/go-control-plane/xdsmatcher
-            (for-each delete-file-recursively
-                      (list "contrib"
-                            "envoy"
-                            "examples/dyplomat"
-                            "internal/tools"
-                            ;; "ratelimit" ;XXX: has no proper description
-                            "xdsmatcher"))))))
+        ;; Submodules with their own go.mod files and packaged separately.
+        #~(begin (use-modules (guix build utils))
+                 (delete-file "go.mod")
+                 (for-each (lambda (go.mod)
+                             (delete-file-recursively (dirname go.mod)))
+                           (find-files "." "go\\.mod$"))))))
     (build-system go-build-system)
     (arguments
      (list
       #:skip-build? #t
-      #:import-path "github.com/envoyproxy/go-control-plane"
-      #:test-flags #~(list "-vet=off")))
+      #:import-path "github.com/envoyproxy/go-control-plane"))
     (native-inputs
      (list go-github-com-stretchr-testify
+           go-github-com-google-go-cmp
            go-go-uber-org-goleak))
     (propagated-inputs
-     (list go-github-com-google-go-cmp
-           go-github-com-envoyproxy-go-control-plane-envoy-bootstrap
+     (list go-github-com-envoyproxy-go-control-plane-envoy-bootstrap
+           go-github-com-envoyproxy-go-control-plane-ratelimit
            go-google-golang-org-genproto-googleapis-rpc
-           go-google-golang-org-grpc
+           go-google-golang-org-grpc-bootstrap
            go-google-golang-org-protobuf))
     (home-page "https://github.com/envoyproxy/go-control-plane")
     (synopsis "Go implementation of data-plane-api")
