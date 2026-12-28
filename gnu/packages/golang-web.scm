@@ -11584,32 +11584,37 @@ for gRPC Go servers and clients.")
 (define-public go-github-com-grpc-ecosystem-grpc-gateway-v2
   (package
     (name "go-github-com-grpc-ecosystem-grpc-gateway-v2")
-    (version "2.26.3")
+    (version "2.35.0")
     (source
      (origin
        (method git-fetch)
        (uri (git-reference
-             (url "https://github.com/grpc-ecosystem/grpc-gateway")
-             (commit (string-append "v" version))))
+              (url "https://github.com/grpc-ecosystem/grpc-gateway")
+              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1pw845x9bqhj64pxvyaafacq0mmmblbf5z4r2arprhdnb05czx3v"))))
+        (base32 "0rav1h1hn58f70g460q9fygyr2ik6bhmsay4wl1k7rzm1cs4q773"))
+       (snippet
+        ;; Submodules with their own go.mod files and packaged separately.
+        #~(begin (use-modules (guix build utils))
+                 (delete-file "go.mod")
+                 (for-each (lambda (go.mod)
+                             (delete-file-recursively (dirname go.mod)))
+                           (find-files "." "go\\.mod$"))))))
     (build-system go-build-system)
     (arguments
      (list
       #:skip-build? #t
       #:import-path "github.com/grpc-ecosystem/grpc-gateway/v2"))
+    (native-inputs
+     (list go-github-com-google-go-cmp))
     (propagated-inputs
-     (list go-github-com-antihax-optional
-           go-github-com-google-go-cmp
-           go-github-com-rogpeppe-fastuuid
-           go-golang-org-x-oauth2
+     (list go-go-yaml-in-yaml-v4
            go-golang-org-x-text
            go-google-golang-org-genproto-googleapis-api
            go-google-golang-org-genproto-googleapis-rpc
            go-google-golang-org-grpc-bootstrap
-           go-google-golang-org-protobuf
-           go-gopkg-in-yaml-v3))
+           go-google-golang-org-protobuf))
     (home-page "https://github.com/grpc-ecosystem/grpc-gateway")
     (synopsis "gRPC to JSON proxy generator following the gRPC HTTP spec")
     (description
