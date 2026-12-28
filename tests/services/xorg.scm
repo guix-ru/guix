@@ -19,6 +19,7 @@
 (define-module (tests services xorg)
   #:use-module (guix diagnostics)
   #:use-module (guix packages)
+  #:use-module (guix utils)
   #:use-module (gnu packages xorg)
   #:use-module (gnu bootloader)
   #:use-module (gnu bootloader grub)
@@ -26,6 +27,7 @@
   #:use-module (gnu services base)
   #:use-module (gnu services desktop)
   #:use-module (gnu services lightdm)
+  #:use-module (gnu services sddm)
   #:use-module (gnu services xorg)
   #:use-module (gnu system)
   #:use-module (gnu system keyboard)
@@ -246,7 +248,10 @@
                            (xorg-configuration
                              %config-xorg-keyboard-layout-1)))
                 (modify-services %desktop-services
-                  (delete gdm-service-type)))))))
+                  ;; The default login manager depends on the system.
+                  (delete (if (target-64bit?)
+                              gdm-service-type
+                              sddm-service-type))))))))
     (xorg-configuration-keyboard-layout
      (lightdm-configuration-xorg-configuration
       (service-value
