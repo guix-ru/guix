@@ -709,7 +709,7 @@ other applications that need to directly deal with input devices.")
 (define-public libei
   (package
     (name "libei")
-    (version "1.4.0")
+    (version "1.6.0")
     (source (origin
               (method git-fetch)
               (uri (git-reference
@@ -717,7 +717,7 @@ other applications that need to directly deal with input devices.")
                     (commit version)))
               (sha256
                (base32
-                "04ll43616pyfm7c835azdggx9x3vfykpcg3pzmsfz4f2vl5whalm"))
+                "1qjxdafic0g675qhwb7bwaax62dg539j0dznh9pq9fmv29sqqivx"))
               (snippet
                #~(begin
                    (use-modules (guix build utils))
