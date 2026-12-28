@@ -3272,7 +3272,7 @@ compatible with the well-known scripts of the same name.")
 (define-public xdg-desktop-portal
   (package
     (name "xdg-desktop-portal")
-    (version "1.22.1")
+    (version "1.22.2")
     (source
      (origin
        (method url-fetch)
@@ -3281,7 +3281,7 @@ compatible with the well-known scripts of the same name.")
              version "/xdg-desktop-portal-" version ".tar.xz"))
        (sha256
         (base32
-         "1lskawsvw60ja1fllh5cpikx5i9xy7k9fx0q367imzv57pdrv1yl"))))
+         "0wvl4l5f7kbcdvvlafyilb9gsd22srzwvi3gk39q9jncds0kpqgj"))))
     (build-system meson-build-system)
     (arguments
      (list
