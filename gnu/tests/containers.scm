@@ -568,21 +568,26 @@ in the past.")
 
      (match (primitive-fork)
        (0
-        (begin
-          (setgid (passwd:gid (getpwnam "oci-container")))
-          (setuid (passwd:uid (getpw "oci-container")))
+        ;; Always exit the child, like the other tests.
+        (dynamic-wind
+          (const #f)
+          (lambda ()
+            (setgid (passwd:gid (getpwnam "oci-container")))
+            (setuid (passwd:uid (getpw "oci-container")))
 
-          (let* ((outputs
-                  (list #$@commands))
-                 (outputs-responses
-                  (zip outputs responses)))
-            (for-each
-             (match-lambda
-               ((output response)
-                (call-with-output-file response
-                  (lambda (port)
-                    (display (string-join output "\n") port)))))
-             outputs-responses))))
+            (let* ((outputs
+                    (list #$@commands))
+                   (outputs-responses
+                    (zip outputs responses)))
+              (for-each
+               (match-lambda
+                 ((output response)
+                  (call-with-output-file response
+                    (lambda (port)
+                      (display (string-join output "\n") port)))))
+               outputs-responses)))
+          (lambda ()
+            (primitive-exit 127))))
        (pid
         (cdr (waitpid pid))))
 
