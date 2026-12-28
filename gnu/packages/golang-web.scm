@@ -19169,7 +19169,7 @@ dependent.")
 (define-public go-github-com-planetscale-vtprotobuf
   (package
     (name "go-github-com-planetscale-vtprotobuf")
-    (version "0.5.0")
+    (version "0.6.0")
     (source
      (origin
        (method git-fetch)
@@ -19178,7 +19178,7 @@ dependent.")
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0ajsz51src9k69qbaimrhqxay0ln0gy29hdlmylwbl154vq4nfnq"))))
+        (base32 "0bms8rrg8wrm3x9mspqrzzix24vjgi3p5zzbw108ydr1rnarwblf"))))
     (build-system go-build-system)
     (arguments
      (list
@@ -19190,10 +19190,10 @@ dependent.")
       ;; conformance/conformance-test-runner: no such file or directory
       #~(list "-skip" "Test")))
     (native-inputs
-     (list go-github-com-stretchr-testify))
+     (list go-github-com-stretchr-testify
+           go-google-golang-org-grpc-bootstrap))
     (propagated-inputs
-     (list go-google-golang-org-grpc
-           go-google-golang-org-protobuf))
+     (list go-google-golang-org-protobuf))
     (home-page "https://github.com/planetscale/vtprotobuf")
     (synopsis "Protocol Buffers compiler for ProtoBuf APIv2 Golang code")
     (description
