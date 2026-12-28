@@ -17806,6 +17806,11 @@ public-key signature system described in
                 ;; this option is not supported, at least in our configuration
                 ((" --publish-quiet")
                  ""))))
+          (add-after 'replace-git-ls-files 'replace-another-git-ls-files
+            (lambda args
+              (substitute* "edtf.gemspec"
+                (("git ls-files -- \\{test,spec,features\\}/\\*")
+                 "find {test,spec,features} -type f | sort"))))
           (add-before 'build 'compile
             (lambda args
               (invoke "rake" "racc")))
