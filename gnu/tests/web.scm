@@ -767,7 +767,7 @@ HTTP-PORT, along with php-fpm."
                (listen '("8080"))))))
    (service postgresql-service-type
             (postgresql-configuration
-             (postgresql postgresql)))
+             (postgresql postgresql-15)))
    (service patchwork-service-type
             (patchwork-configuration
              (patchwork patchwork)
