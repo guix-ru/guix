@@ -29869,7 +29869,7 @@ functions to work with matrices.")
 (define-public sbcl-simple-neural-network
   (package
     (name "sbcl-simple-neural-network")
-    (version "3.2")
+    (version "4.0")
     (source
      (origin
        (method git-fetch)
@@ -29878,10 +29878,10 @@ functions to work with matrices.")
              (commit (string-append "v" version))))
        (file-name (git-file-name "cl-simple-neural-network" version))
        (sha256
-        (base32 "15c4851qm1zv76hqa4081z0ni7dnf23130x1rxgsiysjpvz2slyf"))))
+        (base32 "1i6kvv970vpap5a39kvyk1dbasyrbzwy0bfvwk95mrgql1diiwd5"))))
     (build-system asdf-build-system/sbcl)
     (native-inputs
-     (list sbcl-chipz sbcl-fiveam))
+     (list sbcl-chipz sbcl-cl-csv sbcl-fiveam))
     (inputs
      (list sbcl-cl-store sbcl-lparallel))
     (arguments
@@ -29902,7 +29902,13 @@ library are feedforward neural networks trained using backpropagation.")
   (sbcl-package->cl-source-package sbcl-simple-neural-network))
 
 (define-public ecl-simple-neural-network
-  (sbcl-package->ecl-package sbcl-simple-neural-network))
+  (let ((pkg (sbcl-package->ecl-package sbcl-simple-neural-network)))
+    (package
+      (inherit pkg)
+      (arguments
+       (substitute-keyword-arguments arguments
+         ;; Tests take too long on ECL.
+         ((#:tests? _ #f) #f))))))
 
 (define-public sbcl-simple-optimization
   (package
