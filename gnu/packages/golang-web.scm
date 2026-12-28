@@ -21756,7 +21756,7 @@ other protocol on the same TCP listener.")
 (define-public go-github-com-spiffe-go-spiffe-v2
   (package
     (name "go-github-com-spiffe-go-spiffe-v2")
-    (version "2.6.0")
+    (version "2.11.0")
     (source
      (origin
        (method git-fetch)
@@ -21765,7 +21765,7 @@ other protocol on the same TCP listener.")
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0ng0f3w3va4m7z3ip0w2gn60afrivh7lqd9idxg02j7000dz5yzi"))))
+        (base32 "1nn45mgarcqiwggx69n3x3d7c4wmqv75iv1zaxc3lrpdq9xznr1i"))))
     (build-system go-build-system)
     (arguments
      (list
@@ -21779,10 +21779,10 @@ other protocol on the same TCP listener.")
                 (delete-file-recursively "examples")))))))
     (native-inputs
      (list go-github-com-stretchr-testify
-           go-google-golang-org-grpc-examples))
+           go-google-golang-org-grpc-examples-bootstrap))
     (propagated-inputs
      (list go-github-com-go-jose-go-jose-v4
-           go-google-golang-org-grpc
+           go-google-golang-org-grpc-bootstrap
            go-google-golang-org-protobuf))
     (home-page "https://github.com/spiffe/go-spiffe")
     (synopsis "SPIFFE Workload API client library for Go")
