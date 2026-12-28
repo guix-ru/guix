@@ -2093,6 +2093,7 @@ build (current-guix) and then store a couple of full system images.")
                                    (uefi-support? #f)
                                    target-os
                                    (installer-memory "2048")
+                                   (target-memory 512)
                                    (install-size 'guess)
                                    (target-size (* 2200 MiB)))
   (system-test
@@ -2119,7 +2120,7 @@ build (current-guix) and then store a couple of full system images.")
                                  #:uefi-support? uefi-support?))))
          (command (qemu-command* images
                                  #:uefi-support? uefi-support?
-                                 #:memory-size 512)))
+                                 #:memory-size target-memory)))
       (run-basic-test target-os command name
                       #:initialization (and encrypted? enter-luks-passphrase)
                       #:root-password %root-password
@@ -2158,6 +2159,10 @@ build (current-guix) and then store a couple of full system images.")
                             ;; XXX: The disk-image size guess is too low. Use
                             ;; a constant value until this is fixed.
                             #:install-size (* 15000 MiB)
-                            #:target-size (* 15000 MiB)))
+                            #:target-size (* 15000 MiB)
+                            ;; GDM alone uses about 730 MiB; with less than
+                            ;; this it switches to TTY7 too late for the
+                            ;; "login on tty1" test.
+                            #:target-memory 2048))
 
 ;;; install.scm ends here
