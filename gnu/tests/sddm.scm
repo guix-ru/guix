@@ -95,8 +95,7 @@
               (wait-for-screen-text marionette
                                     ;; Login button not recognized, use SDDM's
                                     ;; welcome message.
-                                    (cut string-contains <>
-                                         "Select your user and enter password")
+                                    (cut string-contains <> "Welcome to")
                                     #:ocr #$(file-append tesseract-ocr
                                                          "/bin/tesseract")
                                     #:timeout 60))
