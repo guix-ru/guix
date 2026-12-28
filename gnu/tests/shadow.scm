@@ -21,8 +21,10 @@
   #:use-module (gnu packages containers)
   #:use-module (gnu tests)
   #:use-module (gnu services)
+  #:use-module (gnu services base)
   #:use-module (gnu system)
   #:use-module (gnu system accounts)
+  #:use-module (gnu system file-systems)
   #:use-module (gnu system shadow)
   #:use-module (gnu system vm)
   #:use-module (guix gexp)
@@ -35,6 +37,8 @@
     'simple-profile
     profile-service-type
     (list podman))
+   ;; Podman requires cgroups v2.
+   (simple-service 'cgroups2 file-system-service-type %control-groups)
    (simple-service
     'simple-subids
     subids-service-type
