@@ -985,7 +985,8 @@ of index files."
 
       (list (shepherd-service
               (documentation "Run nginx pre-start actions.")
-              (requirement '(user-processes loopback))
+              (requirement `(user-processes loopback
+                                            ,@shepherd-requirement))
               (provision '(nginx-init))
               (one-shot? #t)
               (start
