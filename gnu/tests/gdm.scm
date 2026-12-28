@@ -77,7 +77,7 @@
 
             (test-group "gdm ready"
               (test-assert "PID file present"
-                (wait-for-file "/var/run/gdm/gdm.pid" marionette))
+                (wait-for-file "/run/gdm/gdm.pid" marionette))
 
               ;; Waiting for gdm.pid is not enough, tests may still sporadically
               ;; fail; ensure that the login screen is up.
@@ -97,7 +97,7 @@
                                (ice-9 rdelim))
 
                   (let* ((loginctl #$(file-append elogind "/bin/loginctl"))
-                         (get-session-cmd (string-join `(,loginctl "show-user" "gdm"
+                         (get-session-cmd (string-join `(,loginctl "show-user" "gdm-greeter"
                                                                    "--property Display" "--value")))
                          (session (call-with-port (open-input-pipe get-session-cmd) read-line))
                          (get-type-cmd (string-join `(,loginctl "show-session" ,session
