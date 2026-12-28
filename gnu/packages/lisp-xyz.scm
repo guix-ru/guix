@@ -29841,7 +29841,7 @@ running into parallelism problems when having to change directory.")
 (define-public sbcl-simple-matrix
   (package
     (name "sbcl-simple-matrix")
-    (version "3.21")
+    (version "4.0")
     (source
      (origin
        (method git-fetch)
@@ -29850,7 +29850,7 @@ running into parallelism problems when having to change directory.")
              (commit (string-append "v" version))))
        (file-name (git-file-name "cl-simple-matrix" version))
        (sha256
-        (base32 "0fa15dc084b39vm9qp4phmvpp1fx356wjjwc8jys61ji4w9ihyrl"))))
+        (base32 "11hkxljd6qmzbxw1c81mzsxlj8kdg3iwvkif7s5118q5dsxvaj3n"))))
     (build-system asdf-build-system/sbcl)
     (native-inputs (list sbcl-fiveam))
     (synopsis "Matrix library for Common Lisp")
