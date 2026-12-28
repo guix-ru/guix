@@ -401,7 +401,7 @@
           (test-assert "telemetry is disabled"
             (marionette-eval
              '(begin
-                (let* ((log-file "/var/log/messages")
+                (let* ((log-file "/var/log/postgresql/pg_ctl.log")
                        (log (call-with-input-file log-file get-string-all)))
                   (string-contains log "functionality not supported")))
              marionette))
