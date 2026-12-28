@@ -1901,8 +1901,8 @@ values.")
 
 (define-public go-google-golang-org-genproto-googleapis-rpc
   ;; No release or version tags, use the latest commit.
-  (let ((commit "49b9836ed3ff1e1dd329d17e442987447e931c7d")
-        (revision "1"))
+  (let ((commit "6871568f69e553e9279e6b66fdb07ab955fa452c")
+        (revision "2"))
     (package
       (name "go-google-golang-org-genproto-googleapis-rpc")
       (version (git-version "0.0.0" revision commit))
@@ -1914,7 +1914,7 @@ values.")
                 (commit commit)))
          (file-name (git-file-name name version))
          (sha256
-          (base32 "0pr2qvmrg9f3nrbvmw8ir37mki92nkb9km8zlpxslzmxbjmiwjxb"))))
+          (base32 "0y8qv3c2lczi84m8s2f64z4h28nw3fb5ch84lvj507cqkmi80nrl"))))
       (build-system go-build-system)
       (arguments
        (list
