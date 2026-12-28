@@ -7744,8 +7744,7 @@ implements the discovery service APIs defined in
             #:tests? #f
             #:import-path "github.com/envoyproxy/go-control-plane"))
      (propagated-inputs
-      (modify-inputs (package-propagated-inputs
-                      go-github-com-envoyproxy-go-control-plane)
+      (modify-inputs propagated-inputs
         (delete "go-github-com-envoyproxy-go-control-plane-envoy"))))))
 
 (define-public go-github-com-envoyproxy-go-control-plane-envoy
