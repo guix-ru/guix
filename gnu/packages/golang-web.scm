@@ -27329,6 +27329,15 @@ gRPC feature
 certificates.")
     (license license:asl2.0)))
 
+(define-public go-google-golang-org-grpc-examples-bootstrap
+  (hidden-package
+   (package/inherit go-google-golang-org-grpc-examples
+    (arguments
+     (substitute-keyword-arguments arguments
+       ((#:skip-build? _ #f) #t)
+       ((#:tests? _ #t) #f)))
+    (propagated-inputs '()))))
+
 (define-public go-google-golang-org-grpc-security-advancedtls
   (package
     (name "go-google-golang-org-grpc-security-advancedtls")
