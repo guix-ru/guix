@@ -4923,7 +4923,7 @@ EGLStream families of extensions.")
 (define-public xorg-server-xwayland
   (package
     (name "xorg-server-xwayland")
-    (version "24.1.15")
+    (version "26.1.0")
     (source
      (origin
        (method url-fetch)
@@ -4931,7 +4931,7 @@ EGLStream families of extensions.")
                            "/xserver/xwayland-" version ".tar.xz"))
        (sha256
         (base32
-         "0bhjijaf57s2y0whccc1b64fmhfg6lffp04np6fc3kr2vayb84bk"))))
+         "0l2q8i1syy6xqpfzg9cz2nsb6c94a3d9sjpknimxpz6p3lh8rq1s"))))
     (inputs (list font-dejavu
                   dbus
                   egl-wayland
