@@ -36768,9 +36768,8 @@ organization}.")
 
 (define-public go-go-yaml-in-yaml-v4
   (package
-    (inherit go-go-yaml-in-yaml-v3)
     (name "go-go-yaml-in-yaml-v4")
-    (version "4.0.0-rc.4")
+    (version "4.0.0")
     (source
      (origin
        (method git-fetch)
@@ -36779,11 +36778,29 @@ organization}.")
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "160zapg7d69v2rkspp3cb4xg72y22ycsdygvj03jbsqhc10dd402"))))
+        (base32 "0ixd57jswgja5bd1i7na8ff7p8za2r3vybds9cwsir788ca6ygml"))
+       (snippet
+        ;; Submodules with their own go.mod files and packaged separately.
+        #~(begin (use-modules (guix build utils))
+                 (delete-file "go.mod")
+                 (for-each (lambda (go.mod)
+                             (delete-file-recursively (dirname go.mod)))
+                           (find-files "." "go\\.mod$"))))))
+    (build-system go-build-system)
     (arguments
      (list
       #:import-path "go.yaml.in/yaml/v4"
-      #:test-flags #~(list "-vet=off")
+      #:test-flags
+      #~(list "-skip" (string-join
+                       ;; Modules disabled by GO111MODULE=off.
+                       (list "TestConfiguredAliasDataCLI"
+                             "TestConfiguredCLI"
+                             "TestConfiguredErrorFormatCLI"
+                             "TestConfiguredMergeKeyCLI"
+                             "TestConfiguredTabIndentCLI"
+                             "TestExternalPluginCLI")
+                       "|")
+              "-vet=off")
       #:phases
       #~(modify-phases %standard-phases
           (add-after 'unpack 'copy-yaml-test-suite
@@ -36800,7 +36817,14 @@ organization}.")
               (with-directory-excursion (string-append "src/" import-path)
                 (delete-file-recursively "yts/testdata")))))))
     (native-inputs
-     (list specification-yaml-test-suite))))
+     (list specification-yaml-test-suite))
+    (home-page "https://github.com/yaml/go-yaml")
+    (synopsis "YAML Support for the Go Language")
+    (description
+     "This packages is fork of @url{https://github.com/go-yaml/yaml,
+gopkg.in/yaml.v2} maintained by @url{https://github.com/yaml/, YAML
+organization}.")
+    (license license:asl2.0)))
 
 (define-public go-go4-org
   ;; No release or version tag, Golang pseudo version:
