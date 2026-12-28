@@ -696,14 +696,12 @@ in the past.")
             ;; allow for pulling the image.
             (make-marionette (list #$vm) #:timeout 60))
 
+          #$%wait-for-one-shot-service
+
           (test-runner-current (system-test-runner #$output))
           (test-begin "rootless-podman-oci-service")
 
-          (marionette-eval
-           '(begin
-              (use-modules (gnu services herd))
-              (wait-for-service 'podman-volumes #:timeout 80))
-           marionette)
+          (wait-for-one-shot-service 'podman-volumes #:timeout 80)
 
           (test-assert "podman-volumes running"
             (begin
