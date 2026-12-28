@@ -11575,7 +11575,7 @@ for gRPC Go servers and clients.")
            go-golang-org-x-text
            go-google-golang-org-genproto-googleapis-api
            go-google-golang-org-genproto-googleapis-rpc
-           go-google-golang-org-grpc
+           go-google-golang-org-grpc-bootstrap
            go-google-golang-org-protobuf
            go-gopkg-in-yaml-v3))
     (home-page "https://github.com/grpc-ecosystem/grpc-gateway")
