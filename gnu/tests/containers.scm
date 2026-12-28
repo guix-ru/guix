@@ -33,6 +33,7 @@
                 #:select (containerd-service-type
                           docker-service-type))
   #:use-module (gnu services dbus)
+  #:use-module (gnu services base)
   #:use-module (gnu services networking)
   #:use-module (gnu services web)
   #:use-module (gnu system)
@@ -598,75 +599,82 @@ in the past.")
       responses)))
 
 (define %oci-rootless-podman-os
-  (simple-operating-system
-   (service dhcpcd-service-type)
-   (service dbus-root-service-type)
-   (service polkit-service-type)
-   (service elogind-service-type)
-   (service iptables-service-type)
-   (service rootless-podman-service-type)
-   (extra-special-file "/shared.txt"
-                       (plain-file "shared.txt" "hello"))
-   (service oci-service-type
-            (oci-configuration
-             (runtime 'podman)
-             (verbose? #t)))
-   (simple-service 'oci-provisioning
-                   oci-service-type
-                   (oci-extension
-                    (networks
-                     (list %oci-network))
-                    (volumes
-                     (list %oci-volume))
-                    (containers
-                     (list
-                      (oci-container-configuration
-                        (provision "first")
-                        (image %guile-oci-image)
-                        (entrypoint "/bin/guile")
-                        (network "my-network")
-                        (command
-                         '("-c" "(use-modules (web server))
+  (operating-system
+    (inherit
+     (simple-operating-system
+      ;; Use static networking so that /etc/resolv.conf exists from the start:
+      ;; Podman fails to start containers without it.
+      (service static-networking-service-type
+               (list %qemu-static-networking))
+      (service dbus-root-service-type)
+      (service polkit-service-type)
+      (service elogind-service-type)
+      (service iptables-service-type)
+      (service rootless-podman-service-type)
+      (extra-special-file "/shared.txt"
+                          (plain-file "shared.txt" "hello"))
+      (service oci-service-type
+               (oci-configuration
+                (runtime 'podman)
+                (verbose? #t)))
+      (simple-service 'oci-provisioning
+                      oci-service-type
+                      (oci-extension
+                       (networks
+                        (list %oci-network))
+                       (volumes
+                        (list %oci-volume))
+                       (containers
+                        (list
+                         (oci-container-configuration
+                           (provision "first")
+                           (image %guile-oci-image)
+                           (entrypoint "/bin/guile")
+                           (network "my-network")
+                           (command
+                            '("-c" "(use-modules (web server))
 (define (handler request request-body)
   (values '((content-type . (text/plain))) \"out of office\"))
 (run-server handler 'http `(#:addr ,(inet-pton AF_INET \"0.0.0.0\")))"))
-                        (host-environment
-                         '(("VARIABLE" . "value")))
-                        (volumes
-                         '(("my-volume" . "/my-volume")))
-                        (extra-arguments
-                         '("--env" "VARIABLE")))
-                      (oci-container-configuration
-                        (provision "second")
-                        (image
-                          (oci-image
-                            (repository "guile-bash")
-                            (value
-                             (computed-file "guile-oci.tar.gz"
-                               #~(begin
-                                   (symlink #$%guile-bash-oci-image #$output))))))
-                        (entrypoint "/bin/guile")
-                        (network "my-network")
-                        (command
-                         '("-c" "(let l ((c 300))
+                           (host-environment
+                            '(("VARIABLE" . "value")))
+                           (volumes
+                            '(("my-volume" . "/my-volume")))
+                           (extra-arguments
+                            '("--env" "VARIABLE")))
+                         (oci-container-configuration
+                           (provision "second")
+                           (image
+                             (oci-image
+                               (repository "guile-bash")
+                               (value
+                                (computed-file "guile-oci.tar.gz"
+                                  #~(begin
+                                      (symlink #$%guile-bash-oci-image #$output))))))
+                           (entrypoint "/bin/guile")
+                           (network "my-network")
+                           (command
+                            '("-c" "(let l ((c 300))
 (display c)
 (newline)
 (sleep 1)
 (when (positive? c)
   (l (- c 1))))"))
-                        (volumes
-                         '(("my-volume" . "/my-volume")
-                           ("/shared.txt" . "/shared.txt:ro"))))
-                      (oci-container-configuration
-                        (provision "third")
-                        (image %schemers/guile-oci-image)
-                        (entrypoint "/usr/local/bin/guile")
-                        (network "my-network")
-                        (command
-                         '("-c" "(use-modules (web server))
+                           (volumes
+                            '(("my-volume" . "/my-volume")
+                              ("/shared.txt" . "/shared.txt:ro"))))
+                         (oci-container-configuration
+                           (provision "third")
+                           (image %schemers/guile-oci-image)
+                           (entrypoint "/usr/local/bin/guile")
+                           (network "my-network")
+                           (command
+                            '("-c" "(use-modules (web server))
 (define (handler request request-body)
   (values '((content-type . (text/plain))) \"hello from guile\"))
 (run-server handler 'http `(#:addr ,(inet-pton AF_INET \"0.0.0.0\")))")))))))))
+    ;; Ensure the interface name matches '%qemu-static-networking'.
+    (kernel-arguments (cons "net.ifnames=0" %default-kernel-arguments))))
 
 (define (run-rootless-podman-oci-service-test)
   (define os

@@ -52,8 +52,15 @@
   "Run a test of an OS running XMPP-SERVICE, which writes its PID to PID-FILE."
   (define os
     (marionette-operating-system
-     (simple-operating-system (service dhcpcd-service-type)
-                              xmpp-service)
+     (operating-system
+       (inherit (simple-operating-system
+                 ;; Use static networking so that /etc/resolv.conf exists
+                 ;; from the start: Prosody fails without it.
+                 (service static-networking-service-type
+                          (list %qemu-static-networking))
+                 xmpp-service))
+       ;; Ensure the interface name matches '%qemu-static-networking'.
+       (kernel-arguments (cons "net.ifnames=0" %default-kernel-arguments)))
      #:imported-modules '((gnu services herd))))
 
   (define port 15222)
