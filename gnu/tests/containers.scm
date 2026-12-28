@@ -809,22 +809,25 @@ in the past.")
  (call-with-input-file \"/my-volume/out.txt\" read-line)))'"))))
               marionette)))
 
-          (test-equal
-              "can read and write to ports over provisioned network"
-            '("hello from guile" "out of office")
-            (first
-             (marionette-eval
-              `(begin
-                 #$@(%oci-rootless-podman-run
-                     #~((slurp
-                         "/run/current-system/profile/bin/podman"
-                         "exec" "second"
-                         "/bin/guile" "-c" "'(begin
+          (test-assert "can read and write to ports over provisioned network"
+            (begin
+              (define (run-test)
+                (first
+                 (marionette-eval
+                  `(begin
+                     #$@(%oci-rootless-podman-run
+                         #~((slurp
+                             "/run/current-system/profile/bin/podman"
+                             "exec" "second"
+                             "/bin/guile" "-c" "'(begin
 (use-modules (web client))
 (define-values (first-response first) (http-get \"http://first:8080\"))
 (define-values (third-response third) (http-get \"http://third:8080\"))
 (display (string-append first \"\n\" third)))'"))))
-              marionette)))
+                  marionette)))
+              ;; The 'third' container may not listen yet.
+              (with-retries 80 1
+                (equal? '("hello from guile" "out of office") (run-test)))))
 
           (test-end))))
 
@@ -1037,22 +1040,25 @@ in the past.")
  (call-with-input-file \"/my-volume/out.txt\" read-line)))'"))))
               marionette)))
 
-          (test-equal
-              "can read and write to ports over provisioned network"
-            '("hello from guile" "out of office")
-            (first
-             (marionette-eval
-              `(begin
-                 #$@(%oci-docker-run
-                     #~((slurp
-                         "/run/current-system/profile/bin/docker"
-                         "exec" "second"
-                         "/bin/guile" "-c" "'(begin
+          (test-assert "can read and write to ports over provisioned network"
+            (begin
+              (define (run-test)
+                (first
+                 (marionette-eval
+                  `(begin
+                     #$@(%oci-docker-run
+                         #~((slurp
+                             "/run/current-system/profile/bin/docker"
+                             "exec" "second"
+                             "/bin/guile" "-c" "'(begin
 (use-modules (web client))
 (define-values (first-response first) (http-get \"http://first:8080\"))
 (define-values (third-response third) (http-get \"http://third:8080\"))
 (display (string-append first \"\n\" third)))'"))))
-              marionette)))
+                  marionette)))
+              ;; The 'third' container may not listen yet.
+              (with-retries 80 1
+                (equal? '("hello from guile" "out of office") (run-test)))))
 
           (test-end))))
 
