@@ -7794,8 +7794,7 @@ implements the discovery service APIs defined in
             #:import-path "github.com/envoyproxy/go-control-plane/envoy"
             #:unpack-path "github.com/envoyproxy/go-control-plane"))
      (propagated-inputs
-      (modify-inputs (package-propagated-inputs
-                      go-github-com-envoyproxy-go-control-plane-envoy)
+      (modify-inputs propagated-inputs
         (delete "go-github-com-envoyproxy-go-control-plane"))))))
 
 (define-public go-github-com-envoyproxy-go-control-plane-ratelimit
