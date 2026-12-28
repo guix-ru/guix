@@ -110,6 +110,42 @@
             (miniflux-configuration
              (listen-address "/var/run/miniflux/miniflux.sock")))))
 
+;; One-shot services are never "running" so 'wait-for-service' cannot be used.
+(define %wait-for-one-shot-service
+  #~(define* (wait-for-one-shot-service name #:key (timeout 60))
+      "Wait until the one-shot service NAME has started successfully.  Raise an
+error if it failed or did not run within TIMEOUT seconds."
+      (define (service-satisfies? predicate)
+        ;; Evaluate the expression PREDICATE in the Shepherd, where 'service
+        ;; is the service called NAME.
+        (marionette-eval
+         `(begin
+            (use-modules (gnu services herd))
+            (eval-there
+             '(begin
+                (use-modules (shepherd service))
+                (let ((service (lookup-service ',name)))
+                  (->bool ,predicate)))))
+         marionette))
+
+      (unless (service-satisfies? '(and service (one-shot-service? service)))
+        (error "not a one-shot service" name))
+
+      (let ((start (current-time)))
+        (let loop ()
+          (cond ((service-satisfies?
+                  '(pair? (service-startup-failures service)))
+                 (error "one-shot service failed" name))
+                ((service-satisfies?
+                  '(and (eq? 'stopped (service-status service))
+                        (assq 'starting (service-status-changes service))))
+                 #t)
+                ((< (- (current-time) start) timeout)
+                 (sleep 1)
+                 (loop))
+                (else
+                 (error "one-shot service did not run" name)))))))
+
 (define (run-rootless-podman-test oci-tarball)
 
   (define os
