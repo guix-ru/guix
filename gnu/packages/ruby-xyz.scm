@@ -10182,7 +10182,12 @@ services library.")
                 (("require 'bundler/setup'") "")
                 (("require 'yard'") "")
                 (("bundle exec ") "")
-                (("YARD::Rake::YardocTask\\.new") "proc")))))))
+                (("YARD::Rake::YardocTask\\.new") "proc"))))
+          (add-after 'replace-git-ls-files 'replace-more-git-ls-files
+            (lambda _
+              (substitute* "fog-libvirt.gemspec"
+                (("`git ls-files -- \\{spec,tests\\}/\\*`")
+                 "`find tests -type f | sort`")))))))
     (native-inputs (list ruby-minitest-stub-const
                          ruby-mocha
                          ruby-net-ssh
