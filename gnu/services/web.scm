@@ -1745,29 +1745,37 @@ a webserver.")
            (false-if-exception (delete-file #$input))
            (mknod #$input 'fifo #o600 0)
 
-           (fork+exec-command
-            (append
-             (list #$(file-append (anonip-configuration-anonip config)
-                                  "/bin/anonip")
-                   (string-append "--input=" #$input)
-                   (string-append "--output=" #$output))
-             (if #$(anonip-configuration-debug? config)
-                 '("--debug") (list))
-             (if #$(anonip-configuration-skip-private? config)
-                 '("--skip-private") (list))
-             '#$(optional anonip-configuration-column "--column")
-             '#$(optional anonip-configuration-ipv4mask "--ipv4mask")
-             '#$(optional anonip-configuration-ipv6mask "--ipv6mask")
-             '#$(optional anonip-configuration-increment "--increment")
-             '#$(optional anonip-configuration-replacement "--replacement")
-             '#$(optional anonip-configuration-delimiter "--delimiter")
-             '#$(optional anonip-configuration-regex "--regex"))
-            ;; Run in a UTF-8 locale
-            #:environment-variables
-            (list (string-append "GUIX_LOCPATH="
-                                 #$(libc-utf8-locales-for-target)
-                                 "/lib/locale")
-                  "LC_ALL=en_US.utf8"))))
+           ;; Pass the named pipe opened read-write as standard input: anonip
+           ;; then never sees end-of-file when writers such as 'nginx -t'
+           ;; close it, and opening it for writing never blocks.
+           (let* ((input (open-file #$input "r+"))
+                  (pid
+                   (fork+exec-command
+                    (append
+                     (list #$(file-append (anonip-configuration-anonip config)
+                                          "/bin/anonip")
+                           (string-append "--output=" #$output))
+                     (if #$(anonip-configuration-debug? config)
+                         '("--debug") (list))
+                     (if #$(anonip-configuration-skip-private? config)
+                         '("--skip-private") (list))
+                     '#$(optional anonip-configuration-column "--column")
+                     '#$(optional anonip-configuration-ipv4mask "--ipv4mask")
+                     '#$(optional anonip-configuration-ipv6mask "--ipv6mask")
+                     '#$(optional anonip-configuration-increment "--increment")
+                     '#$(optional anonip-configuration-replacement
+                                  "--replacement")
+                     '#$(optional anonip-configuration-delimiter "--delimiter")
+                     '#$(optional anonip-configuration-regex "--regex"))
+                    #:input-port input
+                    ;; Run in a UTF-8 locale
+                    #:environment-variables
+                    (list (string-append "GUIX_LOCPATH="
+                                         #$(libc-utf8-locales-for-target)
+                                         "/lib/locale")
+                          "LC_ALL=en_US.utf8"))))
+             (close-port input)
+             pid)))
       (stop #~(make-kill-destructor))))))
 
 (define (anonip-log-files config)
