@@ -27124,32 +27124,31 @@ interacting with Google's @code{gRPC} APIs.")
 (define-public go-google-golang-org-genproto-googleapis-api
   (package
     (name "go-google-golang-org-genproto-googleapis-api")
-    (version "0.0.0-20250519155744-55703ea1f237")
+    (properties '((commit . "6871568f69e553e9279e6b66fdb07ab955fa452c")
+                  (revision . "0")
+                  (go-pseudo-version . "0.0.0-20261221170044-6871568f69e5")))
+    (version (git-version "0.0.0"
+                          (assoc-ref properties 'revision)
+                          (assoc-ref properties 'commit)))
     (source
      (origin
        (method git-fetch)
        (uri (git-reference
               (url "https://github.com/googleapis/go-genproto")
-              (commit (go-version->git-ref version #:subdir "googleapis/api"))))
-       (modules '((guix build utils)))
+              (commit (assoc-ref properties 'commit))))
        (snippet
-        #~(begin
-            ;; Submodules with their own go.mod files and packaged separately:
-            ;;
-            ;; - google.golang.org/genproto/googleapis/api/apikeys
-            ;; - google.golang.org/genproto/googleapis/api/servicecontrol
-            ;; - google.golang.org/genproto/googleapis/api/servicemanagement
-            ;; - google.golang.org/genproto/googleapis/api/serviceusage
-            (for-each delete-file-recursively
-                      (list "googleapis/api/apikeys"
-                            "googleapis/api/servicecontrol"
-                            "googleapis/api/servicemanagement"
-                            "googleapis/api/serviceusage"))
-            (delete-all-but "googleapis" "api")
-            (delete-all-but "." "googleapis")))
+        ;; Submodules with their own go.mod files and packaged separately.
+        #~(begin (use-modules (guix build utils))
+                 (with-directory-excursion "googleapis/api"
+                   (delete-file "go.mod")
+                   (for-each (lambda (go.mod)
+                               (delete-file-recursively (dirname go.mod)))
+                             (find-files "." "go\\.mod$")))
+                 (delete-all-but "googleapis" "api")
+                 (delete-all-but "." "googleapis")))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1ilf95lhx7930cqx2hmswxasxyxjz3xmbznd0cfcglzdl3d9k4rk"))))
+        (base32 "0y8qv3c2lczi84m8s2f64z4h28nw3fb5ch84lvj507cqkmi80nrl"))))
     (build-system go-build-system)
     (arguments
      (list
@@ -27157,7 +27156,7 @@ interacting with Google's @code{gRPC} APIs.")
       #:unpack-path "google.golang.org/genproto"))
     (propagated-inputs
      (list go-google-golang-org-genproto-googleapis-rpc
-           go-google-golang-org-grpc
+           go-google-golang-org-grpc-bootstrap
            go-google-golang-org-protobuf))
     (home-page "https://github.com/googleapis/go-genproto")
     (synopsis "API implementation of Google Cloud Platform in Golang")
