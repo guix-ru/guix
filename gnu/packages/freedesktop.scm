@@ -3453,7 +3453,7 @@ interfaces using LXQt's @code{libpcmanfm-qt}:
 (define-public xdg-desktop-portal-wlr
   (package
     (name "xdg-desktop-portal-wlr")
-    (version "0.8.4")
+    (version "0.9.0")
     (source
      (origin
        (method git-fetch)
@@ -3462,7 +3462,7 @@ interfaces using LXQt's @code{libpcmanfm-qt}:
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1yrzpph8f3nf01kkcl5k1zcl7wcjjyvq5qyqfnyc25bp7n9n1s7h"))
+        (base32 "1wc0x0ibiqkxdxcn263jlyq0apn567a7vpf55d5kvzx1m6s8iyk5"))
        (patches (search-patches "xdg-desktop-portal-wlr-harcoded-length.patch"))))
     (build-system meson-build-system)
     (arguments
