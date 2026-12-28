@@ -802,14 +802,14 @@ the same, being completely separated from the Internet.")
     ;; Track the ‘mainline’ branch.  Upstream considers it more reliable than
     ;; ’stable’ and recommends that “in general you deploy the NGINX mainline
     ;; branch at all times” (https://www.nginx.com/blog/nginx-1-6-1-7-released/)
-    (version "1.31.9")
+    (version "1.31.11")
     (source (origin
               (method url-fetch)
               (uri (string-append "https://nginx.org/download/nginx-"
                                   version ".tar.gz"))
               (sha256
                (base32
-                "1bc0rdnnpajj74iyblyjfz98f1q4n229yr0fix3z8mz2wbp5w751"))))
+                "0pli37mpcpbgwcdrnx0mr985myy04jvxgbp25h4wd0nv18y45abh"))))
     (build-system gnu-build-system)
     (inputs (list libxcrypt libxml2 libxslt openssl pcre2 zlib))
     (arguments
@@ -903,11 +903,11 @@ and as a proxy to reduce the load on back-end HTTP or mail servers.")
 
 (define-public nginx-documentation
   ;; This documentation should be relevant for the current nginx package.
-  (let ((commit "3496a9bb39f3bc9bba9e59b9bc59b217287c6d08")
+  (let ((commit "663bba746b6ccfe5a9de32d1cc67bc309d0e898d")
         (revision "0"))
     (package
       (name "nginx-documentation")
-      (version (git-version "1.31.9" revision commit))
+      (version (git-version "1.31.11" revision commit))
       (source
        (origin (method git-fetch)
                (uri (git-reference
@@ -916,7 +916,7 @@ and as a proxy to reduce the load on back-end HTTP or mail servers.")
                (file-name (git-file-name name version))
                (sha256
                 (base32
-                 "19yl909cgd9p00za89zdkisc56dnh288qraxghvppxmgydrcx2wp"))))
+                 "0ksxzf1ih3nvn6jrhn53vap5y7vnsyrsk8r6xwmrwqx3fpdvj2ij"))))
       (build-system gnu-build-system)
       (arguments
        (list
