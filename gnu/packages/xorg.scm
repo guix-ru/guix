@@ -4938,6 +4938,7 @@ EGLStream families of extensions.")
                   eudev
                   libfontenc
                   libdrm
+                  libei
                   libepoxy
                   libgcrypt
                   libtirpc
