@@ -21756,6 +21756,19 @@ and validate SPIFFE identities (SVIDs).  It supports X.509-SVID and JWT-SVID
 workload identity documents.")
     (license license:asl2.0)))
 
+(define-public go-github-com-spiffe-go-spiffe-v2-bootstrap
+  (hidden-package
+   (package/inherit go-github-com-spiffe-go-spiffe-v2
+     (name "go-github-com-spiffe-go-spiffe-v2-bootstrap")
+     (arguments
+      (substitute-keyword-arguments arguments
+        ((#:skip-build? _ #f) #t)
+        ((#:tests? _ #t) #f)))
+     (native-inputs '())
+     (propagated-inputs
+      (list go-github-com-go-jose-go-jose-v4
+            go-google-golang-org-protobuf)))))
+
 (define-public go-github-com-ssgelm-cookiejarparser
   (package
     (name "go-github-com-ssgelm-cookiejarparser")
