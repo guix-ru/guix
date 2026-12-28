@@ -1757,7 +1757,7 @@ the HTML documentation of TXR.")
 (define-public txr
   (package
     (name "txr")
-    (version "302")
+    (version "306")
     (source
      (origin
        (method git-fetch)
@@ -1766,7 +1766,7 @@ the HTML documentation of TXR.")
              (commit (string-append "txr-" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "01h09lbpgyzv64m8ycpr2vavdpdxhxdgvmc3p0jqrkvnrzhkdlhj"))))
+        (base32 "1chmjwwxc0npdj20mrcjmyibxf5nd3wrycqwy5fr21xwbh1hgm5m"))))
     (build-system gnu-build-system)
     (arguments
      (list #:configure-flags
