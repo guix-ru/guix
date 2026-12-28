@@ -159,8 +159,7 @@
 
 (define (run-images-test)
   (define test
-    (with-imported-modules '((srfi srfi-64)
-                             (gnu build marionette))
+    (with-imported-modules '((gnu build marionette))
       (with-extensions (list guile-parted guile-bytestructures)
         #~(begin
             (use-modules (gnu build marionette)
