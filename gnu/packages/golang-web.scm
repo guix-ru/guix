@@ -18126,9 +18126,8 @@ in Golang.")
 
 (define-public go-github-com-pion-dtls-v3
   (package
-    (inherit go-github-com-pion-dtls-v2)
     (name "go-github-com-pion-dtls-v3")
-    (version "3.1.2")
+    (version "3.1.16")
     (source
      (origin
        (inherit (package-source go-github-com-pion-dtls))
@@ -18137,7 +18136,8 @@ in Golang.")
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "12wfn5jjwwydq1mz88dg6jd25j5z45fxaan9l05rhr0hhhngpgrh"))))
+        (base32 "0jv3y5wgyfzvqhs7hv7658awyc2mkldk1krfypqyws3qpyn69ip6"))))
+    (build-system go-build-system)
     (arguments
      (list
       #:import-path "github.com/pion/dtls/v3"))
@@ -18145,9 +18145,18 @@ in Golang.")
      (list go-github-com-stretchr-testify))
     (propagated-inputs
      (list go-github-com-pion-logging
-           go-github-com-pion-transport-v4
+           go-github-com-pion-transport-v5
            go-golang-org-x-crypto
-           go-golang-org-x-net))))
+           go-golang-org-x-net))
+    (home-page "https://github.com/pion/dtls")
+    (synopsis "DTLS 1.2 / 1.3 implementation for Go")
+    (description
+     "This package provides a native @acronym{DTLS, Datagram Transport Layer
+Security} implementation for
+@url{https://datatracker.ietf.org/doc/html/rfc6347, RFC6347 (DTLS v1.2)} and
+@url{https://tools.ietf.org/html/rfc9147, RFC6347 (DTLS v1.3)} standards in
+Golang.")
+    (license license:expat)))
 
 (define-public go-github-com-pion-ice
   (package
