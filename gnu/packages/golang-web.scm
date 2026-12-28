@@ -27387,7 +27387,11 @@ certificates.")
                                            #:subdir "security/advancedtls"))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1xkqjian41falr0h8sicx2vdajf1zxcrkqiz5p2g7mmm8gcb6l4w"))))
+        (base32 "1xkqjian41falr0h8sicx2vdajf1zxcrkqiz5p2g7mmm8gcb6l4w"))
+       (snippet
+        #~(begin (use-modules (guix build utils))
+                 (delete-all-but "security" "advancedtls")
+                 (delete-all-but "." "security")))))
     (build-system go-build-system)
     (arguments
      (list
@@ -27397,11 +27401,13 @@ certificates.")
       #~(list "-vet=off"
               "-skip" "Test/ClientServerHandshake")))
     (native-inputs
-     (list go-google-golang-org-genproto-googleapis-rpc
-           go-golang-org-x-net))
-    (propagated-inputs
      (list go-github-com-google-go-cmp
-           go-golang-org-x-crypto
+           go-golang-org-x-net
+           go-google-golang-org-genproto-googleapis-rpc
+           go-google-golang-org-grpc-bootstrap
+           go-google-golang-org-grpc-examples-bootstrap))
+    (propagated-inputs
+     (list go-golang-org-x-crypto
            go-google-golang-org-protobuf))
     (home-page "https://google.golang.org/grpc")
     (synopsis "Go package for gRPC transport credentials")
