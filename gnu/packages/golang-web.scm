@@ -26271,7 +26271,7 @@ for production use.")
 (define-public go-go-opentelemetry-io-otel-exporters-stdout-stdouttrace
   (package
     (name "go-go-opentelemetry-io-otel-exporters-stdout-stdouttrace")
-    (version "1.36.0")
+    (version "1.46.0")
     (source
      (origin
        (method git-fetch)
@@ -26282,7 +26282,7 @@ for production use.")
                                            "exporters/stdout/stdouttrace"))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1kvfbqc56p1h9rh9cvgn37ya6k10613r0f2rhjiwrrkgs2mszk30"))
+        (base32 "0mbwrsbbi1s5qsr3m9yl5x1p899l2sjpm3lyc2va6s2hvy5k6y7g"))
        (modules '((guix build utils)))
        (snippet
         #~(begin
@@ -26298,9 +26298,10 @@ for production use.")
      (list go-github-com-stretchr-testify))
     (propagated-inputs
      (list go-go-opentelemetry-io-otel
+           go-go-opentelemetry-io-otel-metric
            go-go-opentelemetry-io-otel-sdk
-           go-go-opentelemetry-io-otel-trace
-           go-go-opentelemetry-io-otel-metric))
+           go-go-opentelemetry-io-otel-sdk-metric
+           go-go-opentelemetry-io-otel-trace))
     (home-page "https://go.opentelemetry.io/otel")
     (synopsis "OTLP STDOUT Trace Exporter")
     (description
