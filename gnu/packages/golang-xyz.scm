@@ -26801,7 +26801,7 @@ package (which is based off an earlier version of this package).")
   (package
     (inherit go-github-com-pelletier-go-toml)
     (name "go-github-com-pelletier-go-toml-v2")
-    (version "2.2.4")
+    (version "2.4.3")
     (source
      (origin
        (method git-fetch)
@@ -26810,7 +26810,7 @@ package (which is based off an earlier version of this package).")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0nahzbp7pbwm2cqvaqys5914hr9xgb0d511c6nq4gkl64sjjp9al"))))
+        (base32 "0kkc81xs57xn9cpcizvqavzb1f2l1bp82kw570kzc7ylai0qsj2n"))))
     (build-system go-build-system)
     (arguments
      (list
