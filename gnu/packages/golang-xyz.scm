@@ -25939,6 +25939,34 @@ It include the following submodules:
     ;; <https://github.com/omniscale/go-osm/issues/1>.
     (license (list license:asl2.0))))
 
+(define-public go-github-com-oneregex-revera-go
+  (package
+    (name "go-github-com-oneregex-revera-go")
+    (version "0.0.0-20261223154943-e46e76a84661")
+    (source
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+              (url "https://github.com/OneRegex/revera")
+              (commit (go-version->git-ref version))))
+       (file-name (git-file-name name version))
+       (sha256
+        (base32 "11ffb7v8a19kh3iswxicsgaizgzz8k255wjjszz6lznpy204x4jw"))
+       (snippet
+        #~(begin (use-modules (guix build utils))
+                 (delete-all-but "." "go")))))
+    (build-system go-build-system)
+    (arguments
+     (list
+      #:import-path "github.com/oneregex/revera/go"
+      #:unpack-path "github.com/oneregex/revera"))
+    (home-page "https://github.com/oneregex/revera")
+    (synopsis "POSIX.1-2024 ERE engine for Go")
+    (description
+     "This package provides a Go implementation of the Revera POSIX.1-2024
+extended regular expression engine.")
+    (license license:expat)))
+
 (define-public go-github-com-op-go-logging
   (package
     (name "go-github-com-op-go-logging")
