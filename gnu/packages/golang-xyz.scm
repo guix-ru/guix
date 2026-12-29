@@ -31015,6 +31015,32 @@ slices, JSON and other data.")
      "Go library for loading environment variables from files")
     (license license:expat)))
 
+(define-public go-github-com-substrait-io-substrait
+  (package
+    (name "go-github-com-substrait-io-substrait")
+    (version "0.111.0")
+    (source
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+              (url "https://github.com/substrait-io/substrait")
+              (commit (string-append "v" version))))
+       (file-name (git-file-name name version))
+       (sha256
+        (base32 "01qaspwb43znrwsr06pgpfacb5mywbqjyfvy2a8v9g1ycjd9lim2"))))
+    (build-system go-build-system)
+    (arguments
+     (list
+      #:import-path "github.com/substrait-io/substrait"))
+    (native-inputs (list go-github-com-stretchr-testify))
+    (home-page "https://substrait.io/")
+    (synopsis "Format for describing compute operations on structured data")
+    (description
+     "Package substrait provides access to Substrait artifacts via
+@code{embed.FS}. Use @code{substrait.GetSubstraitFS()} to retrieve the
+@code{embed.FS} object.")
+    (license license:asl2.0)))
+
 (define-public go-github-com-surge-glog
   (package
     (name "go-github-com-surge-glog")
