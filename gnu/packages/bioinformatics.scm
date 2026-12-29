@@ -22210,37 +22210,35 @@ or block-processed) supported by @code{DelayedArray} objects.")
 (define-public methyldackel
   (package
     (name "methyldackel")
-    (version "0.6.1")
-    (source (origin
-              (method git-fetch)
-              (uri (git-reference
-                    (url "https://github.com/dpryan79/MethylDackel")
-                    (commit version)))
-              (file-name (git-file-name name version))
-              (sha256
-               (base32
-                "06kj76pyhzxfcjcpm840a3km3fa9994kfq4asglnb228pwak326z"))))
+    (version "0.6.2")
+    (source
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+              (url "https://github.com/dpryan79/MethylDackel")
+              (commit version)))
+       (file-name (git-file-name name version))
+       (sha256
+        (base32 "0v9hnhg67v9yylm166xdxyxx6rvp4j94flwi01cfk15x4vqj8wlx"))))
     (build-system gnu-build-system)
     (arguments
      (list
       #:test-target "test"
       #:make-flags
-      #~(list "CC=gcc"
-              "CFLAGS=-fcommon"
+      #~(list "CFLAGS=-fcommon"
               "LIBBIGWIG=-lBigWig"
+              (string-append "CC=" #$(cc-for-target))
               (string-append "prefix=" #$output "/bin/"))
       #:phases
-      '(modify-phases %standard-phases
-         (replace 'configure
-           (lambda _
-             (substitute* "Makefile"
-               (("install MethylDackel \\$\\(prefix\\)" match)
-                (string-append "install -d $(prefix); " match))))))))
+      #~(modify-phases %standard-phases
+          (delete 'configure)      ;no configure script
+          (add-before 'install 'create-bin
+            (lambda _
+              (mkdir-p (string-append #$output "/bin")))))))
     (inputs
      (list curl htslib libbigwig zlib))
-    ;; Needed for tests
     (native-inputs
-     (list python-wrapper))
+     (list python-minimal-wrapper))
     (home-page "https://github.com/dpryan79/MethylDackel")
     (synopsis "Universal methylation extractor for BS-seq experiments")
     (description
