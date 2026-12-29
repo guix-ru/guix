@@ -9774,7 +9774,7 @@ protocol as specified in @url{https://rfc-editor.org/rfc/rfc6455.html, RFC
 (define-public go-github-com-goccy-go-json
   (package
     (name "go-github-com-goccy-go-json")
-    (version "0.10.5")
+    (version "0.12.0")
     (source
      (origin
        (method git-fetch)
@@ -9783,7 +9783,7 @@ protocol as specified in @url{https://rfc-editor.org/rfc/rfc6455.html, RFC
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0kbb7d4xal1y65fnb152icqjkhrk19b4h3344xmzl3grc4rdxj1n"))
+        (base32 "1k9w4yqcb16w544maz07rnsbsh8jc3xdkq6l9lzr4cwvr7d0q4zm"))
        (modules '((guix build utils)))
        (snippet '(delete-file-recursively "benchmarks"))))
     (build-system go-build-system)
