@@ -15231,7 +15231,7 @@ documentation for usage.")
 (define-public go-github-com-google-s2a-go
   (package
     (name "go-github-com-google-s2a-go")
-    (version "0.1.9")
+    (version "0.1.11")
     (source
      (origin
        (method git-fetch)
@@ -15240,19 +15240,20 @@ documentation for usage.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "19d2n9w3lm08iiggj9nm4wh64czjbkis3kyvzsy6cqmlyjykch0v"))))
+        (base32 "14pv2gfpmsx1w7s3kv7xmg2sfvmwg4x8rivpchja94jayy3wvhgb"))))
     (build-system go-build-system)
     (arguments
      (list
       #:tests? #f
       #:import-path "github.com/google/s2a-go"))
+    (native-inputs
+     (list go-github-com-google-go-cmp))
     (propagated-inputs
      (list go-google-golang-org-protobuf
            go-google-golang-org-grpc
            go-google-golang-org-appengine
            go-golang-org-x-sync
-           go-golang-org-x-crypto
-           go-github-com-google-go-cmp))
+           go-golang-org-x-crypto))
     (home-page "https://github.com/google/s2a-go")
     (synopsis "Secure Session Agent Client Libraries")
     (description
