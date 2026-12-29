@@ -32728,6 +32728,32 @@ transparency log implementations, including checkpoint and proof formats.")
 Merkle tree} implementation in Golang.")
     (license license:asl2.0)))
 
+(define-public go-github-com-twmb-avro
+  (package
+    (name "go-github-com-twmb-avro")
+    (version "1.11.0")
+    (source
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+              (url "https://github.com/twmb/avro")
+              (commit (string-append "v" version))))
+       (file-name (git-file-name name version))
+       (sha256
+        (base32 "0nbdpy89x8mw25xw3vyzipk40fq2i5i3xj7idpcj1fmkmpvcp3nd"))))
+    (build-system go-build-system)
+    (arguments
+     (list
+      #:import-path "github.com/twmb/avro"))
+    (propagated-inputs (list go-github-com-klauspost-compress))
+    (home-page "https://github.com/twmb/avro")
+    (synopsis "Avro encoder/decoder in Go")
+    (description
+     "Package avro encodes and decodes
+@@url{https://avro.apache.org/docs/current/specification/, Avro specification}
+data.")
+    (license license:expat)))
+
 (define-public go-github-com-twpayne-go-shell
   (package
     (name "go-github-com-twpayne-go-shell")
