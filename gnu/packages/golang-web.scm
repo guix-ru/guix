@@ -25341,7 +25341,7 @@ functions with defaults and environment variable support as defined by the
   (package
     (name
      "go-go-opentelemetry-io-contrib-instrumentation-google-golang-org-grpc-otelgrpc")
-    (version "0.59.0")
+    (version "0.71.0")
     (source
      (origin
        (method git-fetch)
@@ -25351,7 +25351,7 @@ functions with defaults and environment variable support as defined by the
                                            #:subdir "instrumentation/google.golang.org/grpc/otelgrpc"))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "17kyba5816983migninw6v2si2d28j32973c0x8i08fswrjz5dm0"))))
+        (base32 "1l9dd7z1pphcq4d0jyxjg5wi2l5l4ay53p5fjk891wpyyw46viac"))))
     (build-system go-build-system)
     (arguments
      (list
@@ -25359,8 +25359,7 @@ functions with defaults and environment variable support as defined by the
       "go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc"
       #:unpack-path "go.opentelemetry.io/contrib"))
     (native-inputs
-     (list go-github-com-stretchr-testify
-           go-go-uber-org-goleak))
+     (list go-github-com-stretchr-testify))
     (propagated-inputs
      (list go-go-opentelemetry-io-otel
            go-go-opentelemetry-io-otel-exporters-stdout-stdouttrace
@@ -25368,7 +25367,7 @@ functions with defaults and environment variable support as defined by the
            go-go-opentelemetry-io-otel-sdk
            go-go-opentelemetry-io-otel-sdk-metric
            go-go-opentelemetry-io-otel-trace
-           go-google-golang-org-grpc
+           go-google-golang-org-grpc-bootstrap
            go-google-golang-org-protobuf))
     (home-page "https://go.opentelemetry.io/contrib")
     (synopsis "OTLP instrumentation library for @code{google.golang.org/grpc}")
