@@ -22610,20 +22610,22 @@ broadly useful for viral amplicon-based sequencing.")
 (define-public python-pyliftover
   (package
     (name "python-pyliftover")
-    (version "0.4")
-    ;; The version of pypi does not include test data.
+    (version "0.4.1")
     (source
      (origin
        (method git-fetch)
        (uri (git-reference
-             (url "https://github.com/konstantint/pyliftover")
-             (commit version)))
+              (url "https://github.com/konstantint/pyliftover")
+              (commit version)))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1j8jp9iynv2l3jv5pr0pn0p3azlama1bqg233piglzm6bqh3m2m3"))))
+        (base32 "0dp0rdahkayyhbrn0hpkghva6p7sds4i0zwjr13nvblcym2hzcx8"))))
     (build-system pyproject-build-system)
     (arguments
-     `(#:tests? #f)) ;the tests access the web
+     ;; The project was last time updated on <2024-02-08> could be not
+     ;; compatible with Python 3.12+, 4 of 7 tests failed with error:
+     ;; AttributeError: 'NoneType' object has no attribute 'readline'
+     (list #:tests? #f))
     (native-inputs (list python-pytest python-setuptools))
     (home-page "https://github.com/konstantint/pyliftover")
     (synopsis
