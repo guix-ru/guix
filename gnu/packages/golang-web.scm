@@ -27205,56 +27205,78 @@ Google Cloud Platform}.")
 (define-public go-google-golang-org-grpc
   (package
     (name "go-google-golang-org-grpc")
-    (version "1.69.2")
+    (version "1.86.0")
     (source
      (origin
        (method git-fetch)
        (uri (git-reference
-             (url "https://github.com/grpc/grpc-go")
-             (commit (string-append "v" version))))
+              (url "https://github.com/grpc/grpc-go")
+              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0bvwnhgg04zhzwb9pxsv3n0c96hci5mdnpdaxr4ggy2m28df2q6m"))
-       (modules '((guix build utils)))
+        (base32 "0hbizb0amazclplqq47yr6riayam44rrrqvrllbagg9x6hhhgmxr"))
        (snippet
-        #~(begin
-            ;; Submodules with their own go.mod files and packaged separately:
-            ;;
-            ;; - google.golang.org/grpc/cmd/protoc-gen-go-grpc
-            ;; - google.golang.org/grpc/examples
-            ;; - google.golang.org/grpc/gcp/observability
-            ;; - google.golang.org/grpc
-            ;; - google.golang.org/grpc/interop/observability
-            ;; - google.golang.org/grpc/interop/xds
-            ;; - google.golang.org/grpc/security/advancedtls/examples
-            ;; - google.golang.org/grpc/security/advancedtls
-            ;; - google.golang.org/grpc/stats/opencensus
-            ;; - google.golang.org/grpc/test/tools
-            (for-each delete-file-recursively
-                      (list "cmd/protoc-gen-go-grpc"
-                            "examples"
-                            "gcp/observability"
-                            "interop/observability"
-                            "interop/xds"
-                            "security/advancedtls/examples"
-                            "security/advancedtls"
-                            "stats/opencensus"
-                            "test/tools"))))))
+        ;; Submodules with their own go.mod files and packaged separately.
+        #~(begin (use-modules (guix build utils))
+                 (delete-file "go.mod")
+                 (for-each (lambda (go.mod)
+                             (delete-file-recursively (dirname go.mod)))
+                           (find-files "." "go\\.mod$"))))))
     (build-system go-build-system)
     (arguments
      (list
-      #:tests? #f ; TODO: full test suite needs more packages
-      #:import-path "google.golang.org/grpc"))
+      #:import-path "google.golang.org/grpc"
+      ;; XXX: These might highlight incompatibility with
+      ;; go-github-com-envoyproxy-go-control-plane, only run some portion of
+      ;; the tests.
+      #:test-flags
+      #~(list "-skip" (string-join
+                       (list "Test/DNSResolver_Basic"
+                             "Test/DNSResolver_ResolveNow"
+                             "Test/DisableServiceConfig"
+                             "Test/MinResolutionInterval"
+                             "Test/Provider_UpdateFailureSPIFFE"
+                             "TestSPIFFEBundleMapFailures")
+                       "|"))
+      #:test-subdirs
+      #~(list "." "mem" "peer" "codes" "stats" "health" "status"
+              "interop" "metadata" "test" "admin/..."
+              "authz/..." "binarylog" "stats" "attributes" "grpclog/..."
+              "balancer" "channelz/..." "encoding/..." "internal/mem"
+              "internal/wrr" "resolver/..." "benchmark/..." "internal/idle"
+              "internal/cache" "internal/stats" "credentials/..."
+              "internal/buffer" "internal/status" "reflection/test"
+              "experimental/..." "internal/channelz"
+              "internal/grpcsync" "internal/grpctest" "internal/grpcutil"
+              "internal/metadata" "internal/optional" "internal/binarylog"
+              "internal/envconfig" "internal/hierarchy" "internal/leakcheck"
+              "internal/testutils" "internal/transport" "internal/googlecloud"
+              "internal/balancer/..." "internal/resolver/..."
+              "internal/balancergroup" "internal/profiling/..."
+              "internal/serviceconfig" "internal/transport/..."
+              "internal/credentials/..." "internal/proxyattributes")
+      #:phases
+      #~(modify-phases %standard-phases
+          (add-before 'unpack 'post-boostrap-cleanup
+            (lambda* (#:key import-path #:allow-other-keys)
+              (with-directory-excursion (string-append "src/" import-path)
+                (delete-file-recursively "."))))
+          (add-before 'build 'go-generate
+            (lambda* (#:key import-path #:allow-other-keys)
+              (with-directory-excursion (string-append "src/" import-path)
+                (invoke "go" "generate" "-v" "-n" "./...")))))))
+    (native-inputs
+     (list go-github-com-google-go-cmp))
     (propagated-inputs
      (list go-github-com-cespare-xxhash-v2
-           ;; go-github-com-cncf-xds-go
-           ;; go-github-com-envoyproxy-go-control-plane
-           ;; go-github-com-envoyproxy-go-control-plane-envoy
+           go-github-com-cncf-xds-go
+           go-github-com-envoyproxy-go-control-plane
+           go-github-com-envoyproxy-go-control-plane-envoy
            go-github-com-golang-glog
            go-github-com-golang-protobuf
-           go-github-com-google-go-cmp
            go-github-com-google-uuid
-           ;; go-go-opentelemetry-io-contrib-detectors-gcp
+           go-github-com-spiffe-go-spiffe-v2
+           go-go-opentelemetry-io-contrib-detectors-gcp
            go-go-opentelemetry-io-otel
            go-go-opentelemetry-io-otel-metric
            go-go-opentelemetry-io-otel-sdk
@@ -27264,6 +27286,8 @@ Google Cloud Platform}.")
            go-golang-org-x-oauth2
            go-golang-org-x-sync
            go-golang-org-x-sys
+           go-gonum-org-v1-gonum
+           go-google-golang-org-genproto-googleapis-api
            go-google-golang-org-genproto-googleapis-rpc
            go-google-golang-org-protobuf))
     (home-page "https://google.golang.org/grpc")
