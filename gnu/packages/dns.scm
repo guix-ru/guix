@@ -805,7 +805,7 @@ Dynamic DNS update utility
 (define-public dnscrypt-proxy
   (package
     (name "dnscrypt-proxy")
-    (version "2.1.18")
+    (version "2.1.22")
     (source
      (origin
        (method git-fetch)
@@ -814,22 +814,19 @@ Dynamic DNS update utility
               (commit version)))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1dh22j428a631nxg7wgf4szmnyscwpm7z1dj8pizabjmsgcm4p9s"))
+        (base32 "03jhm45sy3x79zqibgqgm4gl9p0pi7254nhld9nz1qqxbc6vw9fy"))
        (snippet
         #~(begin
             (use-modules (guix build utils))
-            (delete-file-recursively "vendor")
-            ;; Old version has been deprecated for a long time use v22 instead.
-            (substitute* (find-files "." "\\.go$")
-              (("github.com/coreos/go-systemd")
-               "github.com/coreos/go-systemd/v22"))))))
+            (delete-file-recursively "vendor")))))
     (build-system go-build-system)
     (arguments
      (list
       #:install-source? #f
-      #:import-path "github.com/dnscrypt/dnscrypt-proxy/dnscrypt-proxy"
+      #:go go-1.27
+      #:import-path "github.com/dnscrypt/dnscrypt-proxy/..."
       #:unpack-path "github.com/dnscrypt/dnscrypt-proxy"
-      #:test-subdirs #~(list "../...")
+      #:embed-files #~(list "data.bin")
       #:phases
       #~(modify-phases %standard-phases
           (add-after 'install 'install-config-file
@@ -852,7 +849,7 @@ Dynamic DNS update utility
            go-github-com-dchest-safefile
            go-github-com-fsnotify-fsnotify
            go-github-com-gorilla-websocket
-           go-github-com-hashicorp-go-immutable-radix
+           go-github-com-hashicorp-go-immutable-radix-v2
            go-github-com-hectane-go-acl
            go-github-com-jedisct1-dlog
            go-github-com-jedisct1-go-clocksmith
@@ -865,7 +862,7 @@ Dynamic DNS update utility
            go-github-com-k-sone-critbitgo
            go-github-com-kardianos-service
            go-github-com-lifenjoiner-dhcpdns
-           go-github-com-miekg-dns
+           go-github-com-oneregex-revera-go
            go-github-com-powerman-check
            go-github-com-quic-go-quic-go
            go-golang-org-x-crypto
