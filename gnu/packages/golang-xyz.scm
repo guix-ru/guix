@@ -2755,7 +2755,7 @@ parsing.")
 (define-public go-github-com-apache-arrow-go-v18
   (package
     (name "go-github-com-apache-arrow-go-v18")
-    (version "18.7.0")
+    (version "18.9.0")
     (source
      (origin
        (method git-fetch)
@@ -2764,7 +2764,7 @@ parsing.")
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0wgkl2983xr1xmrd6zwfrwrx5n0m7bmaaawx36xz3i838nls58yk"))))
+        (base32 "1lbfxhrd3qrnwahsj2bvi5cryaa7r6pc73c8f64k7jwlyb1qhikr"))))
     (build-system go-build-system)
     (arguments
      (list
@@ -2772,17 +2772,23 @@ parsing.")
       #:import-path "github.com/apache/arrow-go/v18"
       #:test-subdirs
       ;; XXX: Remove when all inputs are packaged.
-      #~(list "arrow/math" "arrow/util" "arrow/arrio" "arrow/flight"
-              "arrow/memory" "arrow/scalar" "arrow/tensor" "arrow/bitutil"
-              "arrow/decimal" "arrow/encoded" "arrow/float16" "internal/utils"
+      #~(list "arrow" "arrow/ipc" "arrow/math" "arrow/util" "arrow/array"
+              "arrow/arrio" "arrow/flight" "arrow/memory" "arrow/scalar"
+              "arrow/tensor" "arrow/bitutil" "arrow/compute" "arrow/decimal"
+              "arrow/encoded" "arrow/float16" "internal/utils" "parquet/schema"
               "parquet/variant" "arrow/decimal128" "arrow/decimal256"
-              "internal/hashing" "internal/bitutils" "arrow/flight/session"
+              "arrow/extensions" "internal/hashing" "parquet/compress"
+              "parquet/metadata" "internal/bitutils" "arrow/compute/exec"
+              "parquet/encryption" "arrow/flight/session"
               "parquet/internal/bmi" "arrow/array/arreflect"
               "arrow/flight/flightsql" "arrow/internal/arrjson"
-              "arrow/ipc/cmd/arrow-ls" "arrow/ipc/cmd/arrow-cat"
-              "arrow/memory/mallocator" "arrow/internal/dictutils"
-              "arrow/internal/testing/tools" "arrow/flight/flightsql/driver"
-              "arrow/compute/internal/kernels"
+              "arrow/ipc/cmd/arrow-ls" "parquet/internal/utils"
+              "arrow/ipc/cmd/arrow-cat" "arrow/memory/mallocator"
+              "arrow/internal/dictutils" "parquet/internal/encoding"
+              "parquet/cmd/parquet_reader" "parquet/internal/encryption"
+              "parquet/internal/geospatial" "arrow/internal/testing/tools"
+              "arrow/flight/flightsql/driver" "arrow/compute/internal/kernels"
+              "arrow/flight/flightsql/example"
               "arrow/ipc/cmd/arrow-file-to-stream"
               "arrow/ipc/cmd/arrow-stream-to-file"
               "parquet/internal/encoding/streaming"
@@ -2791,16 +2797,19 @@ parsing.")
      (list go-github-com-stretchr-testify))
     (propagated-inputs
      (list go-github-com-andybalholm-brotli
+           go-github-com-apache-thrift
            go-github-com-cespare-xxhash-v2
            go-github-com-goccy-go-json
            go-github-com-google-flatbuffers
            go-github-com-google-uuid
+           go-github-com-hamba-avro-v2
            go-github-com-klauspost-compress
            go-github-com-klauspost-cpuid-v2
            go-github-com-pierrec-lz4-v4
            go-github-com-pterm-pterm
            go-github-com-stoewer-go-strcase
            go-github-com-tidwall-sjson
+           go-github-com-twmb-avro
            go-github-com-zeebo-xxh3
            go-golang-org-x-exp
            go-golang-org-x-sync
@@ -2811,8 +2820,8 @@ parsing.")
            go-modernc-org-sqlite
 
            ;; TODO: Complete packaging.
-           ;; go-github-com-apache-thrift
-           ;; go-github-com-hamba-avro-v2
+           ;; They need buf to produce go source from proto files, see:
+           ;; <https://github.com/substrait-io/substrait-protobuf>.
            ;; go-github-com-substrait-io-substrait-go-v8
            #;go-github-com-substrait-io-substrait-protobuf-go))
     (home-page "https://github.com/apache/arrow-go")
