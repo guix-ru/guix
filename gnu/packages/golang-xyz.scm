@@ -9064,7 +9064,7 @@ structs in the Go programming language.")
 (define-public go-github-com-d5-tengo-v2
   (package
     (name "go-github-com-d5-tengo-v2")
-    (version "2.17.0")
+    (version "3.0.0")
     (source
      (origin
        (method git-fetch)
@@ -9073,7 +9073,7 @@ structs in the Go programming language.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "12h7fg2hj9s64hzsv5mz0pl9q1hf1lw3b5k9fr40nfqlq1bw84da"))))
+        (base32 "1c2k5yniqjkwl2azkid7qizfnrr5a5kr6xb5rw5n2gfk5gf8hbw2"))))
     (build-system go-build-system)
     (outputs '("out" "doc"))
     (arguments
