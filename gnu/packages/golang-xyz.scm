@@ -35015,7 +35015,7 @@ pick one that suits you.")
 (define-public go-github-com-zclconf-go-cty
   (package
     (name "go-github-com-zclconf-go-cty")
-    (version "1.19.0")
+    (version "1.20.1")
     (source
      (origin
        (method git-fetch)
@@ -35024,7 +35024,7 @@ pick one that suits you.")
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "00ab3fy33isw1hm8zghyic5f7baic2bckcxpkm6ziz8n24lz2ajw"))))
+        (base32 "05bassgfmp8hwdmmfpb69h5xr4jdj03c5mhfsggs602hw0m3zdvd"))))
     (build-system go-build-system)
     (arguments
      (list
