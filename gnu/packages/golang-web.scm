@@ -2517,6 +2517,37 @@ particular test phases or milestones have been reached. It is part of the
      "This package provides a Go client library to access the Openwhisk API.")
     (license license:asl2.0)))
 
+(define-public go-github-com-apache-thrift
+  (package
+    (name "go-github-com-apache-thrift")
+    (version "0.25.0")
+    (source
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+             (url "https://github.com/apache/thrift")
+             (commit (string-append "v" version))))
+       (file-name (git-file-name name version))
+       (sha256
+        (base32 "0pfb4h9j76yds75czpijkcclfn0pivay5k20qjjymawh7akb2wb5"))))
+    (build-system go-build-system)
+    (arguments
+     (list
+      ;; Source only package.
+      #:skip-build? #t
+      #:tests? #f
+      #:import-path "github.com/apache/thrift"))
+    (home-page "https://thrift.apache.org/")
+    (synopsis "Apache Thrift")
+    (description
+     "Thrift is a lightweight, language-independent software stack for
+point-to-point RPC implementation.  Thrift provides clean abstractions and
+implementations for data transport, data serialization, and application level
+processing.  The code generation system takes a simple definition language as
+input and generates code across programming languages that uses the abstracted
+stack to build interoperable RPC clients and servers.")
+    (license license:asl2.0)))
+
 (define-public go-github-com-aperturerobotics-json-iterator-lite
   (package
     (name "go-github-com-aperturerobotics-json-iterator-lite")
