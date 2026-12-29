@@ -25687,7 +25687,7 @@ display telemetry stats.")
 (define-public go-go-opentelemetry-io-otel
   (package
     (name "go-go-opentelemetry-io-otel")
-    (version "1.42.0")
+    (version "1.46.0")
     (source
      (origin
        (method git-fetch)
@@ -25696,7 +25696,7 @@ display telemetry stats.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1mxj3gv04lh0lss2fk4c5n23m55qm4zy1caa3fqxmnjhy0yjm6rf"))
+        (base32 "0mbwrsbbi1s5qsr3m9yl5x1p899l2sjpm3lyc2va6s2hvy5k6y7g"))
        (modules '((guix build utils)))
        (snippet
         #~(begin
