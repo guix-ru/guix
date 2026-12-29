@@ -182,6 +182,16 @@ cat ~a | sudo -u zabbix psql zabbix;
                          'failure))))
              marionette))
 
+          ;; The Zabbix server exits when it finds a database that is not
+          ;; fully provisioned so keep it stopped until it is. Wait for it to
+          ;; be started first as otherwise stopping it has no effect.
+          (marionette-eval
+           '(begin
+              (use-modules (gnu services herd))
+              (wait-for-service 'zabbix-server)
+              (stop-service 'zabbix-server))
+           marionette)
+
           (test-assert "postgres service running"
             (marionette-eval
              '(begin
