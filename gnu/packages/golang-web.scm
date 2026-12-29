@@ -7749,17 +7749,22 @@ implements the discovery service APIs defined in
 
 (define-public go-github-com-envoyproxy-go-control-plane-envoy
   (package
+    ;; envoy/v1.40.0 (2026-10-14); for go-google-golang-org-grpc@1.86.0.
     (name "go-github-com-envoyproxy-go-control-plane-envoy")
-    (version "1.40.0")
+    (properties '((commit . "9c4befd3c4192424412db28229e1fe3d901a375e")
+                  (revision . "0")))
+    (version (git-version "1.40.0"
+                          (assoc-ref properties 'revision)
+                          (assoc-ref properties 'commit)))
     (source
      (origin
        (method git-fetch)
        (uri (git-reference
               (url "https://github.com/envoyproxy/go-control-plane")
-              (commit (go-version->git-ref version #:subdir "envoy"))))
+              (commit (assoc-ref properties 'commit))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0hcsgfhpzzlr37giwv3x5jbwq3ljx389rhmvlf5zf55fybvh2w1r"))
+        (base32 "0mkif0gsfzcwla2qdy1nzx4q442vd5fmpkxj6d45d5i5ldlik758"))
        (modules '((guix build utils)))
        (snippet #~(delete-all-but "." "envoy"))))
     (build-system go-build-system)
