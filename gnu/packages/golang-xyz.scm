@@ -15963,6 +15963,40 @@ It converts raw time durations into a more readable format, such as
 @code{2 weeks 3 days 4 hours 5 minutes 6 seconds}.")
     (license license:expat)))
 
+(define-public go-github-com-hamba-avro-v2
+  (package
+    (name "go-github-com-hamba-avro-v2")
+    (version "2.31.0")
+    (source
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+              (url "https://github.com/hamba/avro")
+              (commit (string-append "v" version))))
+       (file-name (git-file-name name version))
+       (sha256
+        (base32 "1mn39xnvsgwx10drijhayi1qnxkigfasfxpy58h7905dl2va7h8g"))))
+    (build-system go-build-system)
+    (arguments
+     (list
+      #:import-path "github.com/hamba/avro/v2"))
+    (native-inputs
+     (list go-github-com-stretchr-testify))
+    (propagated-inputs
+     (list go-github-com-ettle-strcase
+           go-github-com-go-viper-mapstructure-v2
+           go-github-com-golang-snappy
+           go-github-com-json-iterator-go
+           go-github-com-klauspost-compress
+           go-github-com-modern-go-reflect2
+           go-golang-org-x-tools))
+    (home-page "https://github.com/hamba/avro")
+    (synopsis "Go Avro codec")
+    (description
+     "Package avro implements encoding and decoding of Avro as defined by the
+Avro specification.")
+    (license license:expat)))
+
 (define-public go-github-com-hanwen-go-fuse
   (package
     (name "go-github-com-hanwen-go-fuse")
