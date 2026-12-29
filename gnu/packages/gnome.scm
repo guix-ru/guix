@@ -7805,40 +7805,59 @@ such as gzip tarballs.")
            "-Dleader=enabled"
            "-Dservices=enabled"
            "-Dstartup=enabled"
-           "-Ddbus_service=enabled"
-           (string-append "-Dguile_load_path="
-                          (string-join
-                           (search-path-as-list
-                            '("/share/guile/site/3.0")
-                            inputs)
-                           ":"))
-           (string-append "-Dguile_load_compiled_path="
-                          (string-join
-                           (search-path-as-list
-                            '("/lib/guile/3.0/site-ccache")
-                            inputs)
-                           ":"))))
+           "-Ddbus_service=enabled"))
+      #:imported-modules `((guix build guile-build-system)
+                           ,@%meson-build-system-modules)
       #:modules '((ice-9 ftw)
                   (guix build meson-build-system)
+                  ((guix build guile-build-system)
+                   #:select (target-guile-effective-version))
                   (guix build utils))
       #:phases
       #~(modify-phases %standard-phases
+          (add-after 'unpack 'preserve-guile-load-path
+            (lambda _
+              ;; Preserve the Guile load path provided by the build
+              ;; environment.
+              (substitute* "pre-inst-env.in"
+                (("^GUILE_LOAD_PATH=.*")
+                 (string-append "GUILE_LOAD_PATH="
+                                (getenv "GUILE_LOAD_PATH") "\n"))
+                (("^GUILE_LOAD_COMPILED_PATH=.*")
+                 (string-append "GUILE_LOAD_COMPILED_PATH="
+                                (getenv "GUILE_LOAD_COMPILED_PATH")
+                                "\n")))
+              (substitute* "meson.build"
+                (("^guile_load_path =.*")
+                 (string-append "guile_load_path = '"
+                                (getenv "GUILE_LOAD_PATH")
+                                "'\n"))
+                (("^guile_load_compiled_path =.*")
+                 (string-append "guile_load_compiled_path = '"
+                                (getenv "GUILE_LOAD_COMPILED_PATH")
+                                "'\n")))))
           (add-after 'install 'wrap-scripts
             (lambda* (#:key inputs #:allow-other-keys)
+              (define guile-version
+                (target-guile-effective-version))
+
               (let ((bin (string-append #$output "/bin")))
                 (for-each
                  (lambda (script)
                    (format #t "Wrapping ~a~%" script)
                    (wrap-program (string-append bin "/" script)
                      `("GUILE_LOAD_PATH" ":" prefix
-                       ,(list (string-append #$output "/share/guile/site/3.0")))
+                       ,(list (string-append #$output
+                                             "/share/guile/site/" guile-version)))
                      `("GUILE_LOAD_COMPILED_PATH" ":" prefix
-                       ,(list (string-append #$output "/lib/guile/3.0/site-ccache")))
+                       ,(list (string-append #$output "/lib/guile/"
+                                             guile-version "/site-ccache")))
 
                      ;; Allow it to find its own extensions such as
                      ;; libgsm-exported-manager.so.
                      `("GUILE_EXTENSIONS_PATH" ":" prefix
-                       ,(list (string-append #$output "/lib/guile/3.0/extensions")))
+                       ,(list (string-append #$output "/lib/guile/"
+                                             guile-version "/extensions")))
 
                      `("GI_TYPELIB_PATH" ":" = ;FIXME “prefix” or “=”?
                        (,(getenv "GI_TYPELIB_PATH")))
