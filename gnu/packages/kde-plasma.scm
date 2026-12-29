@@ -1874,6 +1874,10 @@ for xdg-desktop-portal that is using Qt/KF5.")
                              ffmpegthumbs
                              flatpak ;for discover
                              flatpak-kcm ;to manage flatpak app permissions
+                             font-google-noto
+                             font-google-noto-sans-cjk
+                             font-google-noto-emoji
+                             font-hack
                              kactivitymanagerd
                              kdeclarative ;required by sddm breeze theme
                              kde-cli-tools
