@@ -200,6 +200,9 @@ hostlist   relay_from_hosts = localhost
 
 never_users =
 
+# Only test receiving: this configuration has no routers.
+queue_only = true
+
 acl_smtp_rcpt = acl_check_rcpt
 acl_smtp_data = acl_check_data
 
