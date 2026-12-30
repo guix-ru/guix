@@ -90,6 +90,7 @@
   #:use-module (gnu packages golang-maths)
   #:use-module (gnu packages golang-web)
   #:use-module (gnu packages golang-xyz)
+  #:use-module (gnu packages groff)
   #:use-module (gnu packages java)
   #:use-module (gnu packages julia)
   #:use-module (gnu packages man)
@@ -1883,7 +1884,7 @@ JSON for post-processing
 (define-public miller
   (package
     (name "miller")
-    (version "6.17.0")
+    (version "6.25.0")
     (source
      (origin
        (method git-fetch)
@@ -1892,7 +1893,7 @@ JSON for post-processing
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "065izww0f0qb80z95zvzpbr4mmcs8vrzgv10rjwfqyry9kzknpkb"))))
+        (base32 "15klfzlkh5jfalhm3hp4mjxv3dddnmiwvlg1isway3626z821wfx"))))
     (build-system go-build-system)
     (arguments
      (list
@@ -1901,7 +1902,6 @@ JSON for post-processing
       #:unpack-path "github.com/johnkerl/miller"
       #:phases
       #~(modify-phases %standard-phases
-          ;; TODO: Build all provided documentation.
           (add-after 'install 'install-man-pages
             (lambda* (#:key unpack-path #:allow-other-keys)
               (with-directory-excursion (string-append "src/" unpack-path)
@@ -1910,20 +1910,23 @@ JSON for post-processing
     (native-inputs
      (list go-github-com-facette-natsort
            go-github-com-johnkerl-lumin
+           go-github-com-johnkerl-pgpg-go
            go-github-com-kballard-go-shellquote
            go-github-com-klauspost-compress
            go-github-com-kshedden-statmodel
            go-github-com-lestrrat-go-strftime
            go-github-com-mattn-go-isatty
+           go-github-com-modelcontextprotocol-go-sdk
+           ;; go-github-com-nine-lives-later-go-windows-terminal-sequences
            go-github-com-pkg-profile
+           go-github-com-rivo-uniseg
            go-github-com-stretchr-testify
+           go-go-yaml-in-yaml-v3
            go-golang-org-x-sys
            go-golang-org-x-term
            go-golang-org-x-text
-           go-gopkg-in-yaml-v3
            go-pault-ag-go-debian
-           python-wrapper
-           ruby))
+           groff))
     (home-page "https://miller.readthedocs.io/")
     (synopsis "Text-formatted data processing tool")
     (description
