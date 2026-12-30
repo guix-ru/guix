@@ -18336,7 +18336,7 @@ part of @url{https://github.com/pion, Pion} WebRTC implementation.")
 (define-public go-github-com-pion-interceptor
   (package
     (name "go-github-com-pion-interceptor")
-    (version "0.1.44")
+    (version "0.1.54")
     (source
      (origin
        (method git-fetch)
@@ -18345,7 +18345,7 @@ part of @url{https://github.com/pion, Pion} WebRTC implementation.")
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1k180k2c23pbn03mx8sr31r0bi3zbgv74kkb6wnc74b4awbzj5ni"))))
+        (base32 "00f2vas4m6ikhg9kxzm1vjkqy7xi03a84fgrd5sci08y534df875"))))
     (build-system go-build-system)
     (arguments
      (list
@@ -18356,7 +18356,7 @@ part of @url{https://github.com/pion, Pion} WebRTC implementation.")
      (list go-github-com-pion-logging
            go-github-com-pion-rtcp
            go-github-com-pion-rtp
-           go-github-com-pion-transport-v3
+           go-github-com-pion-transport-v5
            go-golang-org-x-time))
     (home-page "https://github.com/pion/interceptor")
     (synopsis "Pluggable RTP/RTCP processors for building real time communication")
