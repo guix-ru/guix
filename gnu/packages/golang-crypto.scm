@@ -5518,7 +5518,7 @@ Protocol.")
 (define-public go-go-step-sm-crypto
   (package
     (name "go-go-step-sm-crypto")
-    (version "0.92.1")
+    (version "0.95.0")
     (source
      (origin
        (method git-fetch)
@@ -5527,7 +5527,7 @@ Protocol.")
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1iznqk49b802x9ywl13sbd2wf7dqcm735if5pkwc76m088qcss8g"))))
+        (base32 "041r80m038c0gppsky7zgba399ahfk0mikgyab7jzns4wzhczjfi"))))
     (build-system go-build-system)
     (arguments
      (list
@@ -5554,22 +5554,23 @@ Protocol.")
     (propagated-inputs
      (list go-cloud-google-com-go-kms
            go-filippo-io-edwards25519
-           go-github-com-aws-aws-sdk-go-v2-config
-           go-github-com-aws-aws-sdk-go-v2-service-kms
            go-github-com-azure-azure-sdk-for-go-sdk-azcore
            go-github-com-azure-azure-sdk-for-go-sdk-azidentity
            go-github-com-azure-azure-sdk-for-go-sdk-security-keyvault-azkeys
+           go-github-com-masterminds-sprig-v3
+           go-github-com-aws-aws-sdk-go-v2-config
+           go-github-com-aws-aws-sdk-go-v2-service-kms
+           go-github-com-eclipse-keypont-crypto11-v2
+           go-github-com-eclipse-keypont-pkcs11-go
            go-github-com-go-jose-go-jose-v4
            go-github-com-go-piv-piv-go-v2
            go-github-com-google-go-tpm
            go-github-com-google-go-tpm-tools
            go-github-com-googleapis-gax-go-v2
-           go-github-com-masterminds-sprig-v3
            go-github-com-peterbourgon-diskv-v3
            go-github-com-pkg-errors
            go-github-com-schollz-jsonstore
            go-github-com-smallstep-go-attestation
-           go-github-com-thalesgroup-crypto11
            go-golang-org-x-crypto
            go-golang-org-x-net
            go-golang-org-x-sys
