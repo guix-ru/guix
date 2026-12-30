@@ -18158,6 +18158,41 @@ Security} implementation for
 Golang.")
     (license license:expat)))
 
+(define-public go-github-com-pion-dtls-v4
+  (package
+    (inherit go-github-com-pion-dtls-v3)
+    (name "go-github-com-pion-dtls-v4")
+    (version "4.0.4")
+    (source
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+              (url "https://github.com/pion/dtls")
+              (commit (string-append "v" version))))
+       (file-name (git-file-name name version))
+       (sha256
+        (base32 "0awhasqv8a6895fwi3qssxxyhf25fl7xjkjynbcmdbs4dm4vklzp"))))
+    (build-system go-build-system)
+    (arguments
+     (list
+      #:import-path "github.com/pion/dtls/v4"
+      #:phases
+      #~(modify-phases %standard-phases
+          (add-after 'unpack 'remove-examples
+            (lambda* (#:key tests? import-path #:allow-other-keys)
+              (with-directory-excursion (string-append "src/" import-path)
+                (delete-file-recursively "examples"))))
+          (add-before 'check 'pre-check
+            (lambda* (#:key tests? #:allow-other-keys)
+              (when tests?
+                (setenv "GODEBUG" "asynctimerchan=0")))))))
+    (propagated-inputs
+     (list go-github-com-pion-logging
+           go-github-com-pion-transport-v5
+           go-golang-org-x-crypto
+           go-golang-org-x-sys
+           go-golang-org-x-term))))
+
 (define-public go-github-com-pion-ice
   (package
     (name "go-github-com-pion-ice")
