@@ -236,9 +236,9 @@ small environment which enables substantial applications to be developed with
 it.")
     (license license:bsd-2)))
 
-(define-public trealla
+(define-public trealla-prolog
   (package
-    (name "trealla")
+    (name "trealla-prolog")
     (version "4.2.15")
     (source
      (origin
@@ -308,6 +308,9 @@ interpreter with ISO Prolog aspirations.")
      (list license:expat
            ;; The tiny-regex-c library uses the Unlicense license.
            license:unlicense))))
+
+;; Deprecated on 2026-12-30.
+(define-deprecated-package trealla trealla-prolog)
 
 (define-public logtalk
   (package
