@@ -18040,7 +18040,7 @@ fast IP address lookups.")
 (define-public go-github-com-pion-datachannel
   (package
     (name "go-github-com-pion-datachannel")
-    (version "1.6.0")
+    (version "1.6.4")
     (source
      (origin
        (method git-fetch)
@@ -18049,7 +18049,7 @@ fast IP address lookups.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1la92n41rdsq798g49j8rbd0ryfkqy67iqn20cwwrl244k8g0gql"))))
+        (base32 "1w5amyg12kg1iszjwgx78ri54lh1kbrl6sfpgfz0s450s3bbsmkz"))))
     (build-system go-build-system)
     (arguments
      (list
@@ -18059,7 +18059,7 @@ fast IP address lookups.")
     (propagated-inputs
      (list go-github-com-pion-logging
            go-github-com-pion-sctp
-           go-github-com-pion-transport-v4))
+           go-github-com-pion-transport-v5))
     (home-page "https://github.com/pion/datachannel")
     (synopsis "Implementation of WebRTC Data Channels in Golang")
     (description
