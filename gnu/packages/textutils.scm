@@ -145,7 +145,7 @@ to DOS format and vice versa.")
 (define-public jd
   (package
     (name "jd")
-    (version "2.5.0")
+    (version "2.5.1")
     (source
      (origin
        (method git-fetch)
@@ -161,7 +161,7 @@ to DOS format and vice versa.")
             (delete-file-recursively "v2/internal/web/pack")
             (delete-file-recursively "v2/internal/web/ui")))
        (sha256
-        (base32 "0l05wchxixjcfzxxxxkznar0y49zwpbs3iyfl4ik5dx7xg0ryzjq"))))
+        (base32 "1dbpnh575fakvzjaw3g4g5np98k1d8gzkg33km3bnnlsilqg2iag"))))
     (build-system go-build-system)
     (arguments
      (list
@@ -170,10 +170,7 @@ to DOS format and vice versa.")
       #:unpack-path "github.com/josephburnett/jd"
       #:test-subdirs #~(list "../...")))
     (native-inputs
-     (list go-github-com-go-openapi-jsonpointer
-           go-github-com-stretchr-testify
-           go-go-yaml-in-yaml-v2
-           go-go-yaml-in-yaml-v3))
+     (list go-github-com-stretchr-testify go-go-yaml-in-yaml-v3))
     (home-page "https://github.com/josephburnett/jd")
     (synopsis "JSON diff and patch")
     (description
