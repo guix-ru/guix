@@ -18543,7 +18543,7 @@ Protocol,SCTP} as specified in
 (define-public go-github-com-pion-sdp-v3
   (package
     (name "go-github-com-pion-sdp-v3")
-    (version "3.0.17")
+    (version "3.0.20")
     (source
      (origin
        (method git-fetch)
@@ -18552,7 +18552,7 @@ Protocol,SCTP} as specified in
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "03i8csyagyh8ybm0niwsva7h1qgg9nn68mlhdxdrzxadf2564dn9"))))
+        (base32 "0dn22gfanzlz78wkij85qm64mzvfbq6y2m6af5aajj9ygf66zkbq"))))
     (build-system go-build-system)
     (arguments
      (list
