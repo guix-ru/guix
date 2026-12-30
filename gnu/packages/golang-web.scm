@@ -18506,7 +18506,7 @@ packetizer and depacketizer.")
 (define-public go-github-com-pion-sctp
   (package
     (name "go-github-com-pion-sctp")
-    (version "1.11.1")
+    (version "1.12.4")
     (source
      (origin
        (method git-fetch)
@@ -18515,18 +18515,23 @@ packetizer and depacketizer.")
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1n9wcp437f69pcjwzixxrkn801fys9vybaynh8gm2bc9w2b08dmk"))))
+        (base32 "16vfhszqfqjzmyi235fj8mr5hb5kmrfgrcign9lsph2hmz3wx02w"))))
     (build-system go-build-system)
     (arguments
      (list
       #:import-path "github.com/pion/sctp"
-      #:test-flags #~(list "-vet=off")))
+      #:test-flags #~(list "-vet=off")
+      #:phases
+      #~(modify-phases %standard-phases
+          (add-before 'check 'pre-check
+            (lambda _
+              (setenv "GODEBUG" "asynctimerchan=0"))))))
     (native-inputs
      (list go-github-com-stretchr-testify))
     (propagated-inputs
      (list go-github-com-pion-logging
            go-github-com-pion-randutil
-           go-github-com-pion-transport-v4))
+           go-github-com-pion-transport-v5))
     (home-page "https://github.com/pion/sctp")
     (synopsis "Implementation of SCTP in Golang")
     (description
