@@ -623,7 +623,7 @@ one.")
 (define-public miniflux
   (package
     (name "miniflux")
-    (version "2.3.6")
+    (version "2.3.7")
     (source
      (origin
        (method git-fetch)
@@ -632,11 +632,12 @@ one.")
               (commit version)))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1vacqi7mbxqk1bbacl3wycf10h97m34gy9miim0n4kcc380vdp3c"))))
+        (base32 "050g34yg6jn86r0wzgcq2axk8x9xnhysax0hyc47xpdlgl0gprzd"))))
     (build-system go-build-system)
     (arguments
      (list
       #:embed-files #~(list "children" "nodes" "text")
+      #:go go-1.27
       #:install-source? #f
       #:import-path "miniflux.app/v2"
       #:build-flags
