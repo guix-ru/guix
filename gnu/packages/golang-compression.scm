@@ -158,7 +158,7 @@ implementation from lzokay project} (MIT licensed).  It includes a
 (define-public go-github-com-andybalholm-brotli
   (package
     (name "go-github-com-andybalholm-brotli")
-    (version "1.1.1")
+    (version "1.3.0")
     (source
      (origin
        (method git-fetch)
@@ -167,7 +167,7 @@ implementation from lzokay project} (MIT licensed).  It includes a
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "011yj5pqcy97614njzgcn8apxbk14m57h534jkvgr0mmna57wawh"))))
+        (base32 "03gb30sb6z3cgj9f6psfprpjjyyy39jkh2hp6w976qnr66vkmqww"))))
     (build-system go-build-system)
     (arguments
      (list
