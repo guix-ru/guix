@@ -158,6 +158,16 @@ root with an empty password."
                                    (inet-pton AF_INET6 "::1")
                                    22)))
 
+            (test-assert "wait for port 22, guest address"
+              ;; The host connects through this address, which only exists
+              ;; once dhcpcd has obtained a lease.
+              (wait-for-tcp-port 22 marionette
+                                 #:address
+                                 `(make-socket-address
+                                   AF_INET
+                                   (inet-pton AF_INET "10.0.2.15")
+                                   22)))
+
             ;; Connect to the guest over SSH.  Make sure we can run a shell
             ;; command there.
             (test-equal "shell command"
