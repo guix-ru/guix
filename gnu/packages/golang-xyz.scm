@@ -39103,7 +39103,7 @@ stores.")
 (define-public go-pault-ag-go-debian
   (package
     (name "go-pault-ag-go-debian")
-    (version "0.19.0")
+    (version "0.21.4")
     (source
      (origin
        (method git-fetch)
@@ -39112,7 +39112,7 @@ stores.")
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "03c7dlak7m97zb2yvc91fr52kr2xkg5pcskya3z2lfxzwazfx5p4"))))
+        (base32 "1vind675dhh3pdmzar2xirpjdbszyz8kf114q7dvbjmhhabd4mmx"))))
     (build-system go-build-system)
     (arguments
      (list
@@ -39124,11 +39124,10 @@ stores.")
               "dependency"
               "version")))
     (propagated-inputs
-     ;; XXX: Source is gone, https://pkg.go.dev/github.com/kjk/lzma
-     (list ;; go-github-com-kjk-lzma
-           go-github-com-klauspost-compress
+     (list go-github-com-klauspost-compress
+           go-github-com-protonmail-go-crypto
+           go-github-com-ulikunitz-xz
            go-github-com-xi2-xz
-           go-golang-org-x-crypto
            go-pault-ag-go-topsort))
     (home-page "https://github.com/paultag/go-debian")
     (synopsis "Debian Golang support library")
