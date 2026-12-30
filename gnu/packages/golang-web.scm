@@ -19046,7 +19046,7 @@ it like any library.  The quickest way to get started is to look at the
 (define-public go-github-com-pion-webrtc-v4
   (package
     (name "go-github-com-pion-webrtc-v4")
-    (version "4.2.6")
+    (version "4.2.32")
     (source
      (origin
        (method git-fetch)
@@ -19055,11 +19055,11 @@ it like any library.  The quickest way to get started is to look at the
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "039sm8w6bmsk63zpa7dpfqz1fb5bysi6432d6by0j8s64r9dvp50"))))
+        (base32 "07hp7qff5hw2drksngqfqayia1pqz1xxrfrcvb5ra3089b2zfby8"))))
     (build-system go-build-system)
     (arguments
      (list
-      ;; XXX: Figure out why tests timeout and fail eventually.
+      ;; XXX: Tests keep panicing with timeout in goroutines.
       #:tests? #f
       #:import-path "github.com/pion/webrtc/v4"
       #:phases
@@ -19083,9 +19083,9 @@ it like any library.  The quickest way to get started is to look at the
            go-github-com-pion-sctp
            go-github-com-pion-sdp-v3
            go-github-com-pion-srtp-v3
-           go-github-com-pion-stun-v3
-           go-github-com-pion-transport-v4
-           go-github-com-pion-turn-v4
+           go-github-com-pion-stun-v4
+           go-github-com-pion-transport-v5
+           go-github-com-pion-turn-v5
            go-golang-org-x-net))
     (home-page "https://github.com/pion/webrtc")
     (synopsis "Implementation of the WebRTC API in Golang")
