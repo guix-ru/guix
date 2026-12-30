@@ -300,7 +300,7 @@ it.")
               (substitute* "library/sqlite3.pl"
                 (("libsqlite3\\.so")
                  (search-input-file inputs "lib/libsqlite3.so"))))))))
-    (home-page "https://trealla-prolog.org/")
+    (home-page "https://trealla-prolog.github.io/trealla-prolog/")
     (synopsis "Compact and efficient Prolog interpreter")
     (description "This package provides a compact and efficient Prolog
 interpreter with ISO Prolog aspirations.")
