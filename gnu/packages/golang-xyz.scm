@@ -19012,6 +19012,31 @@ just matching lines.  This package provides a CLI tool and @code{colors}
 library.")
     (license license:bsd-2)))
 
+(define-public go-github-com-johnkerl-pgpg-go
+  (package
+    (name "go-github-com-johnkerl-pgpg-go")
+    (version "1.0.0")
+    (source
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+             (url "https://github.com/johnkerl/pgpg")
+             (commit (go-version->git-ref version #:subdir "go"))))
+       (file-name (git-file-name name version))
+       (sha256
+        (base32 "0zk50c0zpv72i2rjz117vyf73wpd210j88pp359wna4c87kwg1b4"))))
+    (build-system go-build-system)
+    (arguments
+     (list
+      #:skip-build? #t
+      #:import-path "github.com/johnkerl/pgpg/go"
+      #:unpack-path "github.com/johnkerl/pgpg"))
+    (native-inputs (list go-github-com-stretchr-testify))
+    (home-page "https://github.com/johnkerl/pgpg")
+    (synopsis "Pretty Good Parser Generator")
+    (description "This package provides Pretty Good Parser Generator.")
+    (license license:unlicense)))
+
 (define-public go-github-com-joho-godotenv
   (package
     (name "go-github-com-joho-godotenv")
