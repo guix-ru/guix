@@ -688,12 +688,7 @@ cloud.google.com/go/auth and golang.org/x/oauth2.")
            go-google-golang-org-genproto-googleapis-api
            go-google-golang-org-genproto-googleapis-rpc
            go-google-golang-org-grpc
-           go-google-golang-org-protobuf
-
-           ;; XXX: These packages have to be bootstrapped to break cycle with
-           ;; go-google-golang-org-grpc.
-           go-github-com-envoyproxy-go-control-plane
-           go-github-com-envoyproxy-go-control-plane-envoy))
+           go-google-golang-org-protobuf))
     (home-page "https://cloud.google.com/go")
     (synopsis "Go wrapper for Google Compute Engine BigQuery service")
     (description
