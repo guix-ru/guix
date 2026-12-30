@@ -6401,32 +6401,22 @@ to append and delete rules; create, clear and delete chains.")
   (package
     (inherit go-github-com-coreos-go-oidc)
     (name "go-github-com-coreos-go-oidc-v3")
-    (version "3.11.0")
+    (version "3.22.0")
     (source
      (origin
        (method git-fetch)
        (uri (git-reference
-             (url "https://github.com/coreos/go-oidc")
-             (commit (string-append "v" version))))
+              (url "https://github.com/coreos/go-oidc")
+              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "00nbv15pjfcfxdy0i4k366ricdm2cylhpwak3hmjlgh6lrzxypl9"))))
+        (base32 "1sc1qpw687zr0fgilw38j3w0d2sj4l3rwargljf786sqiqi48rn2"))))
     (arguments
      (list
-      #:import-path "github.com/coreos/go-oidc/v3"
-      #:phases
-      #~(modify-phases %standard-phases
-          ;; XXX: Workaround for go-build-system's lack of Go modules
-          ;; support.
-          (delete 'build)
-          (replace 'check
-            (lambda* (#:key tests? import-path #:allow-other-keys)
-              (when tests?
-                (with-directory-excursion (string-append "src/" import-path)
-                  (invoke "go" "test" "-v" "./..."))))))))
+      #:skip-build? #t
+      #:import-path "github.com/coreos/go-oidc/v3"))
     (propagated-inputs
      (list go-github-com-go-jose-go-jose-v4
-           go-golang-org-x-net
            go-golang-org-x-oauth2))))
 
 (define-public go-github-com-coreos-stream-metadata-go
