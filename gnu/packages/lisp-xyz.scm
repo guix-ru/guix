@@ -3443,27 +3443,25 @@ definition objects.")
   (sbcl-package->clasp-package sbcl-cesdi))
 
 (define-public sbcl-cf
-  (let ((commit "0aa0dd67f59f88e0dbd50ebe25690fcdaafee4c5")
-        (revision "0"))
-    (package
-      (name "sbcl-cf")
-      (version (git-version "1.1" revision commit))
-      (source
-       (origin
-         (method git-fetch)
-         (uri (git-reference
-               (url "https://codeberg.org/glv/cl-cf")
-               (commit commit)))
-         (file-name (git-file-name "cl-cf" version))
-         (sha256
-          (base32 "0bacgspfqvkdr430yax9dk61pavcajz9kv9lb12rg5qcrqd1vpmb"))))
-      (build-system asdf-build-system/sbcl)
-      (native-inputs (list sbcl-fiveam))
-      (synopsis "Continued fractions library")
-      (description "CF is a Common Lisp library for doing computations using
+  (package
+    (name "sbcl-cf")
+    (version "1.2")
+    (source
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+              (url "https://codeberg.org/glv/cl-cf")
+              (commit (string-append "v" version))))
+       (file-name (git-file-name "cl-cf" version))
+       (sha256
+        (base32 "0a1gsqd8yw8siq0lz0r1kzjr972b1774gzhqrw8hyb830ix7wah9"))))
+    (build-system asdf-build-system/sbcl)
+    (native-inputs (list sbcl-fiveam))
+    (synopsis "Continued fractions library")
+    (description "CF is a Common Lisp library for doing computations using
 continued fractions.")
-      (home-page "https://codeberg.org/glv/cl-cf")
-      (license license:gpl3+))))
+    (home-page "https://codeberg.org/glv/cl-cf")
+    (license license:gpl3+)))
 
 (define-public cl-cf
   (sbcl-package->cl-source-package sbcl-cf))
