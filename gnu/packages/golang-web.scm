@@ -18634,9 +18634,8 @@ Protocol,SCTP} as specified in
 
 (define-public go-github-com-pion-srtp-v3
   (package
-    (inherit go-github-com-pion-srtp-v2)
     (name "go-github-com-pion-srtp-v3")
-    (version "3.0.10")
+    (version "3.1.3")
     (source
      (origin
        (method git-fetch)
@@ -18645,14 +18644,23 @@ Protocol,SCTP} as specified in
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1lmmn0x1b7g2q5lp3nkhyc5g32lrirnb9dx2x274hfdmzmcgw104"))))
+        (base32 "1q4ylqi810hx0dhw935rmail5q0r29j8s55sfvxh0w9yhfa5mz23"))))
+    (build-system go-build-system)
     (arguments
      (list
       #:import-path "github.com/pion/srtp/v3"))
+    (native-inputs
+     (list go-github-com-stretchr-testify))
     (propagated-inputs
-     (modify-inputs propagated-inputs
-       (replace "go-github-com-pion-transport-v2"
-         go-github-com-pion-transport-v4)))))
+     (list go-github-com-pion-logging
+           go-github-com-pion-rtcp
+           go-github-com-pion-rtp
+           go-github-com-pion-transport-v5))
+    (home-page "https://github.com/pion/srtp")
+    (synopsis "Implementation of SRTP protocol in Golang")
+    (description
+     "Package srtp implements Secure Real-time Transport Protocol.")
+    (license license:expat)))
 
 (define-public go-github-com-pion-stun
   (package
