@@ -34598,7 +34598,7 @@ detection.")
 (define-public go-github-com-xyproto-randomstring
   (package
     (name "go-github-com-xyproto-randomstring")
-    (version "1.2.0")
+    (version "1.2.1")
     (source
      (origin
        (method git-fetch)
@@ -34607,7 +34607,7 @@ detection.")
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1gb8hj3dzcr3j5878yrgn483sbi1ypxjkxd8lc2vl7m9ia1hdsbm"))))
+        (base32 "0h1i327qgypcj0ncmadidbginmkh1x56by8x4jr2iqf9cl7vyg9r"))))
     (build-system go-build-system)
     (arguments
      (list
