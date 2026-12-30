@@ -4441,7 +4441,7 @@ Syntax (@url{https://www.rfc-editor.org/rfc/rfc2315, RFC 2315},
 (define-public go-github-com-smallstep-scep
   (package
     (name "go-github-com-smallstep-scep")
-    (version "0.1.0")
+    (version "0.2.0")
     (source
      (origin
        (method git-fetch)
@@ -4450,7 +4450,7 @@ Syntax (@url{https://www.rfc-editor.org/rfc/rfc2315, RFC 2315},
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0nyds3915psb148zsl61xfqb4d4a4bs5z8j7lx6wiqm3mg8f9x97"))))
+        (base32 "0zrlsvpibm4qxnwyhcc3lf8pxz477jpbiqqrxi1qwccbca7s4nvw"))))
     (build-system go-build-system)
     (arguments
      (list
