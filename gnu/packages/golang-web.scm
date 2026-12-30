@@ -18451,7 +18451,7 @@ interceptors are then run sequentially.")
 (define-public go-github-com-pion-rtcp
   (package
     (name "go-github-com-pion-rtcp")
-    (version "1.2.16")
+    (version "1.2.21")
     (source
      (origin
        (method git-fetch)
@@ -18460,7 +18460,7 @@ interceptors are then run sequentially.")
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1aj2zapmah998jaaas7b599drpyw85zivfkk3kxrwbqqqpw339qp"))))
+        (base32 "1rn94xg51rdy534dzz05w91gy4gmgv6c52q3yw603kwabi5f8xf3"))))
     (build-system go-build-system)
     (arguments
      (list
