@@ -3614,6 +3614,10 @@ for dealing with different structured file formats.")
               (substitute* "rsvg/tests/reference.rs"
                 ((".*svg1_1_filters_conv_0[24]_f_svg.*") "")
                 ((".*rtl_tspan_svg.*") ""))))
+          ;; TODO: Remove once <https://gitlab.gnome.org/GNOME/librsvg/-/work_items/1259> is fixed.
+	  (add-before 'build 'set-cargo-opt-level
+	    (lambda _
+	      (setenv "CARGO_PROFILE_DEV_OPT_LEVEL" "2")))
           (add-before 'configure 'pre-configure
             (lambda* (#:key outputs #:allow-other-keys)
               (substitute* "gdk-pixbuf-loader/meson.build"
