@@ -720,7 +720,8 @@ other applications that need to directly deal with input devices.")
                       "# subproject('munit'")
                      ((", fallback: \\['munit', 'munit_dep'\\]")
                       ""))
-                   (delete-file-recursively "subprojects")))))
+                   (delete-file-recursively "subprojects")))
+              (file-name (git-file-name name version))))
     (build-system meson-build-system)
     (arguments
      (list
