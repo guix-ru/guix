@@ -305,14 +305,14 @@ generate such a compilation database.")
 (define-public bmake
   (package
     (name "bmake")
-    (version "20260912")
+    (version "20261221")
     (source
      (origin
        (method url-fetch)
        (uri (string-append
              "http://www.crufty.net/ftp/pub/sjg/bmake-" version ".tar.gz"))
        (sha256
-        (base32 "1gc857bnpp3ixczw0isr59mfgixp039cj8l8hgi1nidy9jb35gdn"))
+        (base32 "1nk5lrfacqx27cgadaih7m8wcdqjq3nv2vpvs935bbjk5xn0409k"))
        (patches (search-patches "bmake-run-check-separately.patch"))))
     (build-system gnu-build-system)
     (inputs
