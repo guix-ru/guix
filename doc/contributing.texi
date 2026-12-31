@@ -3289,7 +3289,7 @@ familiar with it, we accept contributions for documentation in most
 formats.  That includes plain text, Markdown, Org, etc.
 
 Documentation contributions can be sent to
-@email{guix-patches@@gnu.org}.  Prepend @samp{[DOCUMENTATION]} to the
+@email{guix-devel@@gnu.org}.  Prepend @samp{[DOCUMENTATION]} to the
 subject.
 
 When you need to make more than a simple addition to the documentation,
