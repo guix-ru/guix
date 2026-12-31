@@ -3658,7 +3658,7 @@ celestial-to-terrestrial coordinate transformations.")
   (package
     (inherit python-astropy-iers-data-primary)
     (name "python-astropy-iers-data")
-    (version "0.2026.12.14.0.39.43")
+    (version "0.2026.12.28.0.32.20")
     (source
      (origin
        (method git-fetch)
@@ -3667,7 +3667,7 @@ celestial-to-terrestrial coordinate transformations.")
               (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0zslghm7n2z348vajvs70sxzc14x3qi978z3m5c6wcfa1xivkvw7"))))
+        (base32 "0vp6q383zpch4pgcz3ykfhgnlq1cszf95m9yqzc1hl7g22abarw8"))))
     (properties
      (alist-delete 'hidden?
                    (package-properties python-astropy-iers-data-primary)))))
