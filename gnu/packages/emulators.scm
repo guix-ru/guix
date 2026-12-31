@@ -4727,7 +4727,7 @@ overclocking feature."))))
 (define-public jg-cega
   (package
     (name "jg-cega")
-    (version "0.6.1")
+    (version "0.7.0")
     (source (origin
               (method git-fetch)
               (uri (git-reference
@@ -4738,7 +4738,7 @@ overclocking feature."))))
               (file-name (git-file-name name version))
               (sha256
                (base32
-                "1zcxy6zkh3gg3kg050j21bqwf6wdq7q0xifqg3vs07s30yh042zc"))))
+                "1na1xb6bjqy4zv2g0bm0kpv1qbdpihgdyn6hm7z0frhsdqn435ah"))))
     (build-system gnu-build-system)
     (arguments
      (list #:tests? #f                  ;no test suite
