@@ -4419,7 +4419,7 @@ one, by setting the @code{parallel-n64-gfxplugin} option of the
 (define-public jg-api
   (package
     (name "jg-api")
-    (version "1.0.0")
+    (version "2.0.0")
     (source (origin
               (method git-fetch)
               (uri (git-reference
@@ -4428,7 +4428,7 @@ one, by setting the @code{parallel-n64-gfxplugin} option of the
               (file-name (git-file-name name version))
               (sha256
                (base32
-                "0117cvfvzhrm9fxnryhbnf9r0f8ij4ahhfqiqp5yv11bz2wcyhqh"))))
+                "07pp9vflaws3b6qvk4khp87vn7d17h1j9kmbp5h54fvbraa505ml"))))
     (build-system gnu-build-system)
     (arguments
      (list #:tests? #f                  ;no test suite
