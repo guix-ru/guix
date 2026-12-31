@@ -145,6 +145,9 @@ engine that uses Wayland for graphics output.")
     (outputs '("out" "doc"))
     (arguments
      (list
+      #:modules '((guix build cmake-build-system)
+                  (guix build utils)
+                  (ice-9 threads))
       ;; The release archive doesn't include the resources/sources needed to
       ;; run the various regression tests.
       #:tests? #f
@@ -177,9 +180,6 @@ engine that uses Wayland for graphics output.")
               (string-append "-DCMAKE_CXX_FLAGS=-I"
                              (search-input-directory
                               %build-inputs "include/elogind")))
-      ;; The build may fail with -j1 (see:
-      ;; https://bugs.webkit.org/show_bug.cgi?id=195251).
-      #:make-flags #~(list "-j" (number->string (max 2 (parallel-job-count))))
       #:phases
       #~(modify-phases %standard-phases
           (add-before 'build 'set-CC
@@ -187,6 +187,25 @@ engine that uses Wayland for graphics output.")
               ;; Some Perl scripts check for the CC environment variable, else
               ;; use /usr/bin/gcc.
               (setenv "CC" #$(cc-for-target))))
+          (replace 'build
+            (lambda args
+              (parameterize ((parallel-job-count
+                              ;; Set a minimum build job coun of 2 to avoid
+                              ;; the build potentially failing with a single
+                              ;; job (see:
+                              ;; <https://bugs.webkit.org/show_bug.cgi?id=195251>).
+                              (max
+                               2
+                               (if (equal? "0" (getenv "NIX_BUILD_CORES"))
+                                   ;; Unless --cores was explicitly specified,
+                                   ;; limit the number of cores to 8, to
+                                   ;; reduce the odds of the build failing
+                                   ;; with an OOM condition: an average of 2
+                                   ;; GiB of memory is used per core (with
+                                   ;; peaks to 5 GiB) to build webkitgtk.
+                                   (min 8 (current-processor-count))
+                                   (parallel-job-count))))) ;user-provided value
+                (apply (assoc-ref %standard-phases 'build) args))))
           (add-after 'unpack 'configure-bubblewrap-store-directory
             (lambda _
               ;; This phase works in tandem with
