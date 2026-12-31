@@ -4511,7 +4511,7 @@ as a \"white-label\" frontend for statically linked standalone emulators.")
 (define-public jg-bsnes
   (package
     (name "jg-bsnes")
-    (version "2.0.2")
+    (version "2.1.3")
     (source (origin
               (method git-fetch)
               (uri (git-reference
@@ -4531,7 +4531,7 @@ as a \"white-label\" frontend for statically linked standalone emulators.")
                           (delete-file-recursively "deps/libsamplerate")))
               (sha256
                (base32
-                "1750ff70y9kiqa0mxxw6530fscana0wf2fslb0d801y5g4mymp73"))))
+                "11mg3mqbaqk4cny281nvnacd8p9jzisp050cplv9zdni3x9qkclv"))))
     (build-system gnu-build-system)
     (arguments
      (list #:tests? #f                  ;no test suite
