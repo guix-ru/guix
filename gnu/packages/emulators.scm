@@ -4656,7 +4656,7 @@ Advance.")
 (define-public jg-nestopia
   (package
     (name "jg-nestopia")
-    (version "1.53.1")
+    (version "2.0.0")
     (source (origin
               (method git-fetch)
               (uri (git-reference
@@ -4665,7 +4665,7 @@ Advance.")
               (file-name (git-file-name name version))
               (sha256
                (base32
-                "16saiwj4dmk6d0aqgczyrs9qpz7h79xxg3in11jnf2k7crzkk5ql"))))
+                "16iy3j3wq0diblnx5k4lczxmy2zf4jyypspfs7nl35qlcm3lxnv6"))))
     (build-system gnu-build-system)
     (arguments
      (list #:tests? #f                  ;no test suite
