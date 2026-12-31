@@ -745,7 +745,12 @@ other applications that need to directly deal with input devices.")
            python-pytest
            python-structlog
            python-pyaml
-           valgrind/pinned))
+           ;; The valgrind tests (test_touch_cancel_check_version) fail
+           ;; non-deterministically; do not enable them until
+           ;; <https://gitlab.freedesktop.org/libinput/libei/-/work_items/105>
+           ;; is resolved.
+           ;;valgrind/pinned
+           ))
     (home-page "https://libinput.pages.freedesktop.org/libei/")
     (synopsis "Emulated Input protocol implementation")
     (description
